@@ -1,6 +1,6 @@
 # Festival Day in Kelderby
 
-> **Requires delve engine 0.76.0 or newer** — last verified with delvec 1.16.0 (the festival-day engine) on Minecraft Java 1.21.11.
+> **Requires delve engine 0.89.0 or newer** — last verified with delvec 1.17.0 on Minecraft Java 1.21.11.
 
 A cheerful delve for a small party: a stone-and-timber harbour town on the slope below a castle mountain, on the one day of the year it holds its festival.
 
