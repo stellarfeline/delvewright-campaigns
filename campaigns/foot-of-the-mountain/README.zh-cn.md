@@ -1,6 +1,7 @@
 # 凯尔德比的庆典日
 
-> **需要 delve 引擎 0.76.0 或更新版本** —— 最近一次用 delvec 1.16.0（庆典日引擎）在 Minecraft Java 1.21.11 上验证。
+> **Requires delve engine 0.89.0 or newer** — last verified with delvec 1.17.0 on Minecraft Java 1.21.11.
+> (上一行是版本印记,不翻译:它声明本战役需要的引擎版本、最近一次验证所用的 delvec 版本,以及本秘境运行所需的 Minecraft Java 版本。)
 
 一场适合小队的轻松冒险：一座石木结构的海港小镇，坐落在城堡山下的山坡上，正逢它一年一度的庆典日。
 
