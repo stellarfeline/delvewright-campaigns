@@ -73,7 +73,12 @@ jobs:
   release:
     name: release-tier ladder → GHCR image + GitHub Release
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # The ceiling a GitHub-hosted job may carry. A 4-vCPU hosted runner takes
+    # about 3.5x the wall time of a 16-core machine on the build (measured), so
+    # a large campaign's whole ladder needs hours; the host never caps what a
+    # campaign may declare, and a smaller limit would only turn a slow green
+    # into a red.
+    timeout-minutes: 360
     permissions:
       contents: write # create the GitHub Release + upload the resource pack
       packages: write # push the delve image to GHCR
@@ -90,8 +95,10 @@ jobs:
       COMPOSE_PROJECT: dw-rel-${{ github.run_id }}
       # Whole-run wall clock for the bot playthrough. The release tier walks the
       # complete critical path (with the spec-0023 die-retry stage), which is far
-      # longer than the harness's 20-minute default for a full campaign.
-      DELVEWRIGHT_RUN_TIMEOUT_MS: "2700000"
+      # longer than the harness's 20-minute default for a full campaign, and a
+      # hosted 4-vCPU runner is several times slower than the 16-core machine
+      # the figure was first set on: three hours, inside the job's ceiling.
+      DELVEWRIGHT_RUN_TIMEOUT_MS: "10800000"
 
     steps:
       # ---- 1. coordinates --------------------------------------------------
