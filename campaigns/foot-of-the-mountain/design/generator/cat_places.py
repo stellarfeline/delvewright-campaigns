@@ -213,7 +213,10 @@ def lush_cave(m, place):
             if m.get(x, LID, z) == ROOTED and m.get(x, top, z) is None and h(x, z, 12) % 3:
                 m.set(x, top, z, "minecraft:hanging_roots[waterlogged=false]")
     m.mark("cat-cave", 10, 6, facing="east", y=2)
-    m.mark("axolotl-low", 13, 5, facing="east", y=1)         # in the lower pond's water
+    # in the lower pond's water, in its outermost cell beside the west bank: the bank's cell (10, 5)
+    # is dry footing within vanilla's entity_interaction_range (3.0) of Pip's body, so the scoop
+    # is made from the bank (DW0426)
+    m.mark("axolotl-low", 11, 5, facing="east", y=1)
     m.mark("upper-pond", 3, 5, facing="east", y=3)           # the upper pond's middle, its top course
     m.mark("axolotl-high", 2, 5, facing="east", y=2)         # on the upper pond's bed, under its top course
     m.mark("node-lush-cave", 18, 5, facing="west")
