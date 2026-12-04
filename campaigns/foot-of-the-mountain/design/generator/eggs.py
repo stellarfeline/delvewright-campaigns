@@ -242,7 +242,9 @@ def hall(m, place):
         (2, f"minecraft:decorated_pot[cracked=false,facing={face_in_far},waterlogged=false]"),
         (3, "minecraft:barrel[facing=up,open=false]"),
         (4, f"minecraft:lectern[facing={face_in_far},has_book=true,powered=false]"),
-        (5, f"minecraft:bell[attachment=floor,facing=east,powered=false]"),
+        # the bell stands one along from the stand: a lectern's page turn is a redstone source, and
+        # a bell in its face neighbours would ring by signal (DW1047)
+        (6, f"minecraft:bell[attachment=floor,facing=east,powered=false]"),
         (7, f"minecraft:jack_o_lantern[facing={face_in_far}]"),
         (8, "minecraft:cake[bites=3]"),
     ]
