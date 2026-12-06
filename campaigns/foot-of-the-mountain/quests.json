@@ -210,6 +210,43 @@
         "title": "The Pig Race"
       }
     ],
+    "conditions": [
+      {
+        "id": "condition/goat-pearl-home",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/goat-pearl-home}} matches 1.."
+        ]
+      },
+      {
+        "id": "condition/goat-barley-home",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/goat-barley-home}} matches 1.."
+        ]
+      },
+      {
+        "id": "condition/goat-admiral-home",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/goat-admiral-home}} matches 1.."
+        ]
+      },
+      {
+        "id": "condition/racers-up",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/racers-up}} matches 1.."
+        ]
+      },
+      {
+        "id": "condition/raiders-at-the-cake",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/raiders-at-the-cake}} matches 1.."
+        ]
+      }
+    ],
     "containers": {
       "decoration_notice": {
         "style": "chat",
@@ -15886,7 +15923,12 @@
           },
           {
             "at": {
-              "anchor": "anchor/node-street-5"
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                0,
+                0,
+                4
+              ]
             },
             "extent": [
               6,
@@ -15896,7 +15938,12 @@
           },
           {
             "at": {
-              "anchor": "anchor/node-lane-8"
+              "anchor": "anchor/node-lane-8",
+              "offset": [
+                -19,
+                0,
+                0
+              ]
             },
             "extent": [
               5,
@@ -16934,8 +16981,8 @@
         ],
         "id": "trigger/pen-pearl",
         "on": {
-          "on": "body-enters",
-          "state": "state/goat-pearl-home"
+          "condition": "condition/goat-pearl-home",
+          "on": "when"
         },
         "requires_state": [
           {
@@ -16974,8 +17021,8 @@
         ],
         "id": "trigger/pen-barley",
         "on": {
-          "on": "body-enters",
-          "state": "state/goat-barley-home"
+          "condition": "condition/goat-barley-home",
+          "on": "when"
         },
         "requires_state": [
           {
@@ -17014,8 +17061,8 @@
         ],
         "id": "trigger/pen-admiral",
         "on": {
-          "on": "body-enters",
-          "state": "state/goat-admiral-home"
+          "condition": "condition/goat-admiral-home",
+          "on": "when"
         },
         "requires_state": [
           {
@@ -18489,8 +18536,8 @@
         ],
         "id": "trigger/race-start",
         "on": {
-          "on": "body-enters",
-          "state": "state/racers-up"
+          "condition": "condition/racers-up",
+          "on": "when"
         },
         "requires_state": [
           {
@@ -19342,8 +19389,8 @@
         ],
         "id": "trigger/cake-taken",
         "on": {
-          "on": "body-enters",
-          "state": "state/raiders-at-the-cake"
+          "condition": "condition/raiders-at-the-cake",
+          "on": "when"
         },
         "requires_state": [
           {
@@ -19930,6 +19977,6 @@
       }
     ]
   },
-  "dsl_version": "0.89.0",
+  "dsl_version": "0.94.0",
   "stage": "quests"
 }
