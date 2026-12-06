@@ -44,7 +44,7 @@
 
 ```sh
 docker run -d --name delve -p 25565:25565 -v delve-data:/data \
-  -e EULA=TRUE ghcr.io/stellarfeline/delve-festival-day-in-kelderby:latest
+  -e EULA=TRUE ghcr.io/stellarfeline/delve-foot-of-the-mountain:latest
 ```
 
 这就是当前的冒险地图。如果想固定在某一个确切版本，请改从发布页获取 `:vX.Y.Z` 标签；每个版本都会标明自己的标签。加入时客户端会提示你使用资源包（中文文本）；请接受。要重新开始故事，请先运行 `docker rm -f delve && docker volume rm delve-data`，然后再运行一次上面的命令。
