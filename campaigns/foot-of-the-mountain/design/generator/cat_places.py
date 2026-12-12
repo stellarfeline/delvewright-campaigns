@@ -79,6 +79,9 @@ def cave_track(m, place):
     lo, hi = place.space
     X0, X1, Z0, Z1 = lo[0], hi[0], lo[2], hi[2]
     d = place.datum.value
+    # the cutting's faces are the hill's own rock, never dressed stone
+    m.palette["wall"] = [{"block": "minecraft:stone", "weight": 3}, {"block": "minecraft:andesite", "weight": 2},
+                         {"block": "minecraft:tuff", "weight": 1}]
     for x in range(X0, X1 + 1):
         for z in range(Z0, Z1 + 1):
             m.set(x, d - 1, z, "minecraft:gravel" if h(x, z, 4) % 3 == 0 else ("minecraft:coarse_dirt" if h(x, z, 5) % 2 else GRASS))
