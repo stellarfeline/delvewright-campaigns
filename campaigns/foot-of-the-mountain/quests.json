@@ -1473,8 +1473,8 @@
                   0
                 ]
               },
-              "dialogue": "dlg/kettil-day",
-              "doing": "about the festival",
+              "dialogue": "unchanged",
+              "doing": "unchanged",
               "forbids_flags": [
                 "flag/goats-settled",
                 "flag/goats-home",
@@ -1558,18 +1558,35 @@
               ]
             }
           ],
-          "npc/sverre": {
-            "at": {
-              "anchor": "anchor/node-quay",
-              "offset": [
-                6,
-                0,
-                -2
-              ]
+          "npc/sverre": [
+            {
+              "at": {
+                "anchor": "anchor/node-quay",
+                "offset": [
+                  6,
+                  0,
+                  -2
+                ]
+              },
+              "dialogue": "dlg/sverre-day",
+              "doing": "about the festival"
             },
-            "dialogue": "dlg/sverre-day",
-            "doing": "about the festival"
-          },
+            {
+              "at": {
+                "anchor": "anchor/node-quay",
+                "offset": [
+                  6,
+                  0,
+                  -2
+                ]
+              },
+              "dialogue": "unchanged",
+              "doing": "unchanged",
+              "forbids_flags": [
+                "flag/cargo-settled"
+              ]
+            }
+          ],
           "npc/torvald": {
             "at": {
               "anchor": "anchor/node-smithy",
@@ -4144,6 +4161,10 @@
         ],
         "on_complete": [
           {
+            "flag": "flag/pig-race-run",
+            "type": "set-flag"
+          },
+          {
             "steps": [
               {
                 "at_ticks": 600,
@@ -4863,7 +4884,12 @@
             "type": "talk-to"
           }
         ],
-        "on_complete": [],
+        "on_complete": [
+          {
+            "flag": "flag/iron-man-woken",
+            "type": "set-flag"
+          }
+        ],
         "on_objective_complete": {
           "obj/head-the-iron-man": [
             {
@@ -5034,8 +5060,8 @@
                   0
                 ]
               },
-              "dialogue": "dlg/kettil-day",
-              "doing": "about the festival",
+              "dialogue": "unchanged",
+              "doing": "unchanged",
               "forbids_flags": [
                 "flag/goats-settled",
                 "flag/goats-home",
@@ -5119,18 +5145,35 @@
               ]
             }
           ],
-          "npc/sverre": {
-            "at": {
-              "anchor": "anchor/node-quay",
-              "offset": [
-                6,
-                0,
-                -2
-              ]
+          "npc/sverre": [
+            {
+              "at": {
+                "anchor": "anchor/node-quay",
+                "offset": [
+                  6,
+                  0,
+                  -2
+                ]
+              },
+              "dialogue": "dlg/sverre-day",
+              "doing": "about the festival"
             },
-            "dialogue": "dlg/sverre-day",
-            "doing": "about the festival"
-          },
+            {
+              "at": {
+                "anchor": "anchor/node-quay",
+                "offset": [
+                  6,
+                  0,
+                  -2
+                ]
+              },
+              "dialogue": "unchanged",
+              "doing": "unchanged",
+              "forbids_flags": [
+                "flag/cargo-settled"
+              ]
+            }
+          ],
           "npc/torvald": {
             "at": {
               "anchor": "anchor/node-smithy",
@@ -5964,22 +6007,42 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
-          "npc/oskar": {
-            "at": {
-              "anchor": "anchor/node-square",
-              "offset": [
-                -8,
-                0,
-                -1
+          "npc/oskar": [
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -8,
+                  0,
+                  -1
+                ]
+              },
+              "dialogue": {
+                "barks": [
+                  "The cake is resting. Do not slam any doors near the cake."
+                ]
+              },
+              "doing": "about the festival",
+              "requires_flags": [
+                "flag/pig-race-run"
               ]
             },
-            "dialogue": {
-              "barks": [
-                "The cake is resting. Do not slam any doors near the cake."
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -8,
+                  0,
+                  -1
+                ]
+              },
+              "dialogue": "unchanged",
+              "doing": "unchanged",
+              "forbids_flags": [
+                "flag/pig-race-run"
               ]
-            },
-            "doing": "about the festival"
-          },
+            }
+          ],
           "npc/runa": [
             {
               "at": {
@@ -6053,22 +6116,42 @@
             },
             "doing": "about the festival"
           },
-          "npc/torvald": {
-            "at": {
-              "anchor": "anchor/node-square",
-              "offset": [
-                -12,
-                0,
-                2
+          "npc/torvald": [
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -12,
+                  0,
+                  2
+                ]
+              },
+              "dialogue": {
+                "barks": [
+                  "A holiday. The forge is cold. I do not know what to do with my hands."
+                ]
+              },
+              "doing": "about the festival",
+              "requires_flags": [
+                "flag/iron-man-woken"
               ]
             },
-            "dialogue": {
-              "barks": [
-                "A holiday. The forge is cold. I do not know what to do with my hands."
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -12,
+                  0,
+                  2
+                ]
+              },
+              "dialogue": "unchanged",
+              "doing": "unchanged",
+              "forbids_flags": [
+                "flag/iron-man-woken"
               ]
-            },
-            "doing": "about the festival"
-          },
+            }
+          ],
           "npc/vidar": {
             "at": {
               "anchor": "anchor/node-square",
