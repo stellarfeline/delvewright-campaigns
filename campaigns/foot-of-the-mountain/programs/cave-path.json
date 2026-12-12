@@ -24,6 +24,12 @@
         "b": "exterior",
         "class": "walk",
         "via": "side-south"
+      },
+      {
+        "a": "room",
+        "b": "exterior",
+        "class": "walk",
+        "via": "side-north"
       }
     ],
     "entry": "room",
@@ -47,9 +53,7 @@
     "b4": "minecraft:lantern[hanging=false,waterlogged=false]",
     "b5": "minecraft:spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]",
     "ground-0": "minecraft:dirt",
-    "ground-1": "minecraft:grass_block[snowy=false]",
-    "lamp": "minecraft:sea_lantern",
-    "wall": "minecraft:stone_bricks"
+    "ground-1": "minecraft:grass_block[snowy=false]"
   },
   "params": {
     "handed/datum-y": 5,
@@ -67,139 +71,7 @@
     "handed/seam/cave-path-to-cave-track/z1": 0
   },
   "rules": {
-    "column_10": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_7"
-            },
-            {
-              "op": "call",
-              "symbol": "row_8"
-            },
-            {
-              "op": "call",
-              "symbol": "row_9"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_14": [
+    "column_13": [
       {
         "body": {
           "axis": "y",
@@ -214,15 +86,15 @@
             },
             {
               "op": "call",
+              "symbol": "row_10"
+            },
+            {
+              "op": "call",
               "symbol": "row_11"
             },
             {
               "op": "call",
               "symbol": "row_12"
-            },
-            {
-              "op": "call",
-              "symbol": "row_13"
             },
             {
               "op": "call",
@@ -334,6 +206,103 @@
                 "rhs": {
                   "expr": "int",
                   "value": 8
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_15": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_14"
+            },
+            {
+              "op": "call",
+              "symbol": "row_8"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
                 }
               },
               "size": "absolute"
@@ -361,7 +330,217 @@
             },
             {
               "op": "call",
-              "symbol": "row_15"
+              "symbol": "row_14"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_18": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_17"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_20": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_19"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_22": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_21"
             },
             {
               "op": "call",
@@ -369,10 +548,6 @@
             },
             {
               "op": "call",
-              "symbol": "row_9"
-            },
-            {
-              "op": "call",
               "symbol": "row_3"
             }
           ],
@@ -440,37 +615,6 @@
               "size": "absolute"
             },
             {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
               "size": "relative",
               "weight": {
                 "expr": "int",
@@ -482,7 +626,7 @@
         "weight": 1
       }
     ],
-    "column_17": [
+    "column_24": [
       {
         "body": {
           "axis": "y",
@@ -493,7 +637,7 @@
             },
             {
               "op": "call",
-              "symbol": "row_15"
+              "symbol": "row_23"
             },
             {
               "op": "call",
@@ -552,7 +696,7 @@
         "weight": 1
       }
     ],
-    "column_19": [
+    "column_26": [
       {
         "body": {
           "axis": "y",
@@ -563,7 +707,7 @@
             },
             {
               "op": "call",
-              "symbol": "row_18"
+              "symbol": "row_25"
             },
             {
               "op": "call",
@@ -622,7 +766,7 @@
         "weight": 1
       }
     ],
-    "column_21": [
+    "column_29": [
       {
         "body": {
           "axis": "y",
@@ -633,345 +777,7 @@
             },
             {
               "op": "call",
-              "symbol": "row_20"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_23": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_22"
-            },
-            {
-              "op": "call",
-              "symbol": "row_8"
-            },
-            {
-              "op": "call",
-              "symbol": "row_9"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_25": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_24"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_27": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_26"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_31": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
+              "symbol": "row_27"
             },
             {
               "op": "call",
@@ -979,19 +785,15 @@
             },
             {
               "op": "call",
-              "symbol": "row_29"
+              "symbol": "row_10"
             },
             {
               "op": "call",
-              "symbol": "row_30"
+              "symbol": "row_11"
             },
             {
               "op": "call",
               "symbol": "row_12"
-            },
-            {
-              "op": "call",
-              "symbol": "row_13"
             },
             {
               "op": "call",
@@ -1134,6 +936,76 @@
                 "rhs": {
                   "expr": "int",
                   "value": 8
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_31": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_30"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
                 }
               },
               "size": "absolute"
@@ -1290,7 +1162,7 @@
         "weight": 1
       }
     ],
-    "column_37": [
+    "column_36": [
       {
         "body": {
           "axis": "y",
@@ -1301,77 +1173,11 @@
             },
             {
               "op": "call",
-              "symbol": "row_36"
+              "symbol": "row_25"
             },
             {
               "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_38": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_26"
+              "symbol": "row_10"
             },
             {
               "op": "call",
@@ -1380,10 +1186,6 @@
             {
               "op": "call",
               "symbol": "row_12"
-            },
-            {
-              "op": "call",
-              "symbol": "row_13"
             },
             {
               "op": "call",
@@ -1511,7 +1313,7 @@
         "weight": 1
       }
     ],
-    "column_39": [
+    "column_37": [
       {
         "body": {
           "axis": "y",
@@ -1522,15 +1324,11 @@
             },
             {
               "op": "call",
-              "symbol": "row_28"
+              "symbol": "row_27"
             },
             {
               "op": "call",
               "symbol": "row_8"
-            },
-            {
-              "op": "call",
-              "symbol": "row_9"
             },
             {
               "op": "call",
@@ -1601,19 +1399,58 @@
               "size": "absolute"
             },
             {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_39": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_38"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
               "blocks": {
                 "expr": "arith",
                 "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
                 },
                 "op": "sub",
                 "rhs": {
@@ -1622,7 +1459,7 @@
                     "expr": "param",
                     "name": "handed/datum-y"
                   },
-                  "op": "add",
+                  "op": "sub",
                   "rhs": {
                     "expr": "int",
                     "value": 1
@@ -1825,6 +1662,10 @@
             },
             {
               "op": "call",
+              "symbol": "row_8"
+            },
+            {
+              "op": "call",
               "symbol": "row_3"
             }
           ],
@@ -1864,6 +1705,29 @@
                     "expr": "int",
                     "value": 1
                   }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
                 }
               },
               "size": "absolute"
@@ -1895,138 +1759,6 @@
             },
             {
               "op": "call",
-              "symbol": "row_8"
-            },
-            {
-              "op": "call",
-              "symbol": "row_9"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_47": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_46"
-            },
-            {
-              "op": "call",
               "symbol": "row_3"
             }
           ],
@@ -2082,7 +1814,7 @@
         "weight": 1
       }
     ],
-    "column_48": [
+    "column_46": [
       {
         "body": {
           "axis": "y",
@@ -2093,23 +1825,23 @@
             },
             {
               "op": "call",
-              "symbol": "row_15"
+              "symbol": "row_14"
             },
             {
               "op": "call",
-              "symbol": "row_29"
+              "symbol": "row_28"
             },
             {
               "op": "call",
-              "symbol": "row_30"
+              "symbol": "row_10"
+            },
+            {
+              "op": "call",
+              "symbol": "row_11"
             },
             {
               "op": "call",
               "symbol": "row_12"
-            },
-            {
-              "op": "call",
-              "symbol": "row_13"
             },
             {
               "op": "call",
@@ -2268,7 +2000,7 @@
         "weight": 1
       }
     ],
-    "column_50": [
+    "column_48": [
       {
         "body": {
           "axis": "y",
@@ -2279,15 +2011,11 @@
             },
             {
               "op": "call",
-              "symbol": "row_49"
+              "symbol": "row_47"
             },
             {
               "op": "call",
               "symbol": "row_8"
-            },
-            {
-              "op": "call",
-              "symbol": "row_9"
             },
             {
               "op": "call",
@@ -2358,19 +2086,58 @@
               "size": "absolute"
             },
             {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_49": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_21"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
               "blocks": {
                 "expr": "arith",
                 "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
                 },
                 "op": "sub",
                 "rhs": {
@@ -2379,7 +2146,7 @@
                     "expr": "param",
                     "name": "handed/datum-y"
                   },
-                  "op": "add",
+                  "op": "sub",
                   "rhs": {
                     "expr": "int",
                     "value": 1
@@ -2411,77 +2178,7 @@
             },
             {
               "op": "call",
-              "symbol": "row_22"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_53": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_52"
+              "symbol": "row_50"
             },
             {
               "op": "call",
@@ -2489,10 +2186,6 @@
             },
             {
               "op": "call",
-              "symbol": "row_9"
-            },
-            {
-              "op": "call",
               "symbol": "row_3"
             }
           ],
@@ -2560,37 +2253,6 @@
               "size": "absolute"
             },
             {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
               "size": "relative",
               "weight": {
                 "expr": "int",
@@ -2602,7 +2264,7 @@
         "weight": 1
       }
     ],
-    "column_54": [
+    "column_52": [
       {
         "body": {
           "axis": "y",
@@ -2621,10 +2283,6 @@
             },
             {
               "op": "call",
-              "symbol": "row_9"
-            },
-            {
-              "op": "call",
               "symbol": "row_3"
             }
           ],
@@ -2692,37 +2350,6 @@
               "size": "absolute"
             },
             {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
               "size": "relative",
               "weight": {
                 "expr": "int",
@@ -2734,7 +2361,7 @@
         "weight": 1
       }
     ],
-    "column_55": [
+    "column_53": [
       {
         "body": {
           "axis": "y",
@@ -2804,6 +2431,103 @@
         "weight": 1
       }
     ],
+    "column_55": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_54"
+            },
+            {
+              "op": "call",
+              "symbol": "row_8"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
     "column_57": [
       {
         "body": {
@@ -2819,11 +2543,159 @@
             },
             {
               "op": "call",
-              "symbol": "row_8"
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_58": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
             },
             {
               "op": "call",
-              "symbol": "row_9"
+              "symbol": "row_54"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_59": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_44"
+            },
+            {
+              "op": "call",
+              "symbol": "row_28"
+            },
+            {
+              "op": "call",
+              "symbol": "row_10"
+            },
+            {
+              "op": "call",
+              "symbol": "row_11"
+            },
+            {
+              "op": "call",
+              "symbol": "row_12"
             },
             {
               "op": "call",
@@ -2925,58 +2797,11 @@
               "size": "absolute"
             },
             {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_59": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_58"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
               "blocks": {
                 "expr": "arith",
                 "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
                   "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                  "value": 8
                 },
                 "op": "sub",
                 "rhs": {
@@ -2985,11 +2810,34 @@
                     "expr": "param",
                     "name": "handed/datum-y"
                   },
-                  "op": "sub",
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 2
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
+                  },
+                  "op": "add",
                   "rhs": {
                     "expr": "int",
                     "value": 1
                   }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 8
                 }
               },
               "size": "absolute"
@@ -3087,7 +2935,11 @@
             },
             {
               "op": "call",
-              "symbol": "row_56"
+              "symbol": "row_17"
+            },
+            {
+              "op": "call",
+              "symbol": "row_8"
             },
             {
               "op": "call",
@@ -3130,6 +2982,29 @@
                     "expr": "int",
                     "value": 1
                   }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
                 }
               },
               "size": "absolute"
@@ -3157,23 +3032,7 @@
             },
             {
               "op": "call",
-              "symbol": "row_46"
-            },
-            {
-              "op": "call",
-              "symbol": "row_29"
-            },
-            {
-              "op": "call",
-              "symbol": "row_30"
-            },
-            {
-              "op": "call",
-              "symbol": "row_12"
-            },
-            {
-              "op": "call",
-              "symbol": "row_13"
+              "symbol": "row_47"
             },
             {
               "op": "call",
@@ -3212,238 +3071,6 @@
                     "name": "handed/datum-y"
                   },
                   "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "int",
-                  "value": 8
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 8
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_62": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_18"
-            },
-            {
-              "op": "call",
-              "symbol": "row_8"
-            },
-            {
-              "op": "call",
-              "symbol": "row_9"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
                   "rhs": {
                     "expr": "int",
                     "value": 1
@@ -3475,7 +3102,7 @@
             },
             {
               "op": "call",
-              "symbol": "row_49"
+              "symbol": "row_62"
             },
             {
               "op": "call",
@@ -3518,6 +3145,157 @@
                     "expr": "int",
                     "value": 1
                   }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_64": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
+            },
+            {
+              "op": "call",
+              "symbol": "row_1"
+            },
+            {
+              "op": "call",
+              "symbol": "row_10"
+            },
+            {
+              "op": "call",
+              "symbol": "row_11"
+            },
+            {
+              "op": "call",
+              "symbol": "row_12"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 2
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "int",
+                  "value": 8
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 2
+                  }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 8
                 }
               },
               "size": "absolute"
@@ -3545,7 +3323,11 @@
             },
             {
               "op": "call",
-              "symbol": "row_64"
+              "symbol": "row_32"
+            },
+            {
+              "op": "call",
+              "symbol": "row_8"
             },
             {
               "op": "call",
@@ -3588,6 +3370,29 @@
                     "expr": "int",
                     "value": 1
                   }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
                 }
               },
               "size": "absolute"
@@ -3615,158 +3420,7 @@
             },
             {
               "op": "call",
-              "symbol": "row_1"
-            },
-            {
-              "op": "call",
-              "symbol": "row_11"
-            },
-            {
-              "op": "call",
-              "symbol": "row_12"
-            },
-            {
-              "op": "call",
-              "symbol": "row_13"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "int",
-                  "value": 8
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 8
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_67": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_0"
-            },
-            {
-              "op": "call",
-              "symbol": "row_34"
+              "symbol": "row_44"
             },
             {
               "op": "call",
@@ -3774,10 +3428,6 @@
             },
             {
               "op": "call",
-              "symbol": "row_9"
-            },
-            {
-              "op": "call",
               "symbol": "row_3"
             }
           ],
@@ -3845,37 +3495,6 @@
               "size": "absolute"
             },
             {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
               "size": "relative",
               "weight": {
                 "expr": "int",
@@ -3887,26 +3506,18 @@
         "weight": 1
       }
     ],
-    "column_68": [
+    "column_69": [
       {
         "body": {
           "axis": "y",
           "children": [
             {
               "op": "call",
-              "symbol": "row_0"
+              "symbol": "row_67"
             },
             {
               "op": "call",
-              "symbol": "row_46"
-            },
-            {
-              "op": "call",
-              "symbol": "row_8"
-            },
-            {
-              "op": "call",
-              "symbol": "row_9"
+              "symbol": "row_68"
             },
             {
               "op": "call",
@@ -3954,60 +3565,6 @@
               "size": "absolute"
             },
             {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
               "size": "relative",
               "weight": {
                 "expr": "int",
@@ -4019,88 +3576,22 @@
         "weight": 1
       }
     ],
-    "column_71": [
+    "column_72": [
       {
         "body": {
           "axis": "y",
           "children": [
-            {
-              "op": "call",
-              "symbol": "row_69"
-            },
             {
               "op": "call",
               "symbol": "row_70"
             },
             {
               "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_74": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_72"
+              "symbol": "row_71"
             },
             {
               "op": "call",
-              "symbol": "row_73"
+              "symbol": "row_10"
             },
             {
               "op": "call",
@@ -4109,10 +3600,6 @@
             {
               "op": "call",
               "symbol": "row_12"
-            },
-            {
-              "op": "call",
-              "symbol": "row_13"
             },
             {
               "op": "call",
@@ -4224,6 +3711,76 @@
                 "rhs": {
                   "expr": "int",
                   "value": 8
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_73": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_70"
+            },
+            {
+              "op": "call",
+              "symbol": "row_71"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "sub",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
                 }
               },
               "size": "absolute"
@@ -4247,81 +3804,11 @@
           "children": [
             {
               "op": "call",
-              "symbol": "row_72"
+              "symbol": "row_70"
             },
             {
               "op": "call",
-              "symbol": "row_73"
-            },
-            {
-              "op": "call",
-              "symbol": "row_3"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "sub",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_77": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_72"
-            },
-            {
-              "op": "call",
-              "symbol": "row_76"
+              "symbol": "row_74"
             },
             {
               "op": "call",
@@ -4329,10 +3816,6 @@
             },
             {
               "op": "call",
-              "symbol": "row_9"
-            },
-            {
-              "op": "call",
               "symbol": "row_3"
             }
           ],
@@ -4400,19 +3883,58 @@
               "size": "absolute"
             },
             {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_76": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_70"
+            },
+            {
+              "op": "call",
+              "symbol": "row_74"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
               "blocks": {
                 "expr": "arith",
                 "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 2
-                  }
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
                 },
                 "op": "sub",
                 "rhs": {
@@ -4421,7 +3943,7 @@
                     "expr": "param",
                     "name": "handed/datum-y"
                   },
-                  "op": "add",
+                  "op": "sub",
                   "rhs": {
                     "expr": "int",
                     "value": 1
@@ -4442,18 +3964,22 @@
         "weight": 1
       }
     ],
-    "column_78": [
+    "column_79": [
       {
         "body": {
           "axis": "y",
           "children": [
             {
               "op": "call",
-              "symbol": "row_72"
+              "symbol": "row_70"
             },
             {
               "op": "call",
-              "symbol": "row_76"
+              "symbol": "row_77"
+            },
+            {
+              "op": "call",
+              "symbol": "row_78"
             },
             {
               "op": "call",
@@ -4496,6 +4022,29 @@
                     "expr": "int",
                     "value": 1
                   }
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/y0"
                 }
               },
               "size": "absolute"
@@ -4519,15 +4068,15 @@
           "children": [
             {
               "op": "call",
-              "symbol": "row_72"
-            },
-            {
-              "op": "call",
-              "symbol": "row_79"
+              "symbol": "row_70"
             },
             {
               "op": "call",
               "symbol": "row_80"
+            },
+            {
+              "op": "call",
+              "symbol": "row_78"
             },
             {
               "op": "call",
@@ -4616,7 +4165,11 @@
           "children": [
             {
               "op": "call",
-              "symbol": "row_72"
+              "symbol": "row_70"
+            },
+            {
+              "op": "call",
+              "symbol": "row_74"
             },
             {
               "op": "call",
@@ -4624,7 +4177,7 @@
             },
             {
               "op": "call",
-              "symbol": "row_80"
+              "symbol": "row_78"
             },
             {
               "op": "call",
@@ -4678,7 +4231,7 @@
                   "expr": "arith",
                   "lhs": {
                     "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
+                    "name": "handed/datum-y"
                   },
                   "op": "add",
                   "rhs": {
@@ -4690,6 +4243,37 @@
                 "rhs": {
                   "expr": "param",
                   "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/datum-y"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
                 }
               },
               "size": "absolute"
@@ -4706,26 +4290,22 @@
         "weight": 1
       }
     ],
-    "column_85": [
+    "column_84": [
       {
         "body": {
           "axis": "y",
           "children": [
             {
               "op": "call",
-              "symbol": "row_72"
+              "symbol": "row_70"
             },
             {
               "op": "call",
-              "symbol": "row_76"
+              "symbol": "row_74"
             },
             {
               "op": "call",
-              "symbol": "row_84"
-            },
-            {
-              "op": "call",
-              "symbol": "row_80"
+              "symbol": "row_78"
             },
             {
               "op": "call",
@@ -4779,7 +4359,7 @@
                   "expr": "arith",
                   "lhs": {
                     "expr": "param",
-                    "name": "handed/datum-y"
+                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
                   },
                   "op": "add",
                   "rhs": {
@@ -4791,37 +4371,6 @@
                 "rhs": {
                   "expr": "param",
                   "name": "handed/seam/cathedral-garden-to-cave-path/y0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/datum-y"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
                 }
               },
               "size": "absolute"
@@ -4845,15 +4394,15 @@
           "children": [
             {
               "op": "call",
-              "symbol": "row_72"
+              "symbol": "row_70"
             },
             {
               "op": "call",
-              "symbol": "row_76"
+              "symbol": "row_85"
             },
             {
               "op": "call",
-              "symbol": "row_80"
+              "symbol": "row_78"
             },
             {
               "op": "call",
@@ -4935,26 +4484,61 @@
         "weight": 1
       }
     ],
-    "column_89": [
+    "column_88": [
       {
         "body": {
           "axis": "y",
           "children": [
             {
               "op": "call",
-              "symbol": "row_72"
+              "symbol": "row_70"
             },
             {
               "op": "call",
               "symbol": "row_87"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "param",
+                "name": "handed/seam/cathedral-garden-to-cave-path/y0"
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "column_9": [
+      {
+        "body": {
+          "axis": "y",
+          "children": [
+            {
+              "op": "call",
+              "symbol": "row_0"
             },
             {
               "op": "call",
-              "symbol": "row_80"
+              "symbol": "row_7"
             },
             {
               "op": "call",
-              "symbol": "row_88"
+              "symbol": "row_8"
+            },
+            {
+              "op": "call",
+              "symbol": "row_3"
             }
           ],
           "op": "split",
@@ -5004,7 +4588,7 @@
                   "expr": "arith",
                   "lhs": {
                     "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/y1"
+                    "name": "handed/datum-y"
                   },
                   "op": "add",
                   "rhs": {
@@ -5017,41 +4601,6 @@
                   "expr": "param",
                   "name": "handed/seam/cathedral-garden-to-cave-path/y0"
                 }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "column_91": [
-      {
-        "body": {
-          "axis": "y",
-          "children": [
-            {
-              "op": "call",
-              "symbol": "row_72"
-            },
-            {
-              "op": "call",
-              "symbol": "row_90"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "param",
-                "name": "handed/seam/cathedral-garden-to-cave-path/y0"
               },
               "size": "absolute"
             },
@@ -5083,7 +4632,7 @@
               },
               {
                 "op": "call",
-                "symbol": "column_10"
+                "symbol": "column_9"
               },
               {
                 "op": "call",
@@ -5091,11 +4640,15 @@
               },
               {
                 "op": "call",
-                "symbol": "column_14"
+                "symbol": "column_13"
               },
               {
                 "op": "call",
                 "symbol": "column_6"
+              },
+              {
+                "op": "call",
+                "symbol": "column_15"
               },
               {
                 "op": "call",
@@ -5103,31 +4656,31 @@
               },
               {
                 "op": "call",
-                "symbol": "column_17"
+                "symbol": "column_18"
               },
               {
                 "op": "call",
-                "symbol": "column_19"
+                "symbol": "column_20"
               },
               {
                 "op": "call",
-                "symbol": "column_21"
+                "symbol": "column_22"
               },
               {
                 "op": "call",
-                "symbol": "column_23"
+                "symbol": "column_24"
               },
               {
                 "op": "call",
-                "symbol": "column_25"
+                "symbol": "column_26"
               },
               {
                 "op": "call",
-                "symbol": "column_27"
+                "symbol": "column_18"
               },
               {
                 "op": "call",
-                "symbol": "column_19"
+                "symbol": "column_29"
               },
               {
                 "op": "call",
@@ -5135,43 +4688,43 @@
               },
               {
                 "op": "call",
-                "symbol": "column_33"
-              },
-              {
-                "op": "call",
                 "symbol": "column_6"
               },
               {
                 "op": "call",
+                "symbol": "column_15"
+              },
+              {
+                "op": "call",
                 "symbol": "column_16"
               },
               {
                 "op": "call",
-                "symbol": "column_17"
+                "symbol": "column_33"
               },
               {
                 "op": "call",
                 "symbol": "column_35"
+              },
+              {
+                "op": "call",
+                "symbol": "column_15"
+              },
+              {
+                "op": "call",
+                "symbol": "column_18"
+              },
+              {
+                "op": "call",
+                "symbol": "column_36"
+              },
+              {
+                "op": "call",
+                "symbol": "column_33"
               },
               {
                 "op": "call",
                 "symbol": "column_37"
-              },
-              {
-                "op": "call",
-                "symbol": "column_16"
-              },
-              {
-                "op": "call",
-                "symbol": "column_19"
-              },
-              {
-                "op": "call",
-                "symbol": "column_38"
-              },
-              {
-                "op": "call",
-                "symbol": "column_35"
               },
               {
                 "op": "call",
@@ -5183,11 +4736,11 @@
               },
               {
                 "op": "call",
-                "symbol": "column_43"
+                "symbol": "column_6"
               },
               {
                 "op": "call",
-                "symbol": "column_6"
+                "symbol": "column_43"
               },
               {
                 "op": "call",
@@ -5195,59 +4748,7 @@
               },
               {
                 "op": "call",
-                "symbol": "column_47"
-              },
-              {
-                "op": "call",
-                "symbol": "column_19"
-              },
-              {
-                "op": "call",
-                "symbol": "column_17"
-              },
-              {
-                "op": "call",
-                "symbol": "column_48"
-              },
-              {
-                "op": "call",
-                "symbol": "column_35"
-              },
-              {
-                "op": "call",
-                "symbol": "column_21"
-              },
-              {
-                "op": "call",
-                "symbol": "column_50"
-              },
-              {
-                "op": "call",
-                "symbol": "column_43"
-              },
-              {
-                "op": "call",
-                "symbol": "column_51"
-              },
-              {
-                "op": "call",
-                "symbol": "column_6"
-              },
-              {
-                "op": "call",
-                "symbol": "column_53"
-              },
-              {
-                "op": "call",
-                "symbol": "column_47"
-              },
-              {
-                "op": "call",
-                "symbol": "column_14"
-              },
-              {
-                "op": "call",
-                "symbol": "column_6"
+                "symbol": "column_18"
               },
               {
                 "op": "call",
@@ -5255,35 +4756,7 @@
               },
               {
                 "op": "call",
-                "symbol": "column_17"
-              },
-              {
-                "op": "call",
-                "symbol": "column_19"
-              },
-              {
-                "op": "call",
-                "symbol": "column_21"
-              },
-              {
-                "op": "call",
-                "symbol": "column_54"
-              },
-              {
-                "op": "call",
-                "symbol": "column_55"
-              },
-              {
-                "op": "call",
-                "symbol": "column_27"
-              },
-              {
-                "op": "call",
-                "symbol": "column_19"
-              },
-              {
-                "op": "call",
-                "symbol": "column_31"
+                "symbol": "column_46"
               },
               {
                 "op": "call",
@@ -5291,143 +4764,7 @@
               },
               {
                 "op": "call",
-                "symbol": "column_6"
-              },
-              {
-                "op": "call",
-                "symbol": "column_57"
-              },
-              {
-                "op": "call",
-                "symbol": "column_17"
-              },
-              {
-                "op": "call",
-                "symbol": "column_35"
-              },
-              {
-                "op": "call",
-                "symbol": "column_37"
-              },
-              {
-                "op": "call",
-                "symbol": "column_16"
-              },
-              {
-                "op": "call",
-                "symbol": "column_19"
-              },
-              {
-                "op": "call",
-                "symbol": "column_14"
-              },
-              {
-                "op": "call",
-                "symbol": "column_6"
-              },
-              {
-                "op": "call",
-                "symbol": "column_16"
-              },
-              {
-                "op": "call",
-                "symbol": "column_17"
-              },
-              {
-                "op": "call",
-                "symbol": "column_59"
-              },
-              {
-                "op": "call",
-                "symbol": "column_37"
-              },
-              {
-                "op": "call",
-                "symbol": "column_16"
-              },
-              {
-                "op": "call",
-                "symbol": "column_17"
-              },
-              {
-                "op": "call",
-                "symbol": "column_60"
-              },
-              {
-                "op": "call",
-                "symbol": "column_35"
-              },
-              {
-                "op": "call",
-                "symbol": "column_61"
-              },
-              {
-                "op": "call",
-                "symbol": "column_41"
-              },
-              {
-                "op": "call",
-                "symbol": "column_17"
-              },
-              {
-                "op": "call",
-                "symbol": "column_19"
-              },
-              {
-                "op": "call",
-                "symbol": "column_62"
-              },
-              {
-                "op": "call",
-                "symbol": "column_63"
-              },
-              {
-                "op": "call",
-                "symbol": "column_65"
-              },
-              {
-                "op": "call",
-                "symbol": "column_17"
-              },
-              {
-                "op": "call",
-                "symbol": "column_16"
-              },
-              {
-                "op": "call",
-                "symbol": "column_17"
-              },
-              {
-                "op": "call",
-                "symbol": "column_66"
-              },
-              {
-                "op": "call",
-                "symbol": "column_21"
-              },
-              {
-                "op": "call",
-                "symbol": "column_53"
-              },
-              {
-                "op": "call",
-                "symbol": "column_25"
-              },
-              {
-                "op": "call",
-                "symbol": "column_37"
-              },
-              {
-                "op": "call",
-                "symbol": "column_6"
-              },
-              {
-                "op": "call",
-                "symbol": "column_67"
-              },
-              {
-                "op": "call",
-                "symbol": "column_6"
+                "symbol": "column_20"
               },
               {
                 "op": "call",
@@ -5435,15 +4772,19 @@
               },
               {
                 "op": "call",
-                "symbol": "column_17"
+                "symbol": "column_41"
               },
               {
                 "op": "call",
-                "symbol": "column_43"
+                "symbol": "column_49"
               },
               {
                 "op": "call",
-                "symbol": "column_21"
+                "symbol": "column_6"
+              },
+              {
+                "op": "call",
+                "symbol": "column_51"
               },
               {
                 "op": "call",
@@ -5451,27 +4792,239 @@
               },
               {
                 "op": "call",
-                "symbol": "column_25"
+                "symbol": "column_13"
               },
               {
                 "op": "call",
-                "symbol": "column_17"
+                "symbol": "column_6"
               },
               {
                 "op": "call",
-                "symbol": "column_19"
+                "symbol": "column_15"
               },
               {
                 "op": "call",
-                "symbol": "column_68"
+                "symbol": "column_16"
               },
               {
                 "op": "call",
-                "symbol": "column_71"
+                "symbol": "column_18"
               },
               {
                 "op": "call",
-                "symbol": "column_74"
+                "symbol": "column_20"
+              },
+              {
+                "op": "call",
+                "symbol": "column_52"
+              },
+              {
+                "op": "call",
+                "symbol": "column_53"
+              },
+              {
+                "op": "call",
+                "symbol": "column_26"
+              },
+              {
+                "op": "call",
+                "symbol": "column_18"
+              },
+              {
+                "op": "call",
+                "symbol": "column_29"
+              },
+              {
+                "op": "call",
+                "symbol": "column_31"
+              },
+              {
+                "op": "call",
+                "symbol": "column_6"
+              },
+              {
+                "op": "call",
+                "symbol": "column_55"
+              },
+              {
+                "op": "call",
+                "symbol": "column_16"
+              },
+              {
+                "op": "call",
+                "symbol": "column_33"
+              },
+              {
+                "op": "call",
+                "symbol": "column_35"
+              },
+              {
+                "op": "call",
+                "symbol": "column_15"
+              },
+              {
+                "op": "call",
+                "symbol": "column_18"
+              },
+              {
+                "op": "call",
+                "symbol": "column_13"
+              },
+              {
+                "op": "call",
+                "symbol": "column_6"
+              },
+              {
+                "op": "call",
+                "symbol": "column_15"
+              },
+              {
+                "op": "call",
+                "symbol": "column_16"
+              },
+              {
+                "op": "call",
+                "symbol": "column_57"
+              },
+              {
+                "op": "call",
+                "symbol": "column_35"
+              },
+              {
+                "op": "call",
+                "symbol": "column_15"
+              },
+              {
+                "op": "call",
+                "symbol": "column_16"
+              },
+              {
+                "op": "call",
+                "symbol": "column_58"
+              },
+              {
+                "op": "call",
+                "symbol": "column_33"
+              },
+              {
+                "op": "call",
+                "symbol": "column_59"
+              },
+              {
+                "op": "call",
+                "symbol": "column_39"
+              },
+              {
+                "op": "call",
+                "symbol": "column_16"
+              },
+              {
+                "op": "call",
+                "symbol": "column_18"
+              },
+              {
+                "op": "call",
+                "symbol": "column_60"
+              },
+              {
+                "op": "call",
+                "symbol": "column_61"
+              },
+              {
+                "op": "call",
+                "symbol": "column_63"
+              },
+              {
+                "op": "call",
+                "symbol": "column_16"
+              },
+              {
+                "op": "call",
+                "symbol": "column_15"
+              },
+              {
+                "op": "call",
+                "symbol": "column_16"
+              },
+              {
+                "op": "call",
+                "symbol": "column_64"
+              },
+              {
+                "op": "call",
+                "symbol": "column_20"
+              },
+              {
+                "op": "call",
+                "symbol": "column_51"
+              },
+              {
+                "op": "call",
+                "symbol": "column_24"
+              },
+              {
+                "op": "call",
+                "symbol": "column_35"
+              },
+              {
+                "op": "call",
+                "symbol": "column_6"
+              },
+              {
+                "op": "call",
+                "symbol": "column_65"
+              },
+              {
+                "op": "call",
+                "symbol": "column_6"
+              },
+              {
+                "op": "call",
+                "symbol": "column_46"
+              },
+              {
+                "op": "call",
+                "symbol": "column_16"
+              },
+              {
+                "op": "call",
+                "symbol": "column_41"
+              },
+              {
+                "op": "call",
+                "symbol": "column_20"
+              },
+              {
+                "op": "call",
+                "symbol": "column_43"
+              },
+              {
+                "op": "call",
+                "symbol": "column_24"
+              },
+              {
+                "op": "call",
+                "symbol": "column_16"
+              },
+              {
+                "op": "call",
+                "symbol": "column_18"
+              },
+              {
+                "op": "call",
+                "symbol": "column_66"
+              },
+              {
+                "op": "call",
+                "symbol": "column_69"
+              },
+              {
+                "op": "call",
+                "symbol": "column_72"
+              },
+              {
+                "op": "call",
+                "symbol": "column_73"
               },
               {
                 "op": "call",
@@ -5479,11 +5032,11 @@
               },
               {
                 "op": "call",
-                "symbol": "column_77"
+                "symbol": "column_76"
               },
               {
                 "op": "call",
-                "symbol": "column_78"
+                "symbol": "column_79"
               },
               {
                 "op": "call",
@@ -5495,7 +5048,7 @@
               },
               {
                 "op": "call",
-                "symbol": "column_85"
+                "symbol": "column_84"
               },
               {
                 "op": "call",
@@ -5503,11 +5056,7 @@
               },
               {
                 "op": "call",
-                "symbol": "column_89"
-              },
-              {
-                "op": "call",
-                "symbol": "column_91"
+                "symbol": "column_88"
               }
             ],
             "op": "split",
@@ -6587,34 +6136,6 @@
             {
               "cond": "cmp",
               "lhs": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "add",
-                "rhs": {
-                  "expr": "int",
-                  "value": 2
-                }
-              },
-              "op": "gt",
-              "rhs": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/datum-y"
-                },
-                "op": "add",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              }
-            },
-            {
-              "cond": "cmp",
-              "lhs": {
                 "dim": "y",
                 "expr": "dim"
               },
@@ -6628,7 +6149,7 @@
                 "op": "add",
                 "rhs": {
                   "expr": "int",
-                  "value": 2
+                  "value": 1
                 }
               }
             },
@@ -6747,6 +6268,34 @@
             {
               "cond": "cmp",
               "lhs": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "add",
+                "rhs": {
+                  "expr": "int",
+                  "value": 2
+                }
+              },
+              "op": "gt",
+              "rhs": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "param",
+                  "name": "handed/datum-y"
+                },
+                "op": "add",
+                "rhs": {
+                  "expr": "int",
+                  "value": 1
+                }
+              }
+            },
+            {
+              "cond": "cmp",
+              "lhs": {
                 "expr": "int",
                 "value": 4
               },
@@ -6782,26 +6331,6 @@
                   "expr": "int",
                   "value": 1
                 }
-              }
-            },
-            {
-              "cond": "cmp",
-              "lhs": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/z1"
-                },
-                "op": "add",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "op": "gt",
-              "rhs": {
-                "expr": "int",
-                "value": 0
               }
             },
             {
@@ -7146,16 +6675,17 @@
         "weight": 1
       }
     ],
-    "row_11": [
+    "row_10": [
       {
         "body": {
           "axis": "z",
           "children": [
             {
-              "material": {
-                "role": "wall"
+              "body": {
+                "op": "void"
               },
-              "op": "fill"
+              "op": "claim",
+              "region": "side-north"
             },
             {
               "body": {
@@ -7237,16 +6767,17 @@
         "weight": 1
       }
     ],
-    "row_12": [
+    "row_11": [
       {
         "body": {
           "axis": "z",
           "children": [
             {
-              "material": {
-                "role": "wall"
+              "body": {
+                "op": "void"
               },
-              "op": "fill"
+              "op": "claim",
+              "region": "side-north"
             },
             {
               "body": {
@@ -7328,16 +6859,17 @@
         "weight": 1
       }
     ],
-    "row_13": [
+    "row_12": [
       {
         "body": {
           "axis": "z",
           "children": [
             {
-              "material": {
-                "role": "wall"
+              "body": {
+                "op": "void"
               },
-              "op": "fill"
+              "op": "claim",
+              "region": "side-north"
             },
             {
               "body": {
@@ -7420,7 +6952,7 @@
         "weight": 1
       }
     ],
-    "row_15": [
+    "row_14": [
       {
         "body": {
           "axis": "z",
@@ -7522,7 +7054,7 @@
         "weight": 1
       }
     ],
-    "row_18": [
+    "row_17": [
       {
         "body": {
           "axis": "z",
@@ -7637,77 +7169,7 @@
         "weight": 1
       }
     ],
-    "row_2": [
-      {
-        "body": {
-          "axis": "z",
-          "children": [
-            {
-              "material": {
-                "role": "wall"
-              },
-              "op": "fill"
-            },
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "cathedral-garden-to-cave-path-way"
-            },
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "side-south"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "param",
-                "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/z1"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "row_20": [
+    "row_19": [
       {
         "body": {
           "axis": "z",
@@ -7775,7 +7237,78 @@
         "weight": 1
       }
     ],
-    "row_22": [
+    "row_2": [
+      {
+        "body": {
+          "axis": "z",
+          "children": [
+            {
+              "body": {
+                "op": "void"
+              },
+              "op": "claim",
+              "region": "side-north"
+            },
+            {
+              "body": {
+                "op": "void"
+              },
+              "op": "claim",
+              "region": "cathedral-garden-to-cave-path-way"
+            },
+            {
+              "body": {
+                "op": "void"
+              },
+              "op": "claim",
+              "region": "side-south"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "param",
+                "name": "handed/seam/cathedral-garden-to-cave-path/z0"
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/seam/cathedral-garden-to-cave-path/z1"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/z0"
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "row_21": [
       {
         "body": {
           "axis": "z",
@@ -7890,7 +7423,7 @@
         "weight": 1
       }
     ],
-    "row_24": [
+    "row_23": [
       {
         "body": {
           "axis": "z",
@@ -7992,7 +7525,7 @@
         "weight": 1
       }
     ],
-    "row_26": [
+    "row_25": [
       {
         "body": {
           "axis": "z",
@@ -8094,7 +7627,7 @@
         "weight": 1
       }
     ],
-    "row_28": [
+    "row_27": [
       {
         "body": {
           "axis": "z",
@@ -8209,16 +7742,17 @@
         "weight": 1
       }
     ],
-    "row_29": [
+    "row_28": [
       {
         "body": {
           "axis": "z",
           "children": [
             {
-              "material": {
-                "role": "wall"
+              "body": {
+                "op": "void"
               },
-              "op": "fill"
+              "op": "claim",
+              "region": "room"
             },
             {
               "body": {
@@ -8323,10 +7857,11 @@
           "axis": "z",
           "children": [
             {
-              "material": {
-                "role": "wall"
+              "body": {
+                "op": "void"
               },
-              "op": "fill"
+              "op": "claim",
+              "region": "side-north"
             },
             {
               "body": {
@@ -8394,29 +7929,45 @@
           "children": [
             {
               "material": {
-                "role": "lamp"
+                "role": "ground-0"
               },
               "op": "fill"
-            },
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "room"
             },
             {
               "material": {
-                "role": "b5"
+                "role": "b2"
               },
               "op": "fill"
             },
             {
-              "body": {
-                "op": "void"
+              "material": {
+                "role": "b0"
               },
-              "op": "claim",
-              "region": "room"
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "b2"
+              },
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "b3"
+              },
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "b2"
+              },
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "ground-0"
+              },
+              "op": "fill"
             }
           ],
           "op": "split",
@@ -8433,13 +7984,34 @@
                 "expr": "arith",
                 "lhs": {
                   "expr": "int",
-                  "value": 5
+                  "value": 2
                 },
                 "op": "sub",
                 "rhs": {
                   "expr": "param",
                   "name": "handed/seam/cathedral-garden-to-cave-path/z0"
                 }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "int",
+                "value": 1
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "int",
+                "value": 1
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "int",
+                "value": 1
               },
               "size": "absolute"
             },
@@ -8497,13 +8069,13 @@
             },
             {
               "material": {
-                "role": "b0"
+                "role": "b3"
               },
               "op": "fill"
             },
             {
               "material": {
-                "role": "b2"
+                "role": "b0"
               },
               "op": "fill"
             },
@@ -8625,134 +8197,6 @@
             },
             {
               "material": {
-                "role": "b3"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "b0"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "b3"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "b2"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "ground-0"
-              },
-              "op": "fill"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "param",
-                "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "int",
-                  "value": 2
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "int",
-                "value": 1
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "int",
-                "value": 1
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "int",
-                "value": 1
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/z1"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 5
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "row_36": [
-      {
-        "body": {
-          "axis": "z",
-          "children": [
-            {
-              "material": {
-                "role": "ground-0"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "b2"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
                 "role": "b0"
               },
               "op": "fill"
@@ -8849,7 +8293,7 @@
         "weight": 1
       }
     ],
-    "row_40": [
+    "row_38": [
       {
         "body": {
           "axis": "z",
@@ -8977,7 +8421,7 @@
         "weight": 1
       }
     ],
-    "row_42": [
+    "row_40": [
       {
         "body": {
           "axis": "z",
@@ -9079,7 +8523,7 @@
         "weight": 1
       }
     ],
-    "row_44": [
+    "row_42": [
       {
         "body": {
           "axis": "z",
@@ -9181,7 +8625,7 @@
         "weight": 1
       }
     ],
-    "row_46": [
+    "row_44": [
       {
         "body": {
           "axis": "z",
@@ -9296,7 +8740,7 @@
         "weight": 1
       }
     ],
-    "row_49": [
+    "row_47": [
       {
         "body": {
           "axis": "z",
@@ -9539,7 +8983,7 @@
         "weight": 1
       }
     ],
-    "row_52": [
+    "row_50": [
       {
         "body": {
           "axis": "z",
@@ -9641,7 +9085,7 @@
         "weight": 1
       }
     ],
-    "row_56": [
+    "row_54": [
       {
         "body": {
           "axis": "z",
@@ -9743,7 +9187,7 @@
         "weight": 1
       }
     ],
-    "row_58": [
+    "row_56": [
       {
         "body": {
           "axis": "z",
@@ -9845,7 +9289,7 @@
         "weight": 1
       }
     ],
-    "row_64": [
+    "row_62": [
       {
         "body": {
           "axis": "z",
@@ -9973,7 +9417,7 @@
         "weight": 1
       }
     ],
-    "row_69": [
+    "row_67": [
       {
         "body": {
           "axis": "z",
@@ -9997,6 +9441,134 @@
               "blocks": {
                 "expr": "int",
                 "value": 4
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
+    "row_68": [
+      {
+        "body": {
+          "axis": "z",
+          "children": [
+            {
+              "material": {
+                "role": "ground-0"
+              },
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "b2"
+              },
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "b0"
+              },
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "b2"
+              },
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "b3"
+              },
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "b2"
+              },
+              "op": "fill"
+            },
+            {
+              "material": {
+                "role": "ground-1"
+              },
+              "op": "fill"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "param",
+                "name": "handed/seam/cathedral-garden-to-cave-path/z0"
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "int",
+                  "value": 2
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/z0"
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "int",
+                "value": 1
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "int",
+                "value": 1
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "int",
+                "value": 1
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/seam/cathedral-garden-to-cave-path/z1"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "int",
+                  "value": 5
+                }
               },
               "size": "absolute"
             },
@@ -10143,134 +9715,6 @@
     "row_70": [
       {
         "body": {
-          "axis": "z",
-          "children": [
-            {
-              "material": {
-                "role": "ground-0"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "b2"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "b0"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "b2"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "b3"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "b2"
-              },
-              "op": "fill"
-            },
-            {
-              "material": {
-                "role": "ground-1"
-              },
-              "op": "fill"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "param",
-                "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "int",
-                  "value": 2
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "int",
-                "value": 1
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "int",
-                "value": 1
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "int",
-                "value": 1
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/z1"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "int",
-                  "value": 5
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "row_72": [
-      {
-        "body": {
           "material": {
             "role": "ground-1"
           },
@@ -10279,7 +9723,7 @@
         "weight": 1
       }
     ],
-    "row_73": [
+    "row_71": [
       {
         "body": {
           "axis": "z",
@@ -10407,7 +9851,7 @@
         "weight": 1
       }
     ],
-    "row_76": [
+    "row_74": [
       {
         "body": {
           "axis": "z",
@@ -10509,7 +9953,7 @@
         "weight": 1
       }
     ],
-    "row_79": [
+    "row_77": [
       {
         "body": {
           "axis": "z",
@@ -10624,16 +10068,88 @@
         "weight": 1
       }
     ],
+    "row_78": [
+      {
+        "body": {
+          "axis": "z",
+          "children": [
+            {
+              "body": {
+                "op": "void"
+              },
+              "op": "claim",
+              "region": "cave-path-to-cave-track-way"
+            },
+            {
+              "body": {
+                "op": "void"
+              },
+              "op": "claim",
+              "region": "room"
+            },
+            {
+              "body": {
+                "op": "void"
+              },
+              "op": "claim",
+              "region": "side-south"
+            }
+          ],
+          "op": "split",
+          "sizes": [
+            {
+              "blocks": {
+                "expr": "param",
+                "name": "handed/seam/cathedral-garden-to-cave-path/z0"
+              },
+              "size": "absolute"
+            },
+            {
+              "blocks": {
+                "expr": "arith",
+                "lhs": {
+                  "expr": "arith",
+                  "lhs": {
+                    "expr": "param",
+                    "name": "handed/seam/cathedral-garden-to-cave-path/z1"
+                  },
+                  "op": "add",
+                  "rhs": {
+                    "expr": "int",
+                    "value": 1
+                  }
+                },
+                "op": "sub",
+                "rhs": {
+                  "expr": "param",
+                  "name": "handed/seam/cathedral-garden-to-cave-path/z0"
+                }
+              },
+              "size": "absolute"
+            },
+            {
+              "size": "relative",
+              "weight": {
+                "expr": "int",
+                "value": 1
+              }
+            }
+          ]
+        },
+        "weight": 1
+      }
+    ],
     "row_8": [
       {
         "body": {
           "axis": "z",
           "children": [
             {
-              "material": {
-                "role": "wall"
+              "body": {
+                "op": "void"
               },
-              "op": "fill"
+              "op": "claim",
+              "region": "room"
             },
             {
               "body": {
@@ -10720,77 +10236,6 @@
       }
     ],
     "row_80": [
-      {
-        "body": {
-          "axis": "z",
-          "children": [
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "cave-path-to-cave-track-way"
-            },
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "room"
-            },
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "side-south"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "param",
-                "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/z1"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "row_82": [
       {
         "body": {
           "axis": "z",
@@ -10905,7 +10350,7 @@
         "weight": 1
       }
     ],
-    "row_84": [
+    "row_82": [
       {
         "body": {
           "axis": "z",
@@ -11001,7 +10446,7 @@
         "weight": 1
       }
     ],
-    "row_87": [
+    "row_85": [
       {
         "body": {
           "axis": "z",
@@ -11103,126 +10548,7 @@
         "weight": 1
       }
     ],
-    "row_88": [
-      {
-        "body": {
-          "axis": "z",
-          "children": [
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "room"
-            },
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "side-south"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/z1"
-                },
-                "op": "add",
-                "rhs": {
-                  "expr": "int",
-                  "value": 1
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "row_9": [
-      {
-        "body": {
-          "axis": "z",
-          "children": [
-            {
-              "material": {
-                "role": "lamp"
-              },
-              "op": "fill"
-            },
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "room"
-            },
-            {
-              "body": {
-                "op": "void"
-              },
-              "op": "claim",
-              "region": "side-south"
-            }
-          ],
-          "op": "split",
-          "sizes": [
-            {
-              "blocks": {
-                "expr": "param",
-                "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-              },
-              "size": "absolute"
-            },
-            {
-              "blocks": {
-                "expr": "arith",
-                "lhs": {
-                  "expr": "arith",
-                  "lhs": {
-                    "expr": "param",
-                    "name": "handed/seam/cathedral-garden-to-cave-path/z1"
-                  },
-                  "op": "add",
-                  "rhs": {
-                    "expr": "int",
-                    "value": 1
-                  }
-                },
-                "op": "sub",
-                "rhs": {
-                  "expr": "param",
-                  "name": "handed/seam/cathedral-garden-to-cave-path/z0"
-                }
-              },
-              "size": "absolute"
-            },
-            {
-              "size": "relative",
-              "weight": {
-                "expr": "int",
-                "value": 1
-              }
-            }
-          ]
-        },
-        "weight": 1
-      }
-    ],
-    "row_90": [
+    "row_87": [
       {
         "body": {
           "axis": "z",
