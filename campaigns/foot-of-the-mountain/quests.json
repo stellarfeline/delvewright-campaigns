@@ -4161,6 +4161,10 @@
         ],
         "on_complete": [
           {
+            "flag": "flag/pig-race-run",
+            "type": "set-flag"
+          },
+          {
             "steps": [
               {
                 "at_ticks": 600,
@@ -4880,7 +4884,12 @@
             "type": "talk-to"
           }
         ],
-        "on_complete": [],
+        "on_complete": [
+          {
+            "flag": "flag/iron-man-woken",
+            "type": "set-flag"
+          }
+        ],
         "on_objective_complete": {
           "obj/head-the-iron-man": [
             {
@@ -5998,22 +6007,39 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
-          "npc/oskar": {
-            "at": {
-              "anchor": "anchor/node-square",
-              "offset": [
-                -8,
-                0,
-                -1
-              ]
+          "npc/oskar": [
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -8,
+                  0,
+                  -1
+                ]
+              },
+              "dialogue": {
+                "barks": [
+                  "The cake is resting. Do not slam any doors near the cake."
+                ]
+              },
+              "doing": "about the festival"
             },
-            "dialogue": {
-              "barks": [
-                "The cake is resting. Do not slam any doors near the cake."
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -8,
+                  0,
+                  -1
+                ]
+              },
+              "dialogue": "unchanged",
+              "doing": "unchanged",
+              "forbids_flags": [
+                "flag/pig-race-run"
               ]
-            },
-            "doing": "about the festival"
-          },
+            }
+          ],
           "npc/runa": [
             {
               "at": {
@@ -6087,22 +6113,39 @@
             },
             "doing": "about the festival"
           },
-          "npc/torvald": {
-            "at": {
-              "anchor": "anchor/node-square",
-              "offset": [
-                -12,
-                0,
-                2
-              ]
+          "npc/torvald": [
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -12,
+                  0,
+                  2
+                ]
+              },
+              "dialogue": {
+                "barks": [
+                  "A holiday. The forge is cold. I do not know what to do with my hands."
+                ]
+              },
+              "doing": "about the festival"
             },
-            "dialogue": {
-              "barks": [
-                "A holiday. The forge is cold. I do not know what to do with my hands."
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -12,
+                  0,
+                  2
+                ]
+              },
+              "dialogue": "unchanged",
+              "doing": "unchanged",
+              "forbids_flags": [
+                "flag/iron-man-woken"
               ]
-            },
-            "doing": "about the festival"
-          },
+            }
+          ],
           "npc/vidar": {
             "at": {
               "anchor": "anchor/node-square",
