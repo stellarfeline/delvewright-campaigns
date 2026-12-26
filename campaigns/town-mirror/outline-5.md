@@ -117,7 +117,9 @@ She walks up the long table, sniffing at one dish after another. Roast chicken: 
 
 Maren's voice shakes. "You promised you'd never lift a hand."
 
-> The cat hasn't got hands.
+> The cat wasn't hungry when she promised.
+>
+> A hungry cat is blind to everything but fish.
 
 Out of the night sky comes a paw the size of the cathedral. Every lamp goes out. Something sizzles.
 
