@@ -1,7 +1,7 @@
 """The town in its two states, as effects the story calls. What each state is built of is worked out by `make_town.py`
 (`dress.py` the day's own work, `ruin.py` the drowned town, `tide.py` the harbour) and laid by `site_plan.py`."""
 import site_plan
-from dsl import flag, say, scene
+from dsl import flag, flag_set, scene
 from make_town import DISTRICTS as TOWN
 
 DISTRICTS = [*TOWN, "castle"]
@@ -22,7 +22,7 @@ SKIES += [
         "audio/background_music": {}, "visual/fog_color": "#f4c8a4", "visual/fog_start_distance": 10.0, "visual/fog_end_distance": 64.0,
         "visual/sky_color": "#e8b8a8"}}]
 # Around the square: from the castle's back wall to past the harbour's mouth, and short of the open sea's own sets.
-EVERYWHERE = {"anchor": "anchor/node-square", "extent": [232, 128, 340]}
+EVERYWHERE = {"anchor": "anchor/node-square", "extent": [232, 128, 300]}
 
 
 def run(function):
@@ -30,24 +30,20 @@ def run(function):
 
 
 def falls_down():
-    """The pretty town is a ruin, a district a tick, from the square outward. Sets `the-town-is-a-ruin`, the flag every
-    night beat stands behind."""
-    return [scene("town/ruin", "The pretty town peels away and leaves a ruin."), flag(site_plan.RUINED),
-            {"type": "set-time", "time": {"daytime": NIGHT}},
-            {"type": "set-atmosphere", "atmosphere": "atmosphere/drowned", "region": EVERYWHERE},
-            {"type": "sequence", "steps": [{"at_ticks": n, "effects": [{"type": "apply-edits", "batch": "batch/ruin-" + d}]}
-                                           for n, d in enumerate(DISTRICTS)]}]
+    """The pretty town is a ruin. It is the flag that does it, on the next tick (`part`), and every night beat stands
+    behind the same flag."""
+    return [scene("town/ruin", "The pretty town peels away and leaves a ruin."), flag(site_plan.RUINED)]
 
 
 def tide_out():
-    return [scene("town/tide-out", "The harbour lies empty, down to the mud."), run("tide_out")]
+    return [scene("town/tide-out", "The harbour lies empty, down to the mud."), run("tide_out"), flag("tide-is-out")]
 
 
 def tide_in():
-    """All of it at once, and the boat afloat. For water that creeps, call `tide_in_1` to `tide_in_8` in turn, then
-    `boat_afloat`."""
+    """All of it at once, and the boat afloat. For water that creeps, run `tide_in_1` to `tide_in_8` over time and set
+    `tide-is-in` after the last."""
     return [scene("town/tide-in", "The water rushes back, and the boat floats."),
-            *(run("tide_in_%d" % n) for n in range(1, 9)), run("boat_afloat")]
+            *(run("tide_in_%d" % n) for n in range(1, 9)), flag("tide-is-in")]
 
 
 def sky(name, anchor, extent):
@@ -57,13 +53,13 @@ def sky(name, anchor, extent):
 def later_year():
     """The quay and the smithy's yard a year later, by day, out in the open sea: fire it in the black before the shot, and
     `night_again()` after if the night goes on. The stations are `later-*`."""
-    return [{"type": "set-time", "time": {"daytime": DAY + 2000}}, sky("a-year-later", "later-stand", [52, 48, 44]),
+    return [{"type": "set-time", "time": {"daytime": DAY + 2000}}, sky("a-year-later", "later-stand", [68, 48, 56]),
             {"type": "apply-edits", "batch": "batch/sets-later"}]
 
 
 def dawn():
     """Two boats on the open sea as the sun comes up, one going, one coming. The stations are `dawn-boat`, `dawn-other`."""
-    return [{"type": "set-time", "time": {"daytime": 23300}}, sky("open-sea", "dawn-boat", [40, 48, 36]),
+    return [{"type": "set-time", "time": {"daytime": 23300}}, sky("open-sea", "dawn-boat", [36, 48, 30]),
             {"type": "apply-edits", "batch": "batch/sets-dawn"}]
 
 
@@ -72,4 +68,14 @@ def night_again():
 
 
 def part():
-    return {}
+    # A trigger's walls are proved against from the first step on, so the day's ways are proved with the ruin's rubble in
+    # them too; dated to its own step, every block of the ruin would ask the flood proof a pass of its own.
+    acts = {"the-town-falls": (site_plan.RUINED, [
+                {"type": "set-time", "time": {"daytime": NIGHT}},
+                {"type": "set-atmosphere", "atmosphere": "atmosphere/drowned", "region": EVERYWHERE},
+                {"type": "sequence", "steps": [{"at_ticks": n, "effects": [{"type": "apply-edits", "batch": "batch/ruin-" + d}]}
+                                               for n, d in enumerate(DISTRICTS)]}]),
+            "the-boat-grounds": ("tide-is-out", [run("boat_aground")]), "the-boat-lifts": ("tide-is-in", [run("boat_afloat")])}
+    return {"conditions": [{"id": "condition/" + n, "subject": "party", "test": [flag_set(f)]} for n, (f, _) in acts.items()],
+            "triggers": [{"id": "trigger/" + n, "on": {"on": "when", "condition": "condition/" + n}, "once": True, "effects": e}
+                         for n, (_, e) in acts.items()]}

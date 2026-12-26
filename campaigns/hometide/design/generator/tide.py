@@ -1,8 +1,8 @@
-"""The tide, as functions the story calls: out in one breath, in by one breath or a layer at a time.
+"""The tide, as functions the story calls.
 
-`tide_out` lays the bar across the harbour's mouth bare and empties what lies inside it, and the party's boat comes down
-on the floor. `tide_in` puts every layer back; `tide_in_1` to `tide_in_8` are its layers from the floor up, for water
-that creeps. `boat_afloat` stands the boat at her jetty again, under sail."""
+`tide_out` empties the harbour inside its bar and `boat_aground`, a tick later, lays the bar bare and the party's boat on
+the floor. `tide_in_1` to `tide_in_8` put the water back a layer at a time from the floor up; `boat_afloat` stands the boat
+at her jetty again, under sail. `town.py` fires them."""
 import os
 from cells import AIR, split
 from dress import AGROUND, SEA, bar, floor, hull, silt
@@ -66,39 +66,53 @@ def lay(cells):
     return out
 
 
+def layers(water):
+    """The box of the basin's water in each layer, from the floor up: `[(low corner, high corner)]`."""
+    out = []
+    for y in LAYERS:
+        c = [(x, z) for x, h, z in water if h == y]
+        if c:
+            out.append(((min(x for x, _ in c), y, min(z for _, z in c)), (max(x for x, _ in c), y, max(z for _, z in c))))
+    return out
+
+
 def states(t):
-    """`(out, layers, afloat)`: what each act writes, as cells."""
+    """What each act writes, as cells: `(empty, aground, water, wet, afloat)`."""
     water, bank = basin(t), crest(t)
-    dry = {c: t.get(*c).replace("waterlogged=true", "waterlogged=false") for c in water if "waterlogged=true" in t.get(*c)}
+    wet = {c: t.get(*c) for c in water if "waterlogged=true" in t.get(*c)}
+    dry = {c: s.replace("waterlogged=true", "waterlogged=false") for c, s in wet.items()}
     up, down = hull(), hull(AGROUND)
     down = {c: s for c, s in down.items() if s != AIR and (c in up or c in water or c[1] > SEA)}
-    out = {**{c: AIR for c in water}, **dry, **{c: AIR for c in up}, **down, **bank}
-    wet = water | {c for c in up if c[1] <= SEA}
-    layers = {y: {c: "water[level=0]" for c in wet if c[1] == y and c not in down} for y in LAYERS}
-    for c in dry:
-        if c not in down:
-            layers[c[1]][c] = t.get(*c)
-    layers[SEA].update({c: "water[level=0]" if c[1] <= SEA else AIR for c in bank})
-    afloat = {**{c: "water[level=0]" if c[1] <= SEA else AIR for c in down}, **hull(sail=True)}
+    empty = {c: AIR for c in {**dict.fromkeys(water), **up} if c not in dry and c not in down}
+    afloat = {**{c: "water[level=0]" if c[1] <= SEA else AIR for c in {**down, **bank}}, **hull(sail=True)}
     # what the story stands on a station of the harbour's (its lock) is the engine's: the water goes round it
-    held = {cell for place in ("bay", "quay") for cell, _, _ in MARKS[place].values() if cell} & set(out) - set(up) - set(down)
-    for act in (out, afloat, *layers.values()):
-        for c in held:
-            act.pop(c, None)
-    return out, layers, afloat
+    held = {cell for place in ("bay", "quay") for cell, _, _ in MARKS[place].values() if cell} - set(up) - set(down)
+    acts = [{c: s for c, s in act.items() if c not in held} for act in (empty, {**dry, **down, **bank}, wet, afloat)]
+    # a layer's water is laid over whatever is air in its box: nothing dry may lie in there but what the tide emptied
+    ours = {**acts[0], **acts[1]}
+    for lo, hi in layers(water):
+        for x in range(lo[0], hi[0] + 1):
+            for z in range(lo[2], hi[2] + 1):
+                c = (x, lo[1], z)
+                assert t.get(*c) != AIR or c in ours or c in up, "the tide would drown %s" % (c,)
+    return acts[0], acts[1], water, acts[2], acts[3]
 
 
 def out_cells(t):
-    return states(t)[0]
+    empty, aground, *_ = states(t)
+    return {**empty, **aground}
 
 
 def write(t):
-    out, layers, afloat = states(t)
-    files = {"tide_out": ("The tide goes out: the bar first, then the water inside it, then the boat on the floor.", lay(
-        {c: s for c, s in out.items() if s != AIR}) + lay({c: s for c, s in out.items() if s == AIR}))}
-    for i, y in enumerate(LAYERS, 1):
-        files["tide_in_%d" % i] = ("The water comes back, layer %d of %d from the floor." % (i, len(LAYERS)), lay(layers[y]))
-    files["boat_afloat"] = ("The boat at her jetty, under sail.", lay(afloat))
+    empty, aground, water, wet, afloat = states(t)
+    files = {"tide_out": ("The tide goes out of the harbour.", lay(empty)),
+             "boat_aground": ("What the tide leaves: the bar bare across the mouth, and the boat on the floor.", lay(aground)),
+             "boat_afloat": ("The bar under again, and the boat at her jetty, under sail.", lay(afloat))}
+    boxes = layers(water)
+    for i, (lo, hi) in enumerate(boxes, 1):
+        files["tide_in_%d" % i] = ("The water comes back, layer %d of %d from the floor." % (i, len(boxes)), [
+            "fill %s %s minecraft:water replace minecraft:air" % (rel(*lo), rel(*hi))]
+            + lay({c: s for c, s in wet.items() if c[1] == lo[1]}))
     os.makedirs(FUNCTIONS, exist_ok=True)
     for name, (note, lines) in files.items():
         with open(os.path.join(FUNCTIONS, name + ".mcfunction"), "w") as f:
