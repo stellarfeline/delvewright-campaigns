@@ -11,6 +11,9 @@ ORIGIN = {"square": (107, 83, 229), "cathedral": (138, 83, 215), "quay": (91, 63
           "street-1": (117, 81, 261), "street-4": (116, 75, 327), "street-5": (117, 73, 349), "street-6": (117, 71, 371),
           "street-7": (117, 69, 393), "street-8": (117, 67, 415), "street-2": (117, 79, 283),
           "bakery": (94, 81, 262), "chandler": (96, 71, 373), "lighthouse": (186, 67, 468),
+          "street-3": (117, 77, 305), "street-9": (117, 65, 437), "flight-2": (118, 79, 276), "flight-3": (118, 77, 298),
+          "flight-5": (118, 73, 342), "flight-6": (118, 71, 364), "flight-7": (118, 69, 386),
+          "fishmonger": (96, 69, 395), "tannery": (127, 69, 395), "smithy": (92, 73, 350), "weaver": (127, 77, 306),
           "apothecary": (127, 81, 262), "merchant": (127, 79, 284), "terrace-cottage": (75, 69, 382)}
 # The festival's hidden ways down: the piece each opened in, and the cells of its hatch. Here they are floor.
 HATCHES = {"castle": ("castle-vault", (24, 3, 74), (26, 3, 76)), "apothecary": ("apothecary-to-den-shaft", (6, 1, 9), (6, 1, 9)),

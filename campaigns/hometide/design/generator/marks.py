@@ -147,3 +147,59 @@ MARKS["square"].update({
     "mat-2": ((125, 85, 239), "north", "a place on the long table: the stew's"),
     "mat-3": ((128, 85, 239), "north", "a place on the long table: the cakes'"),
 })
+
+# --- the night's own stations (night.py, devices.py) -----------------------------
+# A cask rolls down the middle of the street. Every third row of its run is a mark, and strikes the street's whole width.
+RUNS = {"high": (274, 305), "low": (341, 372)}  # casks 4 to 6, casks 1 to 3: the rows its blows fall on, first and last
+LANES = {1: 121, 2: 123, 3: 122, 4: 121, 5: 123, 6: 122}
+ROLLS = {k: list(range(a, b + 1, 3)) for k, (a, b) in RUNS.items()}
+
+
+def _in_street(z):
+    """The street's piece that holds row `z`: a street, or the flight above it."""
+    for i in range(9, 0, -1):
+        if z >= STREETS[i][0]:
+            return "street-%d" % i
+        if z >= STREETS[i][0] - 7:
+            return "flight-%d" % i
+    return "street-1"
+
+
+def _mark(name, cell, facing, note, place=None):
+    MARKS.setdefault(place or _in_street(cell[2]), {})[name] = (cell, facing, note)
+
+
+for _k, _rows in ROLLS.items():
+    for _n, _z in enumerate(_rows):
+        _mark("roll-%s-%d" % (_k, _n), (X, walk(_z), _z), "south", "where a cask strikes on its way down")
+for _n, (_x, _z) in {1: (119, 341), 2: (124, 341), 3: (119, 337), 4: (119, 274), 5: (124, 274), 6: (119, 270)}.items():
+    _mark("wedge-%d" % _n, (_x, walk(_z), _z), "south", "the wedge that lets cask %d go at night" % _n)
+for _n, (_x, _z) in {1: (134, 461), 2: (115, 466), 3: (120, 429), 4: (120, 384), 5: (120, 351)}.items():
+    _mark("cord-%d" % _n, (_x, walk(_z), _z), "south", "the cord of street lamp %d, beside its winch" % _n,
+          "quay" if _n < 3 else None)
+for _name, _z, _note in (("walk-1", 266, "the top of the street: the first fight comes up at whoever stands here"),
+                         ("low", 308, "where the first of them come up from"),
+                         ("walk-2", 331, "above the lower casks"),
+                         ("mid", 375, "where the second of them come up from"),
+                         ("hanne-comes", 351, "where Hanne and hers come down after the party"),
+                         ("walk-3", 385, "below the fourth lamp"),
+                         ("walk-4", 407, "above the third lamp"),
+                         ("doors", 446, "where the ones with the house doors come up from")):
+    _mark(_name, (X, walk(_z), _z), "south", _note)
+_mark("fishmonger-window", (115, 74, 397), "east", "the fishmonger's upper floor, open to the street", "fishmonger")
+_mark("tannery-window", (133, 74, 400), "west", "the tannery's upper floor, open to the street", "tannery")
+_mark("weaver-window", (129, 86, 317), "west", "the weaver's upper floor, open to the street", "weaver")
+_mark("eaves", (114, 78, 353), "east", "the smithy's broken upper floor, beside the fifth lamp", "smithy")
+for _name, _cell, _note, _place in (
+        ("nave", (168, 84, 229), "among the pews", "cathedral"),
+        ("tower-foot", (158, 84, 233), "the foot of the bell tower: where they come up behind", "cathedral"),
+        ("bell-top", (153, 105, 238), "the bell's own rope, up beside the key", "cathedral"),
+        ("bridge", (246, 164, 52), "the castle's bridge", "castle"),
+        ("gate-mat", (247, 164, 60), "before the castle gate: a place to set a dish down", "castle"),
+        ("castle-gate", (246, 164, 80), "inside the castle gate", "castle"),
+        ("wall-walk", (238, 179, 131), "on the castle's south wall", "castle"),
+        ("tower-top", (187, 179, 129), "by the mast on the south-west tower", "castle"),
+        ("yard-back", (240, 164, 100), "the castle yard, on the way out", "castle"),
+        ("shore-west", (100, 64, 470), "the harbour's west side, dry in both tides", "quay")):
+    _mark(_name, _cell, "south", _note, _place)
+MARKS["smithy"]["forge-anvil"] = None, None, "the festival's own mark: Torvald's grindstone"

@@ -1,0 +1,36 @@
+execute unless score rush ht_night matches 1 run return 0
+scoreboard players set left ht_night 0
+execute store result score some ht_night run scoreboard players get {{score:state/up-rush-west}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-rush-east}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-rush-town}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-upstairs}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-window-left}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-window-right}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-eaves}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-road}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-road-high}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-nave}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-stair}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-gate}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-tower}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-yard}}
+scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-mud}}
+scoreboard players operation left ht_night += some ht_night
+execute store result bossbar hometide:left value run scoreboard players get left ht_night
+bossbar set hometide:left name ["Townsfolk still standing: ",{"score":{"name":"left","objective":"ht_night"}}]
+bossbar set hometide:left players @a
+schedule function {{own:night/rush_count}} 10t

@@ -4,7 +4,7 @@ A rig is parts and keyframes. Its origin is the mark cell's centre at its floor 
 faces south, so its axes are the world's. No clock, no random source."""
 import json, math, os
 from dsl import NAME, PREFABS
-from marks import CASKS, HOOK, walk
+from marks import CASKS, HOOK, LANES, ROLLS, walk
 
 ID = (0.0, 0.0, 0.0, 1.0)
 GONE = 0.001
@@ -107,26 +107,58 @@ def up_the_hill(n):
     return out
 
 
+def run_of(n):
+    return "low" if n <= 3 else "high"
+
+
+def down_the_hill(n):
+    """Let go: the cask's middle, tick by tick, out into its lane and down the steps, `[(x, y, z)]`."""
+    x0, z0 = CASKS[n][0] + 0.5, CASKS[n][1] + 0.5
+    x1, end = LANES[n] + 0.5, ROLLS[run_of(n)][-1] + 1.5
+    out, z, v, y, vy = [], z0, 0.08, walk(int(z0)) + RADIUS, 0.0
+    while z < end:
+        out.append((x0 + (x1 - x0) * min(1.0, (z - z0) / 3.0), y, z))
+        v = min(0.72, v + 0.045)
+        z += v
+        floor = walk(int(z)) + RADIUS
+        vy -= 0.08
+        y += vy
+        if y <= floor:
+            y, vy = floor, (-0.3 * vy if vy < -0.2 else 0.0)
+    return out
+
+
+def blows(n):
+    """`[(tick, mark)]`: when the cask passes each mark of its run."""
+    path = down_the_hill(n)
+    return [(next(t for t, p in enumerate(path) if p[2] >= z), "roll-%s-%d" % (run_of(n), k))
+            for k, z in enumerate(ROLLS[run_of(n)])]
+
+
 def cask(n):
     """A long cask, three barrels end to end. `rest` is where it stands at the top. `up` rolls it there; `teeter` rocks it
-    there till it is wedged; `slip` takes it back to the foot; `foot` leaves it there."""
+    there till it is wedged; `slip` takes it back to the foot; `foot` leaves it there; `roll` is the night's, down the street."""
     x0, z0 = CASKS[n]
     y0 = walk(z0)
     d = 2 * RADIUS
 
-    def frame(y, z, scale=1.0):
+    def frame(y, z, scale=1.0, x=0.0):
         q = turn(0, (z - z0 - 0.5) / RADIUS)
-        return [pose((i - 1.0, y - y0, z - z0 - 0.5), (scale, d * scale, d * scale), q) for i in range(3)]
+        return [pose((x + i - 1.0, y - y0, z - z0 - 0.5), (scale, d * scale, d * scale), q) for i in range(3)]
 
     path = up_the_hill(n)
     end = path[-1]
     teeter = [frame(end[0], end[1] + 0.35 * (1 - math.cos(2 * math.pi * i / 20)) / 2 * 2) for i in range(20)]
     back = path[::-1]
     slip = [frame(*back[min(len(back) - 1, int(0.02 * t * t))]) for t in range(int(math.sqrt(len(back) / 0.02)) + 2)]
+    roll = [frame(y, z, 1.0, x - x0 - 0.5) for x, y, z in down_the_hill(n)]
+    x, y, z = down_the_hill(n)[-1]
+    roll.append(frame(y, z, GONE, x - x0 - 0.5))
     save("cask-%d" % n, ["barrel[facing=west,open=false]", "barrel[facing=west,open=false]", "barrel[facing=east,open=false]"], {
         "rest": (20, False, [frame(*end)]), "up": (1, False, [frame(*p) for p in path]), "teeter": (2, True, teeter),
-        "slip": (1, False, slip), "foot": (20, False, [frame(*path[0])]), "gone": (1, False, [frame(*end, scale=GONE)])})
-    return {"up": len(path), "slip": len(slip)}
+        "slip": (1, False, slip), "foot": (20, False, [frame(*path[0])]), "roll": (1, False, roll),
+        "gone": (1, False, [frame(*end, scale=GONE)])})
+    return {"up": len(path), "slip": len(slip), "roll": len(roll)}
 
 
 # --- the dishes ------------------------------------------------------------------
