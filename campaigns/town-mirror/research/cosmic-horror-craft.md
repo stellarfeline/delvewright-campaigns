@@ -1,6 +1,6 @@
 # Cosmic-horror craft for the town-mirror campaign
 
-Research answering five craft questions before the script is drafted. Each rule says whether it is **cited** (a source states it) or **authored** (our own inference from the cited material). Sources are read for ideas only: nothing is copied, and no unlicensed text, art or level enters the campaign (ADR-0013). Where a claim rests on fan wikis or journalism rather than a primary source, it says so.
+Research answering the craft questions behind the script. Each rule says whether it is **cited** (a source states it) or **authored** (our own inference from the cited material). Sources are read for ideas only: nothing is copied, and no unlicensed text, art or level enters the campaign (ADR-0013). Where a claim rests on fan wikis or journalism rather than a primary source, it says so.
 
 ## 1. What makes cosmic horror work, and how it fails
 
@@ -58,6 +58,22 @@ Research answering five craft questions before the script is drafted. Each rule 
 - Every person and place has a Chinese name chosen for the setting, kept in one glossary; English never shows in Chinese text.
 - Each speaker gets a one-line voice note (age, trade, how they talk) that both languages write to.
 - A line is checked by reading it aloud in the scene; a line that could only have come from English is rewritten, not polished.
+
+## 6. Festivals for the dead: how grief and joy sit together
+
+**R17. The dead are guests for a night, and are seen in and seen off.** *Cited.* At Obon the spirits of ancestors are believed to come home; households light a lantern or fire to guide them in, and at the end floating lanterns carry them back ([MLIT, Toro Nagashi](https://www.mlit.go.jp/tagengo-db/en/R1-00499.html), [Morikami Museum](https://morikami.org/?p=23593)). At Zhongyuan (中元节) Chinese families call their ancestors home, serve them tea and meals until they are sent off, and light river lanterns so that they can find the way ([中国非物质文化遗产网, 江晓雯](https://www.ihchina.cn/art/detail/id/10219.html)). Mexico's festivity commemorates "the transitory return to Earth of deceased relatives", whose favourite dishes are cooked for them ([UNESCO](https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054)).
+
+**R18. The joy is a family reunion, not a denial of grief.** *Cited.* Obon has become a family reunion, and its dance is traced in legend to a disciple's joy at his mother's release ([Wikipedia, Bon Festival](https://en.wikipedia.org/wiki/Bon_Festival)). Radonitsa takes its name from a word for joy, and families eat at the graves ([Wikipedia, Radonitsa](https://en.wikipedia.org/wiki/Radonitsa)). Famadihana has music and dancing, and is described as closer to a family reunion than a funeral ([Wikipedia, Famadihana](https://en.wikipedia.org/wiki/Famadihana)). Hong Kong's Yu Lan gathering puts opera and drums beside chanting, and people write the names of their dead on slips to be prayed for ([same 江晓雯 article](https://www.ihchina.cn/art/detail/id/10219.html)).
+*Authored consequence:* the day's jokes are family jokes about particular dead people. Nobody in town finds the festival strange, so the player doesn't either.
+
+**R19. Share the shape, invent the customs.** *Authored.* Guiding lights, food, a message and a farewell recur across the festivals above, so a player reads them at once as "a day for the dead". The particular customs of this town (the grumbling supper, the year's post, a lamp at each person's favourite spot) are invented. None is taken from a named festival or a film. That they have no close real parallel has not been checked.
+
+## 7. A story that seems to be over
+
+**R20. The false ending must be a whole ending, and the second part must give it a new meaning.** *Cited (opinion piece).* *Dragon Quest III* gives its players a finished victory, with king and people celebrating, before the world below opens; a fake ending "can't rely solely on the surprise factor to carry it through. There has to be some kind of meaning underneath it" ([Game Developer](https://gamedeveloper.com/design/dragon-quest-iii-s-fake-ending-is-something-all-writers-could-learn-from)).
+*Authored consequence:* the day closes everything it opens, and each of its customs is used again at night with a second meaning.
+
+**R21. What sits outside the story can give the story away.** *Authored; no source was found for it.* Starting gear, the quest book, progress counters, the title and the store page are all read before the dialogue is. Each must describe only the day.
 
 ## What this research does not answer
 
