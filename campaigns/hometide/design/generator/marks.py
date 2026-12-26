@@ -26,6 +26,10 @@ MARKS = {
         "bell-rope": ((153, 84, 238), "west", "the foot of the bell tower, where the ropes come down"),
         "tower-key": ((151, 105, 239), "west", "beside the bells, at the top of the tower's stair"),
     },
+    "smithy": {
+        "forge-anvil": (None, None, "Torvald's grindstone, where the festival's second anvil was"),
+        "treadle": ((113, 74, 355), "east", "the treadle beside Torvald's grindstone"),
+    },
     "street-1": {}, "street-4": {}, "street-5": {}, "street-6": {}, "street-7": {}, "street-8": {},
     "quay": {
         "quay-board": ((113, 64, 460), "south", "the notice board: whose sail it is, and who has the key"),
@@ -203,4 +207,3 @@ for _name, _cell, _note, _place in (
         ("board-note", (113, 65, 460), "the note pinned to the quay's board", "quay"),
         ("shore-west", (100, 64, 470), "the harbour's west side, dry in both tides", "quay")):
     _mark(_name, _cell, "south", _note, _place)
-MARKS["smithy"]["forge-anvil"] = None, None, "the festival's own mark: Torvald's grindstone"

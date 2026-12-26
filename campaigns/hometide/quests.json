@@ -674,7 +674,7 @@
         "note": "Four times: a blade on the stone, taken off while it sings (40 to 79 ticks after).",
         "steps": [
           {
-            "at": "anchor/forge-anvil",
+            "at": "anchor/treadle",
             "do": "use-block"
           },
           {
@@ -682,7 +682,7 @@
             "ticks": 52
           },
           {
-            "at": "anchor/forge-anvil",
+            "at": "anchor/treadle",
             "do": "use-block"
           },
           {
@@ -690,7 +690,7 @@
             "ticks": 10
           },
           {
-            "at": "anchor/forge-anvil",
+            "at": "anchor/treadle",
             "do": "use-block"
           },
           {
@@ -698,7 +698,7 @@
             "ticks": 52
           },
           {
-            "at": "anchor/forge-anvil",
+            "at": "anchor/treadle",
             "do": "use-block"
           },
           {
@@ -706,7 +706,7 @@
             "ticks": 10
           },
           {
-            "at": "anchor/forge-anvil",
+            "at": "anchor/treadle",
             "do": "use-block"
           },
           {
@@ -714,7 +714,7 @@
             "ticks": 52
           },
           {
-            "at": "anchor/forge-anvil",
+            "at": "anchor/treadle",
             "do": "use-block"
           },
           {
@@ -722,7 +722,7 @@
             "ticks": 10
           },
           {
-            "at": "anchor/forge-anvil",
+            "at": "anchor/treadle",
             "do": "use-block"
           },
           {
@@ -730,7 +730,7 @@
             "ticks": 52
           },
           {
-            "at": "anchor/forge-anvil",
+            "at": "anchor/treadle",
             "do": "use-block"
           },
           {
@@ -11800,6 +11800,33 @@
         "once": false,
         "prop": {
           "block": "minecraft:grindstone[face=floor,facing=west]"
+        },
+        "requires_flags": [
+          "flag/stone-turning"
+        ]
+      },
+      {
+        "answers": {
+          "not_yet": "Torvald's grindstone."
+        },
+        "at": "anchor/treadle",
+        "effects": [
+          {
+            "function": "day/whet/press",
+            "type": "run"
+          }
+        ],
+        "forbids_flags": [
+          "flag/weapons-sharp",
+          "flag/feast-begun"
+        ],
+        "id": "trigger/treadle",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:polished_blackstone_button[face=floor,facing=east]"
         },
         "requires_flags": [
           "flag/stone-turning"
