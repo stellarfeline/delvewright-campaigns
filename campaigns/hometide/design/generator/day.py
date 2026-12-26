@@ -153,8 +153,12 @@ def barrels():
 # --- the blades: a stone, and an ear -------------------------------------------------------
 
 def weapons():
-    presses = [s for _ in range(4) for s in ({"do": "use-block", "at": "anchor/forge-anvil"}, {"do": "wait", "ticks": 52},
-                                             {"do": "use-block", "at": "anchor/forge-anvil"}, {"do": "wait", "ticks": 10})]
+    # A press the engine boxes cannot be an act of a play, and a grindstone's own use opens a screen: the treadle beside it
+    # is a button, pressed as it stands, and does the same. Either answers the party; the play works the treadle.
+    turning = {"on": {"on": "use"}, "once": False, "answers": {"not_yet": "Torvald's grindstone."}, "effects": [run("day/whet/press")],
+               **gate(["stone-turning"], ["weapons-sharp", "feast-begun"])}
+    presses = [s for _ in range(4) for s in ({"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 52},
+                                             {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 10})]
     return {
         "quest": errand("the-weapons", "Sharpen the old weapons with Torvald.", [
             ask("torvald", "Torvald", "smithy", "In the smithy, half way down the main street."),
@@ -164,9 +168,9 @@ def weapons():
                 run("day/whet/racked"), say("Torvald: Look at that. Sharp enough to shave a cloud. They'll look a treat on the rack in the square.")]}),
         "condition": {"id": "condition/four-edges", "subject": "party", "test": ["if score blades ht_day matches 4.."],
                       "note": "Counted by content/function/day/whet: a blade taken off the stone while it sings."},
-        "trigger": {"id": "trigger/grindstone", "at": "anchor/forge-anvil", "on": {"on": "use"}, "once": False,
-                    "prop": prop("grindstone[face=floor,facing=west]"), **gate(["stone-turning"], ["weapons-sharp", "feast-begun"]),
-                    "answers": {"not_yet": "Torvald's grindstone."}, "highlight": {"within": 6}, "effects": [run("day/whet/press")]},
+        "triggers": [{"id": "trigger/grindstone", "at": "anchor/forge-anvil", "highlight": {"within": 6},
+                      "prop": prop("grindstone[face=floor,facing=west]"), **turning},
+                     {"id": "trigger/treadle", "at": "anchor/treadle", "prop": prop("polished_blackstone_button[face=floor,facing=east]"), **turning}],
         "play": {"id": "play/four-edges", "given": gate(["stone-turning"], ["weapons-sharp", "feast-begun"]), "steps": presses,
                  "then": {"condition": "condition/four-edges"}, "within": 40,
                  "note": "Four times: a blade on the stone, taken off while it sings (40 to 79 ticks after)."}}
@@ -319,7 +323,7 @@ def part():
                  node("sigurd-fish", "Fish? ...Have some more!"))],
         "conditions": [{"id": "condition/" + f, "subject": "party", "test": [flag_set(f)]} for f in ("cord-tried", "cord-pulled")]
         + [blades["condition"], *evening["conditions"]],
-        "triggers": [lamp["trigger"], blades["trigger"]],
+        "triggers": [lamp["trigger"], *blades["triggers"]],
         "plays": [blades["play"]],
         "actors": faces.actors("table"),
         "assemblies": [{"id": "assembly/" + n, "rig": "rig/%s-%s" % (NAME, rig), "at": where, "facing": "south", "initial": first,
