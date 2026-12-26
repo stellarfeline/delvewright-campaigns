@@ -38,6 +38,9 @@ def write(beats, documents):
     for e in graph["edges"]:
         if "gating" in e:
             e["gating"] = {"flags": ["flag/" + RUINED]}
+    # `town.py`'s OUT_OF_THE_VAULT
+    graph["edges"].append({"id": "edge/out-of-the-vault", "class": "carry", "a": "node/castle-vault", "b": "node/castle",
+                           "one_way": "a-to-b", "gating": {"flags": ["flag/" + RUINED]}})
     stations = {s["anchor"] for n in graph["nodes"] for s in n.get("stations", [])}
     for n in graph["nodes"]:
         kept = [s for s in n.pop("stations", []) if s["anchor"] in used]

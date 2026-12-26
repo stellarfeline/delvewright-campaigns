@@ -11,9 +11,10 @@ import guest
 import night
 import site_plan
 import story
+import town
 from dsl import CAMPAIGN, GONE, HERE, as_it_was, save
 
-PARTS = [story, day, cat, night, guest, endings]
+PARTS = [story, day, cat, night, guest, endings, town]
 DEVICES = ("triggers", "shops", "waves", "actors", "modes", "state", "conditions", "signs", "loot")
 
 

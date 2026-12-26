@@ -1,8 +1,9 @@
 """What the whole campaign shares: the world, the one class, and the first beat on the quay."""
 from dsl import *
 
+# The seed is the festival's: the site is its site, down to the ground a seed lays.
 WORLD = {
-    "title": "Hometide", "areas": [], "seed": 20261226, "target_minutes": 150, "languages": [],
+    "title": "Hometide", "areas": [], "seed": 20261028, "target_minutes": 150, "languages": [],
     "theme": "A cheerful harbour town on the day of its yearly homecoming.",
     "premise": "Come by boat for the Hometide festival, lend a hand with the lamps and the barrels, and stay to supper.",
     "time": {"daytime": 1000}, "weather": "clear",
