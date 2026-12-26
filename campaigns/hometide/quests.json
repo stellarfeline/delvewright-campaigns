@@ -532,6 +532,7 @@
           "if score {{score:state/up-late-gate}} matches 0",
           "if score {{score:state/up-late-tower}} matches 0",
           "if score {{score:state/up-late-yard}} matches 0",
+          "if score {{score:state/up-late-home}} matches 0",
           "if score {{score:state/up-late-mud}} matches 0"
         ]
       },
@@ -8781,6 +8782,23 @@
           },
           {
             "type": "spawn-wave",
+            "wave": "wave/late-home",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-home",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/home"
+          },
+          {
+            "type": "spawn-wave",
             "wave": "wave/late-mud",
             "when": {
               "requires_state": [
@@ -8962,6 +8980,16 @@
                     "amplifier": 0,
                     "audience": {
                       "wave": "wave/late-yard"
+                    },
+                    "effect": "minecraft:glowing",
+                    "hide_particles": true,
+                    "seconds": 30,
+                    "type": "give-effect"
+                  },
+                  {
+                    "amplifier": 0,
+                    "audience": {
+                      "wave": "wave/late-home"
                     },
                     "effect": "minecraft:glowing",
                     "hide_particles": true,
@@ -10794,6 +10822,24 @@
       {
         "counts": {
           "of": {
+            "wave": "wave/home"
+          },
+          "region": {
+            "anchor": "anchor/node-square",
+            "extent": [
+              232,
+              128,
+              300
+            ]
+          }
+        },
+        "id": "state/up-home",
+        "note": "Bodies of wave/home still standing.",
+        "scope": "party"
+      },
+      {
+        "counts": {
+          "of": {
             "wave": "wave/mud"
           },
           "region": {
@@ -11059,6 +11105,24 @@
         },
         "id": "state/up-late-yard",
         "note": "Bodies of wave/late-yard still standing.",
+        "scope": "party"
+      },
+      {
+        "counts": {
+          "of": {
+            "wave": "wave/late-home"
+          },
+          "region": {
+            "anchor": "anchor/node-square",
+            "extent": [
+              232,
+              128,
+              300
+            ]
+          }
+        },
+        "id": "state/up-late-home",
+        "note": "Bodies of wave/late-home still standing.",
         "scope": "party"
       },
       {
@@ -11958,6 +12022,16 @@
           {
             "amplifier": 0,
             "audience": {
+              "wave": "wave/late-home"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
               "wave": "wave/late-mud"
             },
             "effect": "minecraft:glowing",
@@ -12202,6 +12276,22 @@
           {
             "amount": 1000,
             "audience": {
+              "wave": "wave/late-home"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
               "wave": "wave/late-mud"
             },
             "damage_type": "generic",
@@ -12411,6 +12501,33 @@
         "requires_flags": [
           "flag/first-fire-lit",
           "flag/street-won"
+        ]
+      },
+      {
+        "at": "anchor/walk-1",
+        "effects": [
+          {
+            "type": "spawn-wave",
+            "wave": "wave/home"
+          },
+          {
+            "style": "chat",
+            "text": "More of them are coming up the street. They have seen the sail.",
+            "type": "narrate"
+          }
+        ],
+        "forbids_flags": [
+          "flag/lock-off"
+        ],
+        "id": "trigger/the-way-home",
+        "on": {
+          "on": "approach",
+          "range": 7
+        },
+        "once": true,
+        "requires_flags": [
+          "flag/first-fire-lit",
+          "flag/have-the-sail"
         ]
       },
       {
@@ -12809,6 +12926,23 @@
                   {
                     "amount": 28,
                     "audience": {
+                      "wave": "wave/late-home"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-1",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 28,
+                    "audience": {
                       "wave": "wave/late-mud"
                     },
                     "by": "actor",
@@ -13123,6 +13257,23 @@
                     "amount": 6,
                     "audience": {
                       "wave": "wave/late-yard"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-1",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 6,
+                    "audience": {
+                      "wave": "wave/late-home"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -13469,6 +13620,23 @@
                   {
                     "amount": 6,
                     "audience": {
+                      "wave": "wave/late-home"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-1",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 6,
+                    "audience": {
                       "wave": "wave/late-mud"
                     },
                     "by": "actor",
@@ -13799,6 +13967,23 @@
                   {
                     "amount": 6,
                     "audience": {
+                      "wave": "wave/late-home"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-1",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 6,
+                    "audience": {
                       "wave": "wave/late-mud"
                     },
                     "by": "actor",
@@ -14113,6 +14298,23 @@
                     "amount": 6,
                     "audience": {
                       "wave": "wave/late-yard"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-1",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 6,
+                    "audience": {
+                      "wave": "wave/late-home"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -14557,6 +14759,23 @@
                   {
                     "amount": 28,
                     "audience": {
+                      "wave": "wave/late-home"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-2",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 28,
+                    "audience": {
                       "wave": "wave/late-mud"
                     },
                     "by": "actor",
@@ -14871,6 +15090,23 @@
                     "amount": 6,
                     "audience": {
                       "wave": "wave/late-yard"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-2",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 6,
+                    "audience": {
+                      "wave": "wave/late-home"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -15217,6 +15453,23 @@
                   {
                     "amount": 6,
                     "audience": {
+                      "wave": "wave/late-home"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-2",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 6,
+                    "audience": {
                       "wave": "wave/late-mud"
                     },
                     "by": "actor",
@@ -15547,6 +15800,23 @@
                   {
                     "amount": 6,
                     "audience": {
+                      "wave": "wave/late-home"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-2",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 6,
+                    "audience": {
                       "wave": "wave/late-mud"
                     },
                     "by": "actor",
@@ -15861,6 +16131,23 @@
                     "amount": 6,
                     "audience": {
                       "wave": "wave/late-yard"
+                    },
+                    "by": "actor",
+                    "damage_type": "fire",
+                    "in": {
+                      "anchor": "anchor/lamp-2",
+                      "extent": [
+                        4,
+                        3,
+                        4
+                      ]
+                    },
+                    "type": "damage"
+                  },
+                  {
+                    "amount": 6,
+                    "audience": {
+                      "wave": "wave/late-home"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -26285,6 +26572,36 @@
           {
             "amplifier": 3,
             "audience": {
+              "wave": "wave/late-home"
+            },
+            "effect": "minecraft:slowness",
+            "hide_particles": true,
+            "in": {
+              "anchor": "anchor/lamp-1",
+              "extent": [
+                4,
+                3,
+                4
+              ]
+            },
+            "seconds": 2,
+            "type": "give-effect",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-1"
+              ],
+              "requires_state": [
+                {
+                  "op": "equals",
+                  "state": "state/spent-lamp-1",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "amplifier": 3,
+            "audience": {
               "wave": "wave/late-mud"
             },
             "effect": "minecraft:slowness",
@@ -26736,6 +27053,36 @@
             "amplifier": 3,
             "audience": {
               "wave": "wave/late-yard"
+            },
+            "effect": "minecraft:slowness",
+            "hide_particles": true,
+            "in": {
+              "anchor": "anchor/lamp-2",
+              "extent": [
+                4,
+                3,
+                4
+              ]
+            },
+            "seconds": 2,
+            "type": "give-effect",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-2"
+              ],
+              "requires_state": [
+                {
+                  "op": "equals",
+                  "state": "state/spent-lamp-2",
+                  "value": 0
+                }
+              ]
+            }
+          },
+          {
+            "amplifier": 3,
+            "audience": {
+              "wave": "wave/late-home"
             },
             "effect": "minecraft:slowness",
             "hide_particles": true,
@@ -27918,6 +28265,44 @@
         "tier": "elite"
       },
       {
+        "anchor": "anchor/low",
+        "id": "wave/home",
+        "mobs": [
+          {
+            "attributes": {
+              "attack_damage": 5,
+              "follow_range": 44,
+              "max_health": 20,
+              "movement_speed": 0.27
+            },
+            "count": {
+              "base": 4,
+              "per_player": 2
+            },
+            "entity": "minecraft:zombie"
+          },
+          {
+            "attributes": {
+              "attack_damage": 7,
+              "follow_range": 44,
+              "max_health": 34,
+              "movement_speed": 0.23
+            },
+            "count": {
+              "base": 1,
+              "per_player": 1
+            },
+            "entity": "minecraft:zombie",
+            "equipment": {
+              "chest": "minecraft:iron_chestplate",
+              "main_hand": "minecraft:shield",
+              "off_hand": "minecraft:shield"
+            }
+          }
+        ],
+        "tier": "elite"
+      },
+      {
         "anchor": "anchor/guest-shore",
         "id": "wave/mud",
         "mobs": [
@@ -28280,6 +28665,26 @@
             "count": {
               "base": 2,
               "per_player": 0
+            },
+            "entity": "minecraft:zombie"
+          }
+        ],
+        "tier": "elite"
+      },
+      {
+        "anchor": "anchor/doors",
+        "id": "wave/late-home",
+        "mobs": [
+          {
+            "attributes": {
+              "attack_damage": 5,
+              "follow_range": 60,
+              "max_health": 20,
+              "movement_speed": 0.27
+            },
+            "count": {
+              "base": 2,
+              "per_player": 1
             },
             "entity": "minecraft:zombie"
           }

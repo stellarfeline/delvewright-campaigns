@@ -82,6 +82,7 @@ WAVES = {
     "gate": ("castle-gate", [blank(3, 2, see=32), named("Sigurd", 32)]),
     "tower": ("tower-top", [blank(2, 1, see=20)]),
     "yard": ("yard-back", [blank(3, 1, see=36)]),
+    "home": ("low", [blank(4, 2, see=44), door(1, 1, see=44)]),  # on the street again, when the sail comes down it
     "mud": ("guest-shore", [blank(3, 2, see=32), named("Tove", 32)]),
     "rush-west": ("shore-west", [blank(4, 2, see=60)]),
     "rush-east": ("guest-shore", [blank(4, 2, see=60)]),
@@ -94,7 +95,7 @@ LEFT = {
     "road": ("doors", [blank(2, 0, see=60)]), "road-high": ("doors", [blank(2, 0, see=60)]),
     "nave": ("shore-west", [blank(3, 1, see=60)]), "stair": ("shore-west", [blank(2, 0, see=60), named("Brann", 60)]),
     "gate": ("doors", [blank(2, 1, see=60), named("Sigurd", 60)]), "tower": ("doors", [blank(2, 0, see=60)]),
-    "yard": ("doors", [blank(2, 0, see=60)]), "mud": ("shore-west", [blank(2, 1, see=60), named("Tove", 60)])}
+    "yard": ("doors", [blank(2, 0, see=60)]), "home": ("doors", [blank(2, 1, see=60)]), "mud": ("shore-west", [blank(2, 1, see=60), named("Tove", 60)])}
 STREET = ["low", "mid", "hanne", "doors"]  # each has to be won before the party goes on
 LATE = {"late-" + w: x for w, x in LEFT.items()}
 LAST = [*devices.RUSH, *LATE]  # everyone who has to be down before the night goes on
@@ -318,6 +319,7 @@ def part():
             waits("at-the-gate", "bridge", 6, ["gate"], ["street-won"], [
                 say("Sigurd, in the gate: You've hardly touched it! Have some more!"),
                 devices.if_up(say("There is a mat before the gate, and you know what he likes to see on it."), "dish")]),
+            waits("the-way-home", "walk-1", 7, ["home"], ["have-the-sail"], [say("More of them are coming up the street. They have seen the sail.")]),
             waits("on-the-tower", "wall-walk", 5, ["tower"], ["street-won"])],
         "shops": [rack(), *(guest_list(f, "list-" + f, ["street-won"]) for f in ("street", "road", "castle")),
                   endings.guest_list("quay-fire", "list-quay", ["quay-fire-lit"])]}

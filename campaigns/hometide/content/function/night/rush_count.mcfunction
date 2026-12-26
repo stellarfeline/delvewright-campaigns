@@ -28,6 +28,8 @@ execute store result score some ht_night run scoreboard players get {{score:stat
 scoreboard players operation left ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-yard}}
 scoreboard players operation left ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-home}}
+scoreboard players operation left ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-mud}}
 scoreboard players operation left ht_night += some ht_night
 execute store result bossbar hometide:left value run scoreboard players get left ht_night
