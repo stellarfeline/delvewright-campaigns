@@ -46,8 +46,8 @@ def lanterns():
 
 
 def lit(batches):
-    """The new trees' lanterns, hung in the festival's own batch of woods lanterns: the woods are surveyed for dark cells
-    after every batch, so neither set may stand without the other."""
+    """The new trees' lanterns, hung in the festival's own batch of woods lanterns. The build judges the light of the finished
+    world only; when that is refused it names the first batch whose half-laid world is dark, so read `DW0210 binding`."""
     woods = next(b for b in batches if b["id"] == "batch/woods-lanterns")
     woods["edits"] += lanterns()["edits"]
     return batches
