@@ -256,7 +256,7 @@ def whet():
           + ["execute if score blades %s matches %d positioned {{pos:anchor/%s}} run %s" % (S, n, stone, say(
               "That's an edge. %d to go." % (WANTED - n) if n < WANTED else "That's the last of them.")) for n in range(1, WANTED + 1)])
     write("whet/racked", ["# The four of them, bright, on the rack in the square."] + [
-        placed('summon minecraft:item_display ~ ~1 ~ {Tags:["ht_blade"],item:{id:"minecraft:%s",components:{"minecraft:enchantment_glint_override":true}},'
+        placed('summon minecraft:item_display ~ ~1.05 ~0.32 {Tags:["ht_blade"],item:{id:"minecraft:%s",components:{"minecraft:enchantment_glint_override":true}},'
                'item_display:"fixed",brightness:{block:12,sky:15}}' % b, "rack-%d" % (n + 1)) for n, b in enumerate(BLADES)])
 
 

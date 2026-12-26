@@ -38,6 +38,10 @@ def fills():
     out += [((LAMP_X, WALK, z), (LAMP_X, BEAM, z), WOOD) for z in POSTS]
     out += [((LAMP_X, BEAM, POSTS[0] + 1), (LAMP_X, BEAM, POSTS[1] - 1), "stripped_dark_oak_log[axis=z]"),
             ((LAMP_X, TOP + 2, MID), (LAMP_X, BEAM - 1, MID), "iron_chain[axis=y,waterlogged=false]")]
+    # the weapon rack: two rails between two posts, behind the four stations `rack-1..4`
+    (x0, y, z), x1 = SQUARE["rack-1"][0], SQUARE["rack-4"][0][0]
+    rail = "dark_oak_fence[east=%s,north=false,south=false,waterlogged=false,west=%s]"
+    out += [((x, y + h, z + 1), (x, y + h, z + 1), rail % (str(x <= x1).lower(), str(x >= x0).lower())) for h in (0, 1) for x in range(x0 - 1, x1 + 2)]
     x, y, z = DARK
     out += [((x - 3, y - 3, z - 3), (x + 3, y + 3, z + 3), "black_concrete"), ((x - 2, y - 2, z - 2), (x + 2, y + 2, z + 2), None)]
     return out

@@ -60,7 +60,7 @@ FALL = 9   # ticks from there to the ground
 def lamp():
     """A festival lamp the size of a man, on a rope from the beam HOOK above its mark. One rig for the five of the street
     and the one over the table. `rest`: down and dark; `rise`; `hang`: up and lit; `fall`: the cord is pulled; `gone`."""
-    size, hang, beam = 2.6, 3.0, float(HOOK)
+    size, hang, beam = 2.6, 3.0, HOOK + 1.0  # the beam's underside
 
     def frame(bottom, tilt=0.0, lit=True, roped=True, scale=1.0):
         q, s = turn(2, tilt), size * scale
