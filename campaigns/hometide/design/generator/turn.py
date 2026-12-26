@@ -25,7 +25,7 @@ def supper():
     chair = (table.CHAIR[0] + 0.5, TOP, table.CHAIR[1] + 0.5)
     cut = {"type": "cutscene", "shots": [
         shot(SUPPER["table"], [(111, 89, 246), (113, 88, 245)], (122, 85, 240)),
-        shot(SUPPER["chair"], [(117, 86, 239), (116, 86, 239)], (114, 84, 237)),
+        shot(SUPPER["chair"], [(116, 87, 240), (116, 86, 240)], (114, 84, 237)),
         shot(SUPPER["dance"], [(121, 86, 231), (122, 87, 230)], (128, 85, 233)),
         shot(SUPPER["street"], [(122, 96, 256), (122, 104, 262)], (122, 80, 330)),
         black(SUPPER["black"])],
