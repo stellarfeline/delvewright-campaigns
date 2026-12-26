@@ -1,6 +1,6 @@
 """Cut the boxes the town's two states are worked out from: `python3 cut.py <world directory>`.
 
-The world is the one a build lays (`validation/worlds/at-load` of a build with no `hometide-day-*` piece in it). Run it
+The world is the one a build lays (`validation/worlds/at-load`) with no `dress-*` batch and no story prop in it. Run it
 again only when the festival's own ground changes."""
 import array, glob, gzip, json, os, struct, sys, zlib
 import nbt

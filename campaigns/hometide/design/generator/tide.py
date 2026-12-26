@@ -7,6 +7,7 @@ import os
 from cells import AIR, split
 from dress import AGROUND, SEA, bar, floor, hull, silt
 from dsl import CAMPAIGN
+from marks import MARKS
 
 FUNCTIONS = os.path.join(CAMPAIGN, "content", "function")
 MARK, AT = "anchor/quay-board", (113, 64, 460)
@@ -79,6 +80,11 @@ def states(t):
             layers[c[1]][c] = t.get(*c)
     layers[SEA].update({c: "water[level=0]" if c[1] <= SEA else AIR for c in bank})
     afloat = {**{c: "water[level=0]" if c[1] <= SEA else AIR for c in down}, **hull(sail=True)}
+    # what the story stands on a station of the harbour's (its lock) is the engine's: the water goes round it
+    held = {cell for place in ("bay", "quay") for cell, _, _ in MARKS[place].values() if cell} & set(out) - set(up) - set(down)
+    for act in (out, afloat, *layers.values()):
+        for c in held:
+            act.pop(c, None)
     return out, layers, afloat
 
 

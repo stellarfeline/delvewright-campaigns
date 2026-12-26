@@ -125,14 +125,21 @@ class Ruin:
                 return pick(r, (5, "pale_moss_block"), (3, "moss_block"), (3, state))
             return pick(r, (6, state), (1, "coarse_dirt"), (1, "rooted_dirt"))
         if n in ("dirt_path", "coarse_dirt"):
-            return pick(r, (3, "coarse_dirt"), (2, "clay"), (1, "rooted_dirt"), (1, "packed_mud"))
+            return self.silt(x, y, z, r)
         if n in ("sand", "sandstone"):
             return self.silt(x, y, z, r) if ground and silt > 0.4 else state
         if n in STONE:
             if ground and silt > 0.66:
                 return self.silt(x, y, z, r)
             bite = wall if not ground else smooth(14, x, z, 3.5)
-            if low and bite > (0.8 if ground else 0.72):
+            if ground:  # weed in patches, sea-green stone in the heart of the largest
+                bite += 0.1 * (r - 0.5)
+                if bite > 0.86:
+                    return "prismarine_bricks" if smooth(35, x, z, 2.5) > 0.45 else "prismarine"
+                if bite > 0.6:
+                    return "mossy_stone_bricks" if "brick" in n else "mossy_cobblestone"
+                return state if r < 0.8 else "tuff" if n in ("cobblestone", "andesite", "stone") else "cracked_stone_bricks" if "stone_bricks" in n else state
+            if low and bite > 0.72:
                 return pick(r, (3, "prismarine_bricks"), (3, "prismarine"), (2, "dark_prismarine"), (4, "mossy_stone_bricks"))
             if n in ("cobblestone", "mossy_cobblestone", "andesite", "stone", "tuff"):
                 return pick(r, (4, n), (4, "mossy_cobblestone"), (1, "tuff"), (1, "cobbled_deepslate"))
@@ -198,7 +205,7 @@ class Ruin:
         """What the sea laid down: grey, and never deep enough to hold a foot."""
         loose = full(self.w.get(x, y - 1, z))
         m = smooth(34, x, z, 3.2) + 0.16 * (r - 0.5)  # in drifts, not cell by cell
-        return "clay" if m < 0.36 else "gravel" if m < 0.6 and loose else "coarse_dirt" if m < 0.72 else "packed_mud"
+        return "clay" if m < 0.46 else "gravel" if m < 0.78 and loose else "tuff" if m < 0.78 else "packed_mud"
 
     def floor(self, x, y, z):
         return thin(self.w.get(x, y + 1, z)) and thin(self.w.get(x, y - 1, z))
