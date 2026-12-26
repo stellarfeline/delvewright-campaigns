@@ -8,7 +8,7 @@ the sea; `+x` is east."""
 MARKS = {
     "square": {
         # The long table runs west to east, x 114..131, z 239..241, its top at y 85; the party lies in x 116..119.
-        "node-square": ((112, 84, 249), "east", "the square's open south-west corner: where a party gathers"),
+        "node-square": (None, None, "the festival's own mark: its batches are laid out from it"),
         "table": ((118, 85, 240), "east", "the top of the long table over the party's four places"),
         "table-head": ((133, 84, 240), "west", "the head of the table, under the cathedral's front"),
         "table-lamp": ((120, 91, 240), "south", "where the lamp over the long table hangs"),
