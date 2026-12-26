@@ -96,6 +96,8 @@ def write():
     d = os.path.join(CAMPAIGN, "skins")
     os.makedirs(d, exist_ok=True)
     for who in TABLE:
+        with open(os.path.join(FROM, who + ".png"), "rb") as f, open(os.path.join(d, who + ".png"), "wb") as out:
+            out.write(f.read())
         for face, paint in (("smiling", smiling), ("peeled", peeled)):
             w, hh, rows = read(os.path.join(FROM, who + ".png"))
             paint(rows)
