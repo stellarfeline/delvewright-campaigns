@@ -31,7 +31,7 @@ SHADE = ((91, 125, 133), (130, 168, 90), (143, 143, 159), (90, 116, 145), (140, 
          (138, 135, 167), (102, 131, 118), (141, 145, 153), (152, 169, 95), (138, 151, 136), (149, 137, 171), (162, 166, 77),
          (173, 149, 178), (110, 119, 166), (148, 169, 83), (97, 118, 146), (210, 153, 16), (83, 138, 80), (85, 118, 143),
          (93, 123, 129), (112, 129, 120), (115, 156, 92), (130, 168, 93), (130, 126, 175), (157, 165, 141), (93, 130, 117),
-         (108, 128, 133), (151, 163, 147), (152, 147, 164), (175, 161, 170))
+         (108, 128, 133), (151, 163, 147), (152, 147, 164), (175, 161, 170), (211, 147, 11))
 
 
 def lanterns():
@@ -103,7 +103,8 @@ def write(beats, documents):
     save("geometry-brief.json", "geometry-brief", read("geometry-brief.json"))
     # what the festival builds into its town for good; its festival-night and race batches stay behind
     save("world-edits.json", "world-edits",
-         {"batches": [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect" and "node-cat-den" not in json.dumps(b)]
-          + [NOTCH, lanterns(), *stamped(), table.batch()]})
+         # the woods are surveyed for dark cells after every batch: the new trees' lanterns are up before the first
+         {"batches": [lanterns()] + [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect" and "node-cat-den" not in json.dumps(b)]
+          + [NOTCH, *stamped(), table.batch()]})
     os.makedirs(os.path.join(CAMPAIGN, "terrain"), exist_ok=True)
     shutil.copyfile(os.path.join(FESTIVAL, "terrain", "island.png"), os.path.join(CAMPAIGN, "terrain", "island.png"))
