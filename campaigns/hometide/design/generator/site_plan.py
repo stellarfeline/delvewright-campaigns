@@ -47,7 +47,8 @@ def write(beats, documents):
     graph["edges"] = [e for e in graph["edges"] if e["class"] != "carry"]
     for e in graph["edges"]:
         if "gating" in e:
-            e["gating"] = {"flags": ["flag/" + RUINED]}
+            # still `hidden`, and still never named by day, as the festival has them
+            e["gating"] = dict(e["gating"], flags=["flag/" + RUINED])
     # `town.py`'s OUT_OF_THE_VAULT
     graph["edges"].append({"id": "edge/out-of-the-vault", "class": "carry", "a": "node/castle-vault", "b": "node/castle",
                            "one_way": "a-to-b", "gating": {"flags": ["flag/" + RUINED]}})
