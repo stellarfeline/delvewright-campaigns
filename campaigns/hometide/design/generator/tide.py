@@ -76,6 +76,28 @@ def layers(water):
     return out
 
 
+def stations():
+    return {cell for place in ("bay", "quay") for cell, _, _ in MARKS[place].values() if cell}
+
+
+def round_(lo, hi, held):
+    """A layer's box in pieces that leave the cells `held` out."""
+    boxes = [(lo, hi)]
+    for c in sorted(held):
+        out = []
+        for a, b in boxes:
+            if not all(p <= q <= r for p, q, r in zip(a, c, b)):
+                out.append((a, b))
+                continue
+            y = a[1]
+            for p, q in (((a[0], y, a[2]), (b[0], y, c[2] - 1)), ((a[0], y, c[2]), (c[0] - 1, y, c[2])),
+                         ((c[0] + 1, y, c[2]), (b[0], y, c[2])), ((a[0], y, c[2] + 1), (b[0], y, b[2]))):
+                if p[0] <= q[0] and p[2] <= q[2]:
+                    out.append((p, q))
+        boxes = out
+    return boxes
+
+
 def states(t):
     """What each act writes, as cells: `(empty, aground, water, wet, afloat)`."""
     water, bank = basin(t), crest(t)
@@ -86,7 +108,7 @@ def states(t):
     empty = {c: AIR for c in {**dict.fromkeys(water), **up} if c not in dry and c not in down}
     afloat = {**{c: "water[level=0]" if c[1] <= SEA else AIR for c in {**down, **bank}}, **hull(sail=True)}
     # what the story stands on a station of the harbour's (its lock) is the engine's: the water goes round it
-    held = {cell for place in ("bay", "quay") for cell, _, _ in MARKS[place].values() if cell} - set(up) - set(down)
+    held = stations() - set(up) - set(down)
     acts = [{c: s for c, s in act.items() if c not in held} for act in (empty, {**dry, **down, **bank}, wet, afloat)]
     # a layer's water is laid over whatever is air in its box: nothing dry may lie in there but what the tide emptied
     ours = {**acts[0], **acts[1]}
@@ -111,7 +133,8 @@ def write(t):
     boxes = layers(water)
     for i, (lo, hi) in enumerate(boxes, 1):
         files["tide_in_%d" % i] = ("The water comes back, layer %d of %d from the floor." % (i, len(boxes)), [
-            "fill %s %s minecraft:water replace minecraft:air" % (rel(*lo), rel(*hi))]
+            "fill %s %s minecraft:water replace minecraft:air" % (rel(*a), rel(*b))
+            for a, b in round_(lo, hi, stations() - {MARKS["bay"]["boat"][0], MARKS["bay"]["boat-aground"][0]})]
             + lay({c: s for c, s in wet.items() if c[1] == lo[1]}))
     os.makedirs(FUNCTIONS, exist_ok=True)
     for name, (note, lines) in files.items():
