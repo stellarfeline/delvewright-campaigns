@@ -2933,9 +2933,6 @@
         ]
       },
       {
-        "answers": {
-          "not_yet": "A crate."
-        },
         "at": "anchor/node-castle-vault",
         "effects": [
           {
@@ -2951,16 +2948,19 @@
               "anchor": "anchor/stop-courtyard"
             },
             "type": "teleport"
+          },
+          {
+            "style": "actionbar",
+            "text": "Nothing down here but old chests. You climb out.",
+            "type": "narrate"
           }
         ],
         "id": "trigger/out-of-the-vault",
         "on": {
-          "on": "use"
+          "on": "approach",
+          "range": 3
         },
         "once": false,
-        "prop": {
-          "block": "minecraft:barrel"
-        },
         "requires_flags": [
           "flag/the-town-is-a-ruin"
         ]
