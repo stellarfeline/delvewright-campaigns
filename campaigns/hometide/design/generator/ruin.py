@@ -262,13 +262,14 @@ class Ruin:
             outside = all(thin(w.get(x, y + k, z)) or "leaves" in w.get(x, y + k, z) for k in range(1, 9))
             clear = lane(x, z)
             r = h(28, x, y, z)
-            at_wall = [s for s, (dx, dz) in SIDES.items() if full(w.get(x + dx, y + 1, z + dz)) and full(w.get(x + dx, y + 2, z + dz))]
-            door = any("_door" in w.get(x + dx, y + 1, z + dz) for dx in range(-2, 3) for dz in range(-2, 3))
+            # a heap lies only against a wall that runs on two cells to each side: beside a doorway there is none
+            at_wall = [s for s, (dx, dz) in SIDES.items() if all(
+                full(w.get(x + dx + k * dz, y + h_, z + dz + k * dx)) for h_ in (1, 2) for k in (-2, -1, 0, 1, 2))]
             if outside and not clear and smooth(29, x, z, 4.5) > 0.76 and all(
                     full(w.get(x + dx, y, z + dz)) or w.get(x + dx, y, z + dz).startswith("water") for dx, dz in SIDES.values()) and full(w.get(x, y - 1, z)):
                 pools.append((x, y, z))
                 continue
-            if at_wall and not clear and not door and smooth(30, x, z, 4.0) > 0.56:
+            if at_wall and not clear and smooth(30, x, z, 4.0) > 0.56:
                 w.put(*c, pick(r, (4, "clay"), (2, "packed_mud"), (2, "dead_brain_coral_block"), (2, "pale_moss_block")))
                 if r > 0.5 and w.get(x, y + 2, z) == AIR:
                     w.put(x, y + 2, z, self.coral(x, y + 2, z))

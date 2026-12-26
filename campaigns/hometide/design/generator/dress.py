@@ -38,7 +38,7 @@ def streets(t):
             for i, px in enumerate((119, 120, 124, 125)):
                 t.put(px, y + 7, z, WOOLS[(i + n) % 4])
             wy = walk(wz)
-            t.fill(118, wy, wz, 118, wy + 2, wz, fence("dark_oak_fence"))
+            t.fill(118, wy, wz, 118, wy + 1, wz, fence("dark_oak_fence"))
             t.fill(wx, wy, wz, wx, wy + 1, wz, AIR)
         elif n == 1:
             t.fill(x, y, 462, x, y + 7, 462, POST)
