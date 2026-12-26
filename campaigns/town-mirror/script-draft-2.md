@@ -62,9 +62,16 @@ None of these is a mystery. Each is a favour, and appears in the book only once 
 - **The washing-up verse.** Brann remembers that his grandmother sang one more verse at the end, *"but everyone had gone in to do the washing-up by then."* It is on her gravestone, under the moss, for anyone who cares to clean it.
 - **Reading the names.** Maren's eyes aren't what they were. A guest may offer to read this year's names from the Book at supper, and is asked to hang on to it until morning.
 
+### Small talk
+
+Things people say in passing, which nobody would stop for:
+- Gunnar: *"Saw Ebbe last month, at low water, plain as you, down there mending nets."* The whole tavern: *"Everybody sees somebody in Hometide week."*
+- Lotta: *"I waved last year and there was a me down there and she waved too!"* Nils: *"That's called a reflection, Lotta."*
+- Maren, to a boy with a stone in his hand by the harbour: *"And how would you like it through your roof?"*
+
 ### Evening: the end of the day
 
-**The grumbling supper.** One long table on the quay. Everyone takes a turn. The party get theirs, about the person they lit for, and the whole table groans in sympathy. Hanne stands up to grumble about her living husband, since he's right there, and finds she has nothing: *"He fell in the harbour last Hometide. Went in a misery, came out a lamb. I should have pushed him years ago. I'll have to use last year's."* Sigurd, his right hand still bandaged from the fall, laughs hardest. Aud, asked for hers, opens her mouth and shuts it. *"No. He was lovely."* The table lets her off, gently. It's against the rules, and everyone understands.
+**The grumbling supper.** One long table on the quay. Everyone takes a turn. The party get theirs, about the person they lit for, and the whole table groans in sympathy. Hanne stands up to grumble about her living husband, since he's right there, and finds she has nothing: *"He fell in the harbour last Hometide. Went in a misery, came out a lamb. I should have pushed him years ago. I'll have to use last year's."* Sigurd laughs hardest, and pours her ale with his left hand; the right has been stiff ever since the fall. Aud, asked for hers, opens her mouth and shuts it. *"No. He was lovely."* The table lets her off, gently. It's against the rules, and everyone understands.
 
 **The still water.** The names are read. The bell doesn't ring. The sea goes flat, from the quay to the shoals, and the whole town sings. The party row the boat to the middle, lift their hand lamps, lean over and wave. Beneath them are the lamps, the roofs, and the faces, and every guest may think they see who they came for. The boat is let go and sinks with its lamp still burning.
 
@@ -97,7 +104,7 @@ Then it comes apart, one piece at a time. Each step is something the day taught 
 1. **They have no faults.** Uncle Per loves the bench. The baker's mother has never burnt a loaf in her life. Whatever anyone grumbled at supper, nobody here has heard of it. They know only what can be seen from under the water, on one evening a year, when everyone is on their best behaviour.
 2. **The person you lit for.** They are waiting at the inn, and they are nearly right. They never came to Kelderby and never waved. This one is made of nothing but what was said aloud that day, and when asked for anything more it smiles. (For Old Nobody, a coat is sitting in the chair, and it lifts a sleeve.)
 3. **Lotta.** She is skipping in the square. She is also asleep upstairs, seven years old and perfectly well. There is another Lotta by the fountain, a little smaller, and a smaller one behind her. There is one for every year she waved.
-4. **Sigurd.** One house has a smell: bread. In the bakery a man with flour to his elbows is eating as if someone might stop him. His breath smokes in the cold. Nobody else's does. He is hungry, he is furious, and he has been here a year. *"Dead? I fell in the harbour! I've been banging on that water every night I could get to it. Has nobody even noticed?"*
+4. **Sigurd.** One house has a smell: bread. In the bakery a man with flour to his elbows is eating as if someone might stop him. His breath smokes in the cold. Nobody else's does. He is the one who was knocking. He is hungry, he is furious, and he has been here a year. *"Dead? I fell in the harbour! I've been banging on that water every night I could get to it. Has nobody even noticed?"*
 
 They pulled a man out last Hometide. It wasn't him.
 
@@ -132,7 +139,7 @@ The mountain is empty. At its bottom lies a wide still pool, and the sleeping to
 
 Beside it hangs a rope ladder from a cellar a long way up, and **Aud** is at the foot of it, buttoning Ebbe into his new coat.
 
-**Ebbe on the ladder.** If he goes up, the Lodger will follow its dream into the town. Aud won't hear it. He will, if he is shown that Ebbe Lind drowned. **Any one proof is enough:**
+**Ebbe on the ladder.** If he goes up, the Lodger will follow its dream into the town. Aud won't hear it. He will, if he is shown that the real Ebbe drowned. **Any one proof is enough:**
 - Ebbe's **spring letter**, found by day. If Aud was given it, it is in his coat pocket, and someone need only tell him to look;
 - **Aud's ten letters**, from his bench across the harbour;
 - **the slate** with his name, from the crypt.
@@ -146,7 +153,7 @@ At the pool the party can do six things. **The first one completed ends the nigh
 **1. The Long Lullaby.** They sing it to sleep. Five stones ring the pool, one to a verse, held against the Blanks: a player to a stone, or one player going round. The last verse is only *good night*. The eye shuts. For a moment every door Downstairs has someone in it, waving. At dawn the sea has its ripples back, and Aud is at the net loft with muddy boots, complaining. The town never learns what happened. Next Hometide the guests will stand on that quay among all those happy people, and wave, and know who is waving back.
 *Needs:* five verses; Ebbe knows.
 
-**2. The Broken Glass.** Someone throws Ingrid's stone. They have as long as it takes to climb the ladder. Behind them goes Downstairs, with every face it ever kept. The next year the sea goes on moving. The town hangs its lamps anyway, comes down to the quay, and waves at plain water, as people do everywhere else in the world.
+**2. The Broken Glass.** Someone throws Ingrid's stone. They have as long as it takes to climb the ladder. Behind them goes Downstairs, with every face it ever kept, Ebbe's among them, and anyone living who was left there. The next year the sea goes on moving. The town hangs its lamps anyway, comes down to the quay, and waves at plain water, as people do everywhere else in the world.
 *Needs:* Ingrid's stone.
 
 **3. What Came Up.** They climb home and say nothing. Breakfast is wonderful. Everyone is so kind. Ebbe is on the quay in his new coat, and nobody in Kelderby finds it odd. Nobody in Kelderby can think of a single thing to complain about. Then down through the flat water, to a dark quay, where the party stand looking up, beating on the glass.
@@ -158,7 +165,7 @@ At the pool the party can do six things. **The first one completed ends the nigh
 **5. The Keeper Below.** Ebbe knows, but the party leave, or their song breaks. Aud looks up the ladder, and at the pool, and hangs the coat on a rung. *"I woke it. I can sit with it."* She picks the song up where it stopped. She doesn't come home. The town finds her shop unlocked and the jars labelled. Next Hometide there are thirteen lamps, and hers is the first grumble of the evening: she never said goodbye.
 *Needs:* Ebbe knows; everyone climbs out, or the song is lost.
 
-**6. Good Morning** *(secret)***.** They pour out Jorunn's oil and light it, and it comes up like the sun. The Lodger wakes. It isn't angry. It has overslept. From the quay they watch the mountain stand up, castle and all, and walk out to sea with a lit town inside it. Every face that ever waved goes along, waving. The baker with the bandaged hand folds his apron and wades after them. In the morning there's a view inland that nobody has ever seen, and Jorunn finally knows which morning.
+**6. Good Morning** *(secret)***.** They pour out Jorunn's oil and light it, and it comes up like the sun. The Lodger wakes. It isn't angry. It has overslept. From the quay they watch the mountain stand up, castle and all, and walk out to sea with a lit town inside it. Every face that ever waved goes along, waving. The sweet-tempered baker folds his apron and wades after them. In the morning there's a view inland that nobody has ever seen, and Jorunn finally knows which morning.
 *Needs:* Jorunn's can.
 
 **7. The Neighbours** *(secret)***.** They read the Book of Names at the pool, all three hundred years of it. Each face hears whose it was. Ingrid comes last, and crosses out her festival. In the morning the town is told. It takes them a hard week. Then Hanne goes down with a loaf, because whoever they are, they're underfed. *"They're not our dead,"* says Maren. *"They're the neighbours."* There's a proper stair now, with a handrail, and a visit every Sunday. On the last Sunday we see, eleven people go down and eleven come up. Hanne counts them again.
@@ -178,7 +185,7 @@ At the pool the party can do six things. **The first one completed ends the nigh
 
 If two are completed at once, the higher row wins. Climbing out is always possible, so there is always an ending; the song can't begin until Ebbe knows, so a lost song is always row 6. The stone, the can and the Book can each be missed by day, and each closes only its own ending. A Lamp Each needs no find at all.
 
-**Sigurd, in any ending where the town survives as it was:** brought out, he is home and complaining by breakfast, and Hanne has never been so happy; the other one has left his apron folded on the counter. Left behind, the sweet one goes on baking, and at next year's supper Hanne has nothing to say again.
+**Sigurd, where an ending doesn't say otherwise:** brought out, he is home and complaining by breakfast, and Hanne has never been so happy; the other one has left his apron folded on the counter. Left behind, the sweet one goes on baking, and at next year's supper Hanne has nothing to say again. After The Broken Glass there is no sweet one either, and the bakery stays shut.
 
 ## What was innocent, and what it meant
 
@@ -194,7 +201,7 @@ If two are completed at once, the higher row wins. Climbing out is always possib
 | no stones in the harbour | *"How would you like it through your roof?"* | a stone breaks the water |
 | no saints: grumble at supper | how this town loves people | the only way to tell a person from a picture |
 | Sigurd, sweeter since his fall | a fright did him good | it isn't Sigurd |
-| his bandaged right hand | he hurt it falling in | the picture uses the other hand |
+| he does everything left-handed now | his right is stiff from the fall | a picture seen in water is the other way round |
 | Hanne has no new grumbles | a joke about a happy marriage | he has no faults because he isn't anyone |
 | Aud's coat for Ebbe | an offering, like everyone's | he'll need it upstairs |
 | Aud can't grumble | grief, still fresh | she has had the perfect one for three years |
