@@ -181,13 +181,13 @@ for _name, _z, _note in (("walk-1", 266, "the top of the street: the first fight
                          ("low", 308, "where the first of them come up from"),
                          ("walk-2", 331, "above the lower casks"),
                          ("mid", 375, "where the second of them come up from"),
-                         ("hanne-comes", 351, "where Hanne and hers come down after the party"),
+                         ("hanne-comes", 372, "where Hanne and hers get up behind the party"),
                          ("walk-3", 385, "below the fourth lamp"),
                          ("walk-4", 407, "above the third lamp"),
                          ("doors", 446, "where the ones with the house doors come up from")):
     _mark(_name, (X, walk(_z), _z), "south", _note)
-_mark("fishmonger-window", (115, 74, 397), "east", "the fishmonger's upper floor, open to the street", "fishmonger")
-_mark("tannery-window", (133, 74, 400), "west", "the tannery's upper floor, open to the street", "tannery")
+_mark("cooper-window", (132, 76, 375), "west", "the cooper's upper floor, open to the street", "cooper")
+_mark("netloft-window", (114, 76, 420), "east", "the net loft's upper floor, open to the street", "netloft")
 _mark("weaver-window", (129, 86, 317), "west", "the weaver's upper floor, open to the street", "weaver")
 _mark("eaves", (114, 78, 353), "east", "the smithy's broken upper floor, beside the fifth lamp", "smithy")
 for _name, _cell, _note, _place in (

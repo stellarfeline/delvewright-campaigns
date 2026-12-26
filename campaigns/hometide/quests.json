@@ -472,8 +472,8 @@
           "if score {{score:state/up-rush-east}} matches 0",
           "if score {{score:state/up-rush-town}} matches 0",
           "if score {{score:state/up-late-upstairs}} matches 0",
-          "if score {{score:state/up-late-window-left}} matches 0",
-          "if score {{score:state/up-late-window-right}} matches 0",
+          "if score {{score:state/up-late-cooper}} matches 0",
+          "if score {{score:state/up-late-netloft}} matches 0",
           "if score {{score:state/up-late-eaves}} matches 0",
           "if score {{score:state/up-late-road}} matches 0",
           "if score {{score:state/up-late-road-high}} matches 0",
@@ -7896,6 +7896,10 @@
               "wave": "wave/doors"
             },
             {
+              "type": "spawn-wave",
+              "wave": "wave/netloft"
+            },
+            {
               "style": "chat",
               "text": "They have taken the doors off the houses.",
               "type": "narrate"
@@ -8216,11 +8220,7 @@
             },
             {
               "type": "spawn-wave",
-              "wave": "wave/window-left"
-            },
-            {
-              "type": "spawn-wave",
-              "wave": "wave/window-right"
+              "wave": "wave/cooper"
             },
             {
               "at": {
@@ -8493,7 +8493,7 @@
               "text": "The party walks where the sea was.",
               "verb": "arrives"
             },
-            "hint": "Down the slip, with the key and the sail.",
+            "hint": "Down the slip, with the key and the sail. Rest at the fire on the main street first.",
             "id": "obj/onto-the-mud",
             "radius": 4,
             "requires_flags": [
@@ -8561,12 +8561,12 @@
           },
           {
             "type": "spawn-wave",
-            "wave": "wave/late-window-left",
+            "wave": "wave/late-cooper",
             "when": {
               "requires_state": [
                 {
                   "op": "at-least",
-                  "state": "state/up-window-left",
+                  "state": "state/up-cooper",
                   "value": 1
                 }
               ]
@@ -8574,16 +8574,16 @@
           },
           {
             "type": "despawn-wave",
-            "wave": "wave/window-left"
+            "wave": "wave/cooper"
           },
           {
             "type": "spawn-wave",
-            "wave": "wave/late-window-right",
+            "wave": "wave/late-netloft",
             "when": {
               "requires_state": [
                 {
                   "op": "at-least",
-                  "state": "state/up-window-right",
+                  "state": "state/up-netloft",
                   "value": 1
                 }
               ]
@@ -8591,7 +8591,7 @@
           },
           {
             "type": "despawn-wave",
-            "wave": "wave/window-right"
+            "wave": "wave/netloft"
           },
           {
             "type": "spawn-wave",
@@ -8821,7 +8821,7 @@
                   {
                     "amplifier": 0,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "effect": "minecraft:glowing",
                     "hide_particles": true,
@@ -8831,7 +8831,7 @@
                   {
                     "amplifier": 0,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "effect": "minecraft:glowing",
                     "hide_particles": true,
@@ -10492,7 +10492,7 @@
       {
         "counts": {
           "of": {
-            "wave": "wave/window-left"
+            "wave": "wave/cooper"
           },
           "region": {
             "anchor": "anchor/node-square",
@@ -10503,14 +10503,14 @@
             ]
           }
         },
-        "id": "state/up-window-left",
-        "note": "Bodies of wave/window-left still standing.",
+        "id": "state/up-cooper",
+        "note": "Bodies of wave/cooper still standing.",
         "scope": "party"
       },
       {
         "counts": {
           "of": {
-            "wave": "wave/window-right"
+            "wave": "wave/netloft"
           },
           "region": {
             "anchor": "anchor/node-square",
@@ -10521,8 +10521,8 @@
             ]
           }
         },
-        "id": "state/up-window-right",
-        "note": "Bodies of wave/window-right still standing.",
+        "id": "state/up-netloft",
+        "note": "Bodies of wave/netloft still standing.",
         "scope": "party"
       },
       {
@@ -10762,7 +10762,7 @@
       {
         "counts": {
           "of": {
-            "wave": "wave/late-window-left"
+            "wave": "wave/late-cooper"
           },
           "region": {
             "anchor": "anchor/node-square",
@@ -10773,14 +10773,14 @@
             ]
           }
         },
-        "id": "state/up-late-window-left",
-        "note": "Bodies of wave/late-window-left still standing.",
+        "id": "state/up-late-cooper",
+        "note": "Bodies of wave/late-cooper still standing.",
         "scope": "party"
       },
       {
         "counts": {
           "of": {
-            "wave": "wave/late-window-right"
+            "wave": "wave/late-netloft"
           },
           "region": {
             "anchor": "anchor/node-square",
@@ -10791,8 +10791,8 @@
             ]
           }
         },
-        "id": "state/up-late-window-right",
-        "note": "Bodies of wave/late-window-right still standing.",
+        "id": "state/up-late-netloft",
+        "note": "Bodies of wave/late-netloft still standing.",
         "scope": "party"
       },
       {
@@ -12027,7 +12027,7 @@
                   {
                     "amount": 28,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -12044,7 +12044,7 @@
                   {
                     "amount": 28,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -12357,7 +12357,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -12374,7 +12374,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -12687,7 +12687,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -12704,7 +12704,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -13017,7 +13017,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -13034,7 +13034,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -13347,7 +13347,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -13364,7 +13364,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -13775,7 +13775,7 @@
                   {
                     "amount": 28,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -13792,7 +13792,7 @@
                   {
                     "amount": 28,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -14105,7 +14105,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -14122,7 +14122,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -14435,7 +14435,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -14452,7 +14452,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -14765,7 +14765,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -14782,7 +14782,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -15095,7 +15095,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-left"
+                      "wave": "wave/late-cooper"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -15112,7 +15112,7 @@
                   {
                     "amount": 6,
                     "audience": {
-                      "wave": "wave/late-window-right"
+                      "wave": "wave/late-netloft"
                     },
                     "by": "actor",
                     "damage_type": "fire",
@@ -25373,7 +25373,7 @@
           {
             "amplifier": 3,
             "audience": {
-              "wave": "wave/late-window-left"
+              "wave": "wave/late-cooper"
             },
             "effect": "minecraft:slowness",
             "hide_particles": true,
@@ -25403,7 +25403,7 @@
           {
             "amplifier": 3,
             "audience": {
-              "wave": "wave/late-window-right"
+              "wave": "wave/late-netloft"
             },
             "effect": "minecraft:slowness",
             "hide_particles": true,
@@ -25853,7 +25853,7 @@
           {
             "amplifier": 3,
             "audience": {
-              "wave": "wave/late-window-left"
+              "wave": "wave/late-cooper"
             },
             "effect": "minecraft:slowness",
             "hide_particles": true,
@@ -25883,7 +25883,7 @@
           {
             "amplifier": 3,
             "audience": {
-              "wave": "wave/late-window-right"
+              "wave": "wave/late-netloft"
             },
             "effect": "minecraft:slowness",
             "hide_particles": true,
@@ -26919,7 +26919,7 @@
           {
             "attributes": {
               "attack_damage": 3,
-              "follow_range": 22,
+              "follow_range": 18,
               "max_health": 12,
               "movement_speed": 0.0
             },
@@ -27048,13 +27048,13 @@
         "tier": "elite"
       },
       {
-        "anchor": "anchor/fishmonger-window",
-        "id": "wave/window-left",
+        "anchor": "anchor/cooper-window",
+        "id": "wave/cooper",
         "mobs": [
           {
             "attributes": {
               "attack_damage": 3,
-              "follow_range": 22,
+              "follow_range": 18,
               "max_health": 12,
               "movement_speed": 0.0
             },
@@ -27071,13 +27071,13 @@
         "tier": "elite"
       },
       {
-        "anchor": "anchor/tannery-window",
-        "id": "wave/window-right",
+        "anchor": "anchor/netloft-window",
+        "id": "wave/netloft",
         "mobs": [
           {
             "attributes": {
               "attack_damage": 3,
-              "follow_range": 22,
+              "follow_range": 18,
               "max_health": 12,
               "movement_speed": 0.0
             },
@@ -27442,7 +27442,7 @@
       },
       {
         "anchor": "anchor/doors",
-        "id": "wave/late-window-left",
+        "id": "wave/late-cooper",
         "mobs": [
           {
             "attributes": {
@@ -27462,7 +27462,7 @@
       },
       {
         "anchor": "anchor/doors",
-        "id": "wave/late-window-right",
+        "id": "wave/late-netloft",
         "mobs": [
           {
             "attributes": {

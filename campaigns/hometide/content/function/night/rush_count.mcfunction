@@ -8,9 +8,9 @@ execute store result score some ht_night run scoreboard players get {{score:stat
 scoreboard players operation left ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-upstairs}}
 scoreboard players operation left ht_night += some ht_night
-execute store result score some ht_night run scoreboard players get {{score:state/up-late-window-left}}
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-cooper}}
 scoreboard players operation left ht_night += some ht_night
-execute store result score some ht_night run scoreboard players get {{score:state/up-late-window-right}}
+execute store result score some ht_night run scoreboard players get {{score:state/up-late-netloft}}
 scoreboard players operation left ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-eaves}}
 scoreboard players operation left ht_night += some ht_night

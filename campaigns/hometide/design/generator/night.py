@@ -50,7 +50,7 @@ def door(base, per, see=32):
 
 
 def thrower(base=1, per=0):
-    return dict(blank(base, per, 12, 3, 0.0, 22), entity="minecraft:drowned", equipment={"main_hand": "minecraft:trident"})
+    return dict(blank(base, per, 12, 3, 0.0, 18), entity="minecraft:drowned", equipment={"main_hand": "minecraft:trident"})
 
 
 # the ones the party met by day: the same trade, the same tool, a little harder to put down
@@ -72,8 +72,8 @@ WAVES = {
     "mid": ("mid", [blank(4, 2, see=52), door(2, 1, see=52), named("Torvald", 52)]),
     "eaves": ("eaves", [blank(2, 0, see=20)]),
     "hanne": ("hanne-comes", [blank(4, 2, see=44), named("Hanne", 44)]),
-    "window-left": ("fishmonger-window", [thrower()]),
-    "window-right": ("tannery-window", [thrower()]),
+    "cooper": ("cooper-window", [thrower()]),
+    "netloft": ("netloft-window", [thrower()]),
     "doors": ("doors", [door(3, 1, see=40), blank(3, 1, see=40)]),
     "road": ("node-road-16", [blank(2, 1, see=24)]),
     "road-high": ("node-road-35", [blank(2, 1, see=24)]),
@@ -89,8 +89,8 @@ WAVES = {
 }
 # those a party may run past, and what comes down to the quay for each when the lock is off: (from where, who)
 LEFT = {
-    "upstairs": ("doors", [blank(1, 0, see=60)]), "window-left": ("doors", [blank(1, 0, see=60)]),
-    "window-right": ("doors", [blank(1, 0, see=60)]), "eaves": ("doors", [blank(2, 0, see=60)]),
+    "upstairs": ("doors", [blank(1, 0, see=60)]), "cooper": ("doors", [blank(1, 0, see=60)]),
+    "netloft": ("doors", [blank(1, 0, see=60)]), "eaves": ("doors", [blank(2, 0, see=60)]),
     "road": ("doors", [blank(2, 0, see=60)]), "road-high": ("doors", [blank(2, 0, see=60)]),
     "nave": ("shore-west", [blank(3, 1, see=60)]), "stair": ("shore-west", [blank(2, 0, see=60), named("Brann", 60)]),
     "gate": ("doors", [blank(2, 1, see=60), named("Sigurd", 60)]), "tower": ("doors", [blank(2, 0, see=60)]),
@@ -174,11 +174,11 @@ def street():
                                       devices.if_up(say("The casks! Use the wedges!"), "casks-high")],
             "past-the-steps": [*comes("mid"), say("Torvald, from below: Those are my blades you have."),
                                devices.if_up(say("There are three more casks, here behind you."), "casks-low")],
-            "past-the-smithy": [*comes("hanne"), *comes("window-left"), *comes("window-right"), sound("entity.witch.celebrate", "hanne-comes", 2.0, 0.8),
+            "past-the-smithy": [*comes("hanne"), *comes("cooper"), sound("entity.witch.celebrate", "hanne-comes", 2.0, 0.8),
                                 say("Hanne, behind you: Hahaha! Wait for me!"),
                                 devices.if_up(say("She has to come under the lamp to reach you, and here is its cord."), "lamp-4")],
             "hanne-and-hers": [fire("fire-street"), say("There are cold ashes by the wall. They will burn now.")],
-            "half-way-down": [*comes("doors"), say("They have taken the doors off the houses.")],
+            "half-way-down": [*comes("doors"), *comes("netloft"), say("They have taken the doors off the houses.")],
             "down-to-the-quay": [fire("fire-road"), fire("fire-castle"), *town.tide_out(),
                                  say("The boat is chained up, down on the mud, and has no sail."),
                                  say(NOTE)]})
@@ -209,7 +209,7 @@ def sail():
 
 def lock():
     return quest("the-lock", 2, "Undo the lock on the harbour floor.", [
-        reach("onto-the-mud", "bay", "harbour-floor", "Go down to the harbour floor", "Down the slip, with the key and the sail.",
+        reach("onto-the-mud", "bay", "harbour-floor", "Go down to the harbour floor", "Down the slip, with the key and the sail. Rest at the fire on the main street first.",
               beat("arrives", "The party walks where the sea was."), 4, needs=["have-the-key", "have-the-sail"]),
         task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain by the boat. Hold the sail.",
              anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/onto-the-mud"],
