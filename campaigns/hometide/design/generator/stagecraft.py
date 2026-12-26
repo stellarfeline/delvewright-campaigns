@@ -40,7 +40,7 @@ def heard(name, volume=1.0, pitch=1.0):
 SIT = {"elin": (117, NORTH), "oskar": (122, NORTH), "vidar": (125, NORTH), "magnhild": (128, NORTH), "bernt": (131, NORTH),
        "sanna": (114, SOUTH), "torvald": (117, SOUTH), "inga": (131, SOUTH)}
 MAREN = "hedda"
-MAREN_AT = (118.6, 238.4)  # behind the party's shoulder, between two chairs
+MAREN_AT = (118.6, 238.66)  # behind the party's shoulder, between two chairs
 HEADS = (118.0, TOP + 0.2, 240.5)
 
 
