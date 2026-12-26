@@ -136,15 +136,15 @@ def barrels():
     wedge = "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
     q = errand("the-barrels", "Roll the barrels up the hill with Hanne.", [
         ask("hanne", "Hanne", "street-5", "On the main street, by the smithy."),
-        use("heave-1", "street-5", "heave-1", "barrel[facing=up,open=false]", "Use the barrels", "By Hanne, at the foot of the steps.",
-            "The rest are Hanne's.", "The first cask goes up the hill.", "Hanne's barrels."),
-        use("wedge-1", "street-4", "wedge-day-1", wedge, "Use the wedge", "At the top of the steps, under the cask.", "Wedged tight.",
+        use("heave-1", "street-5", "heave-1", wedge, "Use the wedge to let the cask go", "By Hanne, at the foot of the steps.",
+            "The rest are Hanne's.", "The first cask goes up the hill.", "The wedge behind Hanne's casks."),
+        use("wedge-1", "street-4", "wedge-day-1", wedge, "Use the wedge up at the top", "At the top of the steps, under the cask.", "Wedged tight.",
             "Three casks stand wedged.", "A wedge, with nothing to hold yet.", needs=["cask-rocks"]),
-        use("heave-2", "street-2", "heave-2", "barrel[facing=up,open=false]", "Use the next barrels", "Further up the main street.",
-            "Those have gone up.", "The next cask goes up, and comes down again.", "More of Hanne's barrels."),
-        use("shoulder-2", "street-2", "shoulder-2", "barrel[facing=up,open=false]", "Use the barrels, with a shoulder this time", "Beside the last ones, at the foot of the steps.",
-            "Those have gone up.", "Up it goes a second time.", "More of Hanne's barrels.", needs=["cask-slipped"]),
-        use("wedge-2", "street-1", "wedge-day-2", wedge, "Use the wedge", "At the top of the steps, under the cask.", "Wedged tight.",
+        use("heave-2", "street-2", "heave-2", wedge, "Use the wedge of the next casks", "Further up the main street.",
+            "Those have gone up.", "The next cask goes up, and comes down again.", "The wedge behind three more casks."),
+        use("shoulder-2", "street-2", "shoulder-2", "stripped_spruce_log[axis=x]", "Use the pole, with a shoulder to it", "Beside the wedge, at the foot of the steps.",
+            "Those have gone up.", "Up it goes a second time.", "A pole for heaving casks.", needs=["cask-slipped"]),
+        use("wedge-2", "street-1", "wedge-day-2", wedge, "Use the wedge up at the top", "At the top of the steps, under the cask.", "Wedged tight.",
             "Six casks stand at the top of the street.", "A wedge, with nothing to hold yet.", needs=["cask-rocks-again"])],
         "barrels-up", each)
     return q
@@ -184,9 +184,9 @@ def bell():
         (150, [say("Brann: One ring for dinner. One when it's over. In that order!")]))]
     return [errand("the-bell", "Find the bell a rope, with Brann.", [
         ask("brann", "Brann", "cathedral", "At the cathedral."),
-        use("rope-locker", "chandler", "rope-locker", "barrel[facing=north,open=false]", "Use the rope locker",
+        use("rope-locker", "chandler", "rope-locker", "beehive[facing=north,honey_level=0]", "Use the rope locker",
             "\"At the chandler's, down the hill. You can't miss it.\"", "Empty, but for the note.", "The rope is not at the chandler's.", "Ropes, and none of them yours."),
-        use("rain-barrel", "street-2", "rain-barrel", "barrel[facing=up,open=true]", "Use the rain barrel",
+        use("rain-barrel", "street-2", "rain-barrel", "water_cauldron[level=3]", "Use the rain barrel",
             "\"Lent to the weaver, who left it in the rain barrel.\" On the main street, near the top.", "Only rain in it.", "The rope is not in the rain barrel.", "A rain barrel.")], None, {
             "rope-locker": [say("A note, where a rope should be: \"Lent to the weaver, who left it in the rain barrel. B.\"")],
             "rain-barrel": [say("Rain. And a note, very wet: \"Took it back. Wearing it. B.\"")]},
@@ -194,8 +194,8 @@ def bell():
         errand("the-rope", "Mend the bell with Brann.", [
         task("talk-to", "ask-for-the-rope", "cathedral", "Talk to Brann again", "At the cathedral.", npc="npc/brann-belted",
              told=beat("gains", "Brann is wearing the bell rope."), **BY_DAY),
-        use("mend-the-bell", "cathedral", "bell-rope", "bell[attachment=floor,facing=west,powered=false]", "Use the bell with the rope",
-            "Hold the rope, at the foot of the bell tower.", "The bell is mended.", "The bell is mended, and rings.", "A bell with no rope.",
+        use("mend-the-bell", "cathedral", "bell-rope", "iron_chain[axis=y,waterlogged=false]", "Use the bell pull with the rope",
+            "Hold the rope, at the foot of the bell tower.", "The bell is mended.", "The bell is mended, and rings.", "A yard of chain, and nothing between it and the bells.",
             "lead", "It wants a rope.")],
         "bell-mended", {
             "ask-for-the-rope": [hands("lead", "The Bell Rope")], "mend-the-bell": mended}, armed="the-bell")]
@@ -215,7 +215,7 @@ def dishes():
     down = lambda d: [clip("dish-" + d, "rest"), sound("block.decorated_pot.place", "table", 1.4, 1.1)]
     return errand("the-dishes", "Cook the side dishes with Sigurd.", [
         ask("sigurd", "Sigurd", "bakery", "In the bakery."),
-        cook("chicken", "bakery-counter", "smoker[facing=south,lit=true]", "Use the oven", "In the bakery.", "The chicken is roasted."),
+        cook("chicken", "bakery-counter", "decorated_pot[cracked=false,facing=south,waterlogged=false]", "Use the roasting pot", "On the counter, in the bakery.", "The chicken is roasted."),
         lay("chicken", "mat-1", "bone", "The chicken"),
         cook("stew", "cook-stew", "water_cauldron[level=3]", "Use the stew pot", "In the bakery, by the window.", "The turnips are stewed."),
         lay("stew", "mat-2", "bowl", "The stew"),

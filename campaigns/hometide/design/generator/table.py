@@ -16,6 +16,9 @@ POSTS = (235, 245)
 NORTH, SOUTH = 237, 243
 SEATS = [(x, NORTH) for x in (117, 122, 125, 128, 131)] + [(x, SOUTH) for x in (114, 117, 131)]
 CHAIR = (114, NORTH)                   # the party's own chair, at the foot of the table
+CANDLES = "white_candle[candles=%d,lit=true,waterlogged=false]"
+SETTINGS = {(115, 241): CANDLES % 2, (121, 241): "potted_poppy", (123, 241): CANDLES % 3, (126, 241): "potted_cornflower",
+            (129, 241): CANDLES % 2, (131, 239): "potted_azure_bluet", (130, 239): CANDLES % 1, (124, 239): CANDLES % 1}
 CLOTH, RUNNER, WOOD = "white_wool", "red_wool", "stripped_dark_oak_log[axis=y]"
 DARK = (112, 75, 236)                  # the middle of a sealed black box under the paving: a shot in it is a black screen
 
@@ -31,6 +34,7 @@ def fills():
            ((x0, WALK, z0), (x1, WALK, z1), CLOTH), ((x0, WALK, MID), (x1, WALK, MID), RUNNER),
             ((PLACES[0], WALK, MID), (PLACES[1], WALK, MID), None)]
     out += [((x, WALK, z), (x, WALK, z), chair(z)) for x, z in SEATS + [CHAIR]]
+    out += [((x, TOP, z), (x, TOP, z), block) for (x, z), block in SETTINGS.items()]
     out += [((LAMP_X, WALK, z), (LAMP_X, BEAM, z), WOOD) for z in POSTS]
     out += [((LAMP_X, BEAM, POSTS[0] + 1), (LAMP_X, BEAM, POSTS[1] - 1), "stripped_dark_oak_log[axis=z]"),
             ((LAMP_X, TOP + 2, MID), (LAMP_X, BEAM - 1, MID), "iron_chain[axis=y,waterlogged=false]")]
