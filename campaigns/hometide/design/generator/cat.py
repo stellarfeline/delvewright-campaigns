@@ -43,8 +43,9 @@ def part():
             quest("the-cats-wants", 1, "Three fish that are not fish, and a door three times.", [
                 *(nudge("fish-%d" % i, "pond", "cat-dish-%d" % (i + 1), "decorated_pot", "A cat's dish.", "It fell.")
                   for i in (1, 2, 3)),
-                *(nudge("door-%d" % i, "apothecary", "still-room", "oak_trapdoor", "A door.", "The cat was only looking.")
-                  for i in (1, 2, 3))],
+                # DOOR_THREE_TIMES: one press stands for three. Three objectives on one door are refused (DW0878: their click
+                # boxes coincide), so the three openings are to be counted from the door's own `open` state.
+                nudge("the-door", "apothecary", "still-room", "oak_trapdoor", "A door.", "The cat was only looking.")],
                 "the-cats-sun", optional=True, done=[flag("cat-wants-done")]),
             quest("the-cats-night", 2, "The blanket, the dish that is not it, and her place at the last fire.", [
                 nudge("spread-the-blanket", "castle", "stop-courtyard", "red_carpet", "A slab in the moonlight.",
