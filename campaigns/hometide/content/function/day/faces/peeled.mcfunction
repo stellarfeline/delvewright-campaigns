@@ -1,0 +1,9 @@
+data modify entity @e[type=minecraft:mannequin,tag=ht_day_hedda,limit=1] profile set value {texture:"delvewright:npc/hometide/hedda-peeled",model:"slim"}
+data modify entity @e[type=minecraft:mannequin,tag=ht_day_elin,limit=1] profile set value {texture:"delvewright:npc/hometide/elin-peeled",model:"slim"}
+data modify entity @e[type=minecraft:mannequin,tag=ht_day_oskar,limit=1] profile set value {texture:"delvewright:npc/hometide/oskar-peeled",model:"wide"}
+data modify entity @e[type=minecraft:mannequin,tag=ht_day_vidar,limit=1] profile set value {texture:"delvewright:npc/hometide/vidar-peeled",model:"wide"}
+data modify entity @e[type=minecraft:mannequin,tag=ht_day_magnhild,limit=1] profile set value {texture:"delvewright:npc/hometide/magnhild-peeled",model:"slim"}
+data modify entity @e[type=minecraft:mannequin,tag=ht_day_bernt,limit=1] profile set value {texture:"delvewright:npc/hometide/bernt-peeled",model:"wide"}
+data modify entity @e[type=minecraft:mannequin,tag=ht_day_sanna,limit=1] profile set value {texture:"delvewright:npc/hometide/sanna-peeled",model:"slim"}
+data modify entity @e[type=minecraft:mannequin,tag=ht_day_torvald,limit=1] profile set value {texture:"delvewright:npc/hometide/torvald-peeled",model:"wide"}
+data modify entity @e[type=minecraft:mannequin,tag=ht_day_inga,limit=1] profile set value {texture:"delvewright:npc/hometide/inga-peeled",model:"slim"}

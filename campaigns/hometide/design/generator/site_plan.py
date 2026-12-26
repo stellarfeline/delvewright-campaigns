@@ -4,6 +4,7 @@ its story hung on them is replaced: its beats, the stations this story puts
 nothing at, and what opens its four hatches."""
 import json, os, re, shutil
 import pieces
+import table
 from dsl import CAMPAIGN, REPO, flag, save, scene
 
 FESTIVAL = os.path.join(REPO, "campaigns", "foot-of-the-mountain")
@@ -87,6 +88,6 @@ def write(beats, documents):
     save("geometry-brief.json", "geometry-brief", read("geometry-brief.json"))
     # what the festival builds into its town for good; its festival-night and race batches stay behind
     save("world-edits.json", "world-edits",
-         {"batches": [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect"] + [NOTCH]})
+         {"batches": [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect"] + [NOTCH, table.batch()]})
     os.makedirs(os.path.join(CAMPAIGN, "terrain"), exist_ok=True)
     shutil.copyfile(os.path.join(FESTIVAL, "terrain", "island.png"), os.path.join(CAMPAIGN, "terrain", "island.png"))

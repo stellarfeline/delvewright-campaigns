@@ -1,0 +1,69 @@
+"""The long table in the square, under its lamp: laid once, and there by day and by night.
+
+It runs west to east down the middle of the square, its head under the cathedral's front. By day its top is whole; the
+scene of the turn opens the party's four places in it and closes nothing again. Cells are the world's."""
+from marks import MARKS
+
+SQUARE = MARKS["square"]
+BASE = SQUARE["table"][0]              # the mark everything loose on the table is placed from
+WALK, TOP, MID = 84, 85, 240
+TABLE = (114, 131, 239, 241)           # x0, x1, z0, z1
+PLACES = (116, 119)                    # the party's four, in the middle row
+LAMP_X = SQUARE["table-lamp"][0][0]
+BEAM = SQUARE["table-lamp"][0][1] + 1  # the row the lamp and its cord hang from
+POSTS = (235, 245)
+NORTH, SOUTH = 237, 243
+SEATS = [(x, NORTH) for x in (117, 122, 125, 128, 131)] + [(x, SOUTH) for x in (114, 117, 131)]
+CHAIR = (114, NORTH)                   # the party's own chair, at the foot of the table
+CLOTH, RUNNER, WOOD = "white_wool", "red_wool", "stripped_dark_oak_log[axis=y]"
+DARK = (112, 75, 236)                  # the middle of a sealed black box under the paving: a shot in it is a black screen
+
+
+def chair(z):
+    return "dark_oak_stairs[facing=%s,half=bottom,shape=straight,waterlogged=false]" % ("north" if z < MID else "south")
+
+
+def fills():
+    """`(low corner, high corner, block)` in order; `None` clears."""
+    x0, x1, z0, z1 = TABLE
+    out = [((109, WALK, 231), (135, 95, 252), None),
+           ((x0, WALK, z0), (x1, WALK, z1), CLOTH), ((x0, WALK, MID), (x1, WALK, MID), RUNNER)]
+    out += [((x, WALK, z), (x, WALK, z), chair(z)) for x, z in SEATS + [CHAIR]]
+    out += [((LAMP_X, WALK, z), (LAMP_X, BEAM, z), WOOD) for z in POSTS]
+    out += [((LAMP_X, BEAM, POSTS[0] + 1), (LAMP_X, BEAM, POSTS[1] - 1), "stripped_dark_oak_log[axis=z]"),
+            ((LAMP_X, TOP + 2, MID), (LAMP_X, BEAM - 1, MID), "iron_chain[axis=y,waterlogged=false]")]
+    x, y, z = DARK
+    out += [((x - 3, y - 3, z - 3), (x + 3, y + 3, z + 3), "black_concrete"), ((x - 2, y - 2, z - 2), (x + 2, y + 2, z + 2), None)]
+    return out
+
+
+def batch():
+    frame, edits = {"kind": "anchor-relative", "anchor": "anchor/table"}, []
+    for n, (lo, hi, block) in enumerate(fills()):
+        name = "region/part-%d" % n
+        edits.append({"verb": "select", "name": name, "shape": {
+            "kind": "box", "frame": frame, "min": [a - b for a, b in zip(lo, BASE)], "max": [a - b for a, b in zip(hi, BASE)]}})
+        edits.append({"verb": "fill", "region": name, "recipe": {"blocks": [{"block": "minecraft:" + block, "weight": 1.0}]}}
+                     if block else {"verb": "carve", "region": name})
+    return {"id": "batch/the-long-table", "area": "area/site", "edits": edits,
+            "note": "The long table in the square, its chairs, the beam its lamp hangs from, and the black box under the paving."}
+
+
+def mark(x, y, z):
+    """A cell of the square, from the table's mark."""
+    return {"anchor": "anchor/table", "offset": [x - BASE[0], y - BASE[1], z - BASE[2]]}
+
+
+def at(x, y, z):
+    """A point of the world as a function writes it, from the middle of the table mark's cell."""
+    d = (x - BASE[0] - 0.5, y - BASE[1], z - BASE[2] - 0.5)
+    return " ".join("~" + ("%g" % round(v, 3) if round(v, 3) else "") for v in d)
+
+
+def shot(seconds, path, look, subject="landscape"):
+    return {"seconds": seconds, "path": [mark(*p) for p in path], "look_at": mark(*look), "subject": subject}
+
+
+def black(seconds):
+    x, y, z = DARK
+    return shot(seconds, [(x - 1, y, z)], (x + 1, y, z))

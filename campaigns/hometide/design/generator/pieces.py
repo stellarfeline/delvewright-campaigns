@@ -9,7 +9,8 @@ OLD, NEW = "foot-of-the-mountain", "hometide"
 ORIGIN = {"square": (107, 83, 229), "cathedral": (138, 83, 215), "quay": (91, 63, 459), "bay": (104, 54, 470),
           "castle": (169, 160, 41), "road-23": (120, 123, 128), "pond": (170, 72, 360), "shoals": (71, 54, 501),
           "street-1": (117, 81, 261), "street-4": (116, 75, 327), "street-5": (117, 73, 349), "street-6": (117, 71, 371),
-          "street-7": (117, 69, 393), "street-8": (117, 67, 415)}
+          "street-7": (117, 69, 393), "street-8": (117, 67, 415), "street-2": (117, 79, 283),
+          "bakery": (94, 81, 262), "chandler": (96, 71, 373), "lighthouse": (186, 67, 468)}
 
 
 def inside(cell, boxes):
@@ -48,7 +49,7 @@ def write():
         # an actor's or a body's own marks stay; the festival's devices do not
         doc["anchors"] = {**{k: v for k, v in doc["anchors"].items()
                              if k.startswith(("anchor/node-", "anchor/seam-", "anchor/unlock-"))
-                             or k in ("anchor/spawn", "anchor/arrival") or k[7:] in stations}, **own}
+                             or k in ("anchor/spawn", "anchor/arrival", "anchor/lamp-room", "anchor/bakery-counter") or k[7:] in stations}, **own}
         with open(os.path.join(PREFABS, "%s-%s.json" % (NEW, place)), "w") as f:
             json.dump(doc, f, indent=2, sort_keys=True)
             f.write("\n")

@@ -128,3 +128,26 @@ for _n, (_x, _z) in CASKS.items():
 MARKS["street-7"].update({
     "fire-street": ((118, 70, 400), "east", "a fire half way down the main street"),
     "list-street": ((118, 70, 403), "east", "the guest list beside it")})
+
+# --- the day's own stations (day.py) -------------------------------------------
+MARKS.update({"bakery": {
+    "cook-stew": ((115, 83, 267), "west", "the stew pot, on the bakery's counter by the window"),
+    "cook-cakes": ((112, 83, 270), "west", "the tray of pumpkin cakes"),
+}, "chandler": {
+    "rope-locker": ((114, 72, 380), "north", "the chandler's rope locker"),
+}, "lighthouse": {
+    "lens": ((199, 100, 483), "east", "the crank that turns the lighthouse's lens"),
+}, "street-2": {
+    "heave-2": ((125, 80, 286), "north", "the barrels at the foot of the second pull"),
+    "shoulder-2": ((126, 80, 286), "north", "beside them: where a shoulder goes under a cask"),
+    "rain-barrel": ((118, 80, 294), "east", "a rain barrel, where the bell rope is not"),
+}})
+MARKS["street-5"]["heave-1"] = (125, 74, 352), "north", "the barrels at the foot of the first pull"
+MARKS["street-4"]["wedge-day-1"] = (125, 76, 341), "south", "the wedge that holds the first pull's cask"
+MARKS["street-1"]["wedge-day-2"] = (125, 82, 274), "south", "the wedge that holds the second pull's cask"
+MARKS["quay"]["oil-can"] = (118, 64, 460), "south", "the lighthouse's oil can"
+MARKS["square"].update({
+    "mat-1": ((122, 85, 239), "north", "a place on the long table: the chicken's"),
+    "mat-2": ((125, 85, 239), "north", "a place on the long table: the stew's"),
+    "mat-3": ((128, 85, 239), "north", "a place on the long table: the cakes'"),
+})
