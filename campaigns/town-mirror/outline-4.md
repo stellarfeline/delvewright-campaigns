@@ -18,7 +18,7 @@ At midnight somebody is beating on the water from underneath. It is Sigurd the b
 
 The town calls it **the Lodger**; its copies are **the Blanks**. Sigurd was swapped a year ago and has gone hungry since. His breath smokes in the cold; a Blank's never does. He hands you old weapons, and tells you straight away:
 
-> "You can't break this water from below. Somebody has to reach down from above. Three more fell in tonight, while you were all waving: Hanne, Tove, Brann. Whoever you danced with after that, it wasn't them. Go and look. Every one you find is one more."
+> "You can't break this water from below. Somebody has to reach down from above. And whenever one of us falls in, it sends a copy up to sit in the empty chair. Yours have gone up by now. Three more fell in tonight, while you were all waving: Hanne, Tove, Brann. Whoever you danced with after that, it wasn't them. Go and look. Every one you find is one more."
 
 It copied everything in sight that evening, so **the things you set out are here too, each where you put it.**
 
