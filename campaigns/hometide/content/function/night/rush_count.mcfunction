@@ -35,7 +35,8 @@ scoreboard players operation left ht_night += some ht_night
 execute store result bossbar hometide:left value run scoreboard players get left ht_night
 bossbar set hometide:left name ["Townsfolk still standing: ",{"score":{"name":"left","objective":"ht_night"}}]
 bossbar set hometide:left players @a
-# `south`: nobody of the party is up in the town, and whoever chased somebody up there has lost them.
-scoreboard players set south ht_night 1
+# `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.
+execute if score left ht_night matches 1..4 run scoreboard players add south ht_night 1
+execute unless score left ht_night matches 1..4 run scoreboard players set south ht_night 0
 execute positioned {{pos:anchor/rack-1}} positioned ~-200 ~-100 ~-250 if entity @a[dx=400,dy=250,dz=399] run scoreboard players set south ht_night 0
 schedule function {{own:night/rush_count}} 10t

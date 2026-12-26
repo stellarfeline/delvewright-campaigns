@@ -274,8 +274,9 @@ def functions():
           "execute store result bossbar %s value run scoreboard players get left %s" % (bar, S),
           'bossbar set %s name ["Townsfolk still standing: ",{"score":{"name":"left","objective":"%s"}}]' % (bar, S),
           "bossbar set %s players @a" % bar,
-          "# `south`: nobody of the party is up in the town, and whoever chased somebody up there has lost them.",
-          "scoreboard players set south %s 1" % S,
+          "# `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.",
+          "execute if score left %s matches 1..4 run scoreboard players add south %s 1" % (S, S),
+          "execute unless score left %s matches 1..4 run scoreboard players set south %s 0" % (S, S),
           "execute positioned {{pos:anchor/rack-1}} positioned ~-200 ~-100 ~-250 if entity @a[dx=400,dy=250,dz=%d] run scoreboard players set south %s 0" % (NORTH - 1, S), "schedule function {{own:night/rush_count}} 10t")
     write("rush_ends", "scoreboard players set rush %s 0" % S, "bossbar remove %s" % bar)
 
@@ -300,14 +301,14 @@ def part():
             {"id": "condition/no-sail", "subject": "party", "test": ["unless items entity @a container.* " + SAIL]},
             *({"id": "condition/few-" + w, "subject": "party", "test": [BEAT, "if " + score("up-" + w, "1..2")]} for w in STREET),
             {"id": "condition/few-at-last", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score left %s matches 1..4" % S]},
-            {"id": "condition/strays", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score south %s matches 1" % S]},
+            {"id": "condition/strays", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score south %s matches 40.." % S]},
             {"id": "condition/they-stand", "subject": "party", "test": ["if " + score("last-stand", "1"), "if " + score("up-rush-west", "1..")]},
             {"id": "condition/all-down", "subject": "party", "test": ["if " + score("last-stand", "2"), *("if " + score("up-" + w, "0") for w in LAST)]}],
         "triggers": [
             *(seen([w], "few-" + w) for w in STREET), seen(LAST, "few-at-last"),
-            # a body that lost the party up in the town would never find the quay again: the silt takes it back
+            # the last few, left alone up in the town for twenty seconds, would never find the quay again: the silt takes them back
             {"id": "trigger/strays", "on": {"on": "when", "condition": "condition/strays"}, "once": False, "effects": [
-                {"type": "damage", "amount": 1000, "damage_type": "generic", "audience": {"wave": "wave/" + w}, "in": box("rack-1", 200, 100, 150)}
+                {"type": "damage", "amount": 1000, "damage_type": "generic", "audience": {"wave": "wave/" + w}, "in": box("rack-1", 200, 100, 130)}
                 for w in LAST]},
             carries, {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
             {"id": "trigger/the-board", "at": "anchor/board-note", "on": {"on": "use"}, "once": False, "audience": "presser",
