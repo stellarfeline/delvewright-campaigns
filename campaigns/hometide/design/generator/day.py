@@ -40,11 +40,11 @@ def ask(id, name, node, hint):
                 told=beat("learns", name + " says what wants doing."), **BY_DAY)
 
 
-def use(id, node, anchor, block, title, hint, done, told, waits="Not just now.", item=None, needs_it=None, state=(), look=SHOWN):
+def use(id, node, anchor, block, title, hint, done, told, waits="Not just now.", item=None, needs_it=None, needs=(), look=SHOWN):
     own = {"requires_item": "minecraft:" + item, "takes_item": True} if item else {}
     answers = {"not_yet": waits, "done": done, **({"missing_item": needs_it} if item else {})}
     return task("interact", id, node, title, hint, anchor="anchor/" + anchor, prop=prop(block), answers=answers,
-                told=beat("opens", told), state=state, look=look, **own, **BY_DAY)
+                told=beat("opens", told), needs=needs, look=look, **own, **BY_DAY)
 
 
 def hands(item, name, looks=None):
@@ -63,9 +63,9 @@ def rise(lamp, at, pitch=0.0):
 
 def first_lamp():
     up = steps(*rise("lamp-table", "table"), (rigs.RISE, [run("day/lamps/lit_table")]),
-               (rigs.RISE + 10, [put("cord", 1), say("Maren, from the steps: Lovely. Now give that cord a tug. We always test it.")]))
+               (rigs.RISE + 10, [flag("cord-hangs"), say("Maren, from the steps: Lovely. Now give that cord a tug. We always test it.")]))
     # let go by its cord, and wound up again: what saves the party at night, done once for a joke
-    drops = steps((0, [put("cord", 2), clip("lamp-table", "fall"), run("day/lamps/out_table"), sound("block.chain.break", "table", 1.6, 0.8)]),
+    drops = steps((0, [flag("cord-tugged"), clip("lamp-table", "fall"), run("day/lamps/out_table"), sound("block.chain.break", "table", 1.6, 0.8)]),
                   (rigs.FALL, [sound("block.glass.break", "table", 1.8, 0.7), sound("entity.generic.explode", "table", 0.8, 1.4),
                                puff("flame", ("table", 2, 0, 0), 60, (1.0, 0.3, 0.6), 0.03), puff("lava", ("table", 2, 0, 0), 8, (0.8, 0.2, 0.5))]),
                   (30, [say("Maren: There! It has to let go when it's told. That's the only thing that matters about a lamp.")]),
@@ -85,9 +85,9 @@ def first_lamp():
             "ashore", done=[flag("lamp-hung"), spawn("maren-at-table")], opens=beat("opens", "There is a lamp to hang."),
             after_each={"hang-the-first-lamp": [up]}),
         "trigger": {"id": "trigger/cord", "at": "anchor/table-cord", "on": {"on": "use"}, "once": False,
-                    "prop": prop("iron_chain[axis=y,waterlogged=false]"), **gate(state=[eq("cord", 1)]),
+                    "prop": prop("iron_chain[axis=y,waterlogged=false]"), **gate(["cord-hangs"]),
                     "answers": {"not_yet": "The cord of the lamp over the table."}, "highlight": {"within": 6},
-                    "effects": [when(drops, forbids=["feast-begun"]), when(turn.pulled(), ["tied"])]}}
+                    "effects": [when(drops, forbids=["cord-tugged"]), when(turn.pulled(), ["tied"], ["cord-struck"])]}}
 
 
 # --- the street lamps: a winch at every lamp, and the tune they make going up -------------
@@ -119,17 +119,17 @@ def street_lamps():
 def barrels():
     roll = lambda n, t0: [(t0, [clip("cask-%d" % n, "up")])] + [
         (t0 + t, [sound("block.wood.step", "cask-%d" % n, 1.6, 0.6)]) for t in range(0, rigs.TICKS[n]["up"], 6)]
-    in_place = lambda n, t: (t, [clip("cask-%d" % n, "rest"), *([put("cask-%d" % n, 1)] if n in (2, 5) else []), sound("block.barrel.close", "cask-%d" % n, 1.6, 0.6)])
+    in_place = lambda n, t: (t, [clip("cask-%d" % n, "rest"), sound("block.barrel.close", "cask-%d" % n, 1.6, 0.6)])
     first, second = rigs.TICKS[2]["up"], rigs.TICKS[5]
     rocks = second["up"] + 24
     each = {
-        "heave-1": [steps(*roll(2, 0), (first, [clip("cask-2", "teeter"), put("cask-2", 2), say("Hanne: It won't stay! Get the wedge in, up at the top!")]))],
+        "heave-1": [steps(*roll(2, 0), (first, [clip("cask-2", "teeter"), flag("cask-rocks"), say("Hanne: It won't stay! Get the wedge in, up at the top!")]))],
         "wedge-1": [steps(in_place(2, 0), *roll(1, 16), in_place(1, 16 + rigs.TICKS[1]["up"]), *roll(3, 44), in_place(3, 44 + rigs.TICKS[3]["up"]),
                           (20, [say("Hanne: Ha! See that? The others follow, like geese.")]))],
         "heave-2": [steps(*roll(5, 0), (second["up"], [clip("cask-5", "teeter")]), (second["up"] + 12, [say("Hanne: Wedge! Wedge! ...Too late. Mind your toes!")]),
                           (rocks, [clip("cask-5", "slip")]), (rocks + second["slip"], [clip("cask-5", "foot"), sound("block.barrel.close", "heave-2", 2.0, 0.5),
-                                                                                       put("cask-5", 3), say("Hanne: Hahaha! Again. Shoulder under it this time.")]))],
-        "shoulder-2": [steps(*roll(5, 0), (second["up"], [clip("cask-5", "teeter"), put("cask-5", 2)]))],
+                                                                                       flag("cask-slipped"), say("Hanne: Hahaha! Again. Shoulder under it this time.")]))],
+        "shoulder-2": [steps(*roll(5, 0), (second["up"], [clip("cask-5", "teeter"), flag("cask-rocks-again")]))],
         "wedge-2": [steps(in_place(5, 0), *roll(4, 16), in_place(4, 16 + rigs.TICKS[4]["up"]), *roll(6, 44), in_place(6, 44 + rigs.TICKS[6]["up"]),
                           (20, [say("Hanne: And there they stay, till somebody lets them go. Don't stand under them when somebody does.")]))]}
     wedge = "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
@@ -138,13 +138,13 @@ def barrels():
         use("heave-1", "street-5", "heave-1", "barrel[facing=up,open=false]", "Use the barrels", "By Hanne, at the foot of the steps.",
             "The rest are Hanne's.", "The first cask goes up the hill.", "Hanne's barrels."),
         use("wedge-1", "street-4", "wedge-day-1", wedge, "Use the wedge", "At the top of the steps, under the cask.", "Wedged tight.",
-            "Three casks stand wedged.", "A wedge, with nothing to hold yet.", state=[eq("cask-2", 2)]),
+            "Three casks stand wedged.", "A wedge, with nothing to hold yet.", needs=["cask-rocks"]),
         use("heave-2", "street-2", "heave-2", "barrel[facing=up,open=false]", "Use the next barrels", "Further up the main street.",
             "Those have gone up.", "The next cask goes up, and comes down again.", "More of Hanne's barrels."),
         use("shoulder-2", "street-2", "shoulder-2", "barrel[facing=up,open=false]", "Use the barrels, with a shoulder this time", "Beside the last ones, at the foot of the steps.",
-            "Those have gone up.", "Up it goes a second time.", "More of Hanne's barrels.", state=[eq("cask-5", 3)]),
+            "Those have gone up.", "Up it goes a second time.", "More of Hanne's barrels.", needs=["cask-slipped"]),
         use("wedge-2", "street-1", "wedge-day-2", wedge, "Use the wedge", "At the top of the steps, under the cask.", "Wedged tight.",
-            "Six casks stand at the top of the street.", "A wedge, with nothing to hold yet.", state=[eq("cask-5", 2)])],
+            "Six casks stand at the top of the street.", "A wedge, with nothing to hold yet.", needs=["cask-rocks-again"])],
         "barrels-up", each)
     return q
 
@@ -247,7 +247,6 @@ def oil():
 def part():
     lamp, blades, evening = first_lamp(), weapons(), turn.part()
     rest, each = turn.tasks()
-    datum = lambda id, note: {"id": "state/" + id, "scope": "party", "initial": 0, "note": note}
     return {
         "quests": [
             lamp["quest"], street_lamps(), barrels(), blades["quest"], bell(), dishes(), oil(),
@@ -316,9 +315,6 @@ def part():
                  node("sigurd-day", "Chicken, turnips, pumpkin cakes! Cook them here, carry them up to the long table. Have some more!",
                       option("We'll do it.", "ask-sigurd"), option("Is there any fish?", next="sigurd-fish")),
                  node("sigurd-fish", "Fish? ...Have some more!"))],
-        "state": [datum("cord", "The cord over the long table: 1 it can be pulled, 2 it has just been."),
-                  *(datum("cask-%d" % n, "Cask %d: 1 once it stands wedged, 2 while it rocks at the top, 3 once it has slipped back." % n) for n in (2, 5)),
-                  *evening["state"]],
         "conditions": [{"id": "condition/" + f, "subject": "party", "test": [flag_set(f)]} for f in ("cord-tried", "cord-pulled")]
         + [blades["condition"], *evening["conditions"]],
         "triggers": [lamp["trigger"], blades["trigger"]],

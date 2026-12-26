@@ -398,17 +398,17 @@
         ]
       },
       {
-        "id": "condition/turn-2",
+        "id": "condition/woken",
         "subject": "party",
         "test": [
-          "if score {{score:state/turn}} matches 2"
+          "if score {{score:flag/woken}} matches 1"
         ]
       },
       {
-        "id": "condition/turn-3",
+        "id": "condition/town-falling",
         "subject": "party",
         "test": [
-          "if score {{score:state/turn}} matches 3"
+          "if score {{score:flag/town-falling}} matches 1"
         ]
       },
       {
@@ -978,9 +978,8 @@
                   "at_ticks": 50,
                   "effects": [
                     {
-                      "state": "state/cord",
-                      "type": "set-state",
-                      "value": 1
+                      "flag": "flag/cord-hangs",
+                      "type": "set-flag"
                     },
                     {
                       "style": "chat",
@@ -2352,12 +2351,8 @@
             "prop": {
               "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
             },
-            "requires_state": [
-              {
-                "op": "equals",
-                "state": "state/cask-2",
-                "value": 2
-              }
+            "requires_flags": [
+              "flag/cask-rocks"
             ],
             "title": "Use the wedge",
             "type": "interact"
@@ -2407,12 +2402,8 @@
             "prop": {
               "block": "minecraft:barrel[facing=up,open=false]"
             },
-            "requires_state": [
-              {
-                "op": "equals",
-                "state": "state/cask-5",
-                "value": 3
-              }
+            "requires_flags": [
+              "flag/cask-slipped"
             ],
             "title": "Use the barrels, with a shoulder this time",
             "type": "interact"
@@ -2438,12 +2429,8 @@
             "prop": {
               "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
             },
-            "requires_state": [
-              {
-                "op": "equals",
-                "state": "state/cask-5",
-                "value": 2
-              }
+            "requires_flags": [
+              "flag/cask-rocks-again"
             ],
             "title": "Use the wedge",
             "type": "interact"
@@ -2601,9 +2588,8 @@
                       "type": "play-clip"
                     },
                     {
-                      "state": "state/cask-2",
-                      "type": "set-state",
-                      "value": 2
+                      "flag": "flag/cask-rocks",
+                      "type": "set-flag"
                     },
                     {
                       "style": "chat",
@@ -2802,9 +2788,8 @@
                       "volume": 2.0
                     },
                     {
-                      "state": "state/cask-5",
-                      "type": "set-state",
-                      "value": 3
+                      "flag": "flag/cask-slipped",
+                      "type": "set-flag"
                     },
                     {
                       "style": "chat",
@@ -2962,9 +2947,8 @@
                       "type": "play-clip"
                     },
                     {
-                      "state": "state/cask-5",
-                      "type": "set-state",
-                      "value": 2
+                      "flag": "flag/cask-rocks-again",
+                      "type": "set-flag"
                     }
                   ]
                 }
@@ -2982,11 +2966,6 @@
                       "assembly": "assembly/cask-2",
                       "clip": "rest",
                       "type": "play-clip"
-                    },
-                    {
-                      "state": "state/cask-2",
-                      "type": "set-state",
-                      "value": 1
                     },
                     {
                       "at": {
@@ -3333,11 +3312,6 @@
                       "assembly": "assembly/cask-5",
                       "clip": "rest",
                       "type": "play-clip"
-                    },
-                    {
-                      "state": "state/cask-5",
-                      "type": "set-state",
-                      "value": 1
                     },
                     {
                       "at": {
@@ -5001,7 +4975,7 @@
               "obj/sit-down"
             ],
             "announcement": "hidden",
-            "condition": "condition/turn-2",
+            "condition": "condition/woken",
             "happening": {
               "text": "The party wakes tied down in the middle of the long table.",
               "verb": "learns"
@@ -5014,7 +4988,7 @@
               "obj/wake-on-the-table"
             ],
             "announcement": "hidden",
-            "condition": "condition/turn-3",
+            "condition": "condition/town-falling",
             "happening": {
               "text": "The pretty town peels away, and what sits at the table was never townsfolk.",
               "verb": "learns"
@@ -5330,16 +5304,6 @@
                       "type": "run"
                     },
                     {
-                      "state": "state/turn",
-                      "type": "set-state",
-                      "value": 4
-                    },
-                    {
-                      "state": "state/cord",
-                      "type": "set-state",
-                      "value": 1
-                    },
-                    {
                       "flag": "flag/tied",
                       "type": "set-flag"
                     }
@@ -5395,11 +5359,6 @@
             {
               "npc": "npc/sigurd",
               "type": "despawn-npc"
-            },
-            {
-              "state": "state/turn",
-              "type": "set-state",
-              "value": 1
             },
             {
               "time": {
@@ -5586,9 +5545,8 @@
                   "type": "teleport"
                 },
                 {
-                  "state": "state/turn",
-                  "type": "set-state",
-                  "value": 2
+                  "flag": "flag/woken",
+                  "type": "set-flag"
                 }
               ],
               "type": "cutscene"
@@ -5814,9 +5772,8 @@
                   "at_ticks": 190,
                   "effects": [
                     {
-                      "state": "state/turn",
-                      "type": "set-state",
-                      "value": 3
+                      "flag": "flag/town-falling",
+                      "type": "set-flag"
                     }
                   ]
                 }
@@ -7290,30 +7247,6 @@
     ],
     "state": [
       {
-        "id": "state/cord",
-        "initial": 0,
-        "note": "The cord over the long table: 1 it can be pulled, 2 it has just been.",
-        "scope": "party"
-      },
-      {
-        "id": "state/cask-2",
-        "initial": 0,
-        "note": "Cask 2: 1 once it stands wedged, 2 while it rocks at the top, 3 once it has slipped back.",
-        "scope": "party"
-      },
-      {
-        "id": "state/cask-5",
-        "initial": 0,
-        "note": "Cask 5: 1 once it stands wedged, 2 while it rocks at the top, 3 once it has slipped back.",
-        "scope": "party"
-      },
-      {
-        "id": "state/turn",
-        "initial": 0,
-        "note": "Where supper has got to: see design/generator/turn.py.",
-        "scope": "party"
-      },
-      {
         "id": "state/last-seen",
         "initial": 0,
         "note": "The bad ending seen last.",
@@ -7333,9 +7266,8 @@
                 "at_ticks": 0,
                 "effects": [
                   {
-                    "state": "state/cord",
-                    "type": "set-state",
-                    "value": 2
+                    "flag": "flag/cord-tugged",
+                    "type": "set-flag"
                   },
                   {
                     "assembly": "assembly/lamp-table",
@@ -7631,7 +7563,7 @@
             "type": "sequence",
             "when": {
               "forbids_flags": [
-                "flag/feast-begun"
+                "flag/cord-tugged"
               ]
             }
           },
@@ -7641,9 +7573,8 @@
                 "at_ticks": 0,
                 "effects": [
                   {
-                    "state": "state/cord",
-                    "type": "set-state",
-                    "value": 2
+                    "flag": "flag/cord-struck",
+                    "type": "set-flag"
                   },
                   {
                     "assembly": "assembly/lamp-table",
@@ -7831,6 +7762,9 @@
             ],
             "type": "sequence",
             "when": {
+              "forbids_flags": [
+                "flag/cord-struck"
+              ],
               "requires_flags": [
                 "flag/tied"
               ]
@@ -7848,12 +7782,8 @@
         "prop": {
           "block": "minecraft:iron_chain[axis=y,waterlogged=false]"
         },
-        "requires_state": [
-          {
-            "op": "equals",
-            "state": "state/cord",
-            "value": 1
-          }
+        "requires_flags": [
+          "flag/cord-hangs"
         ]
       },
       {

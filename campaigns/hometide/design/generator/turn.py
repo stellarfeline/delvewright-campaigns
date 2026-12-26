@@ -1,8 +1,8 @@
 """Supper and the turn: from the first bite to the night's first fire, in one breath.
 
-What moves is in `stagecraft.py`. The beats follow one another by `state/turn`: 1 supper, seen by the camera; 2 awake on
-the table, in the party's own eyes; 3 the town falls; 4 the cord is in reach. The two in the middle are objectives nobody
-is told of: what the story needs hangs on them, so the proofs can date it."""
+What moves is in `stagecraft.py`. The beats follow one another by flag: `woken` once the camera is back (awake on the
+table, in the party's own eyes), `town-falling`, and `tied` once the cord is in reach. The two in the middle are objectives
+nobody is told of: what the story needs hangs on them, so the proofs can date it."""
 import stagecraft as sc
 import table
 import town
@@ -29,9 +29,9 @@ def supper():
         shot(SUPPER["dance"], [(121, 86, 231), (122, 87, 230)], (128, 85, 233)),
         shot(SUPPER["street"], [(122, 96, 256), (122, 104, 262)], (122, 80, 330)),
         black(SUPPER["black"])],
-        "then": [run("day/open_places"), {"type": "teleport", "from": "party", "to": mark(table.PLACES[1], WALK, MID)}, put("turn", 2)]}
+        "then": [run("day/open_places"), {"type": "teleport", "from": "party", "to": mark(table.PLACES[1], WALK, MID)}, flag("woken")]}
     s, b = a["street"], a["black"]
-    return [put("turn", 1), {"type": "set-time", "time": {"daytime": 12700}},
+    return [{"type": "set-time", "time": {"daytime": 12700}},
             *(clip("dish-" + d, "rest") for d in ("chicken", "stew", "cakes")),
             when(run("day/cat"), ["sheet-down"]), cut, run("day/supper"), when(steps((3, [run("day/cat")])), ["sheet-down"]), steps(
         (a["table"] + 16, [said("\"Eat, eat!\"")]),
@@ -54,7 +54,7 @@ def awake():
         (LINE, [said("\"The guest of honour?\"")]),
         (LINE + 30, [said("\"Oh, no, dear. Not you.\"")]),
         (LINE + 62, [said("\"They're just coming ashore.\"")]),
-        (WAKE, [put("turn", 3)]))]
+        (WAKE, [flag("town-falling")]))]
 
 
 def falls():
@@ -70,14 +70,14 @@ def falls():
         (late, [{k: v for k, v in cut.items() if v}, run("day/fall"), sound("block.beacon.deactivate", volume=2.0, pitch=0.5),
                 sound("entity.generic.splash", volume=1.5, pitch=0.5)]),
         (late + FALL[1] + 30, [sound("entity.warden.nearby_closest", volume=1.0, pitch=0.7)]),
-        (late + FALL_ENDS + 2, [run("day/watched"), put("turn", 4), put("cord", 1), flag("tied")]),
+        (late + FALL_ENDS + 2, [run("day/watched"), flag("tied")]),
         (late + FALL_ENDS + 6, [said("The cord hangs over your head.")]))]
 
 
 def pulled():
     """The cord again, at night: what the first lamp taught."""
     fire = [puff("flame", ("table", 2, 0, 0), 120, (2.4, 0.3, 1.4), 0.05), puff("lava", ("table", 2, 0, 0), 16, (2.0, 0.2, 1.0))]
-    return steps((0, [put("cord", 2), clip("lamp-table", "fall"), sound("block.chain.break", "table", 2.0, 0.7)]),
+    return steps((0, [flag("cord-struck"), clip("lamp-table", "fall"), sound("block.chain.break", "table", 2.0, 0.7)]),
                  (9, [sound("block.glass.break", "table", 2.0, 0.6), sound("entity.generic.explode", "table", 1.4, 1.2),
                       puff("explosion", ("table", 2, 0, 0), 4, (1.5, 0.5, 1.0)), run("day/burn"), run("day/lamps/out_table"), *fire]),
                  (29, [*fire, sound("block.fire.ambient", "table", 1.6)]),
@@ -87,9 +87,9 @@ def pulled():
 
 def tasks():
     """The rest of supper, as the quest's own steps: `(objectives, what each does)`."""
-    return ([task("when", "wake-on-the-table", "square", condition="condition/turn-2", after=["obj/sit-down"], look={"announcement": "hidden"},
+    return ([task("when", "wake-on-the-table", "square", condition="condition/woken", after=["obj/sit-down"], look={"announcement": "hidden"},
                   told=beat("learns", "The party wakes tied down in the middle of the long table.")),
-             task("when", "see-the-town-fall", "square", condition="condition/turn-3", after=["obj/wake-on-the-table"], look={"announcement": "hidden"},
+             task("when", "see-the-town-fall", "square", condition="condition/town-falling", after=["obj/wake-on-the-table"], look={"announcement": "hidden"},
                   told=beat("learns", "The pretty town peels away, and what sits at the table was never townsfolk."))],
             {"wake-on-the-table": awake(), "see-the-town-fall": falls()})
 
@@ -100,5 +100,4 @@ def part():
     sc.fall(FALL, FALL_ENDS)
     sc.write("watched", ["# Everybody at the table, looking at the party."] + sc.all_look(*sc.HEADS))
     return {
-        "state": [{"id": "state/turn", "scope": "party", "initial": 0, "note": "Where supper has got to: see design/generator/turn.py."}],
-        "conditions": [{"id": "condition/turn-%d" % n, "subject": "party", "test": ["if score {{score:state/turn}} matches %d" % n]} for n in (2, 3)]}
+        "conditions": [{"id": "condition/" + f, "subject": "party", "test": [flag_set(f)]} for f in ("woken", "town-falling")]}
