@@ -365,6 +365,16 @@
       },
       {
         "at": {
+          "anchor": "anchor/table"
+        },
+        "facing": "south",
+        "id": "assembly/cloth",
+        "initial": "laid",
+        "rig": "rig/hometide-cloth",
+        "seen_from": 96
+      },
+      {
+        "at": {
           "anchor": "anchor/lamp-room"
         },
         "facing": "south",
@@ -684,6 +694,10 @@
           },
           {
             "assembly": "assembly/dish-cakes",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/cloth",
             "type": "spawn-assembly"
           },
           {
@@ -5612,10 +5626,6 @@
               ],
               "then": [
                 {
-                  "function": "day/open_places",
-                  "type": "run"
-                },
-                {
                   "flag": "flag/woken",
                   "type": "set-flag"
                 }
@@ -5785,6 +5795,11 @@
               "type": "teleport"
             },
             {
+              "assembly": "assembly/cloth",
+              "clip": "gone",
+              "type": "play-clip"
+            },
+            {
               "function": "day/wake",
               "type": "run"
             },
@@ -5803,7 +5818,16 @@
             {
               "steps": [
                 {
-                  "at_ticks": 4,
+                  "at_ticks": 2,
+                  "effects": [
+                    {
+                      "function": "day/sink",
+                      "type": "run"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 6,
                   "effects": [
                     {
                       "function": "day/hold",

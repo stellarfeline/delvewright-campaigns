@@ -19,6 +19,7 @@ STATIONS = {  # an assembly's own mark, and the clip it stands in from the start
     "lamp-table": (spot("table", 2, 0, 0), "lamp", "rest"),
     **{"cask-%d" % n: (spot("cask-%d" % n), "cask-%d" % n, "foot") for n in CASKS},
     **{"dish-" + d: (spot("table", 4 + 3 * k, 0, 0), "dish-" + d, "gone") for k, d in enumerate(("chicken", "stew", "cakes"))},
+    "cloth": (spot("table"), "cloth", "laid"),
     "beam": (spot("lamp-room"), "beam", "gone")}
 
 

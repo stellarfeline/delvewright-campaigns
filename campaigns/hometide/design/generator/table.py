@@ -1,7 +1,8 @@
 """The long table in the square, under its lamp: laid once, and there by day and by night.
 
-It runs west to east down the middle of the square, its head under the cathedral's front. By day its top is whole; the
-scene of the turn opens the party's four places in it and closes nothing again. Cells are the world's."""
+It runs west to east down the middle of the square, its head under the cathedral's front. Four places are left open in
+its middle row, under a runner by day (`assembly/cloth`): a party can only be set down where the shipped world has floor (DW1141).
+The turn sinks them, and holds whoever is in them. Cells are the world's."""
 from marks import MARKS
 
 SQUARE = MARKS["square"]
@@ -27,7 +28,8 @@ def fills():
     """`(low corner, high corner, block)` in order; `None` clears."""
     x0, x1, z0, z1 = TABLE
     out = [((109, WALK, 231), (135, 95, 252), None),
-           ((x0, WALK, z0), (x1, WALK, z1), CLOTH), ((x0, WALK, MID), (x1, WALK, MID), RUNNER)]
+           ((x0, WALK, z0), (x1, WALK, z1), CLOTH), ((x0, WALK, MID), (x1, WALK, MID), RUNNER),
+            ((PLACES[0], WALK, MID), (PLACES[1], WALK, MID), None)]
     out += [((x, WALK, z), (x, WALK, z), chair(z)) for x, z in SEATS + [CHAIR]]
     out += [((LAMP_X, WALK, z), (LAMP_X, BEAM, z), WOOD) for z in POSTS]
     out += [((LAMP_X, BEAM, POSTS[0] + 1), (LAMP_X, BEAM, POSTS[1] - 1), "stripped_dark_oak_log[axis=z]"),

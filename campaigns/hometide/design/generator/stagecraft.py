@@ -266,9 +266,8 @@ def blocks():
     x0, x1 = PLACES
     bx, by, bz = BASE
     cell = lambda x, y, z: " ".join("~%d" % d if d else "~" for d in (x - bx, y - by, z - bz))
-    write("open_places", ["# The party's four places in the table: a foot lower than the paving, and as deep as a chin."] + [
-        placed("setblock %s minecraft:%s" % (cell(x, y, MID), b)) for x in range(x0, x1 + 1)
-        for y, b in ((WALK, "air"), (WALK - 1, "dark_oak_slab[type=bottom,waterlogged=false]"))])
+    write("sink", ["# The party's four places in the table, a step lower than the paving: as deep as a chin."] + [
+        placed("setblock %s minecraft:dark_oak_slab[type=bottom,waterlogged=false]" % cell(x, WALK - 1, MID)) for x in range(x0, x1 + 1)])
     write("hold", ["# Tied: a panel in each place, and nowhere to put a foot."] + [
         placed("setblock %s minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]" % cell(x, WALK, MID))
         for x in range(x0, x1 + 1)])

@@ -173,6 +173,12 @@ def dish(name):
         "gone": (1, False, [[pose(p[1], (GONE,) * 3) for p in parts]])})
 
 
+def cloth():
+    """The runner over the four open places in the long table, from its mark: `laid` by day, `gone` when the party is under it."""
+    at = lambda w: [pose((-0.5, -0.04, 0.0), (4.0 * w, 0.08, 1.0 * w))]
+    save("cloth", ["red_wool"], {"laid": (20, False, [at(1.0)]), "gone": (1, False, [at(GONE)])})
+
+
 # --- the lighthouse's beam ---------------------------------------------------------
 
 SWEEP = 160  # ticks a turn
@@ -199,6 +205,7 @@ def write():
     """Every rig; answers how many ticks each cask's clips take."""
     lamp()
     beam()
+    cloth()
     for n in DISHES:
         dish(n)
     return {n: cask(n) for n in CASKS}
