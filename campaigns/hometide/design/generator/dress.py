@@ -245,6 +245,7 @@ def tower(t):
 
 def floors(town, c):
     """The floors over the festival's hidden places, whole, with what stood on each."""
+    c.fill(185, 160, 111, 196, 162, 121, "stone")  # the vault under the yard, filled
     c.fill(193, 163, 115, 195, 163, 117, "cobblestone")
     c.fill(193, 162, 115, 195, 162, 117, "dirt")
     for (x, y, z), stands in (((133, 82, 271), "dried_kelp_block"), ((135, 80, 289), "brown_wool"), ((79, 70, 385), "hay_block[axis=z]")):
