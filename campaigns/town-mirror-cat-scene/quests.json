@@ -1,0 +1,3576 @@
+{
+  "campaign_id": "town-mirror-cat-scene",
+  "content": {
+    "assemblies": [
+      {
+        "at": {
+          "anchor": "anchor/guest"
+        },
+        "facing": "west",
+        "id": "assembly/guest",
+        "initial": "wait",
+        "rig": "rig/town-mirror-cat-scene-guest",
+        "seen_from": 96
+      },
+      {
+        "at": {
+          "anchor": "anchor/paw"
+        },
+        "facing": "west",
+        "id": "assembly/paw",
+        "initial": "high",
+        "rig": "rig/town-mirror-cat-scene-paw",
+        "seen_from": 96
+      },
+      {
+        "at": {
+          "anchor": "anchor/platter"
+        },
+        "facing": "west",
+        "id": "assembly/platter",
+        "initial": "gone",
+        "rig": "rig/town-mirror-cat-scene-platter",
+        "seen_from": 96
+      },
+      {
+        "at": {
+          "anchor": "anchor/bones"
+        },
+        "facing": "east",
+        "id": "assembly/bones",
+        "initial": "gone",
+        "rig": "rig/town-mirror-cat-scene-bones",
+        "seen_from": 96
+      },
+      {
+        "at": {
+          "anchor": "anchor/breakfast"
+        },
+        "facing": "west",
+        "id": "assembly/last-piece",
+        "initial": "gone",
+        "rig": "rig/town-mirror-cat-scene-last-piece",
+        "seen_from": 96
+      },
+      {
+        "at": {
+          "anchor": "anchor/chicken"
+        },
+        "facing": "south",
+        "id": "assembly/chicken",
+        "initial": "rest",
+        "rig": "rig/town-mirror-cat-scene-chicken",
+        "seen_from": 96
+      },
+      {
+        "at": {
+          "anchor": "anchor/turnips"
+        },
+        "facing": "south",
+        "id": "assembly/turnips",
+        "initial": "rest",
+        "rig": "rig/town-mirror-cat-scene-turnips",
+        "seen_from": 96
+      },
+      {
+        "at": {
+          "anchor": "anchor/cakes"
+        },
+        "facing": "south",
+        "id": "assembly/cakes",
+        "initial": "rest",
+        "rig": "rig/town-mirror-cat-scene-cakes",
+        "seen_from": 96
+      }
+    ],
+    "conditions": [
+      {
+        "id": "condition/click-1",
+        "note": "Counted by content/function/clicked.",
+        "subject": "party",
+        "test": [
+          "if score clicks mcs matches 1"
+        ]
+      },
+      {
+        "id": "condition/click-2",
+        "note": "Counted by content/function/clicked.",
+        "subject": "party",
+        "test": [
+          "if score clicks mcs matches 2"
+        ]
+      },
+      {
+        "id": "condition/click-3",
+        "note": "Counted by content/function/clicked.",
+        "subject": "party",
+        "test": [
+          "if score clicks mcs matches 3"
+        ]
+      },
+      {
+        "id": "condition/last-click",
+        "subject": "party",
+        "test": [
+          "if score clicks mcs matches 101"
+        ]
+      },
+      {
+        "id": "condition/watched",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/watched}} matches 1.."
+        ]
+      },
+      {
+        "id": "condition/inspects",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/phase}} matches 3"
+        ]
+      },
+      {
+        "id": "condition/again",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/phase}} matches 4"
+        ]
+      },
+      {
+        "id": "condition/served",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/phase}} matches 5"
+        ]
+      }
+    ],
+    "quests": [
+      {
+        "cast": {},
+        "happening": {
+          "text": "The party stands under the square, by a bell.",
+          "verb": "arrives"
+        },
+        "id": "quest/watch",
+        "objectives": [
+          {
+            "condition": "condition/watched",
+            "happening": {
+              "text": "The party has seen the cat's rescue.",
+              "verb": "survives"
+            },
+            "id": "obj/watch",
+            "title": "Ring the bell",
+            "type": "when"
+          }
+        ],
+        "on_complete": [
+          {
+            "ending": "ending/the-cats-breakfast",
+            "happening": {
+              "text": "The Guest is eaten.",
+              "verb": "survives"
+            },
+            "type": "campaign-complete"
+          }
+        ],
+        "on_objective_complete": {},
+        "trigger": {
+          "type": "campaign-start"
+        }
+      }
+    ],
+    "state": [
+      {
+        "id": "state/phase",
+        "initial": 0,
+        "note": "0 before, 1 begun, 4 the table again, 3 she inspects, 5 the main course, 2 the breakfast.",
+        "scope": "party"
+      },
+      {
+        "id": "state/watched",
+        "initial": 0,
+        "note": "1 once the scene has been seen.",
+        "scope": "party"
+      }
+    ],
+    "triggers": [
+      {
+        "answers": {
+          "not_yet": "It is playing."
+        },
+        "at": "anchor/bell",
+        "effects": [
+          {
+            "state": "state/phase",
+            "type": "set-state",
+            "value": 1
+          },
+          {
+            "function": "setup",
+            "type": "run"
+          },
+          {
+            "effect": "minecraft:blindness",
+            "hide_particles": true,
+            "seconds": 16,
+            "type": "give-effect"
+          },
+          {
+            "time": "midnight",
+            "type": "set-time"
+          },
+          {
+            "atmosphere": "atmosphere/night",
+            "place": "area/square",
+            "type": "set-atmosphere"
+          },
+          {
+            "anchor": "anchor/lamp-1",
+            "block": "minecraft:ochre_froglight[axis=y]",
+            "type": "set-block"
+          },
+          {
+            "anchor": "anchor/lamp-2",
+            "block": "minecraft:ochre_froglight[axis=y]",
+            "type": "set-block"
+          },
+          {
+            "anchor": "anchor/lamp-3",
+            "block": "minecraft:ochre_froglight[axis=y]",
+            "type": "set-block"
+          },
+          {
+            "anchor": "anchor/lamp-4",
+            "block": "minecraft:ochre_froglight[axis=y]",
+            "type": "set-block"
+          },
+          {
+            "anchor": "anchor/guest",
+            "block": "minecraft:light[level=10,waterlogged=false]",
+            "type": "set-block"
+          },
+          {
+            "assembly": "assembly/guest",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/paw",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/platter",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/bones",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/last-piece",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/chicken",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/turnips",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/cakes",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/guest",
+            "clip": "wait",
+            "type": "play-clip"
+          },
+          {
+            "assembly": "assembly/paw",
+            "clip": "high",
+            "type": "play-clip"
+          },
+          {
+            "assembly": "assembly/platter",
+            "clip": "gone",
+            "type": "play-clip"
+          },
+          {
+            "assembly": "assembly/bones",
+            "clip": "gone",
+            "type": "play-clip"
+          },
+          {
+            "assembly": "assembly/last-piece",
+            "clip": "gone",
+            "type": "play-clip"
+          },
+          {
+            "assembly": "assembly/chicken",
+            "clip": "rest",
+            "type": "play-clip"
+          },
+          {
+            "assembly": "assembly/turnips",
+            "clip": "rest",
+            "type": "play-clip"
+          },
+          {
+            "assembly": "assembly/cakes",
+            "clip": "rest",
+            "type": "play-clip"
+          },
+          {
+            "from": "party",
+            "to": {
+              "anchor": "anchor/trench"
+            },
+            "type": "teleport"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 3,
+                "effects": [
+                  {
+                    "anchor": "anchor/held-1",
+                    "block": "minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/held-2",
+                    "block": "minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/held-3",
+                    "block": "minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/held-4",
+                    "block": "minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]",
+                    "type": "set-block"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 6,
+                "effects": [
+                  {
+                    "state": "state/phase",
+                    "type": "set-state",
+                    "value": 4
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "highlight": {
+          "within": 12
+        },
+        "id": "trigger/bell",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:bell[attachment=floor,facing=south,powered=false]"
+        },
+        "requires_state": [
+          {
+            "op": "equals",
+            "state": "state/phase",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "effects": [
+          {
+            "steps": [
+              {
+                "at_ticks": 0,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "Prrrrrr…",
+                    "type": "narrate"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/click-1",
+        "on": {
+          "condition": "condition/click-1",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "steps": [
+              {
+                "at_ticks": 0,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "Don't.",
+                    "type": "narrate"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        -1,
+                        0,
+                        1
+                      ]
+                    },
+                    "category": "neutral",
+                    "pitch": 0.8,
+                    "sound": "minecraft:entity.cat.stray_ambient",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/click-2",
+        "on": {
+          "condition": "condition/click-2",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "function": "smell",
+            "type": "run"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 6,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "(She sniffs you.)",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 52,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "…This is the cat's.",
+                    "type": "narrate"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 92,
+                "effects": [
+                  {
+                    "state": "state/phase",
+                    "type": "set-state",
+                    "value": 3
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/click-3",
+        "on": {
+          "condition": "condition/click-3",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "function": "second",
+            "type": "run"
+          },
+          {
+            "shots": [
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    1,
+                    0,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      1,
+                      1,
+                      3
+                    ]
+                  }
+                ],
+                "seconds": 8,
+                "subject": {
+                  "assembly": "assembly/chicken"
+                }
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    5,
+                    0,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      5,
+                      1,
+                      3
+                    ]
+                  }
+                ],
+                "seconds": 5,
+                "subject": {
+                  "assembly": "assembly/turnips"
+                }
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    9,
+                    0,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      9,
+                      1,
+                      3
+                    ]
+                  }
+                ],
+                "seconds": 4,
+                "subject": {
+                  "assembly": "assembly/cakes"
+                }
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    2,
+                    -1,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      13,
+                      2,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 2,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    17,
+                    5,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      8,
+                      0,
+                      -1
+                    ]
+                  }
+                ],
+                "seconds": 4,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    11,
+                    0,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      13,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 3,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    19,
+                    8,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      10,
+                      5,
+                      0
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      11,
+                      5,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 4,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    17,
+                    5,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      8,
+                      0,
+                      -1
+                    ]
+                  }
+                ],
+                "seconds": 7,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    11,
+                    0,
+                    -2
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      12,
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "seconds": 3,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    11,
+                    0,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      13,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 6,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    18,
+                    12,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -11,
+                      5,
+                      -4
+                    ]
+                  }
+                ],
+                "seconds": 4,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    -19,
+                    -11,
+                    -26
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -21,
+                      -11,
+                      -26
+                    ]
+                  }
+                ],
+                "seconds": 3,
+                "subject": "landscape"
+              }
+            ],
+            "then": [
+              {
+                "from": "party",
+                "to": {
+                  "anchor": "anchor/beside"
+                },
+                "type": "teleport"
+              },
+              {
+                "anchor": "anchor/held-1",
+                "block": "minecraft:air",
+                "type": "set-block"
+              },
+              {
+                "anchor": "anchor/held-2",
+                "block": "minecraft:air",
+                "type": "set-block"
+              },
+              {
+                "anchor": "anchor/held-3",
+                "block": "minecraft:air",
+                "type": "set-block"
+              },
+              {
+                "anchor": "anchor/held-4",
+                "block": "minecraft:air",
+                "type": "set-block"
+              },
+              {
+                "state": "state/phase",
+                "type": "set-state",
+                "value": 5
+              }
+            ],
+            "type": "cutscene"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 70,
+                "effects": [
+                  {
+                    "assembly": "assembly/chicken",
+                    "clip": "push",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 71,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        1,
+                        0,
+                        1
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.stone.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              },
+              {
+                "at_ticks": 84,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        1,
+                        0,
+                        1
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.stone.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              },
+              {
+                "at_ticks": 97,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        1,
+                        0,
+                        1
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.stone.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              },
+              {
+                "at_ticks": 125,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        1,
+                        -1,
+                        2
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.9,
+                    "sound": "minecraft:block.glass.break",
+                    "type": "play-sound",
+                    "volume": 1.4
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        1,
+                        -1,
+                        2
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.1,
+                    "sound": "minecraft:block.decorated_pot.shatter",
+                    "type": "play-sound",
+                    "volume": 1.2
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        1,
+                        -1,
+                        2
+                      ]
+                    },
+                    "count": 6,
+                    "particle": "minecraft:poof",
+                    "speed": 0.02,
+                    "spread": [
+                      0.2,
+                      0.05,
+                      0.2
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 137,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "It fell.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 200,
+                "effects": [
+                  {
+                    "assembly": "assembly/turnips",
+                    "clip": "push",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 201,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        5,
+                        0,
+                        1
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.stone.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              },
+              {
+                "at_ticks": 211,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        5,
+                        0,
+                        1
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.stone.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              },
+              {
+                "at_ticks": 231,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        5,
+                        -1,
+                        2
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.9,
+                    "sound": "minecraft:block.glass.break",
+                    "type": "play-sound",
+                    "volume": 1.4
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        5,
+                        -1,
+                        2
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.1,
+                    "sound": "minecraft:block.decorated_pot.shatter",
+                    "type": "play-sound",
+                    "volume": 1.2
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        5,
+                        -1,
+                        2
+                      ]
+                    },
+                    "count": 6,
+                    "particle": "minecraft:poof",
+                    "speed": 0.02,
+                    "spread": [
+                      0.2,
+                      0.05,
+                      0.2
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 243,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "It fell.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 291,
+                "effects": [
+                  {
+                    "assembly": "assembly/cakes",
+                    "clip": "push",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 292,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        9,
+                        0,
+                        1
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.stone.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              },
+              {
+                "at_ticks": 304,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        9,
+                        -1,
+                        2
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.9,
+                    "sound": "minecraft:block.glass.break",
+                    "type": "play-sound",
+                    "volume": 1.4
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        9,
+                        -1,
+                        2
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.1,
+                    "sound": "minecraft:block.decorated_pot.shatter",
+                    "type": "play-sound",
+                    "volume": 1.2
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        9,
+                        -1,
+                        2
+                      ]
+                    },
+                    "count": 6,
+                    "particle": "minecraft:poof",
+                    "speed": 0.02,
+                    "spread": [
+                      0.2,
+                      0.05,
+                      0.2
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 316,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "It fell.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 392,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest",
+                    "clip": "stare",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 394,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        17,
+                        6,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.4,
+                    "sound": "minecraft:entity.warden.ambient",
+                    "type": "play-sound",
+                    "volume": 1.2
+                  }
+                ]
+              },
+              {
+                "at_ticks": 475,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "It is a very generous dinner tonight.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 528,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest",
+                    "clip": "shut",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 540,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "But it is missing a main course.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 570,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "The cat's favourite.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 588,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest",
+                    "clip": "glance",
+                    "type": "play-clip"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        17,
+                        6,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:entity.generic.eat",
+                    "type": "play-sound",
+                    "volume": 1.5
+                  }
+                ]
+              },
+              {
+                "at_ticks": 615,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "It seems the cat will have",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 645,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "to lift a hand herself,",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 675,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "if the cat is to have",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 705,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "the main course she wants.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 756,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "You promised you'd never lift a hand.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 823,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "The cat wasn't hungry when she promised.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 867,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "A hungry cat is blind, idiot. Cod is all she sees.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 950,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest",
+                    "clip": "up",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 954,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        18,
+                        15,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:item.trident.riptide_3",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 960,
+                "effects": [
+                  {
+                    "assembly": "assembly/paw",
+                    "clip": "fall",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 969,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest",
+                    "clip": "flat",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 970,
+                "effects": [
+                  {
+                    "type": "stop-sound"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        18,
+                        1,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:entity.generic.explode",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        18,
+                        1,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:block.wool.fall",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        18,
+                        0,
+                        0
+                      ]
+                    },
+                    "count": 8,
+                    "particle": "minecraft:explosion",
+                    "speed": 0.0,
+                    "spread": [
+                      5,
+                      0.6,
+                      5
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        18,
+                        0,
+                        0
+                      ]
+                    },
+                    "count": 60,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.05,
+                    "spread": [
+                      6,
+                      0.4,
+                      6
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 973,
+                "effects": [
+                  {
+                    "anchor": "anchor/lamp-1",
+                    "block": "minecraft:yellow_terracotta",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/lamp-2",
+                    "block": "minecraft:yellow_terracotta",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/lamp-3",
+                    "block": "minecraft:yellow_terracotta",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/lamp-4",
+                    "block": "minecraft:yellow_terracotta",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/guest",
+                    "block": "minecraft:air",
+                    "type": "set-block"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        0,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.7,
+                    "sound": "minecraft:block.candle.extinguish",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 1011,
+                "effects": [
+                  {
+                    "type": "stop-sound"
+                  },
+                  {
+                    "assembly": "assembly/paw",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/guest",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 1033,
+                "effects": [
+                  {
+                    "category": "block",
+                    "pitch": 0.8,
+                    "sound": "minecraft:block.lava.extinguish",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  },
+                  {
+                    "category": "block",
+                    "pitch": 0.6,
+                    "sound": "minecraft:block.fire.extinguish",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 1035,
+                "effects": [
+                  {
+                    "category": "block",
+                    "pitch": 1.3,
+                    "sound": "minecraft:block.lava.extinguish",
+                    "type": "play-sound",
+                    "volume": 0.6
+                  }
+                ]
+              },
+              {
+                "at_ticks": 1056,
+                "effects": [
+                  {
+                    "assembly": "assembly/platter",
+                    "clip": "served",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/chicken",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/turnips",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/cakes",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/inspects",
+        "on": {
+          "condition": "condition/inspects",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "function": "first",
+            "type": "run"
+          },
+          {
+            "shots": [
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    -19,
+                    -11,
+                    -26
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -21,
+                      -11,
+                      -26
+                    ]
+                  }
+                ],
+                "seconds": 1,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    14,
+                    5,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -10,
+                      3,
+                      0
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -6,
+                      2,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 4,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    -1,
+                    0,
+                    -1
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -4,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -3,
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "seconds": 3,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    26,
+                    6,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      4,
+                      2,
+                      0
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      11,
+                      5,
+                      0
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      21,
+                      6,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 4,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    26,
+                    6,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      21,
+                      6,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 2,
+                "subject": "landscape"
+              }
+            ],
+            "then": [
+              {
+                "function": "beside",
+                "type": "run"
+              }
+            ],
+            "type": "cutscene"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 0,
+                "effects": [
+                  {
+                    "category": "block",
+                    "pitch": 0.6,
+                    "sound": "minecraft:ambient.underwater.enter",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  },
+                  {
+                    "category": "block",
+                    "pitch": 0.6,
+                    "sound": "minecraft:entity.generic.splash",
+                    "type": "play-sound",
+                    "volume": 0.8
+                  }
+                ]
+              },
+              {
+                "at_ticks": 14,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        2,
+                        0,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.8,
+                    "sound": "minecraft:block.chain.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              },
+              {
+                "at_ticks": 21,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        0,
+                        1,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.9,
+                    "sound": "minecraft:block.fire.ambient",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 27,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        6,
+                        0,
+                        -1
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.chain.hit",
+                    "type": "play-sound",
+                    "volume": 0.8
+                  }
+                ]
+              },
+              {
+                "at_ticks": 51,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        3,
+                        0,
+                        1
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.7,
+                    "sound": "minecraft:block.chain.place",
+                    "type": "play-sound",
+                    "volume": 0.8
+                  }
+                ]
+              },
+              {
+                "at_ticks": 61,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        18,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.6,
+                    "sound": "minecraft:entity.warden.ambient",
+                    "type": "play-sound",
+                    "volume": 2.0
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        0,
+                        1,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.9,
+                    "sound": "minecraft:block.fire.ambient",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 73,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        7,
+                        0,
+                        1
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 2.0,
+                    "sound": "minecraft:block.chain.hit",
+                    "type": "play-sound",
+                    "volume": 0.8
+                  }
+                ]
+              },
+              {
+                "at_ticks": 101,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        0,
+                        1,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.9,
+                    "sound": "minecraft:block.fire.ambient",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 141,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        0,
+                        1,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.9,
+                    "sound": "minecraft:block.fire.ambient",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 157,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest",
+                    "clip": "open",
+                    "type": "play-clip"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        14,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:entity.warden.nearby_closest",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 163,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        14,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.7,
+                    "sound": "minecraft:entity.warden.heartbeat",
+                    "type": "play-sound",
+                    "volume": 2.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 181,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        0,
+                        1,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.9,
+                    "sound": "minecraft:block.fire.ambient",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        14,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.8125,
+                    "sound": "minecraft:entity.warden.heartbeat",
+                    "type": "play-sound",
+                    "volume": 2.36
+                  }
+                ]
+              },
+              {
+                "at_ticks": 183,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        14,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:entity.ravager.roar",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 197,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        14,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 0.9125,
+                    "sound": "minecraft:entity.warden.heartbeat",
+                    "type": "play-sound",
+                    "volume": 2.68
+                  }
+                ]
+              },
+              {
+                "at_ticks": 211,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        14,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.0,
+                    "sound": "minecraft:entity.warden.heartbeat",
+                    "type": "play-sound",
+                    "volume": 2.96
+                  }
+                ]
+              },
+              {
+                "at_ticks": 223,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        14,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.075,
+                    "sound": "minecraft:entity.warden.heartbeat",
+                    "type": "play-sound",
+                    "volume": 3.2
+                  }
+                ]
+              },
+              {
+                "at_ticks": 233,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        14,
+                        5,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.1375,
+                    "sound": "minecraft:entity.warden.heartbeat",
+                    "type": "play-sound",
+                    "volume": 3.4000000000000004
+                  }
+                ]
+              },
+              {
+                "at_ticks": 244,
+                "effects": [
+                  {
+                    "type": "stop-sound"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/again",
+        "on": {
+          "condition": "condition/again",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "shots": [
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    -19,
+                    -11,
+                    -26
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -21,
+                      -11,
+                      -26
+                    ]
+                  }
+                ],
+                "seconds": 1,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    -1,
+                    2,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      4,
+                      3,
+                      7
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      2,
+                      2,
+                      6
+                    ]
+                  }
+                ],
+                "seconds": 5,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    2,
+                    1,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      7,
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "seconds": 3,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    -19,
+                    -11,
+                    -26
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -21,
+                      -11,
+                      -26
+                    ]
+                  }
+                ],
+                "seconds": 2,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    3,
+                    0,
+                    8
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -10,
+                      13,
+                      -11
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -8,
+                      12,
+                      -10
+                    ]
+                  }
+                ],
+                "seconds": 5,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/base",
+                  "offset": [
+                    -6,
+                    0,
+                    -1
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/base",
+                    "offset": [
+                      -8,
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "seconds": 4,
+                "subject": "landscape"
+              }
+            ],
+            "then": [
+              {
+                "function": "last_click",
+                "type": "run"
+              },
+              {
+                "function": "face_cat",
+                "type": "run"
+              },
+              {
+                "state": "state/phase",
+                "type": "set-state",
+                "value": 2
+              }
+            ],
+            "type": "cutscene"
+          },
+          {
+            "function": "third",
+            "type": "run"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 21,
+                "effects": [
+                  {
+                    "anchor": "anchor/lamp-1",
+                    "block": "minecraft:ochre_froglight[axis=y]",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/lamp-2",
+                    "block": "minecraft:ochre_froglight[axis=y]",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/lamp-3",
+                    "block": "minecraft:ochre_froglight[axis=y]",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/lamp-4",
+                    "block": "minecraft:ochre_froglight[axis=y]",
+                    "type": "set-block"
+                  },
+                  {
+                    "anchor": "anchor/guest",
+                    "block": "minecraft:light[level=10,waterlogged=false]",
+                    "type": "set-block"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.4,
+                    "sound": "minecraft:block.note_block.bell",
+                    "type": "play-sound",
+                    "volume": 2.0
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        -2,
+                        2,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.2,
+                    "sound": "minecraft:block.fire.extinguish",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 29,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 37,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 45,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 53,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 61,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 69,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 77,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 85,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 93,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 101,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 109,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 117,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 125,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 133,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 134,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "Cat first. You can wait.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 141,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 149,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 157,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 165,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 173,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        4,
+                        0
+                      ]
+                    },
+                    "count": 3,
+                    "particle": "minecraft:campfire_cosy_smoke",
+                    "speed": 0.01,
+                    "spread": [
+                      2.2,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "offset": [
+                        -2,
+                        3,
+                        0
+                      ]
+                    },
+                    "count": 4,
+                    "particle": "minecraft:cloud",
+                    "speed": 0.01,
+                    "spread": [
+                      2.4,
+                      0.4,
+                      1.0
+                    ],
+                    "type": "particle"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 185,
+                "effects": [
+                  {
+                    "type": "stop-sound"
+                  },
+                  {
+                    "assembly": "assembly/platter",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/bones",
+                    "clip": "lie",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/last-piece",
+                    "clip": "rest",
+                    "type": "play-clip"
+                  },
+                  {
+                    "function": "morning",
+                    "type": "run"
+                  },
+                  {
+                    "time": "day",
+                    "type": "set-time"
+                  },
+                  {
+                    "atmosphere": "atmosphere/morning",
+                    "place": "area/square",
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 230,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        -8,
+                        7,
+                        -8
+                      ]
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:entity.parrot.ambient",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 268,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        10,
+                        7,
+                        -4
+                      ]
+                    },
+                    "category": "neutral",
+                    "pitch": 1.9,
+                    "sound": "minecraft:entity.parrot.ambient",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 339,
+                "effects": [
+                  {
+                    "assembly": "assembly/last-piece",
+                    "clip": "offer",
+                    "type": "play-clip"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        -6,
+                        0,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.stone.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              },
+              {
+                "at_ticks": 351,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        -6,
+                        0,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.stone.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              },
+              {
+                "at_ticks": 363,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/base",
+                      "at": "anchor",
+                      "offset": [
+                        -6,
+                        0,
+                        0
+                      ]
+                    },
+                    "category": "block",
+                    "pitch": 1.9,
+                    "sound": "minecraft:block.stone.place",
+                    "type": "play-sound",
+                    "volume": 0.7
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/served",
+        "on": {
+          "condition": "condition/served",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "function": "strike_click",
+            "type": "run"
+          },
+          {
+            "style": "subtitle",
+            "text": "Prrrrrr…",
+            "type": "narrate"
+          },
+          {
+            "at": {
+              "anchor": "anchor/base",
+              "at": "anchor",
+              "offset": [
+                -6,
+                1,
+                -2
+              ]
+            },
+            "category": "neutral",
+            "pitch": 0.9,
+            "sound": "minecraft:entity.cat.purr",
+            "type": "play-sound",
+            "volume": 1.0
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 90,
+                "effects": [
+                  {
+                    "effect": "minecraft:blindness",
+                    "hide_particles": true,
+                    "seconds": 2,
+                    "type": "give-effect"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 100,
+                "effects": [
+                  {
+                    "from": "party",
+                    "to": {
+                      "anchor": "anchor/start"
+                    },
+                    "type": "teleport"
+                  },
+                  {
+                    "assembly": "assembly/guest",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/paw",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/platter",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/bones",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/last-piece",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/chicken",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/turnips",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "assembly": "assembly/cakes",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  },
+                  {
+                    "function": "strike",
+                    "type": "run"
+                  },
+                  {
+                    "state": "state/phase",
+                    "type": "set-state",
+                    "value": 0
+                  },
+                  {
+                    "state": "state/watched",
+                    "type": "set-state",
+                    "value": 1
+                  },
+                  {
+                    "style": "chat",
+                    "text": "Ring the bell to see it again.",
+                    "type": "narrate"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/last-click",
+        "on": {
+          "condition": "condition/last-click",
+          "on": "when"
+        },
+        "once": false
+      }
+    ]
+  },
+  "dsl_version": "0.94.0",
+  "stage": "quests"
+}
