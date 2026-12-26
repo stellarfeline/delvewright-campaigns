@@ -54,7 +54,7 @@ Fall, and you come back at the last fire, short a few pennies you can walk back 
 
 Fights 4, 5 and 6 come in any order. **Bring down two, and it comes in person.** The one left standing joins it.
 
-Sigurd keeps a fire at the bakery and sells good weapons and enchanted books, with an anvil beside him. His back door "cannot be opened from this side"; opened from within, it joins quay and street. **He needs that door himself, to get home.**
+Sigurd keeps a fire at the bakery and sells good weapons and enchanted books, with an anvil beside him. His back door "cannot be opened from this side"; opened from within, it joins quay and street.
 
 ### The last fight, from the quay to the cathedral
 
@@ -62,7 +62,7 @@ Sigurd keeps a fire at the bakery and sells good weapons and enchanted books, wi
 - **Phase two, the main street.** It climbs. Out of the alleys come figures with your own faces, still holding the pole and the ladle. *Barrels, lamps.*
 - **Phase three, the square.** The face falls off, and there is water behind it. Four arms take hold of the door, which is the way up. *Weapons, bell, lamps.*
 
-At the end it kneels at the door, just holding on, for about twenty seconds. **What you hit it with last is the ending you get.**
+**The last twenty seconds.** Barely alive, it hangs on the door, which has opened a crack, and six crowds of Blanks run for it from six parts of the town. All you do is keep hitting. Every place you set up by day now wakes by itself, and each stops one crowd: the lamps all light, the barrels roll, the long table fills, the bell rings, the beam comes round, the old weapons bar the steps. From the places you didn't, the Blanks run straight past and squeeze through. It falls, and the door shuts.
 
 Alone, pulling a cord, kicking a wedge or ringing a bell takes a moment, and an unmanned lighthouse turns slowly by itself. With more players come more enemies, and somebody has to hold it while somebody else gets to the rope.
 
@@ -70,61 +70,48 @@ Alone, pulling a cord, kicking a wedge or ringing a bell takes a moment, and an 
 
 Times are design targets, not measurements.
 
-| | everything | half | almost nothing |
+| | all six errands | about three | almost nothing |
 |---|---|---|---|
 | phase one | the beam pins it, the table keeps the Blanks, and you fight it alone | pinned for a while; half the Blanks reach you | it dives as it likes, and every Blank comes for you |
 | phase two | barrel after barrel sends it back down | two or three hits, then a fighting retreat | driven from the bottom of the street to the top |
 | phase three | all four arms gone, all three breaths broken | two arms pinned, a breath or two gets through | the arms the hard way, and a crowd with every breath |
 | one attempt | about 8 minutes | about 12 | about 18 |
-| endings | a choice of the less terrible | only those whose errand was finished | only the two worst |
+| last twenty seconds | all six crowds stopped | a few get up | nearly all get up |
+| ending | a little bad | worse | very bad |
 
 All three can win. No skipped errand shuts anyone out.
 
-## Endings: you won, and
+## Four endings
 
-In all but the last of these the town is saved, the sun comes up, and somebody holds you and cries. Then one thing is not right.
+**In one sentence: however many places you set up by day, that many crowds are stopped at the end, and how many get past is the ending you get.**
 
-The first six need their errand **finished** by day and **one piece saved** for the last blow. So late in the fight somebody will always yell, "Not that lamp!"
+An errand counts once half of it is done. Five or six places: a little bad. Two to four: worse. One or none: very bad. How well you fought, and how often you fell, don't come into it.
 
-**Bad**
-1. **Good Night** (bell). It sleeps, as long as the bell is rung every year. Every year on that night, wherever you are, you wake, and lie there wondering whether anybody has rung it.
-2. **Morning** (lamp). Downstairs burns from end to end, and not one copy is left. In the firelight people are beating on the glass of window after window. You had thought Sigurd was the only living one.
-3. **The Keeper** (oil). The light nails it where it is, for as long as the light burns. Somebody has to stay and fill the lamp. Next day the guests leave, one fewer than came.
+**A little bad: Half a Beat Behind.** Next to nothing gets up, and nothing gets out of the cathedral. It breaks into water and runs down the main street into the harbour. You climb out with Sigurd as the sun rises; behind the bakery counter there is only a wet apron. The whole town is out, laughing and crying, and the long table is laid again. Maren lifts her cup: "Our guests!" You lift yours, look down, and a moment later the you in the cup lifts theirs.
 
-**Worse**
+**Worse: Only the Tide.** It is dead, the town still stands, and they drink your health. Maren counts heads against the guest book, and nobody is missing. But Hanne, who laughed at you all yesterday, says very properly, "Thank you all so much." Under the planks of the quay somebody is beating, slowly. You stop to listen. The whole table smiles at you. It's only the tide, they say, and somebody turns the music up a little.
 
-4. **The Next Harbour** (barrel). It reels out to sea, and Kelderby is safe. Hundreds of miles off another sea lies flat as glass, and somebody is carrying the first table down to the quay.
-5. **One More Chair** (dish). It sits down, eats, and gives no more trouble. Every year after there is one more wet chair at supper, and one person fewer. There is a blank line in the guest book, and nobody can think who it was.
-6. **The Watch** (a polished weapon, with all four polished). It dies, and you come up. You say good morning, and nobody hears. At the end of the list of watchmen on the cathedral wall are your names, with moss already in the letters.
+**Very bad: New Faces at Breakfast.** You killed it, but the door has shut and you are still below. Overhead, on the other side of the water, it is morning, and breakfast is laid. Everyone at the table is so polite, and you are sitting there among them. They all lean over together and wave. You beat on the water with your fists. Sigurd sits down beside you. "Save your strength. That's what I did, last year."
 
-**Very bad**
-
-7. **Half a Beat Behind** (any weapon, if they weren't all polished; nothing saved). It breaks into water and runs into the harbour. The town drinks your health. You lift your cup, and a moment later the you in the cup lifts theirs.
-8. **New Faces at Breakfast** (twenty seconds, and nobody struck). Breakfast is wonderful, and everyone is so polite. Under the water a few people are beating on the surface.
-
-In the first seven, if the bakery's back door was opened, the real Sigurd gets home, and the one from behind the counter takes his place, beating on the water from below. All eight end on the same last picture: the town pond, with its water much too still.
-
-**Good**
-
-9. There is one. It is very well hidden and has nothing to do with any of the above. See `cat-line.md`.
+**Good: The Cat Has Retired.** Very well hidden, and nothing to do with how many places you set up. See `cat-line.md`.
 
 ## The cat
 
-By day a grey cat naps by the pond. Nobody mentions her and she is not in the quest book. Leave her alone and you miss nothing you would know about.
+By day a grey cat sits dozing by the pond. Nobody mentions her and she is not in the quest book. Leave her alone and you miss nothing you would know about.
 
 ## Largest risks
 
-1. **Eight dark endings can feel like a punishment.** The win has to be played in full, with the town's relief and thanks, before the one wrong thing. Shown too soon or too long, it cancels the win.
-2. **The better-prepared party still loses something.** That is intended, but a player who did everything may feel cheated. The gap between "bad" and "very bad" has to be plain on screen.
-3. **Six devices are still a lot to remember in a fight.** Each phase uses two or three, and each is met once on the way.
-4. **The last fight may be too long unprepared and too easy fully prepared.** It may need a restart at the current phase.
-5. **Saving a piece must hurt.** If a full set always leaves spares, the last blow is a menu.
-6. **The day may drag, or show its hand.** Polished swords, and useful things set along one straight road, may look like a defence to anyone who played the festival, which ends its day with a raid there.
-7. **The Keeper singles out one player.** Who stays needs a rule that is fair, and that works for a party of one.
+1. **The best ordinary ending still isn't clean.** A party that prepared everything ends on one cold second. The win before it has to be played in full, with the town's relief and thanks, or that second cancels it.
+2. **The very bad ending comes after a hard fight won.** Those who prepared least have the longest last fight, and then lose the town. It feels earned only if they see the crowds run past, and see why.
+3. **The last twenty seconds have to be read while fighting.** Six things wake and six crowds run at once. If players miss it, the ending seems to come from nowhere. Each place may need its own moment, one after another.
+4. **Good players may do half of everything and stop.** Pieces beyond half an errand don't change the ending, so they must be felt in the fight.
+5. **Six devices are a lot to remember.** Each phase uses two or three, and each is met once on the way.
+6. **The last fight may be too long unprepared and too easy fully prepared.** It may need a restart at the current phase.
+7. **The day may drag, or show its hand.** Polished swords, and useful things set along one straight road, may look like a defence to anyone who played the festival, which ends its day with a raid there.
 
 ## Suspected hard to build
 
-Suspicions, not findings; nothing has been tried or checked against the engine.
+Suspicions unless marked otherwise.
 
 - One huge body that dives, climbs a street and has four breakable arms. Three staged bodies, one per phase, may be needed.
 - A hand-turned beam that freezes what it touches at a distance.
@@ -133,7 +120,7 @@ Suspicions, not findings; nothing has been tried or checked against the engine.
 - The Trawler's net, and hands that pull a player, without fighting their controls.
 - A fair enemy that hunts by sound.
 - Guests who rise only when struck, and Blanks that leave a player for food.
-- Reading which thing landed the last blow, with several players striking at once.
+- Six crowds running at once at the end, on top of the boss. They may have to be few, or staged.
 - Restoring every used piece on rest and on a lost fight.
-- A reflection that moves late (ending 7); a staged shot may have to stand in.
-- A second, ruined copy of the town on top of an already large map.
+- The late reflection in the cup, which needs a close staged shot.
+- Settled: the ruined town is the same town, changed while the screen is black, so the two never stand side by side. The very bad ending's view of breakfast from below has to be faked for one short shot, as does the first sight of Sigurd under the water.
