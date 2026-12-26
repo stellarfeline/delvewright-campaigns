@@ -71,3 +71,108 @@ def flag_set(name):
 
 def after(quest):
     return {"type": "quest-complete", "quest": "quest/" + quest} if quest else {"type": "campaign-start"}
+
+
+# --- a package's part of the campaign -----------------------------------------
+# Every module below `make.py` answers `part()`: the quests, bodies and devices
+# it owns. `make.py` lays the parts end to end; no two modules write one thing.
+
+ACTS = {"talk-to": "talk", "interact": "use", "reach-anchor": "reach", "collect": "take", "kill": "kill"}
+SHOWN, HIDDEN = {}, {"announcement": "hidden", "compass": "hidden"}
+
+
+def task(type, id, node, title=None, hint=None, told=None, look=SHOWN, needs=(), forbids=(), state=(), **own):
+    """An objective, at the place `node` of the site. `told` is its line in the story's own account."""
+    o = {"type": type, "id": "obj/" + id, "_node": node, **look, **own, **gate(needs, forbids, state)}
+    if title:
+        o["title"] = title
+    if hint:
+        o["hint"] = hint
+    if told:
+        o["happening"] = told
+    return o
+
+
+def quest(id, act, goal, tasks, armed=None, needs=(), optional=False, opens=None, after_each=None, done=()):
+    """A quest. `armed` is the quest whose end starts it; `needs` is everything that comes before it."""
+    needs = list(needs) or ([armed] if armed else [])
+    acts = [ACTS[t["type"]] for t in tasks if t["type"] in ACTS]
+    q = {"id": "quest/" + id, "trigger": after(armed), "cast": {}, "objectives": tasks, "on_complete": list(done)}
+    if opens:
+        q["happening"] = opens
+    if after_each:
+        q["on_objective_complete"] = {"obj/" + k: v for k, v in after_each.items()}
+    return {"quest": q, "plan": {"id": "quest/" + id, "act": act, "area": "area/site", "mandatory": not optional,
+                                 "depends_on": ["quest/" + n for n in needs], "goal": goal,
+                                 "activity": list(dict.fromkeys(acts)), "npcs": []}}
+
+
+def bonfire(anchor):
+    return {"type": "bonfire", "anchor": "anchor/" + anchor, "prop": prop("campfire"),
+            "answers": {"not_yet": "Cold ashes."}}
+
+
+def scene(name, text):
+    """A scene nobody has staged yet: one line on the screen in its place. Find them all by `SCENE`."""
+    return say("[SCENE %s] %s" % (name, text))
+
+
+def at(anchor, *offset):
+    return {"anchor": "anchor/" + anchor, "offset": list(offset)} if offset else "anchor/" + anchor
+
+
+def stands(where, doing, dialogue, needs=(), forbids=()):
+    """Where a body is while these flags stand so: a row of the cast ledger. `dialogue` is a node, or its barks."""
+    talk = {"barks": dialogue} if isinstance(dialogue, list) else "dlg/" + dialogue
+    return {"at": where, "doing": doing, "dialogue": talk, **gate(needs, forbids)}
+
+
+GONE, HERE = "offstage", "here"  # It has left; it has come, and says nothing new.
+
+
+def as_it_was(person):
+    """The row of a quest that has no business with this body: it stands where it stood, and answers as it did."""
+    n = person["npc"]
+    where = {"anchor": n["anchor"], **({"offset": n["offset"]} if "offset" in n else {})}
+    return {"at": where, "doing": "unchanged", "dialogue": "unchanged"}
+
+
+def person(id, name, where, persona, scenes, texture=None, model="wide", entity="minecraft:villager", later=False):
+    """A body the story names. `scenes`: the quests whose opening changes where it is or what it says, each with its
+    rows of the cast ledger, or `GONE`; every other quest leaves it as it was. `later`: absent until it is spawned."""
+    spot = where if isinstance(where, dict) else {"anchor": where}
+    archetype, motivation, speech = persona
+    n = {"id": "npc/" + id, "name": name, "area": "area/site", "base_entity": entity, "role": "flavor", **spot,
+         "persona": {"archetype": archetype, "motivation": motivation, "speech_style": speech}}
+    if texture:
+        n["skin"] = {"model": model, "texture_id": texture}
+    if later:
+        n["deferred"] = True
+    return {"npc": n, "scenes": scenes, "here": not later}
+
+
+def spawn(id):
+    return {"type": "spawn-npc", "npc": "npc/" + id}
+
+
+def leave(id):
+    return {"type": "despawn-npc", "npc": "npc/" + id}
+
+
+def node(id, text, *options):
+    return {"id": "dlg/" + id, "text": text, "options": list(options)}
+
+
+def option(label, completes=None, tooltip=None, next=None):
+    o = {"label": label}
+    if completes:
+        o["effects"] = [{"type": "complete-objective", "objective": "obj/" + completes}]
+    if tooltip:
+        o["tooltip"] = tooltip
+    if next:
+        o["next"] = "dlg/" + next
+    return o
+
+
+def talk(npc, *nodes):
+    return {"npc": "npc/" + npc, "root": nodes[0]["id"], "nodes": list(nodes)}

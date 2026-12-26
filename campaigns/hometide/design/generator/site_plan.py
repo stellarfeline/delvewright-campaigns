@@ -45,7 +45,7 @@ def write(beats, documents):
             n["stations"] = kept
     for d in detail["details"]:
         d["anchors"] = {k: v for k, v in d["anchors"].items() if k in used or k not in stations}
-    graph["beats"] = [{"node": "node/" + n, "quest": "quest/" + q, "objective": "obj/" + o} for n, q, o in beats]
+    graph["beats"] = [{"node": "node/" + n, "quest": q, "objective": o} for n, q, o in beats]
     save("layout-graph.json", "layout-graph", graph)
     save("detail-plan.json", "detail-plan", detail)
     save("site-plan.json", "site-plan", read("site-plan.json"))

@@ -13,28 +13,121 @@
     "containers": {
       "decoration_notice": {
         "style": "chat",
-        "text": "The barrels, crates and cupboards of the town hold their owners' goods."
+        "text": "The town's barrels, crates and cupboards are full of other people's things."
       }
     },
+    "modes": [
+      {
+        "id": "mode/at-the-table",
+        "keeps": [
+          "quest/the-turn"
+        ]
+      }
+    ],
     "quests": [
       {
-        "cast": {},
+        "cast": {
+          "npc/brann": [
+            {
+              "at": {
+                "anchor": "anchor/node-cathedral",
+                "offset": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "dialogue": "dlg/brann-day",
+              "doing": "arguing with a bell rope"
+            }
+          ],
+          "npc/cat": [
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": {
+                "barks": [
+                  "Prrrrrr…"
+                ]
+              },
+              "doing": "asleep in the sun"
+            }
+          ],
+          "npc/hanne": [
+            {
+              "at": {
+                "anchor": "anchor/node-street-5",
+                "offset": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "dialogue": "dlg/hanne-day",
+              "doing": "leaning on a barrel, laughing"
+            }
+          ],
+          "npc/kelda": "offstage",
+          "npc/maren": [
+            {
+              "at": {
+                "anchor": "anchor/node-quay",
+                "offset": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "dialogue": "dlg/maren-quay",
+              "doing": "meeting the boats with her guest list"
+            }
+          ],
+          "npc/maren-at-table": "offstage",
+          "npc/sigurd": [
+            {
+              "at": {
+                "anchor": "anchor/node-bakery",
+                "offset": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "dialogue": "dlg/sigurd-day",
+              "doing": "cooking for fifty"
+            }
+          ],
+          "npc/tove": [
+            {
+              "at": {
+                "anchor": "anchor/node-street-3",
+                "offset": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "dialogue": "dlg/tove-day",
+              "doing": "winding lamp cord"
+            }
+          ]
+        },
         "happening": {
-          "text": "The party lands.",
+          "text": "A boat comes in for the Hometide festival.",
           "verb": "arrives"
         },
-        "id": "quest/arrive",
+        "id": "quest/ashore",
         "objectives": [
           {
-            "anchor": "anchor/node-quay",
             "happening": {
-              "text": "On the quay.",
+              "subject": "npc/maren",
+              "text": "The party comes ashore, and Maren is short of hands.",
               "verb": "arrives"
             },
-            "id": "obj/land",
-            "radius": 3,
-            "title": "Go to the quay",
-            "type": "reach-anchor"
+            "hint": "On the quay.",
+            "id": "obj/meet-maren",
+            "npc": "npc/maren",
+            "title": "Talk to Maren",
+            "type": "talk-to"
           }
         ],
         "on_complete": [],
@@ -43,106 +136,935 @@
         }
       },
       {
-        "cast": {},
+        "cast": {
+          "npc/brann": {
+            "at": {
+              "anchor": "anchor/node-cathedral",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": {
+            "at": {
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/kelda": "offstage",
+          "npc/maren": {
+            "at": {
+              "anchor": "anchor/node-quay",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/maren-at-table": "offstage",
+          "npc/sigurd": {
+            "at": {
+              "anchor": "anchor/node-bakery",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/tove": {
+            "at": {
+              "anchor": "anchor/node-street-3",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          }
+        },
         "happening": {
-          "text": "A sheet in the sun.",
+          "text": "There is a lamp to hang.",
           "verb": "opens"
         },
-        "id": "quest/the-sheet",
-        "objectives": [
-          {
-            "anchor": "anchor/cat-dish-1",
-            "announcement": "hidden",
-            "answers": {
-              "done": "A bare line.",
-              "not_yet": "A sheet."
-            },
-            "compass": "hidden",
-            "forbids_flags": [
-              "flag/feast-begun"
-            ],
-            "happening": {
-              "subject": "item/sheet",
-              "text": "The sheet comes down.",
-              "verb": "loses"
-            },
-            "id": "obj/take-the-sheet",
-            "prop": {
-              "block": "minecraft:white_wool"
-            },
-            "title": "Take down the sheet",
-            "type": "interact"
-          }
-        ],
-        "on_complete": [
-          {
-            "flag": "flag/sheet-down",
-            "type": "set-flag"
-          }
-        ],
-        "trigger": {
-          "quest": "quest/arrive",
-          "type": "quest-complete"
-        }
-      },
-      {
-        "cast": {},
-        "happening": {
-          "text": "The first lamp.",
-          "verb": "opens"
-        },
-        "id": "quest/lamp",
+        "id": "quest/first-lamp",
         "objectives": [
           {
             "anchor": "anchor/stage",
             "answers": {
-              "done": "It hangs.",
-              "not_yet": "Not yet."
+              "done": "The lamp is up.",
+              "not_yet": "The winch for the lamp over the long table."
             },
             "happening": {
-              "text": "The first lamp is hung.",
+              "text": "A lamp hangs over the long table, and its cord is tied by the party.",
               "verb": "opens"
             },
-            "hint": "On the stage.",
-            "id": "obj/hang-the-lamp",
+            "hint": "On the square.",
+            "id": "obj/hang-the-first-lamp",
             "prop": {
-              "block": "minecraft:oak_stairs"
+              "block": "minecraft:tripwire_hook"
             },
             "title": "Use the winch",
             "type": "interact"
           }
         ],
-        "on_complete": [],
+        "on_complete": [
+          {
+            "flag": "flag/lamp-hung",
+            "type": "set-flag"
+          },
+          {
+            "npc": "npc/maren",
+            "type": "despawn-npc"
+          },
+          {
+            "npc": "npc/maren-at-table",
+            "type": "spawn-npc"
+          }
+        ],
         "trigger": {
-          "quest": "quest/arrive",
+          "quest": "quest/ashore",
           "type": "quest-complete"
         }
       },
       {
-        "cast": {},
+        "cast": {
+          "npc/brann": {
+            "at": {
+              "anchor": "anchor/node-cathedral",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": {
+            "at": {
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": [
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -8,
+                  0,
+                  2
+                ]
+              },
+              "dialogue": "dlg/maren-table",
+              "doing": "laying the long table"
+            }
+          ],
+          "npc/sigurd": {
+            "at": {
+              "anchor": "anchor/node-bakery",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/tove": {
+            "at": {
+              "anchor": "anchor/node-street-3",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          }
+        },
         "happening": {
-          "text": "Supper.",
+          "text": "Hang the street lamps with Tove.",
           "verb": "opens"
         },
-        "id": "quest/feast",
+        "id": "quest/the-lamps",
         "objectives": [
           {
-            "anchor": "anchor/cake-table",
-            "answers": {
-              "done": "Supper is over.",
-              "not_yet": "Not laid yet."
-            },
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
             "happening": {
-              "text": "Supper begins.",
+              "text": "Tove says what wants doing.",
+              "verb": "learns"
+            },
+            "hint": "On the main street.",
+            "id": "obj/ask-tove",
+            "npc": "npc/tove",
+            "title": "Talk to Tove",
+            "type": "talk-to"
+          },
+          {
+            "anchor": "anchor/sign-tavern",
+            "answers": {
+              "done": "The street lamps are up.",
+              "not_yet": "Not just now."
+            },
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "The street lamps are hung.",
               "verb": "opens"
             },
-            "hint": "On the square.",
-            "id": "obj/sit-down",
+            "hint": "On the main street.",
+            "id": "obj/hang-the-lamps",
             "prop": {
-              "block": "minecraft:oak_stairs"
+              "block": "minecraft:tripwire_hook"
             },
-            "title": "Use the bench",
+            "title": "Use the lamp cord",
             "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/lamps-hung",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/first-lamp",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": {
+            "at": {
+              "anchor": "anchor/node-cathedral",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": {
+            "at": {
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": {
+            "at": {
+              "anchor": "anchor/node-bakery",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/tove": {
+            "at": {
+              "anchor": "anchor/node-street-3",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          }
+        },
+        "happening": {
+          "text": "Shift the barrels with Hanne.",
+          "verb": "opens"
+        },
+        "id": "quest/the-barrels",
+        "objectives": [
+          {
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "Hanne says what wants doing.",
+              "verb": "learns"
+            },
+            "hint": "On the main street.",
+            "id": "obj/ask-hanne",
+            "npc": "npc/hanne",
+            "title": "Talk to Hanne",
+            "type": "talk-to"
+          },
+          {
+            "anchor": "anchor/forge-counter",
+            "answers": {
+              "done": "The barrels stand at the top of the street.",
+              "not_yet": "Not just now."
+            },
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "The barrels are shifted.",
+              "verb": "opens"
+            },
+            "hint": "By the smithy.",
+            "id": "obj/shift-the-barrels",
+            "prop": {
+              "block": "minecraft:barrel"
+            },
+            "title": "Use the barrel sled",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/barrels-up",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/first-lamp",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": {
+            "at": {
+              "anchor": "anchor/node-cathedral",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": {
+            "at": {
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": {
+            "at": {
+              "anchor": "anchor/node-bakery",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/tove": {
+            "at": {
+              "anchor": "anchor/node-street-3",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          }
+        },
+        "happening": {
+          "text": "Sharpen the old weapons for show.",
+          "verb": "opens"
+        },
+        "id": "quest/the-weapons",
+        "objectives": [
+          {
+            "anchor": "anchor/forge-anvil",
+            "answers": {
+              "done": "They are as sharp as they will go.",
+              "not_yet": "Not just now."
+            },
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "The old weapons are sharpened.",
+              "verb": "opens"
+            },
+            "hint": "In the smithy.",
+            "id": "obj/sharpen-the-weapons",
+            "prop": {
+              "block": "minecraft:grindstone"
+            },
+            "title": "Use the grindstone",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/weapons-sharp",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/first-lamp",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": {
+            "at": {
+              "anchor": "anchor/node-cathedral",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": {
+            "at": {
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": {
+            "at": {
+              "anchor": "anchor/node-bakery",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/tove": {
+            "at": {
+              "anchor": "anchor/node-street-3",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          }
+        },
+        "happening": {
+          "text": "Mend the bell with Brann.",
+          "verb": "opens"
+        },
+        "id": "quest/the-bell",
+        "objectives": [
+          {
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "Brann says what wants doing.",
+              "verb": "learns"
+            },
+            "hint": "At the cathedral.",
+            "id": "obj/ask-brann",
+            "npc": "npc/brann",
+            "title": "Talk to Brann",
+            "type": "talk-to"
+          },
+          {
+            "anchor": "anchor/forecourt-bell",
+            "answers": {
+              "done": "The bell is mended.",
+              "not_yet": "Not just now."
+            },
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "The bell is mended.",
+              "verb": "opens"
+            },
+            "hint": "At the cathedral.",
+            "id": "obj/mend-the-bell",
+            "prop": {
+              "block": "minecraft:bell"
+            },
+            "title": "Use the bell rope",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/bell-mended",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/first-lamp",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": {
+            "at": {
+              "anchor": "anchor/node-cathedral",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": {
+            "at": {
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": {
+            "at": {
+              "anchor": "anchor/node-bakery",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/tove": {
+            "at": {
+              "anchor": "anchor/node-street-3",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          }
+        },
+        "happening": {
+          "text": "Cook the side dishes with Sigurd.",
+          "verb": "opens"
+        },
+        "id": "quest/the-dishes",
+        "objectives": [
+          {
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "Sigurd says what wants doing.",
+              "verb": "learns"
+            },
+            "hint": "In the bakery.",
+            "id": "obj/ask-sigurd",
+            "npc": "npc/sigurd",
+            "title": "Talk to Sigurd",
+            "type": "talk-to"
+          },
+          {
+            "anchor": "anchor/bakery-counter",
+            "answers": {
+              "done": "The dishes are done.",
+              "not_yet": "Not just now."
+            },
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "The side dishes are cooked.",
+              "verb": "opens"
+            },
+            "hint": "In the bakery.",
+            "id": "obj/cook-the-dishes",
+            "prop": {
+              "block": "minecraft:smoker"
+            },
+            "title": "Use the oven",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/dishes-cooked",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/first-lamp",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": {
+            "at": {
+              "anchor": "anchor/node-cathedral",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": {
+            "at": {
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": {
+            "at": {
+              "anchor": "anchor/node-bakery",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/tove": {
+            "at": {
+              "anchor": "anchor/node-street-3",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          }
+        },
+        "happening": {
+          "text": "Carry oil up to the lighthouse.",
+          "verb": "opens"
+        },
+        "id": "quest/the-oil",
+        "objectives": [
+          {
+            "anchor": "anchor/lamp-room",
+            "answers": {
+              "done": "The lamp is full.",
+              "not_yet": "Not just now."
+            },
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "The lighthouse lamp is filled.",
+              "verb": "opens"
+            },
+            "hint": "Up the lighthouse.",
+            "id": "obj/fill-the-lighthouse",
+            "prop": {
+              "block": "minecraft:lantern"
+            },
+            "title": "Use the lamp",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/oil-carried",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/first-lamp",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": {
+            "at": {
+              "anchor": "anchor/node-cathedral",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": {
+            "at": {
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": [
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -8,
+                  0,
+                  2
+                ]
+              },
+              "dialogue": "dlg/maren-table",
+              "doing": "laying the long table"
+            }
+          ],
+          "npc/sigurd": {
+            "at": {
+              "anchor": "anchor/node-bakery",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/tove": {
+            "at": {
+              "anchor": "anchor/node-street-3",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          }
+        },
+        "happening": {
+          "text": "Supper is whenever the party likes.",
+          "verb": "opens"
+        },
+        "id": "quest/the-feast",
+        "objectives": [
+          {
+            "happening": {
+              "text": "The party sits down to supper.",
+              "verb": "opens"
+            },
+            "hint": "At the long table, when you have done enough.",
+            "id": "obj/sit-down",
+            "npc": "npc/maren-at-table",
+            "title": "Talk to Maren",
+            "type": "talk-to"
           }
         ],
         "on_complete": [],
@@ -151,6 +1073,56 @@
             {
               "flag": "flag/feast-begun",
               "type": "set-flag"
+            },
+            {
+              "mode": "mode/at-the-table",
+              "type": "enter-mode"
+            },
+            {
+              "style": "chat",
+              "text": "[SCENE day/supper] Supper in the square. The townsfolk don't touch a bite. \"Guests first. We can wait.\"",
+              "type": "narrate"
+            },
+            {
+              "style": "chat",
+              "text": "[SCENE day/her-chair] The cat takes your chair. \"This is the cat's.\" You eat standing up.",
+              "type": "narrate",
+              "when": {
+                "requires_flags": [
+                  "flag/sheet-down"
+                ]
+              }
+            },
+            {
+              "style": "chat",
+              "text": "[SCENE day/false-credits] Dancing, credits, a black screen.",
+              "type": "narrate"
+            },
+            {
+              "style": "chat",
+              "text": "[SCENE day/the-turn] \"The guest of honour? Oh, no, dear. Not you. The guest of honour's just coming ashore.\"",
+              "type": "narrate"
+            },
+            {
+              "npc": "npc/tove",
+              "type": "despawn-npc"
+            },
+            {
+              "npc": "npc/hanne",
+              "type": "despawn-npc"
+            },
+            {
+              "npc": "npc/brann",
+              "type": "despawn-npc"
+            },
+            {
+              "npc": "npc/sigurd",
+              "type": "despawn-npc"
+            },
+            {
+              "style": "chat",
+              "text": "[SCENE town/ruin] The pretty town peels away and leaves a ruin.",
+              "type": "narrate"
             },
             {
               "flag": "flag/the-town-is-a-ruin",
@@ -191,25 +1163,1093 @@
           ]
         },
         "trigger": {
-          "quest": "quest/lamp",
+          "quest": "quest/first-lamp",
           "type": "quest-complete"
         }
       },
       {
-        "cast": {},
-        "happening": {
-          "text": "The night.",
-          "verb": "opens"
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": "offstage",
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": [
+            {
+              "at": {
+                "anchor": "anchor/node-square",
+                "offset": [
+                  -8,
+                  0,
+                  2
+                ]
+              },
+              "dialogue": {
+                "barks": [
+                  "Don't mind me, dear."
+                ]
+              },
+              "doing": "sitting by with her guest list; nobody can fight her"
+            }
+          ],
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
         },
-        "id": "quest/evening",
+        "happening": {
+          "text": "The whole town means to serve the party for dinner.",
+          "verb": "learns"
+        },
+        "id": "quest/the-turn",
         "objectives": [
           {
+            "anchor": "anchor/cake-table",
+            "answers": {
+              "done": "The lamp has come down.",
+              "not_yet": "The long table, laid for tonight."
+            },
+            "happening": {
+              "text": "The lamp comes down, the ropes burn through, and the party is loose.",
+              "verb": "survives"
+            },
+            "hint": "Over your head.",
+            "id": "obj/pull-the-cord",
+            "prop": {
+              "block": "minecraft:tripwire_hook"
+            },
+            "title": "Use the lamp cord",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/first-fire-lit",
+            "type": "set-flag"
+          },
+          {
+            "anchor": "anchor/stable-yard",
+            "answers": {
+              "not_yet": "Cold ashes."
+            },
+            "prop": {
+              "block": "minecraft:campfire"
+            },
+            "type": "bonfire"
+          },
+          {
+            "type": "spawn-wave",
+            "wave": "wave/street"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-feast",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": [
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/cat-1",
+              "doing": "asleep in the sun",
+              "forbids_flags": [
+                "flag/cat-1"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/cat-2",
+              "doing": "asleep in the sun",
+              "forbids_flags": [
+                "flag/cat-2"
+              ],
+              "requires_flags": [
+                "flag/cat-1"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/cat-3",
+              "doing": "asleep in the sun",
+              "forbids_flags": [
+                "flag/cat-3"
+              ],
+              "requires_flags": [
+                "flag/cat-2"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/cat-4",
+              "doing": "asleep in the sun",
+              "forbids_flags": [
+                "flag/cat-4"
+              ],
+              "requires_flags": [
+                "flag/cat-3"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/cat-5",
+              "doing": "asleep in the sun",
+              "forbids_flags": [
+                "flag/cat-5"
+              ],
+              "requires_flags": [
+                "flag/cat-4"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/cat-6",
+              "doing": "asleep in the sun",
+              "forbids_flags": [
+                "flag/cat-6"
+              ],
+              "requires_flags": [
+                "flag/cat-5"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/cat-7",
+              "doing": "asleep in the sun",
+              "forbids_flags": [
+                "flag/cat-7"
+              ],
+              "requires_flags": [
+                "flag/cat-6"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/cat-8",
+              "doing": "asleep in the sun",
+              "requires_flags": [
+                "flag/cat-7"
+              ]
+            }
+          ],
+          "npc/hanne": "offstage",
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "id": "quest/the-cats-nap",
+        "objectives": [
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/purr-1",
+            "npc": "npc/cat",
+            "type": "talk-to"
+          },
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/purr-2",
+            "npc": "npc/cat",
+            "type": "talk-to"
+          },
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/purr-3",
+            "npc": "npc/cat",
+            "type": "talk-to"
+          },
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/purr-4",
+            "npc": "npc/cat",
+            "type": "talk-to"
+          },
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/purr-5",
+            "npc": "npc/cat",
+            "type": "talk-to"
+          },
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/purr-6",
+            "npc": "npc/cat",
+            "type": "talk-to"
+          },
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/purr-7",
+            "npc": "npc/cat",
+            "type": "talk-to"
+          },
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/purr-8",
+            "npc": "npc/cat",
+            "type": "talk-to"
+          }
+        ],
+        "on_complete": [
+          {
+            "npc": "npc/cat",
+            "type": "despawn-npc"
+          },
+          {
+            "npc": "npc/kelda",
+            "type": "spawn-npc"
+          }
+        ],
+        "on_objective_complete": {
+          "obj/purr-1": [
+            {
+              "flag": "flag/cat-1",
+              "type": "set-flag"
+            }
+          ],
+          "obj/purr-2": [
+            {
+              "flag": "flag/cat-2",
+              "type": "set-flag"
+            }
+          ],
+          "obj/purr-3": [
+            {
+              "flag": "flag/cat-3",
+              "type": "set-flag"
+            }
+          ],
+          "obj/purr-4": [
+            {
+              "flag": "flag/cat-4",
+              "type": "set-flag"
+            }
+          ],
+          "obj/purr-5": [
+            {
+              "flag": "flag/cat-5",
+              "type": "set-flag"
+            }
+          ],
+          "obj/purr-6": [
+            {
+              "flag": "flag/cat-6",
+              "type": "set-flag"
+            }
+          ],
+          "obj/purr-7": [
+            {
+              "flag": "flag/cat-7",
+              "type": "set-flag"
+            }
+          ]
+        },
+        "trigger": {
+          "quest": "quest/ashore",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": [
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/kelda-name",
+              "doing": "awake, and put out about a bedsheet"
+            }
+          ],
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "id": "quest/the-cats-sun",
+        "objectives": [
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/kelda",
+            "npc": "npc/kelda",
+            "type": "talk-to"
+          },
+          {
+            "anchor": "anchor/cat-dish-1",
+            "announcement": "hidden",
+            "answers": {
+              "done": "An empty line.",
+              "not_yet": "A bedsheet, drying."
+            },
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "id": "obj/take-the-sheet",
+            "prop": {
+              "block": "minecraft:white_wool"
+            },
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/sheet-down",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-cats-nap",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": [
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/kelda-wants",
+              "doing": "waiting for a fish"
+            }
+          ],
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "id": "quest/the-cats-wants",
+        "objectives": [
+          {
+            "anchor": "anchor/cat-dish-2",
+            "announcement": "hidden",
+            "answers": {
+              "done": "It fell.",
+              "not_yet": "A cat's dish."
+            },
+            "compass": "hidden",
+            "id": "obj/fish-1",
+            "prop": {
+              "block": "minecraft:decorated_pot"
+            },
+            "type": "interact"
+          },
+          {
+            "anchor": "anchor/cat-dish-3",
+            "announcement": "hidden",
+            "answers": {
+              "done": "It fell.",
+              "not_yet": "A cat's dish."
+            },
+            "compass": "hidden",
+            "id": "obj/fish-2",
+            "prop": {
+              "block": "minecraft:decorated_pot"
+            },
+            "type": "interact"
+          },
+          {
+            "anchor": "anchor/cat-dish-4",
+            "announcement": "hidden",
+            "answers": {
+              "done": "It fell.",
+              "not_yet": "A cat's dish."
+            },
+            "compass": "hidden",
+            "id": "obj/fish-3",
+            "prop": {
+              "block": "minecraft:decorated_pot"
+            },
+            "type": "interact"
+          },
+          {
+            "anchor": "anchor/still-room",
+            "announcement": "hidden",
+            "answers": {
+              "done": "The cat was only looking.",
+              "not_yet": "A door."
+            },
+            "compass": "hidden",
+            "id": "obj/door-1",
+            "prop": {
+              "block": "minecraft:oak_trapdoor"
+            },
+            "type": "interact"
+          },
+          {
+            "anchor": "anchor/still-room",
+            "announcement": "hidden",
+            "answers": {
+              "done": "The cat was only looking.",
+              "not_yet": "A door."
+            },
+            "compass": "hidden",
+            "id": "obj/door-2",
+            "prop": {
+              "block": "minecraft:oak_trapdoor"
+            },
+            "type": "interact"
+          },
+          {
+            "anchor": "anchor/still-room",
+            "announcement": "hidden",
+            "answers": {
+              "done": "The cat was only looking.",
+              "not_yet": "A door."
+            },
+            "compass": "hidden",
+            "id": "obj/door-3",
+            "prop": {
+              "block": "minecraft:oak_trapdoor"
+            },
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/cat-wants-done",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-cats-sun",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": [
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/kelda-hungry",
+              "doing": "by the ruined pond, hungry"
+            }
+          ],
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "id": "quest/the-cats-night",
+        "objectives": [
+          {
+            "anchor": "anchor/stop-courtyard",
+            "announcement": "hidden",
+            "answers": {
+              "done": "It is quite flat.",
+              "not_yet": "A slab in the moonlight."
+            },
+            "compass": "hidden",
+            "id": "obj/spread-the-blanket",
+            "prop": {
+              "block": "minecraft:red_carpet"
+            },
+            "requires_flags": [
+              "flag/the-town-is-a-ruin"
+            ],
+            "type": "interact"
+          },
+          {
+            "announcement": "hidden",
+            "compass": "hidden",
+            "id": "obj/hungry",
+            "npc": "npc/kelda",
+            "requires_flags": [
+              "flag/the-town-is-a-ruin"
+            ],
+            "type": "talk-to"
+          },
+          {
+            "anchor": "anchor/cat-dish-5",
+            "announcement": "hidden",
+            "answers": {
+              "done": "Not that. The cat is waiting for the main course.",
+              "not_yet": "A cat's dish."
+            },
+            "compass": "hidden",
+            "id": "obj/bring-a-dish",
+            "prop": {
+              "block": "minecraft:decorated_pot"
+            },
+            "requires_flags": [
+              "flag/the-town-is-a-ruin"
+            ],
+            "type": "interact"
+          },
+          {
+            "anchor": "anchor/node-quay",
+            "announcement": "hidden",
+            "compass": "hidden",
+            "id": "obj/her-place",
+            "radius": 6,
+            "requires_flags": [
+              "flag/quay-fire-lit"
+            ],
+            "type": "reach-anchor"
+          }
+        ],
+        "on_complete": [
+          {
+            "style": "chat",
+            "text": "[SCENE cat/cat-hair] \"So you know. The cat helps nobody.\"",
+            "type": "narrate"
+          },
+          {
+            "flag": "flag/cat-hair",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-cats-wants",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "happening": {
+          "text": "The street is full of them.",
+          "verb": "opens"
+        },
+        "id": "quest/the-street",
+        "objectives": [
+          {
+            "happening": {
+              "text": "The party fights down the main street.",
+              "verb": "survives"
+            },
+            "hint": "Down the main street.",
+            "id": "obj/clear-the-street",
+            "title": "Defeat the townsfolk",
+            "type": "kill",
+            "wave": "wave/street"
+          },
+          {
+            "anchor": "anchor/node-quay",
+            "happening": {
+              "text": "The boat is chained, and its sail and its key are elsewhere.",
+              "verb": "learns"
+            },
+            "hint": "At the bottom of the main street.",
+            "id": "obj/down-to-the-quay",
+            "radius": 4,
+            "title": "Go to the quay",
+            "type": "reach-anchor"
+          }
+        ],
+        "on_complete": [],
+        "on_objective_complete": {
+          "obj/down-to-the-quay": [
+            {
+              "style": "chat",
+              "text": "[SCENE night/the-board] Sail lent to the castle for bunting. Brann has the key.",
+              "type": "narrate"
+            },
+            {
+              "style": "chat",
+              "text": "[SCENE town/tide-out] The harbour lies empty, down to the mud.",
+              "type": "narrate"
+            }
+          ]
+        },
+        "trigger": {
+          "quest": "quest/the-turn",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "happening": {
+          "text": "A light burns in the bell tower.",
+          "verb": "opens"
+        },
+        "id": "quest/the-key",
+        "objectives": [
+          {
+            "anchor": "anchor/node-cathedral",
+            "count": 1,
+            "happening": {
+              "subject": "item/harbour-key",
+              "text": "The party has the harbour key.",
+              "verb": "gains"
+            },
+            "hint": "In the cathedral.",
+            "id": "obj/find-the-key",
+            "item": "minecraft:trial_key",
+            "item_name": "The Harbour Key",
+            "title": "Take the key",
+            "type": "collect"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/have-the-key",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-street",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "happening": {
+          "text": "The whole town can see the white sail.",
+          "verb": "opens"
+        },
+        "id": "quest/the-sail",
+        "objectives": [
+          {
+            "anchor": "anchor/stop-wall-walk",
+            "count": 1,
+            "happening": {
+              "subject": "item/the-sail",
+              "text": "The party has the sail.",
+              "verb": "gains"
+            },
+            "hint": "At the top of the castle.",
+            "id": "obj/fetch-the-sail",
+            "item": "minecraft:white_banner",
+            "item_name": "The Sail",
+            "title": "Take the sail",
+            "type": "collect"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/have-the-sail",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-street",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "happening": {
+          "text": "The anchor chain leads into the dark.",
+          "verb": "opens"
+        },
+        "id": "quest/the-lock",
+        "objectives": [
+          {
+            "anchor": "anchor/slip-1",
+            "answers": {
+              "done": "The lock is off.",
+              "not_yet": "The lock wants its key, and the boat wants its sail."
+            },
+            "happening": {
+              "text": "The lock is off the boat.",
+              "verb": "opens"
+            },
+            "hint": "On the harbour floor, with the key and the sail.",
+            "id": "obj/undo-the-lock",
+            "prop": {
+              "block": "minecraft:iron_block"
+            },
+            "requires_flags": [
+              "flag/have-the-key",
+              "flag/have-the-sail"
+            ],
+            "title": "Use the lock",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "type": "spawn-wave",
+            "wave": "wave/rush"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-key",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "happening": {
+          "text": "Every monster left in the town comes running.",
+          "verb": "arrives"
+        },
+        "id": "quest/the-rush",
+        "objectives": [
+          {
+            "happening": {
+              "text": "The last of the townsfolk is down.",
+              "verb": "survives"
+            },
+            "hint": "They are coming to the quay.",
+            "id": "obj/the-last-of-them",
+            "title": "Defeat every one of them",
+            "type": "kill",
+            "wave": "wave/rush"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/quay-fire-lit",
+            "type": "set-flag"
+          },
+          {
+            "anchor": "anchor/finish-1",
+            "answers": {
+              "not_yet": "Cold ashes."
+            },
+            "prop": {
+              "block": "minecraft:campfire"
+            },
+            "type": "bonfire"
+          },
+          {
+            "type": "spawn-wave",
+            "wave": "wave/guest"
+          },
+          {
+            "style": "chat",
+            "text": "[SCENE guest/stands] The Guest of Honour stands up in the harbour, and waits.",
+            "type": "narrate"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-lock",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "happening": {
+          "subject": "wave/guest",
+          "text": "The Guest of Honour has come ashore.",
+          "verb": "arrives"
+        },
+        "id": "quest/the-guest",
+        "objectives": [
+          {
+            "happening": {
+              "subject": "wave/guest",
+              "text": "For the first time in three hundred years, the Guest of Honour falls.",
+              "verb": "loses"
+            },
+            "hint": "In the harbour.",
+            "id": "obj/bring-it-down",
+            "title": "Defeat the Guest of Honour",
+            "type": "kill",
+            "wave": "wave/guest"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/guest-felled",
+            "type": "set-flag"
+          },
+          {
+            "style": "chat",
+            "text": "[SCENE town/tide-in] The water rushes back, and the boat floats.",
+            "type": "narrate"
+          },
+          {
+            "style": "chat",
+            "text": "[SCENE guest/fallen] \"Well, that was something. It doesn't die, though. There's your boat. Or will you stay? As you can see, we're short of hands.\"",
+            "type": "narrate"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-rush",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/node-square",
+              "offset": [
+                -8,
+                0,
+                2
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": "offstage",
+          "npc/tove": "offstage"
+        },
+        "happening": {
+          "text": "The night has no end but the party's own.",
+          "verb": "opens"
+        },
+        "id": "quest/the-evening",
+        "objectives": [
+          {
+            "announcement": "hidden",
             "condition": "condition/evening-over",
             "happening": {
               "text": "The evening is over.",
               "verb": "survives"
             },
-            "hint": "At the fire.",
+            "hint": "At a fire.",
             "id": "obj/call-it-a-night",
             "title": "Call it a night",
             "type": "when"
@@ -219,7 +2259,7 @@
           {
             "ending": "ending/slipping-away",
             "happening": {
-              "text": "slipping-away",
+              "text": "The evening ended on: slipping away.",
               "verb": "survives"
             },
             "type": "campaign-complete",
@@ -232,7 +2272,7 @@
           {
             "ending": "ending/dinner-is-served",
             "happening": {
-              "text": "dinner-is-served",
+              "text": "The evening ended on: dinner is served.",
               "verb": "survives"
             },
             "type": "campaign-complete",
@@ -245,7 +2285,7 @@
           {
             "ending": "ending/a-chair-at-the-table",
             "happening": {
-              "text": "a-chair-at-the-table",
+              "text": "The evening ended on: a chair at the table.",
               "verb": "survives"
             },
             "type": "campaign-complete",
@@ -258,7 +2298,7 @@
           {
             "ending": "ending/the-cats-breakfast",
             "happening": {
-              "text": "the-cats-breakfast",
+              "text": "The evening ended on: the cats breakfast.",
               "verb": "survives"
             },
             "type": "campaign-complete",
@@ -270,15 +2310,15 @@
           }
         ],
         "trigger": {
-          "quest": "quest/feast",
+          "quest": "quest/the-turn",
           "type": "quest-complete"
         }
       }
     ],
     "shops": [
       {
-        "anchor": "anchor/finish-1",
-        "id": "shop/fire",
+        "anchor": "anchor/carter-bell",
+        "id": "shop/first-fire",
         "offers": [
           {
             "effects": [
@@ -287,6 +2327,7 @@
                 "type": "set-flag",
                 "when": {
                   "requires_flags": [
+                    "flag/first-fire-lit",
                     "flag/seen-slipping-away"
                   ]
                 }
@@ -296,6 +2337,7 @@
                 "type": "set-flag",
                 "when": {
                   "requires_flags": [
+                    "flag/first-fire-lit",
                     "flag/seen-slipping-away"
                   ]
                 }
@@ -303,6 +2345,7 @@
             ],
             "label": "Call it a night",
             "requires_flags": [
+              "flag/first-fire-lit",
               "flag/seen-slipping-away"
             ],
             "requires_state": [
@@ -311,7 +2354,8 @@
                 "state": "state/last-seen",
                 "value": 1
               }
-            ]
+            ],
+            "tooltip": "End the evening here."
           },
           {
             "effects": [
@@ -320,6 +2364,7 @@
                 "type": "set-flag",
                 "when": {
                   "requires_flags": [
+                    "flag/first-fire-lit",
                     "flag/seen-a-chair-at-the-table"
                   ]
                 }
@@ -329,6 +2374,7 @@
                 "type": "set-flag",
                 "when": {
                   "requires_flags": [
+                    "flag/first-fire-lit",
                     "flag/seen-a-chair-at-the-table"
                   ]
                 }
@@ -336,6 +2382,7 @@
             ],
             "label": "Call it a night",
             "requires_flags": [
+              "flag/first-fire-lit",
               "flag/seen-a-chair-at-the-table"
             ],
             "requires_state": [
@@ -344,7 +2391,8 @@
                 "state": "state/last-seen",
                 "value": 3
               }
-            ]
+            ],
+            "tooltip": "End the evening here."
           },
           {
             "effects": [
@@ -353,6 +2401,7 @@
                 "type": "set-flag",
                 "when": {
                   "requires_flags": [
+                    "flag/first-fire-lit",
                     "flag/seen-dinner-is-served"
                   ]
                 }
@@ -362,6 +2411,7 @@
                 "type": "set-flag",
                 "when": {
                   "requires_flags": [
+                    "flag/first-fire-lit",
                     "flag/seen-dinner-is-served"
                   ]
                 }
@@ -369,6 +2419,7 @@
             ],
             "label": "Call it a night",
             "requires_flags": [
+              "flag/first-fire-lit",
               "flag/seen-dinner-is-served"
             ],
             "requires_state": [
@@ -377,7 +2428,263 @@
                 "state": "state/last-seen",
                 "value": 2
               }
+            ],
+            "tooltip": "End the evening here."
+          }
+        ],
+        "prop": {
+          "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
+        },
+        "title": "Maren's Guest List"
+      },
+      {
+        "anchor": "anchor/stable-counter",
+        "id": "shop/rack",
+        "offers": [
+          {
+            "effects": [
+              {
+                "item": "minecraft:trident",
+                "name": "The lamplighter's spear",
+                "type": "give-item",
+                "when": {
+                  "forbids_flags": [
+                    "flag/weapons-sharp"
+                  ]
+                }
+              },
+              {
+                "enchantments": {
+                  "minecraft:impaling": 1
+                },
+                "item": "minecraft:trident",
+                "name": "The lamplighter's spear",
+                "type": "give-item",
+                "when": {
+                  "requires_flags": [
+                    "flag/weapons-sharp"
+                  ]
+                }
+              }
+            ],
+            "label": "The lamplighter's spear",
+            "requires_flags": [
+              "flag/first-fire-lit"
             ]
+          },
+          {
+            "effects": [
+              {
+                "item": "minecraft:iron_axe",
+                "name": "The ferryman's great axe",
+                "type": "give-item",
+                "when": {
+                  "forbids_flags": [
+                    "flag/weapons-sharp"
+                  ]
+                }
+              },
+              {
+                "enchantments": {
+                  "minecraft:sharpness": 1
+                },
+                "item": "minecraft:iron_axe",
+                "name": "The ferryman's great axe",
+                "type": "give-item",
+                "when": {
+                  "requires_flags": [
+                    "flag/weapons-sharp"
+                  ]
+                }
+              }
+            ],
+            "label": "The ferryman's great axe",
+            "requires_flags": [
+              "flag/first-fire-lit"
+            ]
+          },
+          {
+            "effects": [
+              {
+                "item": "minecraft:iron_sword",
+                "name": "The cook's cleaver",
+                "type": "give-item",
+                "when": {
+                  "forbids_flags": [
+                    "flag/weapons-sharp"
+                  ]
+                }
+              },
+              {
+                "enchantments": {
+                  "minecraft:sweeping_edge": 1
+                },
+                "item": "minecraft:iron_sword",
+                "name": "The cook's cleaver",
+                "type": "give-item",
+                "when": {
+                  "requires_flags": [
+                    "flag/weapons-sharp"
+                  ]
+                }
+              }
+            ],
+            "label": "The cook's cleaver",
+            "requires_flags": [
+              "flag/first-fire-lit"
+            ]
+          },
+          {
+            "effects": [
+              {
+                "item": "minecraft:crossbow",
+                "name": "The piper's crossbow",
+                "type": "give-item",
+                "when": {
+                  "forbids_flags": [
+                    "flag/weapons-sharp"
+                  ]
+                }
+              },
+              {
+                "enchantments": {
+                  "minecraft:quick_charge": 1
+                },
+                "item": "minecraft:crossbow",
+                "name": "The piper's crossbow",
+                "type": "give-item",
+                "when": {
+                  "requires_flags": [
+                    "flag/weapons-sharp"
+                  ]
+                }
+              }
+            ],
+            "label": "The piper's crossbow",
+            "requires_flags": [
+              "flag/first-fire-lit"
+            ]
+          }
+        ],
+        "prop": {
+          "block": "minecraft:barrel"
+        },
+        "title": "The Weapon Rack"
+      },
+      {
+        "anchor": "anchor/finish-2",
+        "id": "shop/quay-fire",
+        "offers": [
+          {
+            "effects": [
+              {
+                "flag": "flag/closed-on-slipping-away",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/quay-fire-lit",
+                    "flag/seen-slipping-away"
+                  ]
+                }
+              },
+              {
+                "flag": "flag/evening-over",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/quay-fire-lit",
+                    "flag/seen-slipping-away"
+                  ]
+                }
+              }
+            ],
+            "label": "Call it a night",
+            "requires_flags": [
+              "flag/quay-fire-lit",
+              "flag/seen-slipping-away"
+            ],
+            "requires_state": [
+              {
+                "op": "equals",
+                "state": "state/last-seen",
+                "value": 1
+              }
+            ],
+            "tooltip": "End the evening here."
+          },
+          {
+            "effects": [
+              {
+                "flag": "flag/closed-on-a-chair-at-the-table",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/quay-fire-lit",
+                    "flag/seen-a-chair-at-the-table"
+                  ]
+                }
+              },
+              {
+                "flag": "flag/evening-over",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/quay-fire-lit",
+                    "flag/seen-a-chair-at-the-table"
+                  ]
+                }
+              }
+            ],
+            "label": "Call it a night",
+            "requires_flags": [
+              "flag/quay-fire-lit",
+              "flag/seen-a-chair-at-the-table"
+            ],
+            "requires_state": [
+              {
+                "op": "equals",
+                "state": "state/last-seen",
+                "value": 3
+              }
+            ],
+            "tooltip": "End the evening here."
+          },
+          {
+            "effects": [
+              {
+                "flag": "flag/closed-on-dinner-is-served",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/quay-fire-lit",
+                    "flag/seen-dinner-is-served"
+                  ]
+                }
+              },
+              {
+                "flag": "flag/evening-over",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/quay-fire-lit",
+                    "flag/seen-dinner-is-served"
+                  ]
+                }
+              }
+            ],
+            "label": "Call it a night",
+            "requires_flags": [
+              "flag/quay-fire-lit",
+              "flag/seen-dinner-is-served"
+            ],
+            "requires_state": [
+              {
+                "op": "equals",
+                "state": "state/last-seen",
+                "value": 2
+              }
+            ],
+            "tooltip": "End the evening here."
           }
         ],
         "prop": {
@@ -399,8 +2706,13 @@
         "answers": {
           "not_yet": "Not yet."
         },
-        "at": "anchor/finish-2",
+        "at": "anchor/finish-3",
         "effects": [
+          {
+            "style": "chat",
+            "text": "[SCENE endings/slipping-away] At dawn a boat comes the other way, full of people singing.",
+            "type": "narrate"
+          },
           {
             "flag": "flag/seen-slipping-away",
             "type": "set-flag"
@@ -409,6 +2721,30 @@
             "state": "state/last-seen",
             "type": "set-state",
             "value": 1
+          },
+          {
+            "from": "party",
+            "to": {
+              "anchor": "anchor/node-quay"
+            },
+            "type": "teleport",
+            "when": {
+              "requires_flags": [
+                "flag/quay-fire-lit"
+              ]
+            }
+          },
+          {
+            "from": "party",
+            "to": {
+              "anchor": "anchor/node-square"
+            },
+            "type": "teleport",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ]
+            }
           }
         ],
         "id": "trigger/slipping-away",
@@ -420,7 +2756,7 @@
           "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
         },
         "requires_flags": [
-          "flag/feast-begun"
+          "flag/guest-felled"
         ]
       },
       {
@@ -430,6 +2766,11 @@
         "at": "anchor/finish-4",
         "effects": [
           {
+            "style": "chat",
+            "text": "[SCENE endings/a-chair-at-the-table] A year later, the quay, a fine day. \"Perfect timing, we're short of hands!\"",
+            "type": "narrate"
+          },
+          {
             "flag": "flag/seen-a-chair-at-the-table",
             "type": "set-flag"
           },
@@ -437,6 +2778,30 @@
             "state": "state/last-seen",
             "type": "set-state",
             "value": 3
+          },
+          {
+            "from": "party",
+            "to": {
+              "anchor": "anchor/node-quay"
+            },
+            "type": "teleport",
+            "when": {
+              "requires_flags": [
+                "flag/quay-fire-lit"
+              ]
+            }
+          },
+          {
+            "from": "party",
+            "to": {
+              "anchor": "anchor/node-square"
+            },
+            "type": "teleport",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ]
+            }
           }
         ],
         "id": "trigger/a-chair-at-the-table",
@@ -448,15 +2813,20 @@
           "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
         },
         "requires_flags": [
-          "flag/feast-begun"
+          "flag/guest-felled"
         ]
       },
       {
         "answers": {
           "not_yet": "Not yet."
         },
-        "at": "anchor/finish-3",
+        "at": "anchor/finish-5",
         "effects": [
+          {
+            "style": "chat",
+            "text": "[SCENE endings/dinner-is-served] The long table again. Maren straightens your collar, and the mouth opens.",
+            "type": "narrate"
+          },
           {
             "flag": "flag/seen-dinner-is-served",
             "type": "set-flag"
@@ -465,7 +2835,34 @@
             "state": "state/last-seen",
             "type": "set-state",
             "value": 2
+          },
+          {
+            "from": "party",
+            "to": {
+              "anchor": "anchor/node-quay"
+            },
+            "type": "teleport",
+            "when": {
+              "requires_flags": [
+                "flag/quay-fire-lit"
+              ]
+            }
+          },
+          {
+            "from": "party",
+            "to": {
+              "anchor": "anchor/node-square"
+            },
+            "type": "teleport",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ]
+            }
           }
+        ],
+        "forbids_flags": [
+          "flag/cat-hair"
         ],
         "id": "trigger/dinner-is-served",
         "on": {
@@ -476,17 +2873,32 @@
           "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
         },
         "requires_flags": [
-          "flag/feast-begun"
+          "flag/first-fire-lit"
         ]
       },
       {
         "answers": {
+          "done": "It is over.",
           "not_yet": "Not yet."
         },
-        "at": "anchor/finish-7",
+        "at": "anchor/finish-6",
         "effects": [
           {
+            "style": "chat",
+            "text": "[SCENE cat/she-comes] The long table again, the ropes again. Next comes the black screen. It doesn't come.",
+            "type": "narrate"
+          },
+          {
+            "style": "chat",
+            "text": "[SCENE cat/breakfast] The sun is on the ruins, and there is a plate in front of everyone. Prrrrrr…",
+            "type": "narrate"
+          },
+          {
             "flag": "flag/she-came",
+            "type": "set-flag"
+          },
+          {
+            "flag": "flag/she-found-them-fallen",
             "type": "set-flag"
           },
           {
@@ -494,18 +2906,119 @@
             "type": "set-flag"
           }
         ],
-        "id": "trigger/the-cats-breakfast",
+        "id": "trigger/she-comes-to-the-fallen",
         "on": {
           "on": "use"
         },
-        "once": false,
+        "once": true,
         "prop": {
           "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
         },
         "requires_flags": [
-          "flag/feast-begun",
-          "flag/sheet-down"
+          "flag/cat-hair"
         ]
+      },
+      {
+        "answers": {
+          "done": "It is over.",
+          "not_yet": "Not yet."
+        },
+        "at": "anchor/finish-7",
+        "effects": [
+          {
+            "style": "chat",
+            "text": "[SCENE cat/she-comes] The long table again, the ropes again. Next comes the black screen. It doesn't come.",
+            "type": "narrate"
+          },
+          {
+            "style": "chat",
+            "text": "[SCENE cat/breakfast] The sun is on the ruins, and there is a plate in front of everyone. Prrrrrr…",
+            "type": "narrate"
+          },
+          {
+            "flag": "flag/she-came",
+            "type": "set-flag"
+          },
+          {
+            "flag": "flag/she-found-them-waiting",
+            "type": "set-flag"
+          },
+          {
+            "flag": "flag/evening-over",
+            "type": "set-flag"
+          }
+        ],
+        "id": "trigger/she-comes-to-the-waiting",
+        "on": {
+          "on": "use"
+        },
+        "once": true,
+        "prop": {
+          "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
+        },
+        "requires_flags": [
+          "flag/cat-hair"
+        ]
+      }
+    ],
+    "waves": [
+      {
+        "anchor": "anchor/node-street-5",
+        "id": "wave/street",
+        "mobs": [
+          {
+            "attributes": {
+              "attack_damage": 4,
+              "follow_range": 32,
+              "max_health": 20,
+              "movement_speed": 0.25
+            },
+            "count": {
+              "base": 4,
+              "per_player": 2
+            },
+            "entity": "minecraft:zombie"
+          }
+        ],
+        "tier": "ordinary"
+      },
+      {
+        "anchor": "anchor/node-quay",
+        "id": "wave/rush",
+        "mobs": [
+          {
+            "attributes": {
+              "attack_damage": 4,
+              "follow_range": 32,
+              "max_health": 20,
+              "movement_speed": 0.25
+            },
+            "count": {
+              "base": 6,
+              "per_player": 3
+            },
+            "entity": "minecraft:zombie"
+          }
+        ],
+        "tier": "ordinary"
+      },
+      {
+        "anchor": "anchor/node-harbour",
+        "id": "wave/guest",
+        "mobs": [
+          {
+            "attributes": {
+              "attack_damage": 10,
+              "follow_range": 48,
+              "max_health": 300,
+              "movement_speed": 0.15
+            },
+            "count": 1,
+            "entity": "minecraft:zombie",
+            "name": "The Guest of Honour"
+          }
+        ],
+        "tier": "boss"
       }
     ]
   },
