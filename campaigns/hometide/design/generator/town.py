@@ -21,7 +21,7 @@ def tide_in():
 def part():
     """OUT_OF_THE_VAULT: whoever walks into the castle's vault once its hatch has fallen in cannot walk out again
     (DW0921). Until the night town gives it a stair or a wall, whoever reaches its floor is put back in the yard."""
-    return {"triggers": [{
+    return {"triggers": [*site_plan.hatches_shut(), {
         "id": "trigger/out-of-the-vault", "at": "anchor/node-castle-vault", "on": {"on": "approach", "range": 3}, "once": False,
         **gate([site_plan.RUINED]),
         "effects": [dict(carry("stop-courtyard"), **{"from": {"anchor": "anchor/node-castle-vault", "extent": [3, 2, 3]}}),

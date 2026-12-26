@@ -3,7 +3,7 @@ festival's own, read from its campaign and re-addressed to this one; only what
 its story hung on them is replaced: its beats, the stations this story puts
 nothing at, and what opens its four hatches."""
 import json, os, re, shutil
-from dsl import CAMPAIGN, REPO, flag, save
+from dsl import CAMPAIGN, REPO, flag, save, say
 
 FESTIVAL = os.path.join(REPO, "campaigns", "foot-of-the-mountain")
 
@@ -36,6 +36,13 @@ def hatches_open():
                              for e in HATCHES]
 
 
+def hatches_shut():
+    """What a press on each says while it is shut: only that."""
+    return [{"id": "trigger/shut-" + e, "at": "anchor/seam-" + e, "on": {"on": "use"}, "once": False, "audience": "presser",
+             "serves": {"gate": "anchor/seam-" + e},
+             "effects": [say("An old iron hatch, rusted shut.", "actionbar")]} for e in HATCHES]
+
+
 def write(beats, documents):
     """`beats`: (node, quest, objective) in the order they are walked;
     `documents`: the story's own files, which name the stations it uses."""
@@ -47,8 +54,7 @@ def write(beats, documents):
     graph["edges"] = [e for e in graph["edges"] if e["class"] != "carry"]
     for e in graph["edges"]:
         if "gating" in e:
-            # still `hidden`, and still never named by day, as the festival has them
-            e["gating"] = dict(e["gating"], flags=["flag/" + RUINED])
+            e["gating"] = {"flags": ["flag/" + RUINED], "learned": "told"}
     # `town.py`'s OUT_OF_THE_VAULT
     graph["edges"].append({"id": "edge/out-of-the-vault", "class": "carry", "a": "node/castle-vault", "b": "node/castle",
                            "one_way": "a-to-b", "gating": {"flags": ["flag/" + RUINED]}})
