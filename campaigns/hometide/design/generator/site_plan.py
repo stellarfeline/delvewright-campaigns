@@ -23,6 +23,26 @@ NOTCH = {"id": "batch/notch-by-the-cave-track", "area": "area/site", "note": "A 
         "min": [4, 2, -46], "max": [4, 6, -46]}},
     {"verb": "carve", "region": "region/notch-side"}]}
 
+# With the dens gone from under the hill, trees grow over them that the festival never had. A lantern in the shade of
+# each, as in the rest of the woods: the party climbs through them at night.
+SHADE = ((91, 125, 133), (130, 168, 90), (143, 143, 159), (90, 116, 145), (140, 125, 179), (105, 125, 142), (85, 136, 86),
+         (101, 148, 80), (153, 166, 141), (104, 127, 121), (115, 161, 83), (152, 147, 163), (107, 125, 130), (88, 116, 165),
+         (138, 135, 167), (102, 131, 118), (141, 145, 153), (152, 169, 95), (138, 151, 136), (149, 137, 171), (162, 166, 77),
+         (173, 149, 178), (110, 119, 166), (148, 169, 83), (97, 118, 146), (210, 153, 16), (83, 138, 80), (85, 118, 143),
+         (93, 123, 129), (112, 129, 120), (115, 156, 92), (130, 168, 93), (130, 126, 175), (157, 165, 141), (93, 130, 117),
+         (108, 128, 133), (151, 163, 147), (152, 147, 164), (175, 161, 170))
+
+
+def lanterns():
+    frame, foot = {"kind": "anchor-relative", "anchor": "anchor/fire-castle"}, MARKS["castle"]["fire-castle"][0]
+    edits = []
+    for n, cell in enumerate(SHADE):
+        at = [a - b for a, b in zip(cell, foot)]
+        edits += [{"verb": "select", "name": "region/shade-%d" % n, "shape": {"kind": "box", "frame": frame, "min": at, "max": at}},
+                  {"verb": "fill", "region": "region/shade-%d" % n, "recipe": {"blocks": [
+                      {"block": "minecraft:lantern[hanging=false,waterlogged=false]", "weight": 1.0}]}}]
+    return {"id": "batch/new-trees-lanterns", "area": "area/site", "note": "A lantern in the shade of each new tree.", "edits": edits}
+
 
 def read(name):
     with open(os.path.join(FESTIVAL, name)) as f:
@@ -82,6 +102,6 @@ def write(beats, documents):
     save("geometry-brief.json", "geometry-brief", read("geometry-brief.json"))
     # what the festival builds into its town for good; its festival-night and race batches stay behind
     save("world-edits.json", "world-edits",
-         {"batches": [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect" and "node-cat-den" not in json.dumps(b)] + [NOTCH, *stamped()]})
+         {"batches": [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect" and "node-cat-den" not in json.dumps(b)] + [NOTCH, lanterns(), *stamped()]})
     os.makedirs(os.path.join(CAMPAIGN, "terrain"), exist_ok=True)
     shutil.copyfile(os.path.join(FESTIVAL, "terrain", "island.png"), os.path.join(CAMPAIGN, "terrain", "island.png"))
