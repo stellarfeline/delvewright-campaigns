@@ -256,7 +256,8 @@ def write():
                      "effects": [run("strike_click"), say(lines.PURR[0]), sound("entity.cat.purr", 114, 86, 238, 1.0, 0.9, "neutral"),
                                  steps((90, [{"type": "give-effect", "effect": "minecraft:blindness", "seconds": 2, "hide_particles": True}]),
                                        (100, [{"type": "teleport", "from": "party", "to": {"anchor": "anchor/start"}},
-                                              *[clip(r, "gone") for r in RIGS], run("strike"), put("phase", 0), put("watched", 1),
+                                              *[{"type": "despawn-assembly", "assembly": "assembly/" + r} for r in RIGS],
+                                              run("strike"), put("phase", 0), put("watched", 1),
                                               say(t2("Ring the bell to see it again.", "想再看一遍，就敲敲钟。"), "chat")]))]})
     sc.write("strike_click", [f"kill @e[type=minecraft:interaction,tag={sc.S}_click]"])
     save("quests.json", "quests", {

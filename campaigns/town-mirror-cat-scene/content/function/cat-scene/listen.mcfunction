@@ -7,8 +7,16 @@ execute as @e[type=minecraft:interaction,tag=mcs_click1] if data entity @s inter
 execute as @e[type=minecraft:interaction,tag=mcs_click1] if data entity @s attack run function {{own:cat-scene/clicked}}
 execute as @e[type=minecraft:interaction,tag=mcs_click2] if data entity @s interaction run function {{own:cat-scene/clicked}}
 execute as @e[type=minecraft:interaction,tag=mcs_click2] if data entity @s attack run function {{own:cat-scene/clicked}}
+execute as @e[type=minecraft:interaction,tag=mcs_click3] if data entity @s interaction run function {{own:cat-scene/clicked}}
+execute as @e[type=minecraft:interaction,tag=mcs_click3] if data entity @s attack run function {{own:cat-scene/clicked}}
+execute as @e[type=minecraft:interaction,tag=mcs_click4] if data entity @s interaction run function {{own:cat-scene/clicked}}
+execute as @e[type=minecraft:interaction,tag=mcs_click4] if data entity @s attack run function {{own:cat-scene/clicked}}
 execute as @e[type=minecraft:interaction,tag=mcs_click1] if data entity @s interaction run data remove entity @s interaction
 execute as @e[type=minecraft:interaction,tag=mcs_click1] if data entity @s attack run data remove entity @s attack
 execute as @e[type=minecraft:interaction,tag=mcs_click2] if data entity @s interaction run data remove entity @s interaction
 execute as @e[type=minecraft:interaction,tag=mcs_click2] if data entity @s attack run data remove entity @s attack
+execute as @e[type=minecraft:interaction,tag=mcs_click3] if data entity @s interaction run data remove entity @s interaction
+execute as @e[type=minecraft:interaction,tag=mcs_click3] if data entity @s attack run data remove entity @s attack
+execute as @e[type=minecraft:interaction,tag=mcs_click4] if data entity @s interaction run data remove entity @s interaction
+execute as @e[type=minecraft:interaction,tag=mcs_click4] if data entity @s attack run data remove entity @s attack
 execute if entity @e[type=minecraft:interaction,tag=mcs_click] run schedule function {{own:cat-scene/listen}} 1t

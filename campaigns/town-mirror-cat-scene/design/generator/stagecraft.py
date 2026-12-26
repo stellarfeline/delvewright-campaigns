@@ -22,7 +22,7 @@ def placed(line):
 
 
 def one(tag):
-    kind = {"cat": "cat", "click1": "interaction", "click2": "interaction"}.get(tag, "item_display" if tag.startswith("seat_") else "mannequin")
+    kind = {"cat": "cat", **{f"click{i}": "interaction" for i in range(1, 5)}}.get(tag, "item_display" if tag.startswith("seat_") else "mannequin")
     return f"@e[type=minecraft:{kind},tag={S}_{tag},limit=1]"
 
 
@@ -236,8 +236,10 @@ def beside():
     t.on(0, turn_party(*CAT), *all_look(*HELD), *faces("staring"))
     n = 5
     write("cat_in", summon_cat(x, TOP + 1.3, 243.0, 180, 0))
-    # a box for the nearest, and one on the farthest's way to her
-    write("click_in", click_box(x, TOP, z) + click_box(118.9, TOP, 241.15, "click2", 0.7))
+    # a box on her for the first of the party; for each of the others, whose way to her
+    # is past a friend's head, one on that way and short of the head
+    write("click_in", click_box(x, TOP, z) + [line for i in (1, 2, 3) for line in click_box(
+        TRENCH[1] + 0.5 - i + 0.5, TOP, MID + 0.62, f"click{i + 1}", 0.4)])
     t.on(14, "function {{own:cat-scene/cat_in}}")
     for i in range(1, n + 1):
         t.on(14 + i, placed("tp %s %s %.1f 0" % (one("cat"), at(x, TOP + 1.3 * (1 - (i / n) ** 2), 243.0 + (z - 243.0) * i / n), NEAR if i == n else 180)))
@@ -256,9 +258,9 @@ def beside():
         "playsound minecraft:entity.cat.purr neutral @a ~ ~ ~ 0.8 0.9",
         f"execute if score purr {S} matches ..0 run scoreboard players set purr {S} 46",
         *[f"execute as @e[type=minecraft:interaction,tag={S}_{c}] if data entity @s {act} run function {{{{own:cat-scene/clicked}}}}"
-          for c in ("click1", "click2") for act in ("interaction", "attack")],
+          for c in ("click1", "click2", "click3", "click4") for act in ("interaction", "attack")],
         *[f"execute as @e[type=minecraft:interaction,tag={S}_{c}] if data entity @s {act} run data remove entity @s {act}"
-          for c in ("click1", "click2") for act in ("interaction", "attack")],
+          for c in ("click1", "click2", "click3", "click4") for act in ("interaction", "attack")],
         f"execute if entity @e[type=minecraft:interaction,tag={S}_click] run schedule function {{{{own:cat-scene/listen}}}} 1t"])
     write("clicked", [f"execute if score rest {S} matches ..0 run scoreboard players add clicks {S} 1",
                       f"execute if score rest {S} matches ..0 run scoreboard players set rest {S} 30"])
