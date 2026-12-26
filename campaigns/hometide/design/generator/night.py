@@ -24,6 +24,11 @@ def wave(id, anchor, base, more, health=20, tier="ordinary"):
          "attributes": {"attack_damage": 4, "follow_range": 32, "max_health": health, "movement_speed": 0.25}}]}
 
 
+# Where the sail and the lock stand is borrowed: no anchor of the festival's site is both where the story wants them and
+# somewhere a body can walk. The sail waits in the castle yard, not at the top (`stop-wall-walk`: DW0546); the lock is on
+# the quayside of the harbour, not on its floor. The package that builds the town twice gives both their own anchors.
+
+
 def part():
     return {
         "quests": [
@@ -43,12 +48,12 @@ def part():
                 "the-street", done=[flag("have-the-key")], opens=beat("opens", "A light burns in the bell tower.")),
             quest("the-sail", 2, "Fetch the sail from the top of the castle.", [
                 task("collect", "fetch-the-sail", "castle", "Take the sail", "At the top of the castle.",
-                     item="minecraft:white_banner", item_name="The Sail", count=1, anchor="anchor/stop-wall-walk",
+                     item="minecraft:white_banner", item_name="The Sail", count=1, anchor="anchor/steward-note",
                      told=beat("gains", "The party has the sail.", "item/the-sail"))],
                 "the-street", done=[flag("have-the-sail")], opens=beat("opens", "The whole town can see the white sail.")),
             quest("the-lock", 2, "Undo the lock on the harbour floor.", [
-                task("interact", "undo-the-lock", "bay", "Use the lock", "On the harbour floor, with the key and the sail.",
-                     anchor="anchor/slip-1", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"],
+                task("interact", "undo-the-lock", "harbour", "Use the lock", "On the harbour floor, with the key and the sail.",
+                     anchor="anchor/node-harbour", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"],
                      answers={"not_yet": "The lock wants its key, and the boat wants its sail.", "done": "The lock is off."},
                      told=beat("opens", "The lock is off the boat."))],
                 "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
