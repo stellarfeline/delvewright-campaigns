@@ -10,7 +10,7 @@ Under the mountain sleeps something the town calls, as a joke, *the Lodger*. It 
 
 **Why a player keeps going.** On the surface: a busy, funny day with a festival at the end, a boat to row at midnight and a wish to make. Underneath: from the first hour, small things are off, and every one of them can be followed. And at dusk everyone falls through the water into the other town, and what the party did and found by day decides what they can do there.
 
-## Part 1 — the day (about 70 minutes)
+## Part 1 — the day (60 to 90 minutes)
 
 ### Arrival
 
@@ -82,7 +82,7 @@ Each conclusion has at least three ways in, in different places. Any one is enou
 **"Aud goes under the hill."**
 - **The still room.** Wet steps under the trapdoor; a smell of the sea in a shop full of herbs; kelp on the ladder.
 - **The chandler's book.** Aud buys lamp oil every week, more than the lighthouse.
-- **Ebbe's locker.** In the net loft, Ebbe's old locker has nets in it mended last week. And a letter in Ebbe's hand, written the morning he drowned: *If the sea takes me, don't come looking. Light a lamp and sing the old verse.* This letter matters at the end.
+- **Ebbe's locker.** In the net loft, Ebbe's old locker has nets in it mended last week. And a letter in Ebbe's hand, written the morning he drowned: *If the sea takes me, don't come looking. Light a lamp and sing the old verse.* This letter matters at the end, and it is not the only thing that will do (see *Stopping Aud*, below).
 - **Gunnar in the tavern,** three drinks in: he saw Ebbe on the quay at low water last month, waving.
 
 **The fifth verse** can be found in three places: carved in the founders' archive inside the shut castle; sung by Ebbe's reflection while he mends nets in the other town; or written on the wall of the castle's reflection at night. It is not a cheerful verse. It is a lullaby, and it says plainly who it is sung to.
@@ -93,7 +93,7 @@ Each conclusion has at least three ways in, in different places. Any one is enou
 
 A party that finds Aud's trapdoor can follow her in daylight: down the ladder, along the timbered tunnel under the town, out onto the bridge over the great chasm under the mountain, where an old stone figure stands far below in the dark. From the middle of the bridge Aud's rope ladder hangs into the black. At its foot is a pool so still it shows a room: Aud's shop, upside down. Step in, and the party come up through the floor of the other town's apothecary.
 
-By day the other town is quiet; the Lodger dozes. The party can walk to the drowned quay and meet **Ebbe's reflection**, who takes them for Aud's friends and sings the fifth verse while he works. They can see the real Sigurd at the window of the other bakery, both hands on the glass. Then they climb back.
+By day the other town is quiet; the Lodger dozes. The sky is a blank white, and the water lies in the harbour where it belongs, black and flat. The party can walk down to the quay and meet **Ebbe's reflection**, who takes them for Aud's friends and sings the fifth verse while he works. They can see the real Sigurd at the window of the other bakery, both hands on the glass; he has crept out for bread, and he runs before they reach the door. Then they climb back.
 
 On the way up, the stone figure in the chasm has turned its head toward the bridge.
 
@@ -107,7 +107,7 @@ The reflection of the town waves back. All of it, except one figure at the baker
 
 Small differences: if Aud's secret is known, the party notice she is not on the quay. If the song was gathered, the whole town sings; if not, it is thin and Brann's voice cracks. If the bell was not hushed, it rings once, by itself, as the boat goes down.
 
-## Part 3 — the other Kelderby (about 55 minutes)
+## Part 3 — the other Kelderby (50 to 65 minutes)
 
 ### What the place is
 
@@ -116,7 +116,7 @@ The same town, in the same layout, dreamed by something that does not understand
 The sky is the underside of the harbour. Overhead hang the keels of the moored boats, and the town's lanterns, blurred like stars through water. **Every lantern the party hung by day is a star over the other town, and the ground under a star is lit.** Where they hung none, it is dark. The faceless copies the Lodger made badly, the **Blanks**, keep out of that light.
 
 Place by place:
-- **The quay where they land.** The harbour basin is empty: a dry pit of black mud and the ribs of boats, the sea hanging above it. The gift boat lies wrecked in the mud with its gifts turned to strange copies (the bowl has a bottom; the key fits a door here).
+- **The quay where they land.** By day the water was still down here. When the two towns touched at dusk it rose, and now it is the sky. What it left behind is a pit of black mud and the ribs of boats. The gift boat lies wrecked in the mud with its gifts turned to strange copies (the bowl has a bottom; the key fits a door here).
 - **The main street.** The houses lean together overhead. The flights of steps have cracked into slopes, and black water runs *up* the gutters toward the mountain. Reflections of townsfolk stand in their doorways, mouthing the song with no sound.
 - **The square.** Still dressed for Stillwater, frozen mid-cheer. Lanterns hang upside down and burn cold blue. The inn's sign reads backwards. Everyone faces the mountain.
 - **The cathedral.** The pews face the west door, toward the sea. The nave is flooded ankle-deep, so every step splashes.
@@ -129,11 +129,11 @@ Place by place:
 
 The way down into the Hollow is closed behind a gate with three eyes carved over it. Each of three places in the other town shuts one eye. **Any two open the gate.** The order is free and a party may skip one, at a cost.
 
-**The drowned harbour (the lamp and the walkers).** Ebbe's net loft is across the harbour floor, where the Blanks rise out of the mud in the dark. One player climbs the lighthouse and works its lamp from the gallery, sweeping the beam over the harbour floor; a Blank in the beam freezes. The lamp overheats if swept too fast, so the lamp-keeper has to choose where the light goes. They see the whole harbour floor from above and call the way; the others cross. At the loft, the walkers lower the hoist so the lamp-keeper can come down and join them.
+**The empty harbour (the lamp and the walkers).** Ebbe's net loft is across the harbour floor, where the Blanks rise out of the mud in the dark. One player climbs the lighthouse and works its lamp from the gallery, sweeping the beam over the harbour floor; a Blank in the beam freezes. The lamp overheats if swept too fast, so the lamp-keeper has to choose where the light goes. They see the whole harbour floor from above and call the way; the others cross. At the loft, the walkers lower the hoist so the lamp-keeper can come down and join them.
 - *One player:* the lamp is set to sweep on its own at a steady pace, and the walker times the dashes between passes.
-- *What it gives:* Ebbe. If the party have his letter, he can read it here. He sings the fifth verse to anyone who asks.
+- *What it gives:* Ebbe, who sings the fifth verse to anyone who asks; and his locker, the twin of the one above, with a letter in it that he has never opened because he doesn't remember writing it.
 
-**The cathedral (the Listener).** Something tall and blind sits in the apse, and it hears every splash. The party cross the flooded nave by creeping, by throwing things to make noise elsewhere, by keeping to the pews. In the crypt is the stair that shuts this eye. In the belfry, the **real Sigurd** has been hiding for a year, living on the bread of the other bakery.
+**The cathedral (the Listener).** Something tall and blind sits in the apse, and it hears every splash. The party cross the flooded nave by creeping, by throwing things to make noise elsewhere, by keeping to the pews. In the crypt is the stair that shuts this eye, and beside it the wall where the town cuts the names of its drowned. Ebbe's is there, with the date; a loose slate bearing it can be carried away. In the belfry, the **real Sigurd** has hidden every night for a year, creeping out by day for the other bakery's bread.
 - *If the bell was hushed by day,* the Listener begins asleep and wakes only after enough noise. If not, it is already walking.
 - *Sigurd* will come with a party that knows who he is (Hanne's name, or her ribbon from the tapestry). A party that doesn't is a stranger to him, and he won't leave the belfry. Leading him out through the nave, past the Listener, is the tensest walk of the night.
 
@@ -147,14 +147,21 @@ The pool, the figure, and the rope ladder: the same rope ladder from Aud's still
 What the party can do here depends on what the whole run gave them:
 
 - **Sing.** With all five verses, the party can sing the Lodger back to sleep: five singing stones stand round the pool, and the song is held stone by stone while the Blanks come out of the water. With four players, each holds a stone. One player walks the circle in order. The more lanterns were hung, the more of the pool's edge is lit, and the fewer Blanks reach the stones. If the party fall, the song fails.
-  - *But* the lullaby cannot work while Aud is taking Ebbe up: the Lodger follows its own dream up the ladder. The party can stop that only if they have **Ebbe's letter and have met Ebbe** (in the morning's early descent or at the net loft). Given the letter, Ebbe reads it, lets go of Aud's hand, and climbs down. Without it, they have no words that will reach either of them.
+  - *But* the lullaby cannot work while Aud is taking Ebbe up: the Lodger follows its own dream up the ladder. She has to be stopped first (next).
 - **Throw the stone.** Whoever carries the Founding Stone can throw it into the pool. This needs nothing else, and works even with Aud on the ladder.
 - **Neither.** Climb Aud's ladder and go home.
+
+**Stopping Aud.** She always comes for Ebbe, and she will not listen to anyone. Ebbe will. He does not know he is dead, and once he does, he won't go up. So the rule is one rule: **show Ebbe any one proof that he drowned, and he stays.** There are three:
+- *by day,* his letter in the locker at Kelderby's net loft;
+- *at night,* the same letter in the locker at the other net loft, across the empty harbour;
+- *at night,* the slate with his name from the cathedral crypt.
+
+Any two of the three night places include the harbour or the cathedral, so a proof is always within reach, though nobody points it out. Shown it at the loft, he is waiting at the foot of the ladder to tell his sister himself. Shown it here, he reads it on the rungs, lets go of her hand, and climbs down. If the party never met him before, he takes them for strangers and is slow to look, while the Blanks keep coming. With no proof, nothing they say reaches either twin.
 
 ## The endings
 
 ### 1. The Long Lullaby
-*Needs:* all five verses; Ebbe stays (letter given), or Aud never went down; the song held to the end.
+*Needs:* all five verses; Ebbe stays (he was shown a proof); the song held to the end.
 
 The pool closes like an eye. For a moment the other town is whole and clean, every reflection at its door, waving. The party wake on the quay at dawn; the harbour ripples again. Nothing is solved, only put back to sleep, and someone will have to sing every year.
 
@@ -191,7 +198,7 @@ Last shot: down through the still harbour, to the ruined quay of the other town,
  bell ──────► the Listener asleep or awake                     │ │
  baker noticed ─► Sigurd will follow you ──► rescued or not ───┤ │
  Aud found ─► early way down ─► Ebbe met, 5th verse           │ │
- Ebbe's letter ──────────────► can stop Aud ───────────────────┤ │
+ a proof for Ebbe (day or night) ─► can stop Aud ─────────────┤ │
  castle found ─► Founding Stone, 5th verse ────────────────────┤ │
                 └──────────────────────────────────────────────┘ │
    dusk: everyone falls through                                  │
@@ -199,11 +206,11 @@ Last shot: down through the still harbour, to the ruined quay of the other town,
    the Hollow: the options the run earned ──► one of three endings
 ```
 
-No part of the day is required for the night to happen. A party that only did the four duties, cheerfully, still falls through, still learns the truth in the other town (Ebbe, Ingrid and the twins' rhyme all tell it), and can still reach the Long Lullaby if they find the fifth verse below and meet Ebbe; but they cannot stop Aud without the letter, and they will not have the stone. The day's curiosity is what turns the night's choices into real ones.
+No part of the day is required for the night to happen. A party that only did the four duties, cheerfully, still falls through, still learns the truth in the other town (Ebbe and Ingrid both tell it), and can still reach the Long Lullaby: whichever two places they walk at night, the fifth verse and a proof for Ebbe are both there to be found. If they miss either one, the song is closed to them, and without the day's hidden way into the castle they will not have the stone. The day's curiosity buys a surer hand at night, and the hardest choice.
 
 ## The cooperation moment
 
-**The lamp and the walkers** (the drowned harbour, above) is built on what worked in the maze: one player safe and high up who can see everything, the others in danger below who can see very little, and they have to talk. It differs from the maze in one way: the helper protects with light instead of luring with noise. Played alone, it becomes a timing piece.
+**The lamp and the walkers** (the empty harbour, above) is built on what worked in the maze: one player safe and high up who can see everything, the others in danger below who can see very little, and they have to talk. It differs from the maze in one way: the helper protects with light instead of luring with noise. Played alone, it becomes a timing piece.
 
 A smaller second: **leading Sigurd** through the cathedral. One player walks with him, the others make noise elsewhere to keep the Listener's head turned.
 
@@ -223,7 +230,7 @@ A smaller second: **leading Sigurd** through the cathedral. One player walks wit
 | dusk | 10 |
 | the other Kelderby: two or three of the places | 35–50 |
 | the Hollow and the ending | 15 |
-| **total** | **about 2 h 10 to 2 h 45** |
+| **total** | **about 2 h to 2 h 45** |
 
 ## Cast
 
@@ -306,12 +313,12 @@ Rules are numbered as in `research/cosmic-horror-craft.md`.
 - **The Lodger is never seen whole; the party fight its copies** (R2): the Blanks, the Listener and Ingrid are what the Lodger made, never the Lodger.
 - **Permanent stakes live in the ending, not in death** (R3): dying is cheap; what the run decides is which ending exists.
 - **Noticing rewards, never punishes** (R4): discoveries open options at the end (stop Aud, rescue Sigurd, sing, throw the stone).
-- **Three ways into every conclusion, and some of them at night** (R5): the clue tables above, and the fifth verse in three places.
+- **Three ways into every conclusion, and some of them at night** (R5): the clue lists above, the fifth verse in three places, and three proofs for Ebbe.
 - **Smiling townsfolk, a festival turned by degrees, a stranger as guest** (R6): Stillwater, the guests, Maren.
 - **The day is fun as a day** (R7): four duties with different verbs, each a game on its own.
 - **Every clue is charming first** (R8): upside-down cakes, the twins' rhyme, the sign the baker painted himself.
 - **The same town in ruin, and the day's lanterns as its stars** (R10, R11): what the party loved by day is what is ruined at night, and what they did by day is visible there.
-- **Endings from state, not a final dialogue** (R12, R13): the Hollow's options are gated by verses, lanterns, the letter and the stone.
+- **Endings from state, not a final dialogue** (R12, R13): the Hollow's options are gated by verses, a proof for Ebbe and the stone; the lanterns decide how hard the song is to hold.
 - **The sample scene and the glossary** (R14–R16): each speaker has a voice note; the Chinese is written from the scene, with Chinese names.
 
 ## Glossary (English ↔ Chinese)
