@@ -69,7 +69,7 @@ She doesn't say whether she'll come.
 
 **On the way.** No hands reach from the pond, the trough, the font or the cistern, and in that black, broken town a pond of little lamp-boats is lit, and slowly going round. Her tunnel is yours as well: herb shop to the foot of the mountain, without fighting up the main street again.
 
-**Nowhere to go.** When the third phase ends there are no last twenty seconds. Through the crack in the door comes a cat's yowl; every Blank stops where it is, and the Lodger lets go of the door and runs. It throws itself at the trough, and the trough is dry. At the font, and the font is covered. At the pond, and the water is turning, and full of lights. For the first time it is frightened. The whole of it tears loose from its skin of water and lies sprawled over the square, enormous and ugly. This is a **fourth phase**, and only this line leads to it.
+**Nowhere to go.** When the third phase ends there is no last rush. Through the crack in the door comes a cat's yowl; every Blank stops where it is, and the Lodger lets go of the door and runs. It throws itself at the trough, and the trough is dry. At the font, and the font is covered. At the pond, and the water is turning, and full of lights. For the first time it is frightened. The whole of it tears loose from its skin of water and lies sprawled over the square, enormous and ugly. This is a **fourth phase**, and only this line leads to it.
 
 The cat comes down the cathedral steps with the sword on her back. She sets the dish on the edge of the top step, sits, and looks at it. While the dish is there its wounds close as fast as you make them.
 
@@ -83,19 +83,19 @@ She puts out a paw and, exactly as she has done to every cup in this town, pushe
 
 The dish breaks. The wounds stay open. She draws the sword and fights beside you to the end, and it makes no difference who strikes last.
 
-**The good ending: The Cat Has Retired.** It is the ending however many places were set up by day. The Lodger is dead, properly dead, and the Blanks have all run to water. The people it had swapped climb out of the harbour one after another, Sigurd first and swearing. There are ripples on the sea. Far out, lights come up in eleven places, burn for a while, and go out one by one, at rest. A great iron pan is set up in the square, and the cat tries a piece. "Tough." At the end of the quay a lamp is burning. She sits beside it, with her back to the water for the first time, asleep. Click her once more:
+**The good ending: The Cat Has Retired.** It is the ending however many people were found. The Lodger is dead, properly dead, the Blanks have all run to water, and the sea now breaks at a touch, so nobody has to wait for a hand. You climb out, and so do the people it had swapped, found or not, one after another, Sigurd first and swearing. There are ripples on the sea. Far out, lights come up in eleven places, burn for a while, and go out one by one, at rest. A great iron pan is set up in the square, and the cat tries a piece. "Tough." At the end of the quay a lamp is burning. She sits beside it, with her back to the water for the first time, asleep. Click her once more:
 
 > Prrrrrr…
 
 ## If it isn't finished
 
 - **Never tried, or given up after two clicks:** the main story lacks nothing. At night she is still sitting by the ruined pond, and only purrs.
-- **Partly done:** whichever doors were shut stay shut, and no hands come from them. But there is always one way out, so the last fight has three phases and one of the three bad endings. Click her at night: "Nearly. The cat is used to it."
+- **Partly done:** whichever doors were shut stay shut, and no hands come from them. But there is always one way out, so the last fight has three phases and one of the three bad endings, which goes by the people found and not by her. Click her at night: "Nearly. The cat is used to it."
 - **Nobody clicks her in the fourth phase:** it can't be killed, and the fight goes on until someone remembers. Fall there, and you start again from the fourth phase.
 
 ## Four players, one of them talking to a cat
 
-Once it has begun, progress belongs to the party and anyone can carry on. The others see only a friend who has stopped working and is crouched by a pond clicking a cat, who then runs off to pull a plug, or up a mountain with a blanket, and comes back to report, quite seriously, "The cat has changed its mind." Nobody in town says a word about it. The day's part takes about twenty minutes, during which the six errands really are a pair of hands short, and that may be one more crowd that gets past at the end, so the friends have a right to complain.
+Once it has begun, progress belongs to the party and anyone can carry on. The others see only a friend who has stopped working and is crouched by a pond clicking a cat, who then runs off to pull a plug, or up a mountain with a blanket, and comes back to report, quite seriously, "The cat has changed its mind." Nobody in town says a word about it. The day's part takes about twenty minutes, during which the six errands really are a pair of hands short, and the night's fights will be a little harder for it, so the friends have a right to complain. The ending is not affected.
 
 In the fourth phase it turns round. That same player has to stand on the steps in front of the monster and **click the cat three more times**, while everybody else fights to keep them alive. Alone, each answer she gives also buys you a moment: she holds it off while you catch your breath.
 
@@ -106,8 +106,8 @@ In the fourth phase it turns round. That same player has to stand on the steps i
 3. **Try 2 may satisfy people.** A talking cat is a complete joke. Tries 3 and 5 carry the most weight, and need testing on people who don't know.
 4. **Step 3 may be guessed.** Dishes set out and named, on a day for the dead, may read as mourning. That is acceptable: it gives away her grief, not the night.
 5. **Missing one step loses everything, silently.** The lamp in step 6 is the likeliest, as it is only there while the party dances. A second chance to pick it up on the night beach would be kinder.
-6. **A line begun and not finished costs something.** The time comes out of the errands, which decide the ordinary ending, and the player gets only quieter waters in return.
-7. **The day's length.** Alone, the line adds its full twenty minutes, taking a complete run close to three hours.
+6. **A line begun and not finished costs something.** The time comes out of the errands, so the fights are harder, and the player gets only quieter waters in return. The ending is no worse for it.
+7. **The day's length.** Alone, the line adds its full twenty minutes, which can take a complete run a little past three hours.
 8. **The fourth phase must teach itself.** Wounds visibly closing, and a cat sitting still beside a dish, have to be enough to say "go and talk to her".
 
 The obscure companion errand, stretched over a whole game and easily missed, is a familiar pattern in action role-playing games, and is used here only as a pattern. Lessons disguised as pointless chores are an old device too. What is her own is that the chores shut doors, and that the last door is one she has kept open. No search for closer matches has been made.
