@@ -119,7 +119,7 @@ Maren's voice shakes. "You promised you'd never lift a hand."
 
 > The cat wasn't hungry when she promised.
 >
-> A hungry cat is blind to everything but fish.
+> A hungry cat is blind, idiot. Cod is all she sees.
 
 Out of the night sky comes a paw the size of the cathedral. Every lamp goes out. Something sizzles.
 
@@ -150,6 +150,7 @@ Click on her:
 - **What is lost for good.** A party that never took down the sheet cannot start her line at night, and has to play the campaign again. At night she only purrs. Nothing in the game remarks on it.
 - **Nothing points at her.** No ending, loading line, bonfire or villager mentions a cat.
 - **Staging her scene.** What carries it is timing and sound, not text: the wait where the black screen should be, a dish dropping after each "It fell", all lamps out at once, one sizzle, lamps up on the platter. The text is a line per beat.
+- **Her answer to Maren carries a pun; don't lose it.** The Chinese is fixed: 饿了的猫只管盲目吃鱼. 盲目吃鱼 (mángmù chīyú, "blindly eats fish") sounds exactly like 盲目痴愚, the Chinese epithet of Azathoth, the "blind idiot god" at the centre of the Cthulhu mythos. It says quietly what she is. Never smooth it into 埋头吃鱼 or anything else that loses the sound. The English does the same with "blind, idiot. Cod": those three words stay in that order, side by side and in one box. In another language, build the pun again from that language's own name for Azathoth. Nobody in the game explains it, remarks on it or winks.
 - **The ninth cat line is new.** The old one had the pond watching her, which is no longer in the story. The other eight stay.
 
 ## What could give the night away by day
