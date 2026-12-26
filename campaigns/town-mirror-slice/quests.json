@@ -104,6 +104,13 @@
     ],
     "conditions": [
       {
+        "id": "condition/not-begun",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/begun}} matches 0"
+        ]
+      },
+      {
         "id": "condition/second",
         "note": "The lamplight's beat: content/function/clock turns it over twice a second.",
         "subject": "party",
@@ -130,6 +137,13 @@
         ]
       }
     ],
+    "containers": {
+      "decoration_notice": {
+        "sound": "minecraft:block.barrel.close",
+        "style": "actionbar",
+        "text": "Empty. The water had it long ago."
+      }
+    },
     "quests": [
       {
         "cast": {},
@@ -140,13 +154,28 @@
         "id": "quest/up-the-street",
         "objectives": [
           {
+            "anchor": "anchor/line-quay-foot",
+            "happening": {
+              "text": "The party comes to the foot of the ruined street.",
+              "verb": "arrives"
+            },
+            "hint": "First press the board by the fire: everything prepared, or nothing.",
+            "id": "obj/set-out",
+            "radius": 2,
+            "title": "Go to the foot of the street",
+            "type": "reach-anchor"
+          },
+          {
+            "after": [
+              "obj/set-out"
+            ],
             "anchor": "anchor/fire-top",
             "happening": {
               "text": "The party holds the head of the street.",
               "verb": "survives"
             },
             "id": "obj/reach-the-top",
-            "radius": 4,
+            "radius": 3,
             "requires_state": [
               {
                 "op": "at-least",
@@ -288,6 +317,13 @@
               {
                 "function": "clear",
                 "type": "run"
+              },
+              {
+                "amplifier": 1,
+                "effect": "minecraft:resistance",
+                "hide_particles": true,
+                "seconds": 3600,
+                "type": "give-effect"
               },
               {
                 "state": "state/lamp-1",
@@ -1210,6 +1246,13 @@
                 "type": "run"
               },
               {
+                "amplifier": 1,
+                "effect": "minecraft:resistance",
+                "hide_particles": true,
+                "seconds": 3600,
+                "type": "give-effect"
+              },
+              {
                 "state": "state/lamp-1",
                 "type": "set-state",
                 "value": 1,
@@ -2104,6 +2147,13 @@
               {
                 "function": "clear",
                 "type": "run"
+              },
+              {
+                "amplifier": 1,
+                "effect": "minecraft:resistance",
+                "hide_particles": true,
+                "seconds": 3600,
+                "type": "give-effect"
               },
               {
                 "state": "state/lamp-1",
@@ -3015,6 +3065,13 @@
                 "type": "run"
               },
               {
+                "amplifier": 1,
+                "effect": "minecraft:resistance",
+                "hide_particles": true,
+                "seconds": 3600,
+                "type": "give-effect"
+              },
+              {
                 "state": "state/lamp-1",
                 "type": "set-state",
                 "value": 1,
@@ -3922,6 +3979,13 @@
                 "type": "run"
               },
               {
+                "amplifier": 1,
+                "effect": "minecraft:resistance",
+                "hide_particles": true,
+                "seconds": 3600,
+                "type": "give-effect"
+              },
+              {
                 "state": "state/lamp-1",
                 "type": "set-state",
                 "value": 1,
@@ -4724,6 +4788,12 @@
         "scope": "party"
       },
       {
+        "id": "state/begun",
+        "initial": 0,
+        "note": "1 once the slice has been set up.",
+        "scope": "party"
+      },
+      {
         "id": "state/done",
         "initial": 0,
         "note": "1 once the street has been taken.",
@@ -4888,8 +4958,16 @@
     ],
     "triggers": [
       {
-        "at": "anchor/start",
         "effects": [
+          {
+            "state": "state/begun",
+            "type": "set-state",
+            "value": 1
+          },
+          {
+            "function": "clear",
+            "type": "run"
+          },
           {
             "function": "clock",
             "type": "run"
@@ -5061,6 +5139,13 @@
           {
             "function": "clear",
             "type": "run"
+          },
+          {
+            "amplifier": 1,
+            "effect": "minecraft:resistance",
+            "hide_particles": true,
+            "seconds": 3600,
+            "type": "give-effect"
           },
           {
             "state": "state/lamp-1",
@@ -5949,6 +6034,13 @@
                 "type": "run"
               },
               {
+                "amplifier": 1,
+                "effect": "minecraft:resistance",
+                "hide_particles": true,
+                "seconds": 3600,
+                "type": "give-effect"
+              },
+              {
                 "state": "state/lamp-1",
                 "type": "set-state",
                 "value": 1,
@@ -6713,17 +6805,12 @@
             "rest_tooltip": "Heals you. The lamps, the casks and the Blanks all come back.",
             "save_label": "Only remember this fire",
             "type": "bonfire"
-          },
-          {
-            "style": "chat",
-            "text": "Press the board by the fire to choose: everything prepared, or nothing.",
-            "type": "narrate"
           }
         ],
         "id": "trigger/begin",
         "on": {
-          "on": "approach",
-          "range": 12
+          "condition": "condition/not-begun",
+          "on": "when"
         },
         "once": true
       },
@@ -29103,7 +29190,7 @@
       {
         "effects": [
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/mud-1"
             },
@@ -29129,7 +29216,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/mud-2"
             },
@@ -29155,7 +29242,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/mud-1"
             },
@@ -29181,7 +29268,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/mud-2"
             },
@@ -29207,7 +29294,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/wall"
             },
@@ -29233,7 +29320,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/wall-behind"
             },
@@ -29259,7 +29346,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/mud-2"
             },
@@ -29285,7 +29372,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/pack"
             },
@@ -29311,7 +29398,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/wall"
             },
@@ -29337,7 +29424,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/wall-behind"
             },
@@ -29363,7 +29450,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/eaves-1"
             },
@@ -29389,7 +29476,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/eaves-2"
             },
@@ -29415,7 +29502,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/eaves-3"
             },
@@ -29441,7 +29528,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/pack"
             },
@@ -29467,7 +29554,7 @@
             }
           },
           {
-            "amplifier": 4,
+            "amplifier": 3,
             "audience": {
               "wave": "wave/rush-1"
             },
@@ -30913,7 +31000,7 @@
           {
             "attributes": {
               "attack_damage": 5,
-              "follow_range": 60,
+              "follow_range": 36,
               "max_health": 30,
               "movement_speed": 0.2
             },
@@ -30982,7 +31069,7 @@
           {
             "attributes": {
               "attack_damage": 4,
-              "follow_range": 60,
+              "follow_range": 36,
               "max_health": 16,
               "movement_speed": 0.25
             },

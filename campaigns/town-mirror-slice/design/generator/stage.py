@@ -106,8 +106,8 @@ FIGHTS = {
     "eaves-2": (116, 80, 356, "the smithy's eaves"),
     "eaves-3": (127, 80, 354, "the goat pen's broken frame"),
     "rush-1": (X, 72, 380, "the foot of the first roll, where they come up from"),
-    "rush-2": (X, 78, 313, "the foot of the second roll, where they come up from"),
-    "rush-2-shields": (X, 78, 309, "the shields at the head of the last rush"),
+    "rush-2": (X, 78, 307, "the foot of the second roll, where they come up from"),
+    "rush-2-shields": (X, 78, 303, "the shields at the head of the last rush"),
     "weaver-window": (130, 82, 312, "the weaver's upper window"),
     "cottage-window": (114, 84, 290, "the cottages' upper window"),
 }

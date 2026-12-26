@@ -62,13 +62,15 @@ GONE = {"poppy", "dandelion", "allium", "cornflower", "oxeye_daisy", "red_tulip"
         "red_carpet", "blue_carpet", "flower_pot", "light_weighted_pressure_plate",
         "spruce_pressure_plate", "blue_wall_banner", "oak_leaves", "azalea_leaves",
         "flowering_azalea_leaves", "campfire", "wall_torch", "melon", "chest", "anvil", "lectern",
-        "red_bed", "blue_bed", "dried_kelp_block"}
-SWAP = {"grass_block": ("mud", "coarse_dirt", "coarse_dirt", "podzol"),
-        "dirt_path": ("mud", "coarse_dirt"), "short_grass": ("air", "air", "dead_bush"),
-        "fern": ("air", "dead_bush"), "sand": ("mud", "packed_mud", "gravel"),
-        "packed_mud": ("packed_mud", "mud"),
+        "red_bed", "blue_bed", "dried_kelp_block", "sweet_berry_bush"}
+# `mud` itself is kept to the bank under the quay: a body sinks into it, and the
+# engine's walk does not cross a doorstep of it.
+SWAP = {"grass_block": ("packed_mud", "coarse_dirt", "rooted_dirt", "podzol"),
+        "dirt_path": ("packed_mud", "coarse_dirt"), "short_grass": ("air", "air", "dead_bush"),
+        "fern": ("air", "dead_bush"), "sand": ("packed_mud", "coarse_dirt", "gravel"),
+        "packed_mud": ("packed_mud", "coarse_dirt"),
         "stone_bricks": ("stone_bricks", "cracked_stone_bricks", "mossy_stone_bricks", "cracked_stone_bricks"),
-        "cobblestone": ("cobblestone", "mossy_cobblestone", "cobbled_deepslate", "mud"),
+        "cobblestone": ("cobblestone", "mossy_cobblestone", "cobbled_deepslate", "packed_mud"),
         "andesite": ("andesite", "mossy_cobblestone", "tuff"),
         "stone": ("tuff", "mossy_cobblestone"), "bricks": ("mud_bricks", "bricks", "granite"),
         "calcite": ("packed_mud", "tuff", "mud_bricks", "calcite"),
@@ -121,12 +123,14 @@ def ruin(place, cells, org, base):
                                "minecraft:black_candle[candles=1,lit=false,waterlogged=false]"), None)
         elif name.endswith("_door"):
             out[(x, y, z)] = AIR
+        elif name == "mud":
+            out[(x, y, z)] = (state if place == "quay" else "minecraft:packed_mud", None)
         elif name in SWAP:
             pick = SWAP[name]
             if ground and name == "cobblestone":
                 pick = ("cobblestone", "cobblestone", "mossy_cobblestone", "cobbled_deepslate")
                 if smooth("silt", wx, wz, 3.0) > 0.72:
-                    pick = ("mud",)
+                    pick = ("packed_mud",)
             new = pick[int(r * len(pick))]
             if ground and new == "air":
                 new = pick[0]
@@ -138,6 +142,23 @@ def ruin(place, cells, org, base):
             out[(x, y, z)] = AIR
         else:
             out[(x, y, z)] = (state, data)
+    # A front on the plot's edge stands on its own wall: a hole in it is boarded
+    # over, unless everything over the hole has gone too.
+    if plot:
+        ex = {min(x for x, _, _ in out) + 1, max(x for x, _, _ in out) - 1}
+        ez = {min(z for _, _, z in out) + 1, max(z for _, _, z in out) - 1}
+        rows = max(y for _, y, _ in out)
+        for x, z in {(x, z) for x, _, z in out if x in ex or z in ez}:
+            over = False
+            for y in range(rows, base - 1, -1):
+                now, was = out.get((x, y, z), AIR)[0], cells.get((x, y, z), AIR)[0]
+                if over and "lantern" in was:
+                    out[(x, y, z)] = ("minecraft:dark_oak_planks", None)
+                elif now != "minecraft:air":
+                    over = over or now != VOID
+                elif over and was not in ("minecraft:air", VOID) and not any(
+                        k in was for k in ("carpet", "sign", "flower", "tulip", "grass", "lantern", "_door")):
+                    out[(x, y, z)] = ("minecraft:dark_oak_fence" if "pane" in was else "minecraft:dark_oak_planks", None)
     # nothing is left hanging on nothing: small plants and candles need a floor
     for (x, y, z), (state, _) in list(out.items()):
         if any(k in state for k in ("dead_bush", "candle", "_trapdoor", "iron_chain", "_sign", "ladder")):
@@ -147,7 +168,7 @@ def ruin(place, cells, org, base):
             if (over if hang else under).startswith("minecraft:air") and "ladder" not in state:
                 out[(x, y, z)] = AIR
             elif "dead_bush" in state and not any(
-                    k in under for k in ("dirt", "mud", "podzol", "terracotta")):
+                    k in under for k in ("dirt", "podzol", "terracotta")):
                 out[(x, y, z)] = AIR
     return out
 
@@ -224,8 +245,8 @@ def works():
         w.fill(x + side, y, z + 2, x + side, y + 1, z + 2, "air")
     # What the eaves' lot lie on: the smithy's gutter board, and across from it
     # the frame of a stall that fell against the pen.
-    w.fill(115, 79, 351, 116, 79, 358, "dark_oak_planks")
-    w.fill(115, 80, 351, 116, 82, 358, "air")
+    w.fill(115, 79, 353, 116, 79, 356, "dark_oak_planks")
+    w.fill(115, 80, 353, 116, 82, 356, "air")
     w.fill(127, 79, 351, 127, 79, 356, "dark_oak_planks")
     for z in (351, 356):
         w.fill(127, 74, z, 127, 78, z, POST)
@@ -321,6 +342,10 @@ def build(marks, alloc):
             for y in range(size[1]):
                 for z in range(size[2]):
                     cells.setdefault((x, y, z), AIR)
+        # What a festival neighbour owned and this slice leaves out is ground here.
+        for c, (block, _) in list(cells.items()):
+            if block == VOID:
+                cells[c] = AIR if c[1] >= base else ("minecraft:coarse_dirt", None)
         cells = ruin(place, cells, org, base)
         for (x, y, z), v in work.items():
             c = (x - org[0], y - org[1], z - org[2])

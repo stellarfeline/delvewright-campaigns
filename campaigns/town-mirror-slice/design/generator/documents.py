@@ -103,8 +103,8 @@ WAVES = {
     "rush-1": [blank(9, 3, see=60)],
     "weaver-window": [thrower()],
     "cottage-window": [thrower()],
-    "rush-2-shields": [door(4, 1, see=60)],
-    "rush-2": [blank(8, 3, see=60)],
+    "rush-2-shields": [door(4, 1, see=36)],
+    "rush-2": [blank(8, 3, see=36)],
 }
 # which fights can be standing in which lamp's light, or under which casks
 IN_LAMP = {1: ["mud-1", "mud-2"], 2: ["mud-1", "mud-2"], 3: ["wall", "wall-behind", "mud-2"],
@@ -151,7 +151,10 @@ def set_street():
     """Everything back to the way the chosen day left it. Idempotent."""
     out = [{"type": "despawn-wave", "wave": "wave/" + w} for w in WAVES]
     out += [put("beat-" + b[0], 0) for b in BEATS]
-    out += [put("standing", 0), put("done", 0), put("blow", 0), run("clear")]
+    out += [put("standing", 0), put("done", 0), put("blow", 0), run("clear"),
+            # The coat everyone fights in: a kit's armour would lie in the pack until worn.
+            {"type": "give-effect", "effect": "minecraft:resistance", "seconds": 3600, "amplifier": 1,
+             "hide_particles": True}]
     yes, no = eq("prepared", 1), eq("prepared", 0)
     for n in stage.LAMPS:
         out += [on(put(f"lamp-{n}", 1), yes), on(put(f"lamp-{n}", 0), no),
@@ -223,7 +226,7 @@ def cask_trigger(n):
 
 def triggers():
     out = [lamp_trigger(n) for n in stage.LAMPS] + [cask_trigger(n) for n in stage.CASKS]
-    slow = [on({"type": "give-effect", "effect": "minecraft:slowness", "seconds": 2, "amplifier": 4,
+    slow = [on({"type": "give-effect", "effect": "minecraft:slowness", "seconds": 2, "amplifier": 3,
                 "audience": {"wave": "wave/" + w}, "in": box(f"lamp-{n}", *stage.LAMPS[n]["half"])},
                eq(f"lamp-{n}", 1)) for n in stage.LAMPS for w in IN_LAMP[n]]
     out.append({"id": "trigger/lamplight", "on": {"on": "when", "condition": "condition/second"},
@@ -316,6 +319,7 @@ def write():
     states = [("prepared", 1, "Whether the day's work was done: 1 everything, 0 nothing."),
               ("blow", 0, "What is dealing the blow this tick: 0 a hand, 1 a lamp, 2 a cask."),
               ("standing", 0, "The last fight: 0 not set down, 1 standing, 2 down."),
+              ("begun", 0, "1 once the slice has been set up."),
               ("done", 0, "1 once the street has been taken.")]
     states += [(f"lamp-{n}", 1, "0 never hung, 1 lit, 2 pulled down.") for n in stage.LAMPS]
     states += [(f"cask-{n}", 1, "0 never brought, 1 wedged, 2 rolled.") for n in stage.CASKS]
@@ -329,6 +333,7 @@ def write():
         return "score {{score:state/%s}} matches %s" % (s, m)
 
     conditions = [
+        {"id": "condition/not-begun", "subject": "party", "test": ["if " + score("begun", "0")]},
         {"id": "condition/second", "subject": "party", "test": ["if score second tms.clock matches 1"],
          "note": "The lamplight's beat: content/function/clock turns it over twice a second."},
         {"id": "condition/last-stands", "subject": "party",
@@ -350,13 +355,22 @@ def write():
                       "on_kill": kills()})
 
     save("quests.json", "quests", {
+        "containers": {"decoration_notice": {
+            "style": "actionbar", "sound": "minecraft:block.barrel.close",
+            "text": t("Empty. The water had it long ago.", "空的。早让水泡没了。")}},
         "assemblies": assemblies, "conditions": conditions, "state": decl, "waves": waves,
         "triggers": triggers(), "shops": [board("quay"), board("top")],
         "quests": [{
             "id": "quest/up-the-street", "trigger": {"type": "campaign-start"}, "cast": {},
             "happening": {"verb": "arrives", "text": "The party wakes on the ruined quay under the town, at night."},
             "objectives": [{
-                "id": "obj/reach-the-top", "type": "reach-anchor", "anchor": "anchor/fire-top", "radius": 4,
+                "id": "obj/set-out", "type": "reach-anchor", "anchor": "anchor/line-quay-foot", "radius": 2,
+                "title": t("Go to the foot of the street", "到大街口去"),
+                "hint": t("First press the board by the fire: everything prepared, or nothing.",
+                          "先按火堆边的牌子选一个：全备齐了，还是什么都没备。"),
+                "happening": {"verb": "arrives", "text": "The party comes to the foot of the ruined street."}}, {
+                "after": ["obj/set-out"],
+                "id": "obj/reach-the-top", "type": "reach-anchor", "anchor": "anchor/fire-top", "radius": 3,
                 "requires_state": [ge("done", 1)],
                 "title": t("Take the street, up to the fire at the top", "打上大街，到坡顶的火堆去"),
                 "happening": {"verb": "survives", "text": "The party holds the head of the street."}}],
@@ -369,12 +383,10 @@ def write():
     path = os.path.join(CAMPAIGN, "quests.json")
     doc = json.load(open(path))
     doc["content"]["triggers"].insert(0, {
-        "id": "trigger/begin", "at": "anchor/start", "on": {"on": "approach", "range": 12}, "once": True,
-        "effects": [run("clock")]
+        "id": "trigger/begin", "on": {"on": "when", "condition": "condition/not-begun"}, "once": True,
+        "effects": [put("begun", 1), run("clear"), run("clock")]
         + [{"type": "spawn-assembly", "assembly": a["id"]} for a in assemblies]
-        + set_street() + [bonfire("quay"),
-                          say(t("Press the board by the fire to choose: everything prepared, or nothing.",
-                                "按火堆边的牌子选一个：全备齐了，还是什么都没备。"), "chat")]})
+        + set_street() + [bonfire("quay")]})
     with open(path, "w") as f:
         json.dump(doc, f, indent=2, sort_keys=True, ensure_ascii=False)
         f.write("\n")
@@ -413,21 +425,19 @@ def write():
     save("dialogue.json", "dialogue", {"dialogues": []})
     flask = {"item": "minecraft:potion", "count": 4, "flask": True, "name": t("Lamp-oil Cordial", "灯油甜酒"),
              "contents": {"potion": "minecraft:strong_healing"}}
-    coat = [{"item": "minecraft:chainmail_chestplate"}, {"item": "minecraft:leather_leggings"},
-            {"item": "minecraft:leather_boots"}]
     save("classes.json", "classes", {"classes": [
         {"id": "class/lamplighter", "name": t("The Lamplighter", "点灯的"),
          "blurb": t("A long spear. Keeps them at arm's length, and pushes them back under the lamps.",
                     "长矛。够得远，能把它们顶回灯底下。"),
          "kit": [{"item": "minecraft:iron_spear", "name": t("Lamp Spear", "挑灯长矛"),
-                  "enchantments": {"minecraft:knockback": 1, "minecraft:sharpness": 1}}, *coat, flask]},
+                  "enchantments": {"minecraft:knockback": 1, "minecraft:sharpness": 1}}, flask]},
         {"id": "class/cook", "name": t("The Cook", "掌勺的"),
          "blurb": t("A big knife and a shield. Stands in the middle and does not move.",
                     "大菜刀配盾牌。往中间一站，谁也推不动。"),
          "kit": [{"item": "minecraft:iron_sword", "name": t("Cook's Knife", "大菜刀"),
                   "enchantments": {"minecraft:sharpness": 1}},
                  {"item": "minecraft:shield", "name": t("Pot Lid", "锅盖"),
-                  "components": {"base_color": "red"}}, *coat, flask]}]})
+                  "components": {"base_color": "red"}}, flask]}]})
     save("quest-plan.json", "quest-plan", {"finale": "quest/up-the-street", "quests": [
         {"id": "quest/up-the-street", "act": 1, "area": "area/site", "depends_on": [], "mandatory": True, "npcs": [],
          "activity": ["reach"], "goal": t("Fight from the ruined quay up the main street to the fire at its head.",

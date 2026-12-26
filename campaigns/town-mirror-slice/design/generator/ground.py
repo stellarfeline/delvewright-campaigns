@@ -117,7 +117,8 @@ def write(stations):
         nodes.append(row)
     path = ["node/" + p for p in WAY]
     save("layout-graph.json", "layout-graph", {
-        "beats": [{"node": "node/street-1", "objective": "obj/reach-the-top",
+        "beats": [{"node": "node/quay", "objective": "obj/set-out", "quest": "quest/up-the-street"},
+                  {"node": "node/street-1", "objective": "obj/reach-the-top",
                    "quest": "quest/up-the-street"}],
         "critical_path": path, "edges": kept_edges(), "entry": "node/quay",
         "goal": "node/street-1", "nodes": nodes})
@@ -152,6 +153,9 @@ def write(stations):
         "fill": {"kind": "open", "surface": "minecraft:coarse_dirt", "below": "minecraft:dirt",
                  "strata": [
                      {"below": "minecraft:tuff", "surface": "minecraft:tuff", "when": {"steep": 3}},
+                     # under the town's own plots the ground is whole; the mud is outside
+                     {"below": "minecraft:dirt", "surface": "minecraft:coarse_dirt",
+                      "when": {"area": {"min": [88, 255], "max": [156, 459]}}},
                      mud,
                      {"below": "minecraft:dirt", "surface": "minecraft:podzol",
                       "when": {"patch": {"min": 560, "salt": 23, "scale": 9}, "y_min": 66}}],
