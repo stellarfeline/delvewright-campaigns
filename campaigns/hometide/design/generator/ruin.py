@@ -69,7 +69,7 @@ SPOTS.update({"bakery": (94, 81, 262), "apothecary": (127, 81, 262), "smithy": (
               "harbour": (152, 56, 457), "inn": (78, 83, 229), "street-2": (117, 79, 283), "street-3": (117, 77, 305),
               "street-9": (117, 65, 437)})
 # the day's own work that is not the sea's to touch: the long table, the box under the square, the party's boat
-HANDS_OFF = (((109, 84, 231), (135, 100, 252)), ((108, 60, 231), (136, 82, 253)), ((115, 50, 482), (121, 80, 496)))
+HANDS_OFF = (((109, 84, 231), (135, 100, 252)), ((116, 83, 240), (119, 83, 240)), ((108, 60, 231), (136, 82, 253)), ((115, 50, 482), (121, 80, 496)))
 # whole houses that keep a light: the low corner and the size of each
 HOUSES = {"bakery": (94, 81, 262, 24, 14), "apothecary": (127, 81, 262, 20, 14), "cottages": (96, 79, 284, 22, 14),
           "merchant": (127, 79, 284, 28, 14), "weaver": (127, 77, 306, 24, 14), "townhall": (91, 75, 329, 26, 13),
