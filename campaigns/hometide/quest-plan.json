@@ -1,0 +1,127 @@
+{
+  "campaign_id": "hometide",
+  "content": {
+    "branch_points": [
+      {
+        "branches": [
+          {
+            "flags": [
+              "flag/seen-slipping-away",
+              "flag/closed-on-slipping-away"
+            ],
+            "id": "branch/slipping-away",
+            "leads_to": "ending/slipping-away"
+          },
+          {
+            "flags": [
+              "flag/seen-slipping-away",
+              "flag/seen-a-chair-at-the-table",
+              "flag/closed-on-a-chair-at-the-table"
+            ],
+            "id": "branch/slipping-away-then-a-chair-at-the-table",
+            "leads_to": "ending/a-chair-at-the-table"
+          },
+          {
+            "flags": [
+              "flag/seen-slipping-away",
+              "flag/seen-dinner-is-served",
+              "flag/closed-on-dinner-is-served"
+            ],
+            "id": "branch/slipping-away-then-dinner-is-served",
+            "leads_to": "ending/dinner-is-served"
+          },
+          {
+            "flags": [
+              "flag/seen-slipping-away",
+              "flag/she-came"
+            ],
+            "id": "branch/slipping-away-then-the-cats-breakfast",
+            "leads_to": "ending/the-cats-breakfast"
+          }
+        ],
+        "forks_on": [
+          "flag/seen-slipping-away",
+          "flag/seen-a-chair-at-the-table",
+          "flag/seen-dinner-is-served",
+          "flag/closed-on-slipping-away",
+          "flag/closed-on-dinner-is-served",
+          "flag/closed-on-a-chair-at-the-table",
+          "flag/she-came"
+        ],
+        "id": "branch-point/the-night",
+        "opens_at": "quest/evening"
+      }
+    ],
+    "finale": "quest/evening",
+    "quests": [
+      {
+        "act": 1,
+        "activity": [
+          "reach"
+        ],
+        "area": "area/site",
+        "depends_on": [],
+        "goal": "The smallest story: arrive.",
+        "id": "quest/arrive",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 1,
+        "activity": [
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/arrive"
+        ],
+        "goal": "The smallest story: the-sheet.",
+        "id": "quest/the-sheet",
+        "mandatory": false,
+        "npcs": []
+      },
+      {
+        "act": 1,
+        "activity": [
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/arrive"
+        ],
+        "goal": "The smallest story: lamp.",
+        "id": "quest/lamp",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 1,
+        "activity": [
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/lamp"
+        ],
+        "goal": "The smallest story: feast.",
+        "id": "quest/feast",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 1,
+        "activity": [],
+        "area": "area/site",
+        "depends_on": [
+          "quest/feast"
+        ],
+        "goal": "The smallest story: evening.",
+        "id": "quest/evening",
+        "mandatory": true,
+        "npcs": []
+      }
+    ]
+  },
+  "dsl_version": "0.94.0",
+  "stage": "quest-plan"
+}

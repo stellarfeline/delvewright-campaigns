@@ -1,0 +1,514 @@
+{
+  "campaign_id": "hometide",
+  "content": {
+    "conditions": [
+      {
+        "id": "condition/evening-over",
+        "subject": "party",
+        "test": [
+          "if score {{score:flag/evening-over}} matches 1"
+        ]
+      }
+    ],
+    "containers": {
+      "decoration_notice": {
+        "style": "chat",
+        "text": "The barrels, crates and cupboards of the town hold their owners' goods."
+      }
+    },
+    "quests": [
+      {
+        "cast": {},
+        "happening": {
+          "text": "The party lands.",
+          "verb": "arrives"
+        },
+        "id": "quest/arrive",
+        "objectives": [
+          {
+            "anchor": "anchor/node-quay",
+            "happening": {
+              "text": "On the quay.",
+              "verb": "arrives"
+            },
+            "id": "obj/land",
+            "radius": 3,
+            "title": "Go to the quay",
+            "type": "reach-anchor"
+          }
+        ],
+        "on_complete": [],
+        "trigger": {
+          "type": "campaign-start"
+        }
+      },
+      {
+        "cast": {},
+        "happening": {
+          "text": "A sheet in the sun.",
+          "verb": "opens"
+        },
+        "id": "quest/the-sheet",
+        "objectives": [
+          {
+            "anchor": "anchor/cat-dish-1",
+            "announcement": "hidden",
+            "answers": {
+              "done": "A bare line.",
+              "not_yet": "A sheet."
+            },
+            "compass": "hidden",
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "subject": "item/sheet",
+              "text": "The sheet comes down.",
+              "verb": "loses"
+            },
+            "id": "obj/take-the-sheet",
+            "prop": {
+              "block": "minecraft:white_wool"
+            },
+            "title": "Take down the sheet",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "flag": "flag/sheet-down",
+            "type": "set-flag"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/arrive",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {},
+        "happening": {
+          "text": "The first lamp.",
+          "verb": "opens"
+        },
+        "id": "quest/lamp",
+        "objectives": [
+          {
+            "anchor": "anchor/stage",
+            "answers": {
+              "done": "It hangs.",
+              "not_yet": "Not yet."
+            },
+            "happening": {
+              "text": "The first lamp is hung.",
+              "verb": "opens"
+            },
+            "hint": "On the stage.",
+            "id": "obj/hang-the-lamp",
+            "prop": {
+              "block": "minecraft:oak_stairs"
+            },
+            "title": "Use the winch",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [],
+        "trigger": {
+          "quest": "quest/arrive",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {},
+        "happening": {
+          "text": "Supper.",
+          "verb": "opens"
+        },
+        "id": "quest/feast",
+        "objectives": [
+          {
+            "anchor": "anchor/cake-table",
+            "answers": {
+              "done": "Supper is over.",
+              "not_yet": "Not laid yet."
+            },
+            "happening": {
+              "text": "Supper begins.",
+              "verb": "opens"
+            },
+            "hint": "On the square.",
+            "id": "obj/sit-down",
+            "prop": {
+              "block": "minecraft:oak_stairs"
+            },
+            "title": "Use the bench",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [],
+        "on_objective_complete": {
+          "obj/sit-down": [
+            {
+              "flag": "flag/feast-begun",
+              "type": "set-flag"
+            },
+            {
+              "flag": "flag/the-town-is-a-ruin",
+              "type": "set-flag"
+            },
+            {
+              "anchor": "anchor/seam-castle-vault",
+              "happening": {
+                "text": "A hatch in the ruined town has fallen in.",
+                "verb": "opens"
+              },
+              "type": "open-gate"
+            },
+            {
+              "anchor": "anchor/seam-apothecary-to-den-shaft",
+              "happening": {
+                "text": "A hatch in the ruined town has fallen in.",
+                "verb": "opens"
+              },
+              "type": "open-gate"
+            },
+            {
+              "anchor": "anchor/seam-merchant-to-free-traders-cellar",
+              "happening": {
+                "text": "A hatch in the ruined town has fallen in.",
+                "verb": "opens"
+              },
+              "type": "open-gate"
+            },
+            {
+              "anchor": "anchor/seam-terrace-cottage-to-nisse-hall",
+              "happening": {
+                "text": "A hatch in the ruined town has fallen in.",
+                "verb": "opens"
+              },
+              "type": "open-gate"
+            }
+          ]
+        },
+        "trigger": {
+          "quest": "quest/lamp",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {},
+        "happening": {
+          "text": "The night.",
+          "verb": "opens"
+        },
+        "id": "quest/evening",
+        "objectives": [
+          {
+            "condition": "condition/evening-over",
+            "happening": {
+              "text": "The evening is over.",
+              "verb": "survives"
+            },
+            "hint": "At the fire.",
+            "id": "obj/call-it-a-night",
+            "title": "Call it a night",
+            "type": "when"
+          }
+        ],
+        "on_complete": [
+          {
+            "ending": "ending/slipping-away",
+            "happening": {
+              "text": "slipping-away",
+              "verb": "survives"
+            },
+            "type": "campaign-complete",
+            "when": {
+              "requires_flags": [
+                "flag/closed-on-slipping-away"
+              ]
+            }
+          },
+          {
+            "ending": "ending/dinner-is-served",
+            "happening": {
+              "text": "dinner-is-served",
+              "verb": "survives"
+            },
+            "type": "campaign-complete",
+            "when": {
+              "requires_flags": [
+                "flag/closed-on-dinner-is-served"
+              ]
+            }
+          },
+          {
+            "ending": "ending/a-chair-at-the-table",
+            "happening": {
+              "text": "a-chair-at-the-table",
+              "verb": "survives"
+            },
+            "type": "campaign-complete",
+            "when": {
+              "requires_flags": [
+                "flag/closed-on-a-chair-at-the-table"
+              ]
+            }
+          },
+          {
+            "ending": "ending/the-cats-breakfast",
+            "happening": {
+              "text": "the-cats-breakfast",
+              "verb": "survives"
+            },
+            "type": "campaign-complete",
+            "when": {
+              "requires_flags": [
+                "flag/she-came"
+              ]
+            }
+          }
+        ],
+        "trigger": {
+          "quest": "quest/feast",
+          "type": "quest-complete"
+        }
+      }
+    ],
+    "shops": [
+      {
+        "anchor": "anchor/finish-1",
+        "id": "shop/fire",
+        "offers": [
+          {
+            "effects": [
+              {
+                "flag": "flag/closed-on-slipping-away",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/seen-slipping-away"
+                  ]
+                }
+              },
+              {
+                "flag": "flag/evening-over",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/seen-slipping-away"
+                  ]
+                }
+              }
+            ],
+            "label": "Call it a night",
+            "requires_flags": [
+              "flag/seen-slipping-away"
+            ],
+            "requires_state": [
+              {
+                "op": "equals",
+                "state": "state/last-seen",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "flag": "flag/closed-on-a-chair-at-the-table",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/seen-a-chair-at-the-table"
+                  ]
+                }
+              },
+              {
+                "flag": "flag/evening-over",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/seen-a-chair-at-the-table"
+                  ]
+                }
+              }
+            ],
+            "label": "Call it a night",
+            "requires_flags": [
+              "flag/seen-a-chair-at-the-table"
+            ],
+            "requires_state": [
+              {
+                "op": "equals",
+                "state": "state/last-seen",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "flag": "flag/closed-on-dinner-is-served",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/seen-dinner-is-served"
+                  ]
+                }
+              },
+              {
+                "flag": "flag/evening-over",
+                "type": "set-flag",
+                "when": {
+                  "requires_flags": [
+                    "flag/seen-dinner-is-served"
+                  ]
+                }
+              }
+            ],
+            "label": "Call it a night",
+            "requires_flags": [
+              "flag/seen-dinner-is-served"
+            ],
+            "requires_state": [
+              {
+                "op": "equals",
+                "state": "state/last-seen",
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "prop": {
+          "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
+        },
+        "title": "Maren's Guest List"
+      }
+    ],
+    "state": [
+      {
+        "id": "state/last-seen",
+        "initial": 0,
+        "note": "The bad ending seen last.",
+        "scope": "party"
+      }
+    ],
+    "triggers": [
+      {
+        "answers": {
+          "not_yet": "Not yet."
+        },
+        "at": "anchor/finish-2",
+        "effects": [
+          {
+            "flag": "flag/seen-slipping-away",
+            "type": "set-flag"
+          },
+          {
+            "state": "state/last-seen",
+            "type": "set-state",
+            "value": 1
+          }
+        ],
+        "id": "trigger/slipping-away",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
+        },
+        "requires_flags": [
+          "flag/feast-begun"
+        ]
+      },
+      {
+        "answers": {
+          "not_yet": "Not yet."
+        },
+        "at": "anchor/finish-4",
+        "effects": [
+          {
+            "flag": "flag/seen-a-chair-at-the-table",
+            "type": "set-flag"
+          },
+          {
+            "state": "state/last-seen",
+            "type": "set-state",
+            "value": 3
+          }
+        ],
+        "id": "trigger/a-chair-at-the-table",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
+        },
+        "requires_flags": [
+          "flag/feast-begun"
+        ]
+      },
+      {
+        "answers": {
+          "not_yet": "Not yet."
+        },
+        "at": "anchor/finish-3",
+        "effects": [
+          {
+            "flag": "flag/seen-dinner-is-served",
+            "type": "set-flag"
+          },
+          {
+            "state": "state/last-seen",
+            "type": "set-state",
+            "value": 2
+          }
+        ],
+        "id": "trigger/dinner-is-served",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
+        },
+        "requires_flags": [
+          "flag/feast-begun"
+        ]
+      },
+      {
+        "answers": {
+          "not_yet": "Not yet."
+        },
+        "at": "anchor/finish-7",
+        "effects": [
+          {
+            "flag": "flag/she-came",
+            "type": "set-flag"
+          },
+          {
+            "flag": "flag/evening-over",
+            "type": "set-flag"
+          }
+        ],
+        "id": "trigger/the-cats-breakfast",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
+        },
+        "requires_flags": [
+          "flag/feast-begun",
+          "flag/sheet-down"
+        ]
+      }
+    ]
+  },
+  "dsl_version": "0.94.0",
+  "stage": "quests"
+}
