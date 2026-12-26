@@ -20,10 +20,11 @@ CANDLES = "white_candle[candles=%d,lit=true,waterlogged=false]"
 SETTINGS = {(115, 241): CANDLES % 2, (121, 241): "potted_poppy", (123, 241): CANDLES % 3, (126, 241): "potted_cornflower",
             (129, 241): CANDLES % 2, (131, 239): "potted_azure_bluet", (130, 239): CANDLES % 1, (124, 239): CANDLES % 1,
             (115, 239): CANDLES % 4, (120, 239): CANDLES % 4}  # either side of the party, so that who leans over them has a face
-# Candles on both sides of the four places, so that the row itself is the only floor near its mark: a party is set down on
-# the nearest floor there is, and the third member and the fourth went on top of the table. Cleared when the party is laid there.
-CROWDED = {(117, 239): CANDLES % 3, (118, 239): CANDLES % 1, (119, 239): CANDLES % 2,
-           (117, 241): CANDLES % 2, (118, 241): CANDLES % 4, (119, 241): CANDLES % 1}
+# The harvest, heaped on both sides of the four places, so that the row itself is the only floor near its mark: a party is
+# set down on the nearest floor there is, which else is the table's top (a candle or a pot is no wall to that rule).
+# Cleared when the party is laid there.
+CROWDED = {(117, 239): "pumpkin", (118, 239): "melon", (119, 239): "jack_o_lantern[facing=north]",
+           (117, 241): "jack_o_lantern[facing=south]", (118, 241): "pumpkin", (119, 241): "melon"}
 SETTINGS.update(CROWDED)
 CLOTH, RUNNER, WOOD = "white_wool", "red_wool", "stripped_dark_oak_log[axis=y]"
 DARK = (112, 75, 236)                  # the middle of a sealed black box under the paving: a shot in it is a black screen
