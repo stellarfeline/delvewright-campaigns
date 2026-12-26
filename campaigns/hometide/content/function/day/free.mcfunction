@@ -7,3 +7,4 @@ execute positioned {{pos:anchor/table}} run setblock ~ ~-1 ~ minecraft:air
 execute positioned {{pos:anchor/table}} run setblock ~ ~-1 ~1 minecraft:air
 execute positioned {{pos:anchor/table}} run setblock ~1 ~-1 ~ minecraft:air
 execute positioned {{pos:anchor/table}} run setblock ~1 ~-1 ~1 minecraft:air
+execute positioned {{pos:anchor/table}} run setblock ~ ~2 ~-1 minecraft:air

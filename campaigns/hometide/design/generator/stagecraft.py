@@ -41,6 +41,7 @@ SIT = {"elin": (117, NORTH), "oskar": (122, NORTH), "vidar": (125, NORTH), "magn
        "sanna": (114, SOUTH), "torvald": (117, SOUTH), "inga": (131, SOUTH)}
 MAREN = "hedda"
 MAREN_AT = (118.6, 238.66)  # behind the party's shoulder, between two chairs
+FACE_LIGHT = (118, 87, 239)
 HEADS = (118.0, TOP + 0.2, 240.5)
 
 
@@ -269,12 +270,14 @@ def blocks():
     write("sink", ["# The party's four places in the table, a step lower than the paving: as deep as a chin."] + [
         placed("setblock %s minecraft:dark_oak_slab[type=bottom,waterlogged=false]" % cell(x, WALK - 1, MID)) for x in range(x0, x1 + 1)])
     write("cleared", ["# The settings round the party's places are gone: it is laid there itself."] + [
-        placed("setblock %s minecraft:air" % cell(x, TOP, z)) for x, z in sorted(CROWDED)])
+        placed("setblock %s minecraft:air" % cell(x, TOP, z)) for x, z in sorted(CROWDED)] + [
+        "# The table lamp's light, low enough to see a face by.", placed("setblock %s minecraft:light[level=15,waterlogged=false]" % cell(*FACE_LIGHT))])
     write("hold", ["# Tied: a panel in each place, and nowhere to put a foot."] + [
         placed("setblock %s minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]" % cell(x, WALK, MID))
         for x in range(x0, x1 + 1)])
     write("free", ["# The ropes have burnt through, and the south side of the table with them."] + [
-        placed("setblock %s minecraft:air" % cell(x, WALK, z)) for x in range(x0, x1 + 1) for z in (MID, MID + 1)])
+        placed("setblock %s minecraft:air" % cell(x, WALK, z)) for x in range(x0, x1 + 1) for z in (MID, MID + 1)] + [
+        placed("setblock %s minecraft:air" % cell(*FACE_LIGHT))])
     for n in range(1, 6):
         write("lamps/lit_%d" % n, [placed("setblock ~ ~4 ~ minecraft:light[level=15,waterlogged=false]", "lamp-%d" % n)])
     write("lamps/lit_table", [placed("setblock ~1 ~-1 ~ minecraft:light[level=15,waterlogged=false]", "table-lamp")])
