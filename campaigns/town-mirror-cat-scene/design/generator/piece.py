@@ -106,23 +106,26 @@ def set_table(w):
             if smooth("puddle", x, z, 4.0) > 0.68:
                 w.put(x, WALK - 1, z, "mud" if r < 0.6 else "packed_mud")
     x0, x1, z0, z1 = TABLE
-    # the table: a white cloth to the ground, boards showing down the middle
+    # the table: a white cloth to the ground, a red runner down the middle
     w.fill(x0, WALK, z0, x1, WALK, z1, "white_wool")
-    w.fill(x0, WALK, MID, x1, WALK, MID, "dark_oak_planks")
+    w.fill(x0, WALK, MID, x1, WALK, MID, "red_wool")
     # the four places in it: the party stands to the chin among the dishes
     for x in range(TRENCH[0], TRENCH[1] + 1):
         w.put(x, WALK, MID, "air")
         w.put(x, WALK - 1, MID, "dark_oak_slab[type=bottom,waterlogged=false]")
     # chairs
-    for x, z in SEATS:
+    for x, z in SEATS + [(CHAIR[0], CHAIR[2])]:
         w.put(x, WALK, z, "dark_oak_stairs[facing=%s,half=bottom,shape=straight,waterlogged=false]" %
               ("north" if z < MID else "south"))
-    # the ropes across the table, post to post, a lamp in the middle of each
+    # the ropes across the table, post to post, two lamps on each: a lane of light up to the Guest
+    for x in ROPES:
+        for pz in (MID - 6, MID + 6):
+            w.fill(x, WALK, pz, x, 92, pz, POST)
+        w.fill(x, 92, MID - 5, x, 92, MID + 5, "iron_chain[axis=z,waterlogged=false]")
     for x, y, z in LAMPS:
-        for pz in (z - 8, z + 8):
-            w.fill(x, WALK, pz, x, y + 1, pz, POST)
-        w.fill(x, y + 1, z - 7, x, y + 1, z + 7, "iron_chain[axis=z,waterlogged=false]")
         w.put(x, y, z, "ochre_froglight[axis=y]")
+    for x, y, z in GLOW:
+        w.put(x, y, z, "light[level=15,waterlogged=false]")
 
 
 def under(w):

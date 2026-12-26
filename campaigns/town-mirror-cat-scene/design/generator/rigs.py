@@ -119,9 +119,9 @@ RAW = {"back": ("dark_prismarine", "dark_prismarine", "prismarine_bricks", "cyan
        "belly": ("light_gray_terracotta", "white_terracotta", "light_blue_terracotta"),
        "spine": "dark_prismarine", "tooth": "bone_block[axis=y]", "lamp": "sea_lantern", "throat": "black_concrete",
        "tongue": "crimson_hyphae[axis=y]", "white": "white_concrete", "pupil": "black_concrete"}
-DONE = {"back": ("brown_terracotta", "orange_terracotta", "brown_terracotta", "terracotta"),
-        "side": ("orange_terracotta", "honeycomb_block", "terracotta", "orange_terracotta"),
-        "belly": ("honeycomb_block", "smooth_sandstone", "honeycomb_block"),
+DONE = {"back": ("brown_terracotta", "terracotta", "brown_terracotta"),
+        "side": ("orange_terracotta", "terracotta", "orange_terracotta"),
+        "belly": ("smooth_sandstone", "smooth_red_sandstone", "smooth_sandstone"),
         "spine": "brown_terracotta", "tooth": "bone_block[axis=y]", "lamp": "honeycomb_block",
         "throat": "brown_terracotta", "tongue": "pink_terracotta", "white": "white_concrete", "pupil": "white_concrete"}
 
@@ -157,15 +157,15 @@ def angler(rig, skin, cooked=False):
             y = HINGE[1] + (0.7 if s == 1 else 0.1) - s * size / 2
             rig.add(lo, skin["tooth"], (x, y, z), (0.5, size, 0.5), qy(a + math.pi / 4))
     for s in (-1, 1):
-        rig.add("eye", skin["white"], (3.7 * s, 12.0, 1.4), 2.5, qy(0.35 * s))
-        rig.add("pupil", skin["pupil"], (3.7 * s + 0.42 * s, 12.0, 2.45), (1.2, 1.2, 0.6), qy(0.35 * s))
-        rig.add("lid", skin["spine"], (3.7 * s, 13.5, 1.5), (2.9, 0.8, 2.9), qy(0.35 * s))
+        rig.add("eye", skin["white"], (4.1 * s, 12.9, 2.2), 3.7, qy(0.3 * s))
+        rig.add("pupil", skin["pupil"], (4.1 * s + 0.52 * s, 12.9, 3.9), (1.7, 1.7, 0.6), qy(0.3 * s))
+        rig.add("lid", skin["spine"], (4.1 * s, 15.0, 2.3), (4.1, 0.9, 4.1), qy(0.3 * s))
     # the rod and its lamp
     for t in range(12):
         a = math.pi * t / 11
-        rig.add("lure", skin["spine"], (0, 15.0 + 2.6 * math.sin(a), 0.5 - 4.4 * math.cos(a)), 0.55)
-    rig.add("lure", skin["spine"], (0, 14.0, 4.9), (0.35, 2.2, 0.35))
-    rig.add("lure", skin["lamp"], (0, 12.4, 4.9), 1.3)
+        rig.add("lure", skin["spine"], (0, 15.6 + 3.4 * math.sin(a), 1.2 - 5.4 * math.cos(a)), 0.55)
+    rig.add("lure", skin["spine"], (0, 15.9, 6.6), (0.35, 1.4, 0.35))
+    rig.add("lure", skin["lamp"], (0, 14.7, 6.6), 1.5)
     for t in range(6):  # the fin down its back
         rig.add("body", skin["spine"], (0, 15.8 - 0.35 * t, -4.6 - 1.7 * t), (0.5, 3.4 - 0.35 * t, 1.1), qx(-0.5))
     for t in (-1, 0, 1):
@@ -181,8 +181,8 @@ def guest():
                   mul(qy(s * (0.12 * t - 0.1)), qx(0.35)))
         r.add("fin", "prismarine_bricks", (s * 7.2, 4.6, -1.0), (2.2, 2.2, 3.0), qx(0.4))
     # and what a guest is given: a napkin, a fork, a knife
-    r.add("napkin", "white_wool", (0, 2.6, 3.4), (8.4, 5.0, 0.35), qx(-0.32))
-    r.add("napkin", "white_wool", (0, 4.9, 2.9), (10.4, 1.0, 1.0), qx(-0.32))
+    r.add("napkin", "white_wool", (0, 2.3, 3.6), (6.0, 3.6, 0.3), qx(-0.32))
+    r.add("napkin", "white_wool", (0, 4.1, 3.1), (7.4, 0.7, 0.8), qx(-0.32))
     fx, kx = 7.4, -7.4
     r.add("fork", "iron_block", (fx, 7.6, 4.6), (0.5, 8.0, 0.4))
     r.add("fork", "iron_block", (fx, 11.8, 4.6), (2.4, 0.5, 0.4))
@@ -224,37 +224,49 @@ def guest():
 
 def paw():
     r = Rig("paw")
-    fur = ("light_gray_wool", "light_gray_wool", "light_gray_wool", "gray_wool", "light_gray_concrete_powder")
-    v = 3.1
-    for j in range(17):  # the leg, up into the dark
-        y = 11.0 + j * v
-        rad = 6.0 + 0.10 * j
-        n = 13
-        for t in range(n):
-            a = 2 * math.pi * (t + 0.5 * (j % 2)) / n
-            r.add("leg", pick(fur, "leg", j, t), (rad * math.sin(a), y, -1.5 + rad * math.cos(a)), v + 0.25, qy(a))
-    v, c, rr = 2.5, (0.0, 5.2, 0.5), (9.4, 5.6, 9.0)
+    fur, dark = "light_gray_wool", "gray_wool"
+    for j in range(6):  # the leg, up into the dark, wider as it goes
+        for t in range(16):
+            a = 2 * math.pi * t / 16
+            rad = 6.0 + 0.45 * j
+            r.add("leg", fur, (rad * math.sin(a), 12.0 + 10 * j, -2.5 + rad * math.cos(a)), (2.8 + 0.25 * j, 10.6, 1.8),
+                  mul(qy(a), qx(0.055)))
+    v, c, rr = 2.5, (0.0, 5.0, 0.0), (9.4, 5.4, 8.6)
     ins = lambda p: sum(((a - b) / q) ** 2 for a, b, q in zip(p, c, rr)) <= 1.0
     for i in range(-5, 6):
         for j in range(-3, 4):
             for k in range(-5, 6):
                 p = (c[0] + i * v, c[1] + j * v, c[2] + k * v)
                 if ins(p) and not all(ins([p[a] + (d if a == b else 0) for a in range(3)]) for b in range(3) for d in (v, -v)):
-                    r.add("paw", pick(fur, "paw", i, j, k), p, v + 0.05)
-    for t, x in enumerate((-7.2, -2.5, 2.5, 7.2)):  # four toes
-        z = 8.6 if abs(x) < 5 else 6.6
-        r.add("toe", pick(fur, "toe", t), (x, 3.6, z), (4.4, 5.2, 5.6), qy(x * 0.05))
-        r.add("toe", "light_gray_wool", (x, 3.3, z + 1.6), (3.5, 3.9, 3.9), qy(x * 0.05))
-        r.add("bean", "pink_terracotta", (x, 0.75, z + 1.0), (2.6, 0.9, 3.0), qy(x * 0.05))
-    r.add("bean", "pink_terracotta", (0, 0.5, 0.2), (7.4, 0.9, 5.6))
+                    r.add("paw", fur, p, v + 0.05)
+    for x in (-7.8, -2.7, 2.7, 7.8):  # four round toes, a dark line where they meet
+        w, c, rr = 1.25, (x, 3.4, 8.0 if abs(x) < 5 else 5.6), (3.0, 3.6, 4.2)
+        ball = lambda p: sum(((a - b) / q) ** 2 for a, b, q in zip(p, c, rr)) <= 1.0
+        for i in range(-3, 4):
+            for j in range(-3, 4):
+                for k in range(-2, 5):
+                    p = (c[0] + i * w, c[1] + j * w, c[2] + k * w)
+                    if ball(p) and not all(ball([p[a] + (d if a == b else 0) for a in range(3)]) for b in range(3) for d in (w, -w)):
+                        r.add("toe", fur, p, w + 0.03)
+        r.add("bean", "pink_wool", (x, 0.55, c[2] + 0.6), (3.0, 1.0, 3.4), qy(x * 0.05))
+        r.add("claw", "bone_block[axis=y]", (x, 1.5, c[2] + 4.5), (0.7, 0.8, 2.2), qx(0.5))
+    for x in (-5.25, 0.0, 5.25):
+        r.add("toe", dark, (x, 3.0, 7.6), (0.9, 5.6, 6.4))
+    r.add("bean", "pink_wool", (0, 0.35, -0.4), (8.6, 1.0, 5.4))
+    r.add("bean", "pink_wool", (0, 0.36, 1.6), (5.4, 1.0, 4.4))
 
-    def at(y, squash=1.0):
-        return r.frame(whole=Move(shift=(0, y, 0), scale=(1, squash, 1)))
+    # its root is the Guest's own mark, so that one light lights both; it stands behind it
+    def at(y, squash=1.0, tilt=0.0):
+        k = 1.12
+        return r.frame(whole=Move(shift=(0, y / k, -5.0), scale=(k, k, k) if squash == 1 else (k, k * squash, k),
+                                  q=qx(-tilt), pivot=(0, 4.0, -4.0)))
 
-    high = 74.0
-    fall = [high * (1 - (t / 9) ** 2.2) for t in range(10)]
-    r.clip("high", [at(high)])
-    r.clip("fall", [at(y) for y in fall] + [at(0, 0.88), at(0, 1.0)])
+    # it comes down out of the dark with its pads showing, slowly enough to be read, and then all at once
+    high, n = 62.0, 28
+    way = [high * (1 - t / 14) + 15 * t / 14 for t in range(14)] + [15, 14.6, 14.4, 14.3, 14.2, 14.2, 14.1, 14.1, 14, 14, 14, 10, 5.5, 1.5]
+    fall = [at(y, tilt=0.95 if t < 25 else 0.95 * (27 - t) / 3 + 0.05) for t, y in enumerate(way)]
+    r.clip("high", [at(high, tilt=0.95)])
+    r.clip("fall", fall + [at(0), at(0, 0.86), at(0, 0.94), at(0)])
     r.clip("gone", [r.gone()])
     return r.save()
 
@@ -265,7 +277,7 @@ def platter():
     r = Rig("platter")
     raw = Rig("x")
     angler(raw, DONE, cooked=True)
-    k, up = 0.46, 0.35
+    k, up = 0.40, 0.35
     gape = Move(q=qx(0.42), pivot=HINGE)
     lift = Move(q=qx(-0.2), pivot=HINGE)
     for g, b, c, s, q in raw.parts:
@@ -276,21 +288,19 @@ def platter():
         # seated on the plate, its middle over the mark
         r.add("fish", b, (c[0] * k, (c[1] - 1.4) * k + up, (c[2] + 5.0) * k), [a * k for a in s], q)
     # what it holds in its mouth is what a roast holds in its mouth
-    r.add("lemon", "yellow_concrete", (0, 2.35, 3.9), 1.35, mul(qy(0.5), qx(0.4)))
+    r.add("lemon", "yellow_concrete", (0, 2.0, 3.75), 1.2, mul(qy(0.5), qx(0.4)))
     n = 28
     for t in range(n):  # the plate
         a = 2 * math.pi * t / n
-        r.add("plate", "iron_block", (4.5 * math.sin(a), 0.22, 6.6 * math.cos(a)), (1.4, 0.3, 1.4),
-              qy(math.atan2(4.5 * math.sin(a), 6.6 * math.cos(a))))
-    r.add("plate", "smooth_quartz", (0, 0.12, 0), (7.8, 0.22, 9.0))
-    r.add("plate", "smooth_quartz", (0, 0.11, 0), (5.4, 0.22, 11.8))
+        r.add("plate", "iron_block", (4.1 * math.sin(a), 0.22, 5.8 * math.cos(a)), (1.25, 0.3, 1.25),
+              qy(math.atan2(4.1 * math.sin(a), 5.8 * math.cos(a))))
+    r.add("plate", "smooth_quartz", (0, 0.12, 0), (7.2, 0.22, 7.8))
+    r.add("plate", "smooth_quartz", (0, 0.11, 0), (5.0, 0.22, 10.4))
     for t in range(16):  # greens, and slices of lemon
         a = 2 * math.pi * (t + 0.5) / 16
-        x, z = 3.7 * math.sin(a), 5.6 * math.cos(a)
+        x, z = 3.4 * math.sin(a), 4.9 * math.cos(a)
         if t % 4 == 1:
-            r.add("lemon", "yellow_concrete", (x, 0.75, z), (1.1, 1.1, 0.28), mul(qy(a), qx(-0.5)))
-            r.add("lemon", "white_concrete", (x + 0.03 * math.sin(a), 0.78, z + 0.03 * math.cos(a)), (0.8, 0.8, 0.32),
-                  mul(qy(a), qx(-0.5)))
+            r.add("lemon", "yellow_concrete_powder", (x, 0.65, z), 0.62, mul(qy(a), qx(0.6)))
         else:
             r.add("green", ("moss_block", "azalea_leaves", "oak_leaves")[t % 3], (x, 0.6, z), 0.55 + 0.4 * h("leaf", t),
                   qy(a * 3))
@@ -374,9 +384,9 @@ def cakes(r):
 
 # dish: how far its middle stands from the mark's cell centre, towards the edge; the taps: (tick, slide)
 DISHES = {
-    "chicken": (chicken, 0.35, [(0, 0.30), (13, 0.30), (26, 0.32)], 46),
-    "turnips": (turnips, 0.35, [(0, 0.45), (10, 0.48)], 22),
-    "cakes": (cakes, 0.35, [(0, 0.95)], 3),
+    "chicken": (chicken, 0.45, [(0, 0.28), (13, 0.28), (26, 0.28)], 46),
+    "turnips": (turnips, 0.45, [(0, 0.42), (10, 0.42)], 22),
+    "cakes": (cakes, 0.45, [(0, 0.86)], 3),
 }
 EDGE = 1.5  # from the middle row's centre to the table's edge
 
@@ -419,6 +429,12 @@ def last_piece():
     r.add("fish", "black_terracotta", (0, 0.215, 0.1), (0.425, 0.17, 0.07))
     r.add("fish", "smooth_sandstone", (0, 0.13, 0.27), (0.36, 0.12, 0.1))
     r.add("green", "moss_block", (0.3, 0.13, 0.12), 0.11)
+    for x, z in ((1, -3), (-1, -3), (1, -6), (-1, -8), (1, -9)):  # a plate at every place, and what is left on it
+        r.add("set", "smooth_quartz", (x, 0.03, z), (0.8, 0.06, 0.58))
+        r.add("set", "smooth_quartz", (x, 0.03, z), (0.58, 0.06, 0.8))
+        r.add("set", "bone_block[axis=x]", (x, 0.1, z), (0.42, 0.06, 0.06), qy(0.4 * z))
+        for k in (-1, 0, 1):
+            r.add("set", "bone_block[axis=x]", (x + 0.11 * k, 0.1, z + 0.05 * k * z / 9), (0.04, 0.05, 0.22), qy(0.4 * z))
     z, frames = -0.7, []
     for at in range(34):
         for start, d in ((0, 0.36), (12, 0.36), (24, 0.34)):
@@ -427,7 +443,8 @@ def last_piece():
         frames.append((z, 0.0))
     for t in range(24):
         frames.append((z, 0.22 * math.exp(-t / 7) * math.sin(t * 0.8)))
-    turn = lambda z, a: r.frame(whole=Move(shift=(0, 0, z), q=qx(max(0.0, a)), pivot=(0, 0, 0.1)))
+    move = lambda z, a: (Move(shift=(0, 0, z), q=qx(max(0.0, a)), pivot=(0, 0, 0.1)),)
+    turn = lambda z, a: r.frame({g: move(z, a) for g in ("plate", "fish", "green")})
     r.clip("rest", [turn(-0.7, 0)])
     r.clip("offer", [turn(*f) for f in frames])
     r.clip("gone", [r.gone()])

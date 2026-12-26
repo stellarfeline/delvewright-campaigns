@@ -35,7 +35,7 @@ def sound(name, x=None, y=None, z=None, volume=1.0, pitch=1.0, category="block")
 
 
 def run(f):
-    return {"type": "run", "function": f}
+    return {"type": "run", "function": "cat-scene/" + f}
 
 
 def clip(what, name):
@@ -75,7 +75,8 @@ def black(seconds):
 
 def lamps(lit):
     b = "ochre_froglight[axis=y]" if lit else "yellow_terracotta"
-    return [block(f"lamp-{i + 1}", b) for i in range(len(LAMPS))]
+    glow = f"light[level={15 if lit else 0},waterlogged=false]"
+    return [block(f"lamp-{i + 1}", b) for i in range(len(LAMPS))] + [block(f"glow-{i + 1}", glow) for i in range(len(GLOW))]
 
 
 HUSH = {"type": "stop-sound"}
@@ -89,9 +90,9 @@ def scene_first():
     cut = {"type": "cutscene", "shots": [
         black(1),
         shot(4, [(110, 88, 240), (114, 87, 240)], (134, 90, 240)),
-        shot(3, [(116, 86, 242), (117, 86, 242)], (119, 85, 239)),
-        shot(4, [(124, 87, 240), (131, 90, 240), (141, 91, 240)], (146, 91, 240)),
-        shot(2, [(141, 91, 240)], (146, 91, 240)),
+        shot(3, [(121, 85, 240)], (119, 85, 239)),
+        shot(4, [(122, 87, 240), (127, 88, 240), (131, 90, 240)], (140, 91, 240)),
+        shot(2, [(131, 90, 240)], (140, 91, 240)),
     ], "then": [run("beside")]}
     hum = [(a[1] + 20 * k, [sound("block.fire.ambient", 120, 86, 240, 1.0, 0.9)]) for k in range(0, 9, 2)]
     beat = [(a[3] + k, [sound("entity.warden.heartbeat", 134, 90, 240, 2.0 + 0.02 * k, 0.7 + k / 160)])
@@ -114,19 +115,23 @@ def scene_first():
 def scene_second(lengths):
     A, X = sc.AT, DISHES
     S = sc.SECOND
-    face = (138, 91, 240)
+
+    def dish_shot(n):
+        """From where the dish will go: the dish, the cat behind it, and behind her those who are watching."""
+        return shot(S[n], [(X[n] - 2, 86, 242)], (X[n], 85, 240), {"assembly": "assembly/" + n})
+
     cut = {"type": "cutscene", "shots": [
-        shot(S["chicken"], [(121, 86, 243)], (121, 85, 240), {"assembly": "assembly/chicken"}),
-        shot(S["turnips"], [(125, 86, 243)], (125, 85, 240), {"assembly": "assembly/turnips"}),
-        shot(S["cakes"], [(129, 86, 243)], (129, 85, 240), {"assembly": "assembly/cakes"}),
+        dish_shot("chicken"),
+        dish_shot("turnips"),
+        dish_shot("cakes"),
         shot(S["rows"], [(133, 87, 240)], (122, 84, 240)),
-        shot(S["head"], [(128, 85, 239)], (137, 90, 240)),
-        shot(S["cat"], [(133, 85, 240)], (131, 85, 240)),
+        shot(S["head"], [(127, 85, 241)], (137, 90, 240)),
+        shot(S["cat"], [(132, 85, 240)], (130, 85, 240)),
         shot(S["guest"], [(130, 90, 240), (131, 90, 240)], (139, 93, 240)),
-        shot(S["again"], [(128, 85, 239)], (137, 90, 240)),
-        shot(S["maren"], [(132, 86, 242)], (131, 85, 238)),
-        shot(S["answer"], [(133, 85, 240)], (131, 85, 240)),
-        shot(S["paw"], [(109, 90, 236)], (138, 97, 240)),
+        shot(S["again"], [(127, 85, 241)], (137, 90, 240)),
+        shot(S["maren"], [(130, 86, 240)], (129, 85, 238)),
+        shot(S["answer"], [(132, 85, 240)], (130, 85, 240)),
+        shot(S["paw"], [(113, 97, 240)], (138, 92, 240)),
         black(S["dark"]),
     ], "then": [{"type": "teleport", "from": "party", "to": {"anchor": "anchor/beside"}}, block("held-1", "air"), block("held-2", "air"), block("held-3", "air"), block("held-4", "air"), put("phase", 5)]}
     rows = []
@@ -138,7 +143,7 @@ def scene_second(lengths):
                  *spoken(hit + 12, lines.FELL)]
         taps = {"chicken": (0, 13, 26), "turnips": (0, 10), "cakes": (0,)}[n]
         rows += [(sc.PUSH[n] + k, [sound("block.stone.place", x, 85, 241, 0.7, 1.9)]) for k in taps]
-    p, hit = A["paw"], A["paw"] + 40
+    p, hit = A["paw"], A["paw"] + 50
     return [cut, steps(
         *rows,
         (A["head"] + 8, [clip("guest", "stare")]),
@@ -152,13 +157,13 @@ def scene_second(lengths):
         *spoken(A["answer"] + 14, lines.ANSWER[0]),
         *spoken(A["answer"] + 58, lines.ANSWER[1], 26),
         # the sky
-        (p + 20, [clip("guest", "up")]),
+        (p + 14, [clip("guest", "up")]),
         (p + 24, [sound("item.trident.riptide_3", 138, 100, 240, 3.0, 0.5)]),
-        (hit - 10, [clip("paw", "fall")]),
+        (hit - 28, [clip("paw", "fall")]),
         (hit - 1, [clip("guest", "flat")]),
         (hit, [HUSH, sound("entity.generic.explode", 138, 86, 240, 3.0, 0.5), sound("block.wool.fall", 138, 86, 240, 3.0, 0.5),
                puff("explosion", 138, 85, 240, 8, (5, 0.6, 5)), puff("campfire_cosy_smoke", 138, 85, 240, 60, (6, 0.4, 6), 0.05)]),
-        (hit + 3, lamps(False) + [block("guest", "air"), sound("block.candle.extinguish", 120, 90, 240, 3.0, 0.7)]),
+        (hit + 15, lamps(False) + [block("guest", "air"), sound("block.candle.extinguish", 120, 90, 240, 3.0, 0.7)]),
         # nothing; and then one sizzle
         (A["dark"], [HUSH, clip("paw", "gone"), clip("guest", "gone")]),
         (A["dark"] + 22, [sound("block.lava.extinguish", volume=1.0, pitch=0.8), sound("block.fire.extinguish", volume=1.0, pitch=0.6)]),
@@ -173,14 +178,14 @@ def scene_third():
                          puff("cloud", 118, 88, 240, 4, (2.4, 0.4, 1.0), 0.01)]) for k in range(0, 160, 8)]
     cut = {"type": "cutscene", "shots": [
         black(1),
-        shot(5, [(124, 88, 247), (122, 87, 246)], (119, 87, 240)),
-        shot(3, [(127, 86, 242)], (122, 86, 240)),
+        shot(5, [(129, 88, 245), (128, 87, 245)], (119, 87, 240)),
+        shot(3, [(128, 86, 243)], (121, 86, 240)),
         black(2),
-        shot(5, [(110, 98, 229), (112, 97, 230)], (123, 85, 248)),
-        shot(4, [(112, 86, 242)], (114, 85, 239)),
-    ], "then": [run("last_click"), {"type": "run", "function": "face_cat"}, put("phase", 2)]}
+        shot(5, [(116, 103, 229), (118, 102, 230)], (125, 84, 248)),
+        shot(4, [(114, 86, 242)], (114, 85, 239)),
+    ], "then": [run("last_click"), run("face_cat"), put("phase", 2)]}
     return [cut, run("third"), steps(
-        (a[1], lamps(True) + [block("guest", "light[level=10,waterlogged=false]"),
+        (a[1], lamps(True) + [block("guest", "light[level=13,waterlogged=false]"),
                               sound("block.note_block.bell", 118, 88, 240, 2.0, 1.4),
                               sound("block.fire.extinguish", 118, 87, 240, 0.7, 1.2)]),
         *steam,
@@ -200,7 +205,7 @@ def begin(lengths):
             {"type": "give-effect", "effect": "minecraft:blindness", "seconds": 16, "hide_particles": True},
             {"type": "set-time", "time": "midnight"},
             {"type": "set-atmosphere", "place": "area/square", "atmosphere": "atmosphere/night"},
-            *lamps(True), block("guest", "light[level=10,waterlogged=false]"),
+            *lamps(True), block("guest", "light[level=13,waterlogged=false]"),
             *[{"type": "spawn-assembly", "assembly": "assembly/" + r} for r in RIGS],
             *[clip(r, c) for r, c in RIGS.items()],
             {"type": "teleport", "from": "party", "to": {"anchor": "anchor/trench"}},
@@ -211,7 +216,7 @@ def begin(lengths):
 def write():
     lengths = rigs.write()
     sc.save(lengths)
-    sc.write("face_cat", ["execute as @a at @s run rotate @s facing {{pos:anchor/chair}}"])
+    sc.write("face_cat", [sc.turn_party(114.5, WALK + 1.5, 238.4)])
     n = len(lines.CLICKS)
     conditions = [{"id": f"condition/click-{i + 1}", "subject": "party", "test": [f"if score clicks {sc.S} matches {i + 1}"],
                    "note": "Counted by content/function/clicked."} for i in range(n)]
@@ -258,8 +263,11 @@ def write():
         "state": [{"id": "state/phase", "scope": "party", "initial": 0, "note": "0 before, 1 begun, 4 the table again, 3 she inspects, 5 the main course, 2 the breakfast."},
                   {"id": "state/watched", "scope": "party", "initial": 0, "note": "1 once the scene has been seen."}],
         "conditions": conditions, "triggers": triggers,
-        "assemblies": [{"id": "assembly/" + r, "rig": f"rig/{NAME}-{r}", "at": {"anchor": "anchor/" + {"last-piece": "breakfast"}.get(r, r)},
-                        "facing": {"guest": "west", "paw": "west", "platter": "west", "bones": "east", "last-piece": "west"}.get(r, "south"),
+        # never spawned: each is here for its face, which ships with its declaration
+        "actors": [{"id": f"actor/{w}-{f}", "entity": "minecraft:mannequin", "anchor": "anchor/dark",
+                    "skin": {"model": m, "texture_id": f"{w}-{f}"}} for w, m in sc.MODEL.items() for f in ("smiling", "staring")],
+        "assemblies": [{"id": "assembly/" + r, "rig": f"rig/{NAME}-{r}", "at": mark(*STAND[r][0]),
+                        "facing": STAND[r][1],
                         "initial": c, "seen_from": 96} for r, c in RIGS.items()],
         "quests": [{"id": "quest/watch", "trigger": {"type": "campaign-start"}, "cast": {},
                     "happening": {"verb": "arrives", "text": "The party stands under the square, by a bell."},
@@ -272,11 +280,7 @@ def write():
     save("quest-plan.json", "quest-plan", {"finale": "quest/watch", "quests": [
         {"id": "quest/watch", "act": 1, "area": "area/square", "depends_on": [], "mandatory": True, "npcs": [],
          "activity": [], "goal": t("Ring the bell and watch.", "敲钟，然后看。")}]})
-    save("npcs.json", "npcs", {"npcs": [
-        {"id": "npc/" + f"{w}-{f}", "area": "area/square", "anchor": "anchor/dark", "base_entity": "minecraft:villager",
-         "name": w, "role": "flavor", "skin": {"model": m, "texture_id": f"{w}-{f}"},
-         "persona": {k: "a guest at the table" for k in ("archetype", "demeanor", "motivation", "secret", "speech_style")}}
-        for w, m in sc.MODEL.items() for f in ("smiling", "staring")] if False else []})
+    save("npcs.json", "npcs", {"npcs": []})
     save("dialogue.json", "dialogue", {"dialogues": []})
     save("classes.json", "classes", {"classes": [
         {"id": "class/guest", "name": t("A Guest", "客人"), "blurb": t("Nothing to carry. Dinner is served.", "空着手就行。开席了。"),
@@ -294,7 +298,7 @@ def write():
             {"id": "atmosphere/night", "precipitation": "none",
              "attributes": {"visual/sky_color": "#0b1626", "visual/fog_color": "#0d1a26", "visual/fog_start_distance": 30.0,
                             "visual/fog_end_distance": 130.0, "visual/sky_light_color": "#8fb4d8",
-                            "visual/sky_light_factor": 0.45, "audio/background_music": {}},
+                            "visual/sky_light_factor": 0.7, "audio/background_music": {}},
              "tint": {"water": "#05090b", "grass": "#4a4f3a", "foliage": "#3c4030", "dry_foliage": "#4a4432"}},
             {"id": "atmosphere/morning", "precipitation": "none",
              "attributes": {"visual/sky_color": "#8fc4f0", "visual/fog_color": "#f2dcc0", "visual/fog_start_distance": 40.0,

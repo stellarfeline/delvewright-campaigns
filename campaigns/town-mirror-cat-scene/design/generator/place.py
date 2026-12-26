@@ -24,9 +24,13 @@ TRENCH = (116, 119)      # the party's cells, in the table's middle row, floor a
 BASE = (120, TOP, MID)   # the mark every loose body is placed from: its cell's centre
 GUEST = (138, WALK, MID)
 NORTH, SOUTH = 237, 243
-SEATS = [(x, NORTH) for x in (115, 123, 127)] + [(x, SOUTH) for x in (115, 119, 123, 127, 131)]
-DISHES = {"chicken": 121, "turnips": 125, "cakes": 129}   # the column each dish stands in
-LAMPS = [(x, 90, MID) for x in (113, 118, 123, 128)]
+# the south side is open along the dishes: that is the side they go off, and the camera's
+SEATS = [(x, NORTH) for x in (117, 122, 125, 128, 131)] + [(x, SOUTH) for x in (114, 117, 131)]
+DISHES = {"chicken": 122, "turnips": 125, "cakes": 128}   # the column each dish stands in
+ROPES = (113, 118, 123, 128)
+LAMPS = [(x, 91, z) for x in ROPES for z in (237, 243)]
+CHAIR = (114, WALK, 238)   # the party's own chair, that the cat takes at breakfast
+GLOW = [(x, 87, MID) for x in (115, 120, 125, 130)]   # unseen lights that go with the lamps
 ROOM = (110, 72, 246, 118, 76, 252)   # the room under the square the party starts in
 DARK = (100, 74, 214)    # the middle of the black box: a shot in here is a black screen
 
@@ -37,21 +41,19 @@ MARKS = {
     "base": (BASE, "east", "the middle of the table's top"),
     "trench": ((TRENCH[1], WALK, MID), "east", "the first of the four places in the table"),
     "guest": (GUEST, "west", "where the Guest sits, at the head of the table"),
-    "paw": ((GUEST[0], WALK, MID), "west", "where the paw comes down"),
-    "platter": ((118, TOP, MID), "west", "where the platter stands: over the party's places"),
-    "bones": ((121, WALK, 250), "east", "where the bones lie across the square"),
-    "cat-sits": ((TRENCH[1], TOP, MID + 1), "north", "where the cat sits down beside the party"),
-    "chair": ((114, WALK, 238), "south", "the chair the cat takes at breakfast"),
     "dark": (DARK, "east", "inside the black box"),
     "beside": ((112, WALK, 240), "east", "where the party stands for the breakfast"),
-    "breakfast": ((114, TOP, MID), "west", "the edge of the table before the party"),
 }
 for _i, _x in enumerate(range(TRENCH[0], TRENCH[1] + 1)):
     MARKS[f"held-{_i + 1}"] = ((_x, WALK, MID), "east", "a panel that holds one of the party still")
-for _n, _x in DISHES.items():
-    MARKS[_n] = ((_x, TOP, MID), "south", f"the {_n} on the table")
+# what is built on the base mark, and how far from it: no marks of their own
+STAND = {n: ((x, TOP, MID), "south") for n, x in DISHES.items()}
+STAND.update({"guest": (GUEST, "west"), "paw": (GUEST, "west"), "platter": ((118, TOP, MID), "east"),
+              "bones": ((121, WALK, 251), "east"), "last-piece": ((114, TOP, MID), "west")})
 for _i, _c in enumerate(LAMPS):
     MARKS[f"lamp-{_i + 1}"] = (_c, "south", "a paper lamp over the table")
+for _i, _c in enumerate(GLOW):
+    MARKS[f"glow-{_i + 1}"] = (_c, "south", "an unseen light that goes with the lamps")
 
 
 def base_offset(x, y, z):

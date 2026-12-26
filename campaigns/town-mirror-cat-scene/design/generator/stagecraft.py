@@ -22,20 +22,20 @@ def placed(line):
 
 
 def one(tag):
-    kind = {"cat": "cat", "click": "interaction"}.get(tag, "item_display" if tag.startswith("seat_") else "mannequin")
+    kind = {"cat": "cat", "click1": "interaction", "click2": "interaction"}.get(tag, "item_display" if tag.startswith("seat_") else "mannequin")
     return f"@e[type=minecraft:{kind},tag={S}_{tag},limit=1]"
 
 
 def write(name, lines):
-    d = os.path.join(CAMPAIGN, "content", "function")
+    d = os.path.join(CAMPAIGN, "content", "function", "cat-scene")
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, name + ".mcfunction"), "w") as f:
         f.write("\n".join(lines) + "\n")
 
 
 # who sits where, and which way they look when they look at the table's middle
-SIT = {"bernt": (115, NORTH), "elin": (123, NORTH), "kettil": (127, NORTH), "magnhild": (115, SOUTH),
-       "oskar": (119, SOUTH), "runa": (123, SOUTH), "vidar": (127, SOUTH), "inga": (131, SOUTH)}
+SIT = {"bernt": (117, NORTH), "elin": (122, NORTH), "kettil": (125, NORTH), "magnhild": (128, NORTH),
+       "oskar": (131, NORTH), "runa": (114, SOUTH), "vidar": (117, SOUTH), "inga": (131, SOUTH)}
 MODEL = {"agathe": "slim", "bernt": "wide", "elin": "slim", "inga": "slim", "kettil": "wide", "magnhild": "slim",
          "oskar": "wide", "runa": "slim", "vidar": "wide"}
 
@@ -87,7 +87,7 @@ class Timeline:
         return self
 
     def save(self):
-        clock, own = f"{self.name}_t {S}", "{{own:%s_tick}}" % self.name
+        clock, own = f"{self.name}_t {S}", "{{own:cat-scene/%s_tick}}" % self.name
         write(self.name, [f"# {self.name}: from its first tick.", f"scoreboard players set {clock} -1",
                           f"function {own}"])
         out = [f"# {self.name}: one tick of it. Written by design/generator/stagecraft.py.",
@@ -173,18 +173,20 @@ def summon_cat(x, y, z, yaw, sitting):
                 'Invulnerable:1b,NoGravity:1b,PersistenceRequired:1b,Sitting:%db,Tags:["%s","%s_cat"]}' % (sitting, S, S))
 
 
-def click_box(x, y, z):
-    return made("click", x, y, z, 0, 'summon minecraft:interaction %%s {width:1.1f,height:1.0f,response:1b,'
-                'Tags:["%s","%s_click"]}' % (S, S))
+def click_box(x, y, z, tag="click1", wide=1.1):
+    return made(tag, x, y, z, 0, 'summon minecraft:interaction %%s {width:%sf,height:1.0f,response:1b,'
+                'Tags:["%s","%s_click","%s_%s"]}' % (wide, S, S, S, tag))
 
 
-FACE = "execute as @a at @s run rotate @s facing {{pos:anchor/%s}}"
+def turn_party(x, y, z):
+    """Every one of the party turned to a point."""
+    return "execute as @a positioned {{pos:anchor/base}} anchored eyes run rotate @s facing " + at(x, y, z)
 
 
 def dress():
     """The table filled again."""
     out = ["# The table filled again: chairs, guests, Maren.", f"scoreboard objectives add {S} dummy",
-           "function {{own:strike}}"]
+           "function {{own:cat-scene/strike}}"]
     for w, (x, z) in SIT.items():
         yaw = 0 if z == NORTH else 180
         out += made("seat_" + w, x + 0.5, WALK + 0.48, seat_z(z), 0,
@@ -197,13 +199,14 @@ def dress():
     write("strike", ["# Every loose body of the scene gone.", f"kill @e[type=!minecraft:player,tag={S}]"])
 
 
+CAT = (121.0, TOP + 0.45, 241.05)   # where the cat sits down, by the first of the party and before the Guest
 HELD = (TRENCH[1] + 0.5, TOP + 0.12, MID + 0.5)   # the first of the party: its eyes
 
 
 def first():
     """The table again: Maren sees to your collar, and the Guest opens its mouth."""
     t = Timeline("first", 330)
-    t.on(0, "function {{own:dress}}", FACE % "guest")
+    t.on(0, "function {{own:cat-scene/dress}}", turn_party(134, 90, 240.5))
     maren = one("agathe")
 
     def lean(tick, z, pitch):
@@ -222,23 +225,28 @@ def first():
     t.save()
 
 
+NEAR = yaw_to(CAT[0], CAT[2], HELD[0], HELD[2])
+
+
 def beside():
     """In your own eyes: a thump, and she is there."""
     t = Timeline("beside", 60)
-    x, z = TRENCH[1] + 0.5, MID + 1.5
-    t.on(0, FACE % "cat-sits", *all_look(*HELD), *faces("staring"))
+    x, z = CAT[0], CAT[2]
+    t.on(3, turn_party(*CAT))
+    t.on(0, turn_party(*CAT), *all_look(*HELD), *faces("staring"))
     n = 5
-    write("cat_in", summon_cat(x, TOP + 1.3, 242.6, 180, 0))
-    write("click_in", click_box(x, TOP, z))
-    t.on(14, "function {{own:cat_in}}")
+    write("cat_in", summon_cat(x, TOP + 1.3, 243.0, 180, 0))
+    # a box for the nearest, and one on the farthest's way to her
+    write("click_in", click_box(x, TOP, z) + click_box(118.9, TOP, 241.15, "click2", 0.7))
+    t.on(14, "function {{own:cat-scene/cat_in}}")
     for i in range(1, n + 1):
-        t.on(14 + i, placed("tp %s %s 180 0" % (one("cat"), at(x, TOP + 1.3 * (1 - (i / n) ** 2), 242.6 + (z - 242.6) * i / n))))
+        t.on(14 + i, placed("tp %s %s %.1f 0" % (one("cat"), at(x, TOP + 1.3 * (1 - (i / n) ** 2), 243.0 + (z - 243.0) * i / n), NEAR if i == n else 180)))
     t.on(14 + n, f"execute at {one('cat')} run playsound minecraft:block.wool.fall neutral @a ~ ~ ~ 2 0.8",
          f"execute at {one('cat')} run playsound minecraft:block.wool.step neutral @a ~ ~ ~ 2 0.6")
     t.on(34, f"data modify entity {one('cat')} Sitting set value 1b")
-    t.on(36, "function {{own:click_in}}",
+    t.on(36, "function {{own:cat-scene/click_in}}",
          f"scoreboard players set clicks {S} 0", f"scoreboard players set rest {S} 0", f"scoreboard players set purr {S} 0",
-         "function {{own:listen}}")
+         "function {{own:cat-scene/listen}}")
     t.save()
     # she can be clicked, and nothing else can
     write("listen", [
@@ -247,11 +255,12 @@ def beside():
         f"execute if score clicks {S} matches ..1 if score purr {S} matches ..0 at {one('cat')} run "
         "playsound minecraft:entity.cat.purr neutral @a ~ ~ ~ 0.8 0.9",
         f"execute if score purr {S} matches ..0 run scoreboard players set purr {S} 46",
-        f"execute as @e[type=minecraft:interaction,tag={S}_click] if data entity @s interaction run function {{{{own:clicked}}}}",
-        f"execute as @e[type=minecraft:interaction,tag={S}_click] if data entity @s attack run function {{{{own:clicked}}}}",
-        f"execute if entity @e[type=minecraft:interaction,tag={S}_click] run schedule function {{{{own:listen}}}} 1t"])
-    write("clicked", [f"data remove entity {one('click')} interaction", f"data remove entity {one('click')} attack",
-                      f"execute if score rest {S} matches ..0 run scoreboard players add clicks {S} 1",
+        *[f"execute as @e[type=minecraft:interaction,tag={S}_{c}] if data entity @s {act} run function {{{{own:cat-scene/clicked}}}}"
+          for c in ("click1", "click2") for act in ("interaction", "attack")],
+        *[f"execute as @e[type=minecraft:interaction,tag={S}_{c}] if data entity @s {act} run data remove entity @s {act}"
+          for c in ("click1", "click2") for act in ("interaction", "attack")],
+        f"execute if entity @e[type=minecraft:interaction,tag={S}_click] run schedule function {{{{own:cat-scene/listen}}}} 1t"])
+    write("clicked", [f"execute if score rest {S} matches ..0 run scoreboard players add clicks {S} 1",
                       f"execute if score rest {S} matches ..0 run scoreboard players set rest {S} 30"])
 
 
@@ -259,11 +268,11 @@ def smell():
     """She leans over and sniffs you."""
     t = Timeline("smell", 70)
     t.on(0, f"kill @e[type=minecraft:interaction,tag={S}_click]", f"data modify entity {one('cat')} Sitting set value 0b")
-    c = Cat(t, TRENCH[1] + 0.5, MID + 1.5, 180)
+    c = Cat(t, CAT[0], CAT[2], NEAR)
     c.t = 2
-    c.walk(TRENCH[1] + 0.5, MID + 1.22, 0.07).sniff(3, 14)
-    c.walk(TRENCH[1] + 0.5, MID + 1.32, 0.07)
-    c.yaw = 180.0
+    c.walk(120.45, 240.85, 0.07).sniff(3, 14)
+    c.walk(120.65, 240.92, 0.07)
+    c.yaw = NEAR
     c.put()
     c.sit()
     t.save()
@@ -284,16 +293,16 @@ AT, SECOND_ENDS = shots(SECOND.values())
 AT = dict(zip(SECOND, AT))
 CRASH = {}  # dish: the tick its plate breaks
 PUSH = {}
-LANE = 240.02
+LANE = 239.72
 
 
 def second(lengths):
     """She inspects the dinner. `lengths` is each dish's push, in ticks."""
     t = Timeline("second", SECOND_ENDS + 5)
     t.on(0, f"data modify entity {one('cat')} Sitting set value 0b",
-         placed(f"tp {one('agathe')} {at(131.3, WALK, 238.3)} 0 0"))
+         placed(f"tp {one('agathe')} {at(129.6, WALK, 238.25)} -30 0"))
     x = {n: c + 0.5 for n, c in DISHES.items()}
-    c = Cat(t, x["chicken"] - 2.6, LANE, -90)
+    c = Cat(t, x["chicken"] - 1.9, LANE, -90)
     c.put(0)
 
     def fall(name):
@@ -338,19 +347,19 @@ def second(lengths):
     c.until(AT["maren"]).nod(0, 3)
     t.on(AT["maren"], f"rotate {one('agathe')} 0 22")
     for i in range(0, 56, 2):  # she shakes
-        t.on(AT["maren"] + i, placed(f"tp {one('agathe')} {at(131.3 + (0.02 if i % 4 else -0.02), WALK, 238.3)} 0 20"))
-    c.until(AT["answer"] + 6).turn(-165, 6, -6)
+        t.on(AT["maren"] + i, placed(f"tp {one('agathe')} {at(129.6 + (0.02 if i % 4 else -0.02), WALK, 238.25)} -20 10"))
+    c.until(AT["answer"] + 6).turn(-150, 6, -6)
     c.until(AT["answer"] + 50).turn(-90, 6, 0)
-    t.on(AT["paw"] + 24, *all_look(138, 110, 240.5), f"rotate {one('agathe')} -90 -50")
-    t.on(AT["dark"], placed(f"tp {one('cat')} {at(124.6, TOP, 240.5)} 90 0"))
+    t.on(AT["paw"] + 18, *all_look(138, 110, 240.5), f"rotate {one('agathe')} -90 -50")
+    t.on(AT["dark"], placed(f"tp {one('cat')} {at(125.5, TOP, 241.2)} 100 0"))
     t.save()
 
 
 def third():
     """Lamps up: the main course, and the cat beside it."""
     t = Timeline("third", 175)
-    t.on(0, *all_look(118, TOP + 1.5, 240.5), f"rotate {one('agathe')} 90 0",
-         placed(f"tp {one('agathe')} {at(131.3, WALK, 238.3)} 90 -5"))
+    t.on(0, *all_look(118, TOP + 1.5, 240.5), 
+         placed(f"tp {one('agathe')} {at(129.6, WALK, 238.25)} 90 -5"))
     t.on(60, f"rotate {one('cat')} 90 -20")
     t.on(100, f"rotate {one('cat')} 90 6")
     t.save()
@@ -358,14 +367,14 @@ def third():
 
 def morning():
     """The table by daylight: nobody at it but the party and the cat."""
-    t = Timeline("morning", 200)
-    t.on(0, "function {{own:strike}}", "function {{own:cat_home}}",
-         FACE % "breakfast")
+    t = Timeline("morning", 300)
+    t.on(0, "function {{own:cat-scene/strike}}", "function {{own:cat-scene/cat_home}}",
+         turn_party(114.6, TOP + 0.2, 239.6))
     t.save()
-    write("cat_home", summon_cat(114.5, WALK + 0.95, 238.6, 0, 1))
-    write("last_click", click_box(114.5, WALK + 0.9, 238.6) + [
+    write("cat_home", summon_cat(114.5, WALK + 1, 238.4, 34, 1))
+    write("last_click", click_box(114.5, WALK + 1, 238.4) + [
         f"scoreboard players set clicks {S} 100", f"scoreboard players set rest {S} 0", f"scoreboard players set purr {S} 0",
-        "function {{own:listen}}"])
+        "function {{own:cat-scene/listen}}"])
 
 
 def save(lengths):
