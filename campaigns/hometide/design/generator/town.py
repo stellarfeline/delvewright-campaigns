@@ -14,8 +14,8 @@ SKIES = [
                     "visual/fog_end_distance": 150.0, "visual/sky_color": "#5a9ab4", "visual/sky_light_color": "#a8ffa8",
                     "visual/sky_light_factor": 1.0, "visual/water_fog_color": "#020405"},
      "tint": {"grass": "#8a9a78", "foliage": "#6f8068", "dry_foliage": "#8a7a58", "water": "#2c6468"}}]
-# The whole of what can be seen from the town, the road and the castle: from the quay's board.
-EVERYWHERE = {"anchor": "anchor/quay-board", "extent": [336, 128, 460]}
+# Around the square: from the castle's back wall to past the harbour's mouth, and short of the open sea's own sets.
+EVERYWHERE = {"anchor": "anchor/node-square", "extent": [232, 128, 340]}
 
 
 def run(function):
