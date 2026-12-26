@@ -54,6 +54,16 @@ def blank(x, y, model):
     return shade(c, k)
 
 
+def smile(x, y):
+    """The ones with a name kept the smile they had at the table (`faces.peeled`), wider than it was."""
+    if y in (15, 16) and 8 <= x < 16:
+        edge = x in (8, 15)
+        return (30, 30, 28, 255) if edge or (y == 16 and x % 2) else (240, 236, 224, 255) if y == 15 else (206, 200, 186, 255)
+    if y == 14 and x in (8, 15):
+        return (30, 30, 28, 255)
+    return blank(x, y, VILLAGER)
+
+
 def weed(x, y):
     if 8 <= x < 16 and 8 <= y < 16:
         return CLEAR
@@ -89,6 +99,6 @@ TEXTURES = [{"id": k, "replaces": "minecraft:" + v, "license": {
 def write():
     png("blank", 64, 64, lambda x, y: blank(x, y, ZOMBIE))
     png("blank-thrower", 64, 64, lambda x, y: blank(x, y, DROWNED))
-    png("blank-named", 64, 64, lambda x, y: blank(x, y, VILLAGER))
+    png("blank-named", 64, 64, smile)
     png("blank-weed", 64, 64, weed)
     png("house-door", 64, 64, door)
