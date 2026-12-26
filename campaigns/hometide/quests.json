@@ -8,6 +8,13 @@
         "test": [
           "if score {{score:flag/evening-over}} matches 1"
         ]
+      },
+      {
+        "id": "condition/the-town-falls",
+        "subject": "party",
+        "test": [
+          "if score {{score:flag/the-town-is-a-ruin}} matches 1"
+        ]
       }
     ],
     "containers": {
@@ -1088,83 +1095,6 @@
             {
               "flag": "flag/the-town-is-a-ruin",
               "type": "set-flag"
-            },
-            {
-              "time": {
-                "daytime": 13300
-              },
-              "type": "set-time"
-            },
-            {
-              "atmosphere": "atmosphere/drowned",
-              "region": {
-                "anchor": "anchor/node-square",
-                "extent": [
-                  232,
-                  128,
-                  340
-                ]
-              },
-              "type": "set-atmosphere"
-            },
-            {
-              "steps": [
-                {
-                  "at_ticks": 0,
-                  "effects": [
-                    {
-                      "batch": "batch/ruin-square",
-                      "type": "apply-edits"
-                    }
-                  ]
-                },
-                {
-                  "at_ticks": 1,
-                  "effects": [
-                    {
-                      "batch": "batch/ruin-upper-street",
-                      "type": "apply-edits"
-                    }
-                  ]
-                },
-                {
-                  "at_ticks": 2,
-                  "effects": [
-                    {
-                      "batch": "batch/ruin-middle-street",
-                      "type": "apply-edits"
-                    }
-                  ]
-                },
-                {
-                  "at_ticks": 3,
-                  "effects": [
-                    {
-                      "batch": "batch/ruin-lower-street",
-                      "type": "apply-edits"
-                    }
-                  ]
-                },
-                {
-                  "at_ticks": 4,
-                  "effects": [
-                    {
-                      "batch": "batch/ruin-harbour",
-                      "type": "apply-edits"
-                    }
-                  ]
-                },
-                {
-                  "at_ticks": 5,
-                  "effects": [
-                    {
-                      "batch": "batch/ruin-castle",
-                      "type": "apply-edits"
-                    }
-                  ]
-                }
-              ],
-              "type": "sequence"
             }
           ]
         },
@@ -3001,6 +2931,93 @@
         "requires_flags": [
           "flag/cat-hair"
         ]
+      },
+      {
+        "effects": [
+          {
+            "time": {
+              "daytime": 13300
+            },
+            "type": "set-time"
+          },
+          {
+            "atmosphere": "atmosphere/drowned",
+            "region": {
+              "anchor": "anchor/node-square",
+              "extent": [
+                232,
+                128,
+                340
+              ]
+            },
+            "type": "set-atmosphere"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 0,
+                "effects": [
+                  {
+                    "batch": "batch/ruin-square",
+                    "type": "apply-edits"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 1,
+                "effects": [
+                  {
+                    "batch": "batch/ruin-upper-street",
+                    "type": "apply-edits"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 2,
+                "effects": [
+                  {
+                    "batch": "batch/ruin-middle-street",
+                    "type": "apply-edits"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 3,
+                "effects": [
+                  {
+                    "batch": "batch/ruin-lower-street",
+                    "type": "apply-edits"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 4,
+                "effects": [
+                  {
+                    "batch": "batch/ruin-harbour",
+                    "type": "apply-edits"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 5,
+                "effects": [
+                  {
+                    "batch": "batch/ruin-castle",
+                    "type": "apply-edits"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/the-town-falls",
+        "on": {
+          "condition": "condition/the-town-falls",
+          "on": "when"
+        },
+        "once": true
       }
     ],
     "waves": [

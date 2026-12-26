@@ -1,7 +1,7 @@
 """The town in its two states, as effects the story calls. What each state is built of is worked out by `make_town.py`
 (`dress.py` the day's own work, `ruin.py` the drowned town, `tide.py` the harbour) and laid by `site_plan.py`."""
 import site_plan
-from dsl import flag, say, scene
+from dsl import flag, flag_set, scene
 from make_town import DISTRICTS as TOWN
 
 DISTRICTS = [*TOWN, "castle"]
@@ -30,13 +30,9 @@ def run(function):
 
 
 def falls_down():
-    """The pretty town is a ruin, a district a tick, from the square outward. Sets `the-town-is-a-ruin`, the flag every
-    night beat stands behind."""
-    return [scene("town/ruin", "The pretty town peels away and leaves a ruin."), flag(site_plan.RUINED),
-            {"type": "set-time", "time": {"daytime": NIGHT}},
-            {"type": "set-atmosphere", "atmosphere": "atmosphere/drowned", "region": EVERYWHERE},
-            {"type": "sequence", "steps": [{"at_ticks": n, "effects": [{"type": "apply-edits", "batch": "batch/ruin-" + d}]}
-                                           for n, d in enumerate(DISTRICTS)]}]
+    """The pretty town is a ruin. It is the flag that does it, on the next tick (`part`), and every night beat stands
+    behind the same flag."""
+    return [scene("town/ruin", "The pretty town peels away and leaves a ruin."), flag(site_plan.RUINED)]
 
 
 def tide_out():
@@ -72,4 +68,13 @@ def night_again():
 
 
 def part():
-    return {}
+    # A trigger's walls are proved against from the first step on, so the day's ways are proved with the ruin's rubble in
+    # them too; dated to its own step, every block of the ruin would ask the flood proof a pass of its own.
+    return {"conditions": [{"id": "condition/the-town-falls", "subject": "party", "test": [flag_set(site_plan.RUINED)]}],
+            "triggers": [{"id": "trigger/the-town-falls", "on": {"on": "when", "condition": "condition/the-town-falls"}, "once": True,
+                          "effects": [
+                              {"type": "set-time", "time": {"daytime": NIGHT}},
+                              {"type": "set-atmosphere", "atmosphere": "atmosphere/drowned", "region": EVERYWHERE},
+                              {"type": "sequence", "steps": [
+                                  {"at_ticks": n, "effects": [{"type": "apply-edits", "batch": "batch/ruin-" + d}]}
+                                  for n, d in enumerate(DISTRICTS)]}]}]}
