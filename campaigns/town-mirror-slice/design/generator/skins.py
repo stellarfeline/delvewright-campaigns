@@ -1,0 +1,85 @@
+"""The slice's textures, drawn cell by cell: the Blanks (wet clay, no face) and
+the house doors they carry. No vanilla pixel is read or copied; only the layout
+of the 64x64 sheets is the game's."""
+import os, struct, zlib
+from ground import CAMPAIGN
+from pieces import h, smooth
+
+
+def png(name, w, hh, px):
+    raw = b"".join(b"\0" + b"".join(bytes(px(x, y)) for x in range(w)) for y in range(hh))
+
+    def chunk(k, b):
+        return struct.pack(">I", len(b)) + k + b + struct.pack(">I", zlib.crc32(k + b))
+
+    os.makedirs(os.path.join(CAMPAIGN, "textures"), exist_ok=True)
+    with open(os.path.join(CAMPAIGN, "textures", name + ".png"), "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, hh, 8, 6, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+
+CLEAR = (0, 0, 0, 0)
+# the models' boxes on the sheet: (u, v, width, height, depth)
+ZOMBIE = [(0, 0, 8, 8, 8), (16, 16, 8, 12, 4), (40, 16, 4, 12, 4), (0, 16, 4, 12, 4)]
+DROWNED = ZOMBIE + [(32, 48, 4, 12, 4), (16, 48, 4, 12, 4)]
+
+
+def drawn(x, y, model):
+    for u, v, w, hh, d in model:
+        i, j = x - u, y - v
+        if (0 <= j < d and d <= i < d + 2 * w) or (d <= j < d + hh and 0 <= i < 2 * (d + w)):
+            return True
+    return False
+
+
+def shade(c, k):
+    return tuple(max(0, min(255, int(v * k))) for v in c) + (255,)
+
+
+def blank(x, y, model):
+    if not drawn(x, y, model):
+        return CLEAR
+    k = 0.86 + 0.2 * smooth("clay", x, y, 5.0) + 0.06 * h("grain", x, y)
+    c = (176, 172, 160)
+    foot = y % 16 if y >= 16 else 0
+    if y >= 16 and foot > 10:
+        c = (112, 100, 86)  # the mud it stood in
+    elif y >= 16 and smooth("run", x, y / 4, 2.0) > 0.66:
+        c = (136, 126, 110)  # water running off it
+    if 8 <= x < 16 and 8 <= y < 16:  # where a face would be: thumbed smooth, a shade in the middle
+        d = abs(x - 11.5) + abs(y - 11.5) * 0.8
+        k = 0.80 + 0.045 * d
+        c = (190, 186, 174)
+    return shade(c, k)
+
+
+def weed(x, y):
+    if 8 <= x < 16 and 8 <= y < 16:
+        return CLEAR
+    if drawn(x, y, DROWNED) and smooth("weed", x, y / 5, 1.4) > 0.72:
+        return shade((52, 62, 40), 0.8 + 0.4 * h("weed", x, y))
+    return CLEAR
+
+
+def door(x, y):
+    # plate faces: 1..12 x 1..22 front, 14..25 x 1..22 back; edges round them; handle at 26..38
+    if x < 26 and y < 23:
+        u = (x - 1) % 13
+        c = (96, 68, 40) if u % 4 else (54, 37, 22)
+        if y in (4, 5, 17, 18):
+            c = (60, 58, 56) if u % 11 else (110, 108, 100)
+        if u in (0, 11) or y in (0, 22):
+            c = (70, 48, 28)
+        if u == 9 and 10 <= y <= 12:
+            c = (150, 124, 60)
+        return shade(c, 0.85 + 0.25 * smooth("plank", x * 3, y, 4.0))
+    if 26 <= x < 42 and y < 12:
+        return shade((80, 58, 36), 0.9)
+    return CLEAR
+
+
+def write():
+    png("blank", 64, 64, lambda x, y: blank(x, y, ZOMBIE))
+    png("blank-thrower", 64, 64, lambda x, y: blank(x, y, DROWNED))
+    png("blank-weed", 64, 64, weed)
+    png("house-door", 64, 64, door)
