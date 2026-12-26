@@ -27,11 +27,11 @@ def helper(id, name, where, doing, persona, texture, model="wide"):
     return person(id, name, where, persona, {"ashore": [stands(where, doing, id + "-day")], "the-turn": GONE}, texture, model)
 
 
-def errand(id, goal, tasks, flagged, after_each=None):
+def errand(id, goal, tasks, flagged, after_each=None, armed="first-lamp", done=()):
     """An optional errand, and the flag it leaves for the night. One thing after another."""
     for before, t in zip(tasks, tasks[1:]):
         t.setdefault("after", [before["id"]])
-    return quest(id, 1, goal, tasks, "first-lamp", optional=True, done=[flag(flagged)], opens=beat("opens", goal),
+    return quest(id, 1, goal, tasks, armed, optional=True, done=[flag(flagged)] if flagged else done, opens=beat("opens", goal),
                  after_each=after_each)
 
 
@@ -181,21 +181,23 @@ def bell():
         (90, [sound("block.bell.use", "bell-rope", 4.0, 0.6)]),
         (110, [say("All down the street the heads come up, smiling. Then, all together, they look out to sea.")]),
         (150, [say("Brann: One ring for dinner. One when it's over. In that order!")]))]
-    return errand("the-bell", "Mend the bell with Brann.", [
+    return [errand("the-bell", "Find the bell a rope, with Brann.", [
         ask("brann", "Brann", "cathedral", "At the cathedral."),
         use("rope-locker", "chandler", "rope-locker", "barrel[facing=north,open=false]", "Use the rope locker",
             "\"At the chandler's, down the hill. You can't miss it.\"", "Empty, but for the note.", "The rope is not at the chandler's.", "Ropes, and none of them yours."),
         use("rain-barrel", "street-2", "rain-barrel", "barrel[facing=up,open=true]", "Use the rain barrel",
-            "\"Lent to the weaver, who left it in the rain barrel.\" On the main street, near the top.", "Only rain in it.", "The rope is not in the rain barrel.", "A rain barrel."),
+            "\"Lent to the weaver, who left it in the rain barrel.\" On the main street, near the top.", "Only rain in it.", "The rope is not in the rain barrel.", "A rain barrel.")], None, {
+            "rope-locker": [say("A note, where a rope should be: \"Lent to the weaver, who left it in the rain barrel. B.\"")],
+            "rain-barrel": [say("Rain. And a note, very wet: \"Took it back. Wearing it. B.\"")]},
+            done=[leave("brann"), spawn("brann-belted")]),
+        errand("the-rope", "Mend the bell with Brann.", [
         task("talk-to", "ask-for-the-rope", "cathedral", "Talk to Brann again", "At the cathedral.", npc="npc/brann-belted",
              told=beat("gains", "Brann is wearing the bell rope."), **BY_DAY),
         use("mend-the-bell", "cathedral", "bell-rope", "bell[attachment=floor,facing=west,powered=false]", "Use the bell with the rope",
             "Hold the rope, at the foot of the bell tower.", "The bell is mended.", "The bell is mended, and rings.", "A bell with no rope.",
             "lead", "It wants a rope.")],
         "bell-mended", {
-            "rope-locker": [say("A note, where a rope should be: \"Lent to the weaver, who left it in the rain barrel. B.\"")],
-            "rain-barrel": [leave("brann"), spawn("brann-belted"), say("Rain. And a note, very wet: \"Took it back. Wearing it. B.\"")],
-            "ask-for-the-rope": [hands("lead", "The Bell Rope")], "mend-the-bell": mended})
+            "ask-for-the-rope": [hands("lead", "The Bell Rope")], "mend-the-bell": mended}, armed="the-bell")]
 
 
 # --- the dishes: cook one, carry it up, and back for the next --------------------------------------
@@ -249,7 +251,7 @@ def part():
     rest, each = turn.tasks()
     return {
         "quests": [
-            lamp["quest"], street_lamps(), barrels(), blades["quest"], bell(), dishes(), oil(),
+            lamp["quest"], street_lamps(), barrels(), blades["quest"], *bell(), dishes(), oil(),
             quest("the-feast", 1, "Sit down to supper.", [
                 task("talk-to", "sit-down", "square", "Talk to Maren", "At the long table, when you have done enough.",
                      npc="npc/maren-at-table", told=beat("opens", "The party sits down to supper.")), *rest],
@@ -281,12 +283,11 @@ def part():
                    "elin", "slim"),
             helper("torvald", "Torvald", at("node-smithy"), "holding a blade up to the light",
                    ("the smith", "a good show of old iron", "soft-spoken, proud of an edge"), "torvald"),
-            # two bodies of one man: he is looking for the rope, and then he is wearing it (the ledger reads a quest as over
-            # when the next one in the list opens)
+            # two bodies of one man: he is looking for the rope, and then he is wearing it
             person("brann", "Brann", at("node-cathedral", 2, 0, 0), BRANN, {
-                "ashore": [stands(at("node-cathedral", 2, 0, 0), "looking for a bell rope", "brann-day")], "the-dishes": GONE}, "vidar"),
+                "ashore": [stands(at("node-cathedral", 2, 0, 0), "looking for a bell rope", "brann-day")], "the-rope": GONE}, "vidar"),
             person("brann-belted", "Brann", at("node-cathedral", 2, 0, 0), BRANN, {
-                       "the-dishes": [stands(at("node-cathedral", 2, 0, 0), "looking for a bell rope, wearing one", "brann-belt")],
+                       "the-rope": [stands(at("node-cathedral", 2, 0, 0), "looking for a bell rope, wearing one", "brann-belt")],
                        "the-turn": GONE}, "vidar", later=True),
             helper("sigurd", "Sigurd", at("node-bakery"), "cooking for fifty",
                    ("the cook", "see everybody eat", "\"Have some more!\""), "oskar")],

@@ -3927,7 +3927,7 @@
           }
         },
         "happening": {
-          "text": "Mend the bell with Brann.",
+          "text": "Find the bell a rope, with Brann.",
           "verb": "opens"
         },
         "id": "quest/the-bell",
@@ -3993,11 +3993,118 @@
             },
             "title": "Use the rain barrel",
             "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "npc": "npc/brann",
+            "type": "despawn-npc"
           },
           {
-            "after": [
-              "obj/rain-barrel"
-            ],
+            "npc": "npc/brann-belted",
+            "type": "spawn-npc"
+          }
+        ],
+        "on_objective_complete": {
+          "obj/rain-barrel": [
+            {
+              "style": "chat",
+              "text": "Rain. And a note, very wet: \"Took it back. Wearing it. B.\"",
+              "type": "narrate"
+            }
+          ],
+          "obj/rope-locker": [
+            {
+              "style": "chat",
+              "text": "A note, where a rope should be: \"Lent to the weaver, who left it in the rain barrel. B.\"",
+              "type": "narrate"
+            }
+          ]
+        },
+        "trigger": {
+          "quest": "quest/first-lamp",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/brann-belted": [
+            {
+              "at": {
+                "anchor": "anchor/node-cathedral",
+                "offset": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "dialogue": "dlg/brann-belt",
+              "doing": "looking for a bell rope, wearing one"
+            }
+          ],
+          "npc/cat": {
+            "at": {
+              "anchor": "anchor/cat-spot"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/hanne": {
+            "at": {
+              "anchor": "anchor/node-street-5",
+              "offset": [
+                1,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/kelda": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/maren-seat"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/sigurd": {
+            "at": {
+              "anchor": "anchor/node-bakery"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/torvald": {
+            "at": {
+              "anchor": "anchor/node-smithy"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/tove": {
+            "at": {
+              "anchor": "anchor/node-street-3",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          }
+        },
+        "happening": {
+          "text": "Mend the bell with Brann.",
+          "verb": "opens"
+        },
+        "id": "quest/the-rope",
+        "objectives": [
+          {
             "forbids_flags": [
               "flag/feast-begun"
             ],
@@ -4157,52 +4264,28 @@
               ],
               "type": "sequence"
             }
-          ],
-          "obj/rain-barrel": [
-            {
-              "npc": "npc/brann",
-              "type": "despawn-npc"
-            },
-            {
-              "npc": "npc/brann-belted",
-              "type": "spawn-npc"
-            },
-            {
-              "style": "chat",
-              "text": "Rain. And a note, very wet: \"Took it back. Wearing it. B.\"",
-              "type": "narrate"
-            }
-          ],
-          "obj/rope-locker": [
-            {
-              "style": "chat",
-              "text": "A note, where a rope should be: \"Lent to the weaver, who left it in the rain barrel. B.\"",
-              "type": "narrate"
-            }
           ]
         },
         "trigger": {
-          "quest": "quest/first-lamp",
+          "quest": "quest/the-bell",
           "type": "quest-complete"
         }
       },
       {
         "cast": {
           "npc/brann": "offstage",
-          "npc/brann-belted": [
-            {
-              "at": {
-                "anchor": "anchor/node-cathedral",
-                "offset": [
-                  2,
-                  0,
-                  0
-                ]
-              },
-              "dialogue": "dlg/brann-belt",
-              "doing": "looking for a bell rope, wearing one"
-            }
-          ],
+          "npc/brann-belted": {
+            "at": {
+              "anchor": "anchor/node-cathedral",
+              "offset": [
+                2,
+                0,
+                0
+              ]
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
           "npc/cat": {
             "at": {
               "anchor": "anchor/cat-spot"
