@@ -137,16 +137,34 @@ def under(w):
         w.put(x, y0 + 1, z0 + 1, "lantern[hanging=false,waterlogged=false]")
         w.put(x, y0 + 1, z1 - 1, "lantern[hanging=false,waterlogged=false]")
     bx, by, bz = MARKS["bell"][0]
-    w.put(bx, by - 1, bz, "barrel[facing=up,open=false]")
+    w.put(bx, by - 1, bz, "stripped_dark_oak_log[axis=y]")
     dx, dy, dz = DARK
     w.fill(dx - 4, dy - 4, dz - 4, dx + 4, dy + 4, dz + 4, "black_concrete")
     w.fill(dx - 2, dy - 2, dz - 2, dx + 2, dy + 2, dz + 2, "air")
+
+
+def fence(w):
+    """Unseen walls round the level's edge: the ground stops there, and the town does not."""
+    sx, sy, sz = SIZE
+    for y in range(ORG[1], ORG[1] + sy):
+        rim = [(ORG[0] + x, z) for x in range(sx) for z in (ORG[2], ORG[2] + sz - 1)]
+        rim += [(x, ORG[2] + z) for z in range(sz) for x in (ORG[0], ORG[0] + sx - 1)]
+        for x, z in rim:
+            if w.get(x, y, z) == "minecraft:air":
+                w.put(x, y, z, "barrier[waterlogged=false]")
+    # and round the table's own ground: the party has nowhere else to be
+    for y in range(WALK, WALK + 6):
+        rim = [(x, z) for x in range(108, 149) for z in (229, 254)] + [(x, z) for z in range(229, 255) for x in (108, 148)]
+        for x, z in rim:
+            if w.get(x, y, z) == "minecraft:air":
+                w.put(x, y, z, "barrier[waterlogged=false]")
 
 
 def write():
     w = Square()
     set_table(w)
     under(w)
+    fence(w)
     cells = {(x, y, z): w.at.get((x, y, z), AIR)
              for x in range(SIZE[0]) for y in range(SIZE[1]) for z in range(SIZE[2])}
     stem, parts = f"{NAME}-square", []

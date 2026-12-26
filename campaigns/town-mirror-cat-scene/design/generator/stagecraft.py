@@ -253,7 +253,7 @@ def beside():
     # she can be clicked, and nothing else can
     write("listen", [
         "# Whoever clicks the cat, the party has clicked her: once in a while, not once a tick.",
-        f"scoreboard players remove rest {S} 1", f"scoreboard players remove purr {S} 1",
+        f"scoreboard players add clicks {S} 0", f"scoreboard players remove rest {S} 1", f"scoreboard players remove purr {S} 1",
         f"execute if score clicks {S} matches ..1 if score purr {S} matches ..0 at {one('cat')} run "
         "playsound minecraft:entity.cat.purr neutral @a ~ ~ ~ 0.8 0.9",
         f"execute if score purr {S} matches ..0 run scoreboard players set purr {S} 46",
@@ -262,7 +262,8 @@ def beside():
         *[f"execute as @e[type=minecraft:interaction,tag={S}_{c}] if data entity @s {act} run data remove entity @s {act}"
           for c in ("click1", "click2", "click3", "click4") for act in ("interaction", "attack")],
         f"execute if entity @e[type=minecraft:interaction,tag={S}_click] run schedule function {{{{own:cat-scene/listen}}}} 1t"])
-    write("clicked", [f"execute if score rest {S} matches ..0 run scoreboard players add clicks {S} 1",
+    write("clicked", [f"scoreboard players add rest {S} 0",
+                      f"execute if score rest {S} matches ..0 run scoreboard players add clicks {S} 1",
                       f"execute if score rest {S} matches ..0 run scoreboard players set rest {S} 30"])
 
 
@@ -380,7 +381,8 @@ def morning():
 
 
 def save(lengths):
-    write("setup", [f"scoreboard objectives add {S} dummy"])
+    write("setup", [f"scoreboard objectives add {S} dummy"] + [f"scoreboard players set {n} {S} 0"
+                                                                  for n in ("clicks", "rest", "purr")])
     dress()
     first()
     beside()

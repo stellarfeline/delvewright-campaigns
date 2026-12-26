@@ -79,6 +79,11 @@ def lamps(lit):
     return [block(f"lamp-{i + 1}", b) for i in range(len(LAMPS))] + [block(f"glow-{i + 1}", glow) for i in range(len(GLOW))]
 
 
+def blind(seconds):
+    """Over a join between two cuts, and gone before the next picture."""
+    return {"type": "give-effect", "effect": "minecraft:blindness", "seconds": seconds, "hide_particles": True}
+
+
 HUSH = {"type": "stop-sound"}
 RIGS = {"guest": "wait", "paw": "high", "platter": "gone", "bones": "gone", "last-piece": "gone",
         "chicken": "rest", "turnips": "rest", "cakes": "rest"}
@@ -144,7 +149,8 @@ def scene_second(lengths):
         taps = {"chicken": (0, 13, 26), "turnips": (0, 10), "cakes": (0,)}[n]
         rows += [(sc.PUSH[n] + k, [sound("block.stone.place", x, 85, 241, 0.7, 1.9)]) for k in taps]
     p, hit = A["paw"], A["paw"] + 50
-    return [cut, steps(
+    laid = [{"type": "spawn-assembly", "assembly": "assembly/" + n} for n in X]  # they stand already; the build asks to see it
+    return laid + [cut, steps(
         *rows,
         (A["head"] + 8, [clip("guest", "stare")]),
         (A["head"] + 10, [sound("entity.warden.ambient", 137, 91, 240, 1.2, 1.4)]),
@@ -166,6 +172,7 @@ def scene_second(lengths):
         (hit + 15, lamps(False) + [block("guest", "air"), sound("block.candle.extinguish", 120, 90, 240, 3.0, 0.7)]),
         # nothing; and then one sizzle
         (A["dark"], [HUSH, clip("paw", "gone"), clip("guest", "gone")]),
+        (A["dark"] + 15, [blind(3)]),
         (A["dark"] + 22, [sound("block.lava.extinguish", volume=1.0, pitch=0.8), sound("block.fire.extinguish", volume=1.0, pitch=0.6)]),
         (A["dark"] + 24, [sound("block.lava.extinguish", volume=0.6, pitch=1.3)]),
         (A["dark"] + 45, [clip("platter", "served")] + [clip(n, "gone") for n in X]),
@@ -201,8 +208,7 @@ def scene_third():
 
 
 def begin(lengths):
-    return [put("phase", 1), run("setup"),
-            {"type": "give-effect", "effect": "minecraft:blindness", "seconds": 16, "hide_particles": True},
+    return [put("phase", 1), run("setup"), blind(1),
             {"type": "set-time", "time": "midnight"},
             {"type": "set-atmosphere", "place": "area/square", "atmosphere": "atmosphere/night"},
             *lamps(True), block("guest", "light[level=13,waterlogged=false]"),
@@ -254,8 +260,7 @@ def write():
                      "effects": scene_third()})
     triggers.append({"id": "trigger/last-click", "on": {"on": "when", "condition": "condition/last-click"}, "once": False,
                      "effects": [run("strike_click"), say(lines.PURR[0]), sound("entity.cat.purr", 114, 86, 238, 1.0, 0.9, "neutral"),
-                                 steps((90, [{"type": "give-effect", "effect": "minecraft:blindness", "seconds": 2, "hide_particles": True}]),
-                                       (100, [{"type": "teleport", "from": "party", "to": {"anchor": "anchor/start"}},
+                                 steps((100, [{"type": "teleport", "from": "party", "to": {"anchor": "anchor/start"}},
                                               *[{"type": "despawn-assembly", "assembly": "assembly/" + r} for r in RIGS],
                                               run("strike"), put("phase", 0), put("watched", 1),
                                               say(t2("Ring the bell to see it again.", "想再看一遍，就敲敲钟。"), "chat")]))]})
