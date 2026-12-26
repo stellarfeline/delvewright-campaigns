@@ -252,7 +252,16 @@ def floors(town, c):
         town.put(x, y - 1, z, "spruce_planks")
 
 
+def grounds(town, c):
+    """The course each house over a hidden place stands on, and the slope under the castle's west wall."""
+    town.again(127, 81, 262, 146, 81, 275)
+    town.again(127, 79, 284, 154, 79, 297)
+    town.again(75, 69, 382, 94, 69, 399)
+    c.again(167, 164, 75, 168, 169, 110)
+
+
 def day(town, castle_box):
+    grounds(town, castle_box)
     floors(town, castle_box)
     tower(town)
     streets(town)
