@@ -200,6 +200,7 @@ for _name, _cell, _note, _place in (
         ("wall-walk", (238, 179, 131), "on the castle's south wall", "castle"),
         ("tower-top", (187, 179, 129), "by the mast on the south-west tower", "castle"),
         ("yard-back", (240, 164, 100), "the castle yard, on the way out", "castle"),
+        ("board-note", (113, 65, 460), "the note pinned to the quay's board", "quay"),
         ("shore-west", (100, 64, 470), "the harbour's west side, dry in both tides", "quay")):
     _mark(_name, _cell, "south", _note, _place)
 MARKS["smithy"]["forge-anvil"] = None, None, "the festival's own mark: Torvald's grindstone"

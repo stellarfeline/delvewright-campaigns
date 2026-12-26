@@ -70,7 +70,7 @@ WAVES = {
     "low": ("low", [blank(6, 3, see=52)]),
     "upstairs": ("weaver-window", [thrower()]),
     "mid": ("mid", [blank(4, 2, see=52), door(2, 1, see=52), named("Torvald", 52)]),
-    "eaves": ("eaves", [blank(3, 1, see=20)]),
+    "eaves": ("eaves", [blank(2, 0, see=20)]),
     "hanne": ("hanne-comes", [blank(4, 2, see=44), named("Hanne", 44)]),
     "window-left": ("fishmonger-window", [thrower()]),
     "window-right": ("tannery-window", [thrower()]),
@@ -90,7 +90,7 @@ WAVES = {
 # those a party may run past, and what comes down to the quay for each when the lock is off: (from where, who)
 LEFT = {
     "upstairs": ("doors", [blank(1, 0, see=60)]), "window-left": ("doors", [blank(1, 0, see=60)]),
-    "window-right": ("doors", [blank(1, 0, see=60)]), "eaves": ("doors", [blank(2, 1, see=60)]),
+    "window-right": ("doors", [blank(1, 0, see=60)]), "eaves": ("doors", [blank(2, 0, see=60)]),
     "road": ("doors", [blank(2, 0, see=60)]), "road-high": ("doors", [blank(2, 0, see=60)]),
     "nave": ("shore-west", [blank(3, 1, see=60)]), "stair": ("shore-west", [blank(2, 0, see=60), named("Brann", 60)]),
     "gate": ("doors", [blank(2, 1, see=60), named("Sigurd", 60)]), "tower": ("doors", [blank(2, 0, see=60)]),
@@ -181,7 +181,10 @@ def street():
             "half-way-down": [*comes("doors"), say("They have taken the doors off the houses.")],
             "down-to-the-quay": [fire("fire-road"), fire("fire-castle"), *town.tide_out(),
                                  say("The boat is chained up, down on the mud, and has no sail."),
-                                 say("On the board: \"Sail lent to the castle for bunting. Brann has the key.\"")]})
+                                 say(NOTE)]})
+
+
+NOTE = "On the board: \"Sail lent to the castle for bunting. Brann has the key.\""
 
 
 def key():
@@ -284,6 +287,8 @@ def part():
             {"id": "condition/all-down", "subject": "party", "test": ["if " + score("last-stand", "2"), *("if " + score("up-" + w, "0") for w in LAST)]}],
         "triggers": [
             carries, {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
+            {"id": "trigger/the-board", "at": "anchor/board-note", "on": {"on": "use"}, "once": False, "audience": "presser",
+             "prop": prop("spruce_wall_sign[facing=south,waterlogged=false]"), "highlight": {"within": 6}, "effects": [say(NOTE)]},
             waits("under-the-eaves", "cord-5", 5, ["eaves"], []),
             waits("on-the-road", "node-road-14", 6, ["road"], ["street-won"]),
             waits("high-on-the-road", "node-road-33", 6, ["road-high"], ["street-won"]),
