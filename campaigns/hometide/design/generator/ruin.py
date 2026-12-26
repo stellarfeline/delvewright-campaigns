@@ -411,6 +411,8 @@ def seabed(t):
                     if floor(t, x + a, z + b) >= y - 1:
                         t.put(x + a, y + k, z + b, "dead_%s_coral_block" % CORAL[(i + k) % 5])
         t.put(x, y + 2, z, "verdant_froglight[axis=y]")
+    t.put(112, 55, 489, "dead_brain_coral_block")  # and one in the dark under the jetty
+    t.put(112, 56, 489, "sea_lantern")
     x0, y0, z0, z1 = WRECK
     # ribs all of one shape, a pair every second row, narrowing to the stem; the keel under them; two strakes left a side
     curve = ((1, 0), (2, 0), (3, 1), (4, 2), (4, 3), (4, 4), (3, 5))
