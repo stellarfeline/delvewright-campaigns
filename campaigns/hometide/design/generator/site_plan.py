@@ -14,6 +14,16 @@ HATCHES = {"castle-vault": "castle-vault", "apothecary-to-den-shaft": "den-shaft
 RUINED = "the-town-is-a-ruin"
 
 
+# The one change to the festival's ground. A body that jumps off the hill above the cave track can land in a notch one
+# cell wide and never leave it (DW0921, which the festival's own build does not judge: its elytra leave it unjudged).
+# The notch's east side is cut down to a step.
+NOTCH = {"id": "batch/notch-by-the-cave-track", "area": "area/site", "note": "A way out of a one-cell notch in the rock.", "edits": [
+    {"verb": "select", "name": "region/notch-side", "shape": {
+        "kind": "box", "frame": {"kind": "anchor-relative", "anchor": "anchor/node-cave-track"},
+        "min": [4, 2, -46], "max": [4, 6, -46]}},
+    {"verb": "carve", "region": "region/notch-side"}]}
+
+
 def read(name):
     with open(os.path.join(FESTIVAL, name)) as f:
         return json.load(f)["content"]
@@ -55,6 +65,6 @@ def write(beats, documents):
     save("geometry-brief.json", "geometry-brief", read("geometry-brief.json"))
     # what the festival builds into its town for good; its festival-night and race batches stay behind
     save("world-edits.json", "world-edits",
-         {"batches": [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect"]})
+         {"batches": [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect"] + [NOTCH]})
     os.makedirs(os.path.join(CAMPAIGN, "terrain"), exist_ok=True)
     shutil.copyfile(os.path.join(FESTIVAL, "terrain", "island.png"), os.path.join(CAMPAIGN, "terrain", "island.png"))
