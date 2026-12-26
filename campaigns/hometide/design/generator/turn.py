@@ -50,7 +50,7 @@ def awake():
     # wherever a member was, they are in one of the four places now
     return [{"type": "teleport", "from": "party", "to": mark(table.PLACES[1], WALK, MID)}, clip("cloth", "gone"), run("day/wake"),
             {"type": "give-effect", "effect": "minecraft:blindness", "seconds": 1, "hide_particles": True},
-            {"type": "set-time", "time": {"daytime": 13800}}, steps(
+            {"type": "set-time", "time": {"daytime": town.NIGHT}}, steps(
         (2, [run("day/sink")]),
         (6, [run("day/hold")]),
         (20, [said("You are on the table.")]),
@@ -69,7 +69,7 @@ def falls():
     cut = {"type": "cutscene", "shots": [
         shot(5, [(122, 96, 256), (122, 94, 254)], (122, 80, 330)),
         shot(5, [(120, 86, 240), (123, 86, 240)], (124, 85, 237))], "then": []}
-    return [{"type": "set-time", "time": {"daytime": 18000}}, *ruin, steps(
+    return [*ruin, steps(
         (late, [{k: v for k, v in cut.items() if v}, run("day/fall"), sound("block.beacon.deactivate", volume=2.0, pitch=0.5),
                 sound("entity.generic.splash", volume=1.5, pitch=0.5)]),
         (late + FALL[1] + 30, [sound("entity.warden.nearby_closest", volume=1.0, pitch=0.7)]),

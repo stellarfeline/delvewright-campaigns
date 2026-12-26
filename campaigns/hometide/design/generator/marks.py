@@ -8,7 +8,7 @@ the sea; `+x` is east."""
 MARKS = {
     "square": {
         # The long table runs west to east, x 114..131, z 239..241, its top at y 85; the party lies in x 116..119.
-        "node-square": ((112, 84, 249), "east", "the square's open south-west corner: where a party gathers"),
+        "node-square": (None, None, "the festival's own mark: its batches are laid out from it"),
         "table": ((118, 85, 240), "east", "the top of the long table over the party's four places"),
         "table-head": ((133, 84, 240), "west", "the head of the table, under the cathedral's front"),
         "table-lamp": ((120, 91, 240), "south", "where the lamp over the long table hangs"),
@@ -38,11 +38,11 @@ MARKS = {
     },
     # The harbour of the story is the cove before the quay. By day it is full to y 62.
     "bay": {
-        "boat": ((110, 63, 480), "west", "the deck of the party's boat, at the end of its jetty"),
-        "boat-aground": ((110, 59, 480), "west", "the same deck when the tide is out"),
-        "lock": ((117, 56, 481), "north", "the lock on the harbour floor, on the chain beside the boat"),
-        "guest-stand": ((124, 55, 490), "north", "where the Guest of Honour stands and waits"),
-        "harbour-floor": ((120, 58, 476), "south", "the harbour floor at the foot of the slip"),
+        "boat": ((118, 63, 489), "west", "the deck of the party's boat, at the end of its jetty"),
+        "boat-aground": ((118, 58, 489), "west", "the same deck when the tide is out"),
+        "lock": ((123, 56, 487), "north", "the lock on the harbour floor, on the chain beside the boat"),
+        "guest-stand": ((128, 55, 493), "north", "where the Guest of Honour stands and waits"),
+        "harbour-floor": ((122, 57, 480), "south", "the harbour floor at the foot of the slip"),
     },
     "castle": {
         "sail": ((185, 179, 129), "north", "the foot of the mast on the south-west tower, where the sail is made fast"),
@@ -64,15 +64,15 @@ MARKS = {
         "cat-fish-3": ((179, 74, 374), "north", "the third"),
         "cat-dish-night": ((185, 74, 375), "west", "the dish she pushes away at night"),
     },
-    # Sets, out past the shoals where nobody rows: laid when the town falls, and seen only in the endings.
+    # Sets, out past the shoals where nobody rows: laid by the endings that show them (`sets.py`).
     "shoals": {
-        "later-stand": ((212, 64, 609), "south", "a year later: where the party stands on the quay"),
-        "later-guest": ((212, 64, 612), "north", "a year later: the first of the new guests, just off the boat"),
-        "later-boat": ((212, 64, 617), "north", "a year later: the deck of the boat they came in"),
-        "later-grindstone": ((206, 64, 600), "south", "a year later: the grindstone in the yard"),
-        "later-yard": ((208, 64, 601), "west", "a year later: where the new guest stands to sharpen"),
-        "dawn-boat": ((110, 63, 634), "east", "dawn, open sea: the deck of the party's boat"),
-        "dawn-other": ((126, 63, 626), "west", "dawn, open sea: the deck of the boat coming the other way"),
+        "later-stand": ((221, 64, 607), "south", "a year later: where the party stands on the quay"),
+        "later-guest": ((221, 64, 612), "north", "a year later: the first of the new guests, just off the boat"),
+        "later-boat": ((217, 63, 634), "north", "a year later: the deck of the boat they came in"),
+        "later-grindstone": ((172, 64, 611), "south", "a year later: the grindstone before the smithy"),
+        "later-yard": ((172, 64, 613), "north", "a year later: where the new guest stands to sharpen"),
+        "dawn-boat": ((110, 63, 640), "east", "dawn, open sea: the deck of the party's boat"),
+        "dawn-other": ((126, 63, 634), "west", "dawn, open sea: the deck of the boat coming the other way"),
     },
 }
 
@@ -106,12 +106,7 @@ CASKS = {1: (119, 339), 2: (125, 339), 3: (119, 335), 4: (119, 272), 5: (125, 27
 
 
 # Stations whose own blocks are not laid yet stand here until they are: the same names, on ground a body can reach.
-MEANWHILE = {"table-winch": (117, 84, 247), "list-square": (110, 84, 243), "rack-4": (125, 84, 249),
-             "bell-rope": (143, 84, 246), "tower-key": (181, 84, 229),
-             "cask-1": (121, 76, 339), "cask-2": (123, 76, 339), "cask-3": (122, 76, 335),
-             "boat": (113, 63, 472), "boat-aground": (113, 63, 471), "lock": (112, 63, 471), "guest-stand": (114, 63, 471),
-             "harbour-floor": (114, 63, 472)}
-UNLAID = ("shoals",)
+MEANWHILE = {}
 
 
 def _street(z):

@@ -2,7 +2,7 @@
 template files, and the stations of `marks.py` written into the piece's metadata."""
 import json, os
 from dsl import PREFABS
-from marks import MARKS, MEANWHILE, UNLAID
+from marks import MARKS, MEANWHILE
 
 OLD, NEW = "foot-of-the-mountain", "hometide"
 # The world cell of each piece's low corner: `delvec allocation campaigns/hometide --all`, `world_min`.
@@ -10,7 +10,12 @@ ORIGIN = {"square": (107, 83, 229), "cathedral": (138, 83, 215), "quay": (91, 63
           "castle": (169, 160, 41), "road-23": (120, 123, 128), "pond": (170, 72, 360), "shoals": (71, 54, 501),
           "street-1": (117, 81, 261), "street-4": (116, 75, 327), "street-5": (117, 73, 349), "street-6": (117, 71, 371),
           "street-7": (117, 69, 393), "street-8": (117, 67, 415), "street-2": (117, 79, 283),
-          "bakery": (94, 81, 262), "chandler": (96, 71, 373), "lighthouse": (186, 67, 468)}
+          "bakery": (94, 81, 262), "chandler": (96, 71, 373), "lighthouse": (186, 67, 468),
+          "apothecary": (127, 81, 262), "merchant": (127, 79, 284), "terrace-cottage": (75, 69, 382)}
+# The festival's hidden ways down: the piece each opened in, and the cells of its hatch. Here they are floor.
+HATCHES = {"castle": ("castle-vault", (24, 3, 74), (26, 3, 76)), "apothecary": ("apothecary-to-den-shaft", (6, 1, 9), (6, 1, 9)),
+           "merchant": ("merchant-to-free-traders-cellar", (8, 1, 5), (8, 1, 5)),
+           "terrace-cottage": ("terrace-cottage-to-nisse-hall", (4, 1, 3), (4, 1, 3))}
 
 
 def inside(cell, boxes):
@@ -29,15 +34,25 @@ def holds(contract, cell):
 def write():
     """Answers `{place: [(station, note)]}` for the graph."""
     out = {}
-    for place, stations in MARKS.items():
-        if place in UNLAID:
-            continue
+    for place in ORIGIN:
+        stations = MARKS.get(place, {})
+        out[place] = []
         with open(os.path.join(PREFABS, "%s-%s.json" % (OLD, place))) as f:
             doc = json.load(f)
         doc["prefab_id"] = "prefab/%s-%s" % (NEW, place)
         own = {}
+        if place in HATCHES:
+            seam = "seam-" + HATCHES[place][0]
+            c = doc["spatial_contract"]
+            c["edges"] = [e for e in c["edges"] if e.get("bar", {}).get("region") != seam]
+            c["faces"] = [f for f in c["faces"] if not (f["class"] == "barred" and f["dir"] == "down")]
+            del doc["anchors"]["anchor/" + seam]
+        if place == "cathedral":  # the festival's bell tower was shut; here a door and a stair make it a room (dress.py)
+            c = doc["spatial_contract"]
+            c["spaces"]["part-tower"] = {"boxes": c["no_body"].pop("part-tower")["boxes"], "envelope": "sealed", "part": "part/tower"}
+            c["edges"].append({"a": "part-church", "b": "part-tower", "class": "walk", "rise": 0})
         for name, (cell, facing, note) in stations.items():
-            out.setdefault(place, []).append(("anchor/" + name, note))
+            out[place].append(("anchor/" + name, note))
             if cell is None:  # the festival's own station
                 continue
             cell = MEANWHILE.get(name, cell)
@@ -49,7 +64,7 @@ def write():
         # an actor's or a body's own marks stay; the festival's devices do not
         doc["anchors"] = {**{k: v for k, v in doc["anchors"].items()
                              if k.startswith(("anchor/node-", "anchor/seam-", "anchor/unlock-"))
-                             or k in ("anchor/spawn", "anchor/arrival", "anchor/lamp-room", "anchor/bakery-counter") or k[7:] in stations}, **own}
+                             or k in ("anchor/spawn", "anchor/arrival", "anchor/lamp-room", "anchor/bakery-counter") or k[7:] in stations or not stations}, **own}
         with open(os.path.join(PREFABS, "%s-%s.json" % (NEW, place)), "w") as f:
             json.dump(doc, f, indent=2, sort_keys=True)
             f.write("\n")

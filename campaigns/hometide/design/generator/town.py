@@ -1,28 +1,75 @@
-"""The town in its two states, as effects the story calls. The town itself is built by `site_plan.py`.
-
-Placeholders: the ruin, the tide and the light of the night belong to the package that builds the town twice."""
+"""The town in its two states, as effects the story calls. What each state is built of is worked out by `make_town.py`
+(`dress.py` the day's own work, `ruin.py` the drowned town, `tide.py` the harbour) and laid by `site_plan.py`."""
 import site_plan
-from dsl import carry, gate, say, scene
+from dsl import flag, say, scene
+from make_town import DISTRICTS as TOWN
+
+DISTRICTS = [*TOWN, "castle"]
+# The hour the drowned town stands at, for good: the light is the dusk's last quarter hour, when the fog can still have a
+# colour. By midnight the game's own clock turns every fog and sky black, whatever an atmosphere says.
+NIGHT, DAY = 13300, 1000
+SKIES = [
+    {"id": "atmosphere/drowned", "precipitation": "none",
+     "attributes": {"audio/background_music": {}, "visual/fog_color": "#6cb4bc", "visual/fog_start_distance": 24.0,
+                    "visual/fog_end_distance": 150.0, "visual/sky_color": "#5a9ab4", "visual/sky_light_color": "#a8ffa8",
+                    "visual/sky_light_factor": 1.0, "visual/water_fog_color": "#020405"},
+     "tint": {"grass": "#8a9a78", "foliage": "#6f8068", "dry_foliage": "#8a7a58", "water": "#2c6468"}}]
+SKIES += [
+    {"id": "atmosphere/a-year-later", "precipitation": "none", "attributes": {
+        "audio/background_music": {}, "visual/fog_color": "#dcecf4", "visual/fog_start_distance": 30.0, "visual/fog_end_distance": 95.0,
+        "visual/sky_color": "#8cc4f0"}},
+    {"id": "atmosphere/open-sea", "precipitation": "none", "attributes": {
+        "audio/background_music": {}, "visual/fog_color": "#f4c8a4", "visual/fog_start_distance": 10.0, "visual/fog_end_distance": 64.0,
+        "visual/sky_color": "#e8b8a8"}}]
+# Around the square: from the castle's back wall to past the harbour's mouth, and short of the open sea's own sets.
+EVERYWHERE = {"anchor": "anchor/node-square", "extent": [232, 128, 340]}
+
+
+def run(function):
+    return {"type": "run", "function": function}
 
 
 def falls_down():
-    """The pretty town peels away. Sets `the-town-is-a-ruin`, the flag every night beat stands behind."""
-    return [scene("town/ruin", "The pretty town peels away and leaves a ruin."), *site_plan.hatches_open()]
+    """The pretty town is a ruin, a district a tick, from the square outward. Sets `the-town-is-a-ruin`, the flag every
+    night beat stands behind."""
+    return [scene("town/ruin", "The pretty town peels away and leaves a ruin."), flag(site_plan.RUINED),
+            {"type": "set-time", "time": {"daytime": NIGHT}},
+            {"type": "set-atmosphere", "atmosphere": "atmosphere/drowned", "region": EVERYWHERE},
+            {"type": "sequence", "steps": [{"at_ticks": n, "effects": [{"type": "apply-edits", "batch": "batch/ruin-" + d}]}
+                                           for n, d in enumerate(DISTRICTS)]}]
 
 
 def tide_out():
-    return [scene("town/tide-out", "The harbour lies empty, down to the mud.")]
+    return [scene("town/tide-out", "The harbour lies empty, down to the mud."), run("tide_out")]
 
 
 def tide_in():
-    return [scene("town/tide-in", "The water rushes back, and the boat floats.")]
+    """All of it at once, and the boat afloat. For water that creeps, call `tide_in_1` to `tide_in_8` in turn, then
+    `boat_afloat`."""
+    return [scene("town/tide-in", "The water rushes back, and the boat floats."),
+            *(run("tide_in_%d" % n) for n in range(1, 9)), run("boat_afloat")]
+
+
+def sky(name, anchor, extent):
+    return {"type": "set-atmosphere", "atmosphere": "atmosphere/" + name, "region": {"anchor": "anchor/" + anchor, "extent": extent}}
+
+
+def later_year():
+    """The quay and the smithy's yard a year later, by day, out in the open sea: fire it in the black before the shot, and
+    `night_again()` after if the night goes on. The stations are `later-*`."""
+    return [{"type": "set-time", "time": {"daytime": DAY + 2000}}, sky("a-year-later", "later-stand", [52, 48, 44]),
+            {"type": "apply-edits", "batch": "batch/sets-later"}]
+
+
+def dawn():
+    """Two boats on the open sea as the sun comes up, one going, one coming. The stations are `dawn-boat`, `dawn-other`."""
+    return [{"type": "set-time", "time": {"daytime": 23300}}, sky("open-sea", "dawn-boat", [40, 48, 36]),
+            {"type": "apply-edits", "batch": "batch/sets-dawn"}]
+
+
+def night_again():
+    return [{"type": "set-time", "time": {"daytime": NIGHT}}]
 
 
 def part():
-    """OUT_OF_THE_VAULT: whoever walks into the castle's vault once its hatch has fallen in cannot walk out again
-    (DW0921). Until the night town gives it a stair or a wall, whoever reaches its floor is put back in the yard."""
-    return {"triggers": [{
-        "id": "trigger/out-of-the-vault", "at": "anchor/node-castle-vault", "on": {"on": "approach", "range": 3}, "once": False,
-        **gate([site_plan.RUINED]),
-        "effects": [dict(carry("stop-courtyard"), **{"from": {"anchor": "anchor/node-castle-vault", "extent": [3, 2, 3]}}),
-                    say("Nothing down here but old chests. You climb out.", "actionbar")]}]}
+    return {}

@@ -5098,12 +5098,6 @@
         "on_objective_complete": {
           "obj/see-the-town-fall": [
             {
-              "time": {
-                "daytime": 18000
-              },
-              "type": "set-time"
-            },
-            {
               "style": "chat",
               "text": "[SCENE town/ruin] The pretty town peels away and leaves a ruin.",
               "type": "narrate"
@@ -5113,178 +5107,76 @@
               "type": "set-flag"
             },
             {
+              "time": {
+                "daytime": 13300
+              },
+              "type": "set-time"
+            },
+            {
+              "atmosphere": "atmosphere/drowned",
+              "region": {
+                "anchor": "anchor/node-square",
+                "extent": [
+                  232,
+                  128,
+                  340
+                ]
+              },
+              "type": "set-atmosphere"
+            },
+            {
               "steps": [
                 {
                   "at_ticks": 0,
                   "effects": [
                     {
-                      "anchor": "anchor/seam-castle-vault",
-                      "happening": {
-                        "text": "The ground has fallen in somewhere in town.",
-                        "verb": "opens"
-                      },
-                      "type": "open-gate"
-                    },
-                    {
-                      "look_at": {
-                        "anchor": "anchor/seam-castle-vault"
-                      },
-                      "path": [
-                        {
-                          "anchor": "anchor/seam-castle-vault",
-                          "offset": [
-                            -4,
-                            6,
-                            -4
-                          ]
-                        },
-                        {
-                          "anchor": "anchor/seam-castle-vault",
-                          "offset": [
-                            -2,
-                            4,
-                            -1
-                          ]
-                        }
-                      ],
-                      "seconds": 3,
-                      "subject": {
-                        "anchor": "anchor/seam-castle-vault"
-                      },
-                      "type": "cutscene"
+                      "batch": "batch/ruin-square",
+                      "type": "apply-edits"
                     }
                   ]
                 },
                 {
-                  "at_ticks": 64,
+                  "at_ticks": 1,
                   "effects": [
                     {
-                      "anchor": "anchor/seam-apothecary-to-den-shaft",
-                      "happening": {
-                        "text": "The ground has fallen in somewhere in town.",
-                        "verb": "opens"
-                      },
-                      "type": "open-gate"
-                    },
-                    {
-                      "look_at": {
-                        "anchor": "anchor/seam-apothecary-to-den-shaft"
-                      },
-                      "path": [
-                        {
-                          "anchor": "anchor/seam-apothecary-to-den-shaft",
-                          "offset": [
-                            0,
-                            2,
-                            -4
-                          ]
-                        },
-                        {
-                          "anchor": "anchor/seam-apothecary-to-den-shaft",
-                          "offset": [
-                            1,
-                            1,
-                            -2
-                          ]
-                        }
-                      ],
-                      "seconds": 3,
-                      "subject": {
-                        "anchor": "anchor/seam-apothecary-to-den-shaft"
-                      },
-                      "type": "cutscene"
+                      "batch": "batch/ruin-upper-street",
+                      "type": "apply-edits"
                     }
                   ]
                 },
                 {
-                  "at_ticks": 128,
+                  "at_ticks": 2,
                   "effects": [
                     {
-                      "anchor": "anchor/seam-merchant-to-free-traders-cellar",
-                      "happening": {
-                        "text": "The ground has fallen in somewhere in town.",
-                        "verb": "opens"
-                      },
-                      "type": "open-gate"
-                    },
-                    {
-                      "look_at": {
-                        "anchor": "anchor/seam-merchant-to-free-traders-cellar"
-                      },
-                      "path": [
-                        {
-                          "anchor": "anchor/seam-merchant-to-free-traders-cellar",
-                          "offset": [
-                            4,
-                            2,
-                            -1
-                          ]
-                        },
-                        {
-                          "anchor": "anchor/seam-merchant-to-free-traders-cellar",
-                          "offset": [
-                            2,
-                            2,
-                            -1
-                          ]
-                        }
-                      ],
-                      "seconds": 3,
-                      "subject": {
-                        "anchor": "anchor/seam-merchant-to-free-traders-cellar"
-                      },
-                      "type": "cutscene"
+                      "batch": "batch/ruin-middle-street",
+                      "type": "apply-edits"
                     }
                   ]
                 },
                 {
-                  "at_ticks": 192,
+                  "at_ticks": 3,
                   "effects": [
                     {
-                      "anchor": "anchor/seam-terrace-cottage-to-nisse-hall",
-                      "happening": {
-                        "text": "The ground has fallen in somewhere in town.",
-                        "verb": "opens"
-                      },
-                      "type": "open-gate"
-                    },
-                    {
-                      "look_at": {
-                        "anchor": "anchor/seam-terrace-cottage-to-nisse-hall"
-                      },
-                      "path": [
-                        {
-                          "anchor": "anchor/seam-terrace-cottage-to-nisse-hall",
-                          "offset": [
-                            3,
-                            2,
-                            2
-                          ]
-                        },
-                        {
-                          "anchor": "anchor/seam-terrace-cottage-to-nisse-hall",
-                          "offset": [
-                            2,
-                            2,
-                            1
-                          ]
-                        }
-                      ],
-                      "seconds": 3,
-                      "subject": {
-                        "anchor": "anchor/seam-terrace-cottage-to-nisse-hall"
-                      },
-                      "type": "cutscene"
+                      "batch": "batch/ruin-lower-street",
+                      "type": "apply-edits"
                     }
                   ]
                 },
                 {
-                  "at_ticks": 256,
+                  "at_ticks": 4,
                   "effects": [
                     {
-                      "style": "chat",
-                      "text": "[SCENE town/hatches] The ground has given way under the castle yard, under the still room, under the cloth store and under the hay bay.",
-                      "type": "narrate"
+                      "batch": "batch/ruin-harbour",
+                      "type": "apply-edits"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 5,
+                  "effects": [
+                    {
+                      "batch": "batch/ruin-castle",
+                      "type": "apply-edits"
                     }
                   ]
                 }
@@ -5294,7 +5186,7 @@
             {
               "steps": [
                 {
-                  "at_ticks": 256,
+                  "at_ticks": 0,
                   "effects": [
                     {
                       "shots": [
@@ -5382,7 +5274,7 @@
                   ]
                 },
                 {
-                  "at_ticks": 387,
+                  "at_ticks": 131,
                   "effects": [
                     {
                       "category": "block",
@@ -5394,7 +5286,7 @@
                   ]
                 },
                 {
-                  "at_ticks": 460,
+                  "at_ticks": 204,
                   "effects": [
                     {
                       "function": "day/watched",
@@ -5407,7 +5299,7 @@
                   ]
                 },
                 {
-                  "at_ticks": 464,
+                  "at_ticks": 208,
                   "effects": [
                     {
                       "style": "subtitle",
@@ -5811,7 +5703,7 @@
             },
             {
               "time": {
-                "daytime": 13800
+                "daytime": 13300
               },
               "type": "set-time"
             },
@@ -6542,6 +6434,10 @@
               "style": "chat",
               "text": "[SCENE town/tide-out] The harbour lies empty, down to the mud.",
               "type": "narrate"
+            },
+            {
+              "function": "tide_out",
+              "type": "run"
             }
           ]
         },
@@ -6858,6 +6754,42 @@
             "style": "chat",
             "text": "[SCENE town/tide-in] The water rushes back, and the boat floats.",
             "type": "narrate"
+          },
+          {
+            "function": "tide_in_1",
+            "type": "run"
+          },
+          {
+            "function": "tide_in_2",
+            "type": "run"
+          },
+          {
+            "function": "tide_in_3",
+            "type": "run"
+          },
+          {
+            "function": "tide_in_4",
+            "type": "run"
+          },
+          {
+            "function": "tide_in_5",
+            "type": "run"
+          },
+          {
+            "function": "tide_in_6",
+            "type": "run"
+          },
+          {
+            "function": "tide_in_7",
+            "type": "run"
+          },
+          {
+            "function": "tide_in_8",
+            "type": "run"
+          },
+          {
+            "function": "boat_afloat",
+            "type": "run"
           },
           {
             "style": "chat",
@@ -7930,9 +7862,37 @@
         "at": "anchor/boat",
         "effects": [
           {
+            "time": {
+              "daytime": 23300
+            },
+            "type": "set-time"
+          },
+          {
+            "atmosphere": "atmosphere/open-sea",
+            "region": {
+              "anchor": "anchor/dawn-boat",
+              "extent": [
+                40,
+                48,
+                36
+              ]
+            },
+            "type": "set-atmosphere"
+          },
+          {
+            "batch": "batch/sets-dawn",
+            "type": "apply-edits"
+          },
+          {
             "style": "chat",
             "text": "[SCENE endings/slipping-away] At dawn a boat comes the other way, full of people singing.",
             "type": "narrate"
+          },
+          {
+            "time": {
+              "daytime": 13300
+            },
+            "type": "set-time"
           },
           {
             "flag": "flag/seen-slipping-away",
@@ -7997,9 +7957,37 @@
         "at": "anchor/chair-1",
         "effects": [
           {
+            "time": {
+              "daytime": 3000
+            },
+            "type": "set-time"
+          },
+          {
+            "atmosphere": "atmosphere/a-year-later",
+            "region": {
+              "anchor": "anchor/later-stand",
+              "extent": [
+                52,
+                48,
+                44
+              ]
+            },
+            "type": "set-atmosphere"
+          },
+          {
+            "batch": "batch/sets-later",
+            "type": "apply-edits"
+          },
+          {
             "style": "chat",
             "text": "[SCENE endings/a-chair-at-the-table] A year later, the quay, a fine day. \"Perfect timing, we're short of hands!\"",
             "type": "narrate"
+          },
+          {
+            "time": {
+              "daytime": 13300
+            },
+            "type": "set-time"
           },
           {
             "flag": "flag/seen-a-chair-at-the-table",
@@ -8209,39 +8197,6 @@
         },
         "requires_flags": [
           "flag/cat-hair"
-        ]
-      },
-      {
-        "at": "anchor/node-castle-vault",
-        "effects": [
-          {
-            "from": {
-              "anchor": "anchor/node-castle-vault",
-              "extent": [
-                3,
-                2,
-                3
-              ]
-            },
-            "to": {
-              "anchor": "anchor/stop-courtyard"
-            },
-            "type": "teleport"
-          },
-          {
-            "style": "actionbar",
-            "text": "Nothing down here but old chests. You climb out.",
-            "type": "narrate"
-          }
-        ],
-        "id": "trigger/out-of-the-vault",
-        "on": {
-          "on": "approach",
-          "range": 3
-        },
-        "once": false,
-        "requires_flags": [
-          "flag/the-town-is-a-ruin"
         ]
       }
     ],
