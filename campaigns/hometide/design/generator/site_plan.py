@@ -3,14 +3,17 @@ festival's own, read from its campaign and re-addressed to this one; only what
 its story hung on them is replaced: its beats, the stations this story puts
 nothing at, and what opens its four hatches."""
 import json, os, re, shutil
-from dsl import CAMPAIGN, REPO, flag, save, say
+from dsl import CAMPAIGN, REPO, flag, save, scene
 
 FESTIVAL = os.path.join(REPO, "campaigns", "foot-of-the-mountain")
 
-# The four hatches the festival's secrets lie under. This town has no secret
-# there: they are shut by day, and lie open once the town is a ruin.
-HATCHES = {"castle-vault": "castle-vault", "apothecary-to-den-shaft": "den-shaft",
-           "merchant-to-free-traders-cellar": "free-traders-cellar", "terrace-cottage-to-nisse-hall": "nisse-hall"}
+# The four ways down the festival's secrets lie under, each beneath something ordinary: the words no line may say by day,
+# and the shot that shows it open (HATCH_SHOTS: from, to, off its seam). This town has no secret there: nobody finds them
+# by day, and they lie open once the town is a ruin.
+HATCHES = {"castle-vault": ("under the castle yard", [-4, 6, -4], [-2, 4, -1]),
+           "apothecary-to-den-shaft": ("under the still room", [0, 2, -4], [1, 1, -2]),
+           "merchant-to-free-traders-cellar": ("under the cloth store", [4, 2, -1], [2, 2, -1]),
+           "terrace-cottage-to-nisse-hall": ("under the hay bay", [3, 2, 2], [2, 2, 1])}
 RUINED = "the-town-is-a-ruin"
 
 
@@ -30,17 +33,19 @@ def read(name):
 
 
 def hatches_open():
-    """The effects that open them, for the beat in which the town falls down."""
-    return [flag(RUINED)] + [{"type": "open-gate", "anchor": "anchor/seam-" + e,
-                              "happening": {"verb": "opens", "text": "A hatch in the ruined town has fallen in."}}
-                             for e in HATCHES]
-
-
-def hatches_shut():
-    """What a press on each says while it is shut: only that."""
-    return [{"id": "trigger/shut-" + e, "at": "anchor/seam-" + e, "on": {"on": "use"}, "once": False, "audience": "presser",
-             "serves": {"gate": "anchor/seam-" + e},
-             "effects": [say("An old iron hatch, rusted shut.", "actionbar")]} for e in HATCHES]
+    """The effects that open them, for the beat in which the town falls down. A way the party never saw owes a shot as it
+    opens (DW1054): HATCH_SHOTS, the festival's own, until the scene of the ruin is staged and takes them in."""
+    steps = []
+    for n, (e, (_, *path)) in enumerate(HATCHES.items()):
+        seam = {"anchor": "anchor/seam-" + e}
+        # one shot after another: 3 s each
+        steps.append({"at_ticks": n * 64, "effects": [
+            {"type": "open-gate", **seam, "happening": {"verb": "opens", "text": "The ground has fallen in somewhere in town."}},
+            {"type": "cutscene", "look_at": seam, "subject": seam, "seconds": 3, "path": [dict(seam, offset=o) for o in path]}]})
+    words = [w for w, *_ in HATCHES.values()]
+    steps.append({"at_ticks": len(steps) * 64, "effects": [
+        scene("town/hatches", "The ground has given way %s and %s." % (", ".join(words[:-1]), words[-1]))]})
+    return [flag(RUINED), {"type": "sequence", "steps": steps}]
 
 
 def write(beats, documents):
@@ -54,7 +59,7 @@ def write(beats, documents):
     graph["edges"] = [e for e in graph["edges"] if e["class"] != "carry"]
     for e in graph["edges"]:
         if "gating" in e:
-            e["gating"] = {"flags": ["flag/" + RUINED], "learned": "told"}
+            e["gating"] = {"flags": ["flag/" + RUINED], "learned": "hidden", "secret": [HATCHES[e["id"][len("edge/"):]][0]]}
     # `town.py`'s OUT_OF_THE_VAULT
     graph["edges"].append({"id": "edge/out-of-the-vault", "class": "carry", "a": "node/castle-vault", "b": "node/castle",
                            "one_way": "a-to-b", "gating": {"flags": ["flag/" + RUINED]}})

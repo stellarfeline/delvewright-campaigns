@@ -1129,36 +1129,183 @@
               "type": "set-flag"
             },
             {
-              "anchor": "anchor/seam-castle-vault",
-              "happening": {
-                "text": "A hatch in the ruined town has fallen in.",
-                "verb": "opens"
-              },
-              "type": "open-gate"
-            },
-            {
-              "anchor": "anchor/seam-apothecary-to-den-shaft",
-              "happening": {
-                "text": "A hatch in the ruined town has fallen in.",
-                "verb": "opens"
-              },
-              "type": "open-gate"
-            },
-            {
-              "anchor": "anchor/seam-merchant-to-free-traders-cellar",
-              "happening": {
-                "text": "A hatch in the ruined town has fallen in.",
-                "verb": "opens"
-              },
-              "type": "open-gate"
-            },
-            {
-              "anchor": "anchor/seam-terrace-cottage-to-nisse-hall",
-              "happening": {
-                "text": "A hatch in the ruined town has fallen in.",
-                "verb": "opens"
-              },
-              "type": "open-gate"
+              "steps": [
+                {
+                  "at_ticks": 0,
+                  "effects": [
+                    {
+                      "anchor": "anchor/seam-castle-vault",
+                      "happening": {
+                        "text": "The ground has fallen in somewhere in town.",
+                        "verb": "opens"
+                      },
+                      "type": "open-gate"
+                    },
+                    {
+                      "look_at": {
+                        "anchor": "anchor/seam-castle-vault"
+                      },
+                      "path": [
+                        {
+                          "anchor": "anchor/seam-castle-vault",
+                          "offset": [
+                            -4,
+                            6,
+                            -4
+                          ]
+                        },
+                        {
+                          "anchor": "anchor/seam-castle-vault",
+                          "offset": [
+                            -2,
+                            4,
+                            -1
+                          ]
+                        }
+                      ],
+                      "seconds": 3,
+                      "subject": {
+                        "anchor": "anchor/seam-castle-vault"
+                      },
+                      "type": "cutscene"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 64,
+                  "effects": [
+                    {
+                      "anchor": "anchor/seam-apothecary-to-den-shaft",
+                      "happening": {
+                        "text": "The ground has fallen in somewhere in town.",
+                        "verb": "opens"
+                      },
+                      "type": "open-gate"
+                    },
+                    {
+                      "look_at": {
+                        "anchor": "anchor/seam-apothecary-to-den-shaft"
+                      },
+                      "path": [
+                        {
+                          "anchor": "anchor/seam-apothecary-to-den-shaft",
+                          "offset": [
+                            0,
+                            2,
+                            -4
+                          ]
+                        },
+                        {
+                          "anchor": "anchor/seam-apothecary-to-den-shaft",
+                          "offset": [
+                            1,
+                            1,
+                            -2
+                          ]
+                        }
+                      ],
+                      "seconds": 3,
+                      "subject": {
+                        "anchor": "anchor/seam-apothecary-to-den-shaft"
+                      },
+                      "type": "cutscene"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 128,
+                  "effects": [
+                    {
+                      "anchor": "anchor/seam-merchant-to-free-traders-cellar",
+                      "happening": {
+                        "text": "The ground has fallen in somewhere in town.",
+                        "verb": "opens"
+                      },
+                      "type": "open-gate"
+                    },
+                    {
+                      "look_at": {
+                        "anchor": "anchor/seam-merchant-to-free-traders-cellar"
+                      },
+                      "path": [
+                        {
+                          "anchor": "anchor/seam-merchant-to-free-traders-cellar",
+                          "offset": [
+                            4,
+                            2,
+                            -1
+                          ]
+                        },
+                        {
+                          "anchor": "anchor/seam-merchant-to-free-traders-cellar",
+                          "offset": [
+                            2,
+                            2,
+                            -1
+                          ]
+                        }
+                      ],
+                      "seconds": 3,
+                      "subject": {
+                        "anchor": "anchor/seam-merchant-to-free-traders-cellar"
+                      },
+                      "type": "cutscene"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 192,
+                  "effects": [
+                    {
+                      "anchor": "anchor/seam-terrace-cottage-to-nisse-hall",
+                      "happening": {
+                        "text": "The ground has fallen in somewhere in town.",
+                        "verb": "opens"
+                      },
+                      "type": "open-gate"
+                    },
+                    {
+                      "look_at": {
+                        "anchor": "anchor/seam-terrace-cottage-to-nisse-hall"
+                      },
+                      "path": [
+                        {
+                          "anchor": "anchor/seam-terrace-cottage-to-nisse-hall",
+                          "offset": [
+                            3,
+                            2,
+                            2
+                          ]
+                        },
+                        {
+                          "anchor": "anchor/seam-terrace-cottage-to-nisse-hall",
+                          "offset": [
+                            2,
+                            2,
+                            1
+                          ]
+                        }
+                      ],
+                      "seconds": 3,
+                      "subject": {
+                        "anchor": "anchor/seam-terrace-cottage-to-nisse-hall"
+                      },
+                      "type": "cutscene"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 256,
+                  "effects": [
+                    {
+                      "style": "chat",
+                      "text": "[SCENE town/hatches] The ground has given way under the castle yard, under the still room, under the cloth store and under the hay bay.",
+                      "type": "narrate"
+                    }
+                  ]
+                }
+              ],
+              "type": "sequence"
             }
           ]
         },
@@ -2931,82 +3078,6 @@
         "requires_flags": [
           "flag/cat-hair"
         ]
-      },
-      {
-        "at": "anchor/seam-castle-vault",
-        "audience": "presser",
-        "effects": [
-          {
-            "style": "actionbar",
-            "text": "An old iron hatch, rusted shut.",
-            "type": "narrate"
-          }
-        ],
-        "id": "trigger/shut-castle-vault",
-        "on": {
-          "on": "use"
-        },
-        "once": false,
-        "serves": {
-          "gate": "anchor/seam-castle-vault"
-        }
-      },
-      {
-        "at": "anchor/seam-apothecary-to-den-shaft",
-        "audience": "presser",
-        "effects": [
-          {
-            "style": "actionbar",
-            "text": "An old iron hatch, rusted shut.",
-            "type": "narrate"
-          }
-        ],
-        "id": "trigger/shut-apothecary-to-den-shaft",
-        "on": {
-          "on": "use"
-        },
-        "once": false,
-        "serves": {
-          "gate": "anchor/seam-apothecary-to-den-shaft"
-        }
-      },
-      {
-        "at": "anchor/seam-merchant-to-free-traders-cellar",
-        "audience": "presser",
-        "effects": [
-          {
-            "style": "actionbar",
-            "text": "An old iron hatch, rusted shut.",
-            "type": "narrate"
-          }
-        ],
-        "id": "trigger/shut-merchant-to-free-traders-cellar",
-        "on": {
-          "on": "use"
-        },
-        "once": false,
-        "serves": {
-          "gate": "anchor/seam-merchant-to-free-traders-cellar"
-        }
-      },
-      {
-        "at": "anchor/seam-terrace-cottage-to-nisse-hall",
-        "audience": "presser",
-        "effects": [
-          {
-            "style": "actionbar",
-            "text": "An old iron hatch, rusted shut.",
-            "type": "narrate"
-          }
-        ],
-        "id": "trigger/shut-terrace-cottage-to-nisse-hall",
-        "on": {
-          "on": "use"
-        },
-        "once": false,
-        "serves": {
-          "gate": "anchor/seam-terrace-cottage-to-nisse-hall"
-        }
       },
       {
         "at": "anchor/node-castle-vault",
