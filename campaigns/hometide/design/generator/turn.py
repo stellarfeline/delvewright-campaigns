@@ -49,7 +49,8 @@ def supper():
 def awake():
     # wherever a member was, they are in one of the four places now
     return [{"type": "teleport", "from": "party", "to": mark(table.PLACES[0] + 2, WALK, MID)}, clip("cloth", "gone"), run("day/wake"), run("day/cleared"),
-            {"type": "give-effect", "effect": "minecraft:blindness", "seconds": 1, "hide_particles": True},
+            {"type": "give-effect", "effect": "minecraft:blindness", "seconds": 1, "hide_particles": True,
+             "in": {"anchor": "anchor/table", "extent": [2, 2, 1]}},
             {"type": "set-time", "time": {"daytime": town.NIGHT}}, steps(
         (2, [run("day/sink")]),
         (6, [run("day/hold")]),
