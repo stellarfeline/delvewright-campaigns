@@ -77,6 +77,12 @@ HOUSES = {"bakery": (94, 81, 262, 24, 14), "apothecary": (127, 81, 262, 20, 14),
           "cooper": (127, 71, 373, 24, 12), "fishmonger": (96, 69, 395, 22, 12), "tannery": (127, 69, 395, 24, 12),
           "netloft": (96, 67, 417, 22, 12), "inn": (78, 83, 229, 30, 26)}
 
+# and heaps of the same coral, against a wall, where a hall or a shed is wider than its old lamps now reach
+HEAPS = ((232, 172, 79), (250, 183, 76), (244, 172, 75), (247, 193, 73), (243, 201, 83), (254, 172, 80), (189, 183, 77),
+         (244, 160, 53), (207, 172, 81), (244, 160, 66), (242, 164, 75), (164, 64, 465), (192, 192, 73), (252, 183, 85),
+         (258, 193, 82), (254, 172, 73), (202, 172, 77), (197, 68, 475), (211, 172, 73), (183, 176, 80), (236, 164, 88),
+         (86, 78, 328), (224, 172, 73), (236, 193, 79), (244, 160, 45), (194, 172, 77), (224, 172, 84), (250, 201, 76))
+
 
 def off(x, y, z):
     return any(a[0] <= x <= b[0] and a[1] <= y <= b[1] and a[2] <= z <= b[2] for a, b in HANDS_OFF)
@@ -181,8 +187,7 @@ class Ruin:
         if n in FADED:
             return AIR if smooth(17, x, z + y, 2.2) > 0.6 else FADED[n]
         if n == "lantern":
-            hung = "hanging=true" in p
-            return pick(r, (7, "soul_lantern" + p), (3 if hung else 0, "iron_chain[axis=y,waterlogged=false]"), (3, AIR))
+            return "soul_lantern" + p
         if n in FLOWERS:
             if "half=upper" in p:
                 return AIR
@@ -305,12 +310,15 @@ class Ruin:
                     if best is None or score < best[0]:
                         best = (score, x, z)
             if best:
-                _, x, z = best
-                w.put(x, y, z, "dead_brain_coral_block")
-                w.put(x, y + 1, z, ("verdant_froglight[axis=y]", "sea_lantern", "verdant_froglight[axis=y]")[i % 3])
-                for a, b in SIDES.values():
-                    if w.get(x + a, y, z + b) == AIR and full(w.get(x + a, y - 1, z + b)):
-                        w.put(x + a, y, z + b, "dead_%s_coral_fan%s" % (CORAL[i % 5], DRY))
+                self.heap(i, best[1], y, best[2])
+
+    def heap(self, i, x, y, z):
+        w = self.w
+        w.put(x, y, z, "dead_brain_coral_block")
+        w.put(x, y + 1, z, ("verdant_froglight[axis=y]", "sea_lantern", "verdant_froglight[axis=y]")[i % 3])
+        for a, b in SIDES.values():
+            if w.get(x + a, y, z + b) == AIR and full(w.get(x + a, y - 1, z + b)):
+                w.put(x + a, y, z + b, "dead_%s_coral_fan%s" % (CORAL[i % 5], DRY))
 
     def settle(self):
         """Whatever has lost what it hung on or stood on is gone too."""
@@ -368,6 +376,9 @@ def night(town, castle):
         if box is town:
             r.lights()
             box.put(*BELFRY, "ochre_froglight[axis=y]")
+        for i, cell in enumerate(HEAPS):
+            if box.holds(*cell):
+                r.heap(i, *cell)
         r.settle()
 
 
