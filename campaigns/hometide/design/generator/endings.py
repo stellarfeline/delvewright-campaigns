@@ -41,7 +41,7 @@ def bad_ending(n, anchor, on, needs, forbids=(), text=""):
 
 def back_to_the_fire():
     """A bad ending ends where the party's last fire burns."""
-    return [when(carry("node-quay"), ["quay-fire-lit"]), when(carry("node-square"), forbids=["quay-fire-lit"])]
+    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"])]
 
 
 def cats_breakfast(id, anchor, on, way):
@@ -86,11 +86,11 @@ def part():
         "state": [{"id": "state/last-seen", "scope": "party", "initial": 0, "note": "The bad ending seen last."}],
         "conditions": [{"id": "condition/evening-over", "subject": "party", "test": [flag_set("evening-over")]}],
         "triggers": [
-            bad_ending(1, "finish-3", {"on": "use"}, ["guest-felled"],
+            bad_ending(1, "boat", {"on": "use"}, ["guest-felled"],
                        text="At dawn a boat comes the other way, full of people singing."),
-            bad_ending(3, "finish-4", {"on": "use"}, ["guest-felled"],
+            bad_ending(3, "chair-1", {"on": "use"}, ["guest-felled"],
                        text="A year later, the quay, a fine day. \"Perfect timing, we're short of hands!\""),
-            bad_ending(2, "finish-5", WIPE_STAND_IN, ["first-fire-lit"], ["cat-hair"],
+            bad_ending(2, "chair-2", WIPE_STAND_IN, ["first-fire-lit"], ["cat-hair"],
                        "The long table again. Maren straightens your collar, and the mouth opens."),
-            cats_breakfast("she-comes-to-the-fallen", "finish-6", WIPE_STAND_IN, WAYS[0]),
-            cats_breakfast("she-comes-to-the-waiting", "finish-7", {"on": "use"}, WAYS[1])]}
+            cats_breakfast("she-comes-to-the-fallen", "chair-3", WIPE_STAND_IN, WAYS[0]),
+            cats_breakfast("she-comes-to-the-waiting", "chair-4", {"on": "use"}, WAYS[1])]}

@@ -32,7 +32,7 @@ def use(id, node, anchor, block, title, hint, done, told):
 def part():
     errands = [
         errand("the-lamps", "Hang the street lamps with Tove.", ask("tove", "Tove", "street-3", "On the main street."),
-               use("hang-the-lamps", "street-4", "sign-tavern", "iron_chain", "Use the lamp cord", "On the main street.",
+               use("hang-the-lamps", "street-5", "winch-5", "iron_chain", "Use the lamp cord", "On the main street.",
                    "The street lamps are up.", beat("opens", "The street lamps are hung.")), "lamps-hung"),
         errand("the-barrels", "Shift the barrels with Hanne.", ask("hanne", "Hanne", "street-5", "On the main street."),
                use("shift-the-barrels", "smithy", "forge-counter", "barrel", "Use the barrel sled", "By the smithy.",
@@ -41,7 +41,7 @@ def part():
                use("sharpen-the-weapons", "smithy", "forge-anvil", "grindstone", "Use the grindstone", "In the smithy.",
                    "They are as sharp as they will go.", beat("opens", "The old weapons are sharpened.")), "weapons-sharp"),
         errand("the-bell", "Mend the bell with Brann.", ask("brann", "Brann", "cathedral", "At the cathedral."),
-               use("mend-the-bell", "cathedral", "forecourt-bell", "bell", "Use the bell rope", "At the cathedral.",
+               use("mend-the-bell", "cathedral", "bell-rope", "bell", "Use the bell rope", "At the cathedral.",
                    "The bell is mended.", beat("opens", "The bell is mended.")), "bell-mended"),
         errand("the-dishes", "Cook the side dishes with Sigurd.", ask("sigurd", "Sigurd", "bakery", "In the bakery."),
                use("cook-the-dishes", "bakery", "bakery-counter", "smoker", "Use the oven", "In the bakery.",
@@ -53,7 +53,7 @@ def part():
         "quests": [
             quest("first-lamp", 1, "Hang the lamp over the long table.", [
                 task("interact", "hang-the-first-lamp", "square", "Use the winch", "On the square.",
-                     anchor="anchor/stage", prop=prop("lever[face=floor,facing=east,powered=false]"),
+                     anchor="anchor/table-winch", prop=prop("lever[face=floor,facing=east,powered=false]"),
                      answers={"not_yet": "The winch for the lamp over the long table.", "done": "The lamp is up."},
                      told=beat("opens", "A lamp hangs over the long table, and its cord is tied by the party."))],
                 "ashore", done=[flag("lamp-hung"), leave("maren"), spawn("maren-at-table")],
@@ -73,18 +73,18 @@ def part():
                     *town.falls_down()]}),
             quest("the-turn", 2, "Pull the cord, and get off the table.", [
                 task("interact", "pull-the-cord", "square", "Use the lamp cord", "Over your head.",
-                     anchor="anchor/cake-table", prop=prop("tripwire"),
+                     anchor="anchor/table-cord", prop=prop("tripwire"),
                      answers={"not_yet": "The long table, laid for tonight.", "done": "The lamp has come down."},
                      told=beat("survives", "The lamp comes down, the ropes burn through, and the party is loose."))],
                 "the-feast", opens=beat("learns", "The whole town means to serve the party for dinner."),
-                done=[flag("first-fire-lit"), bonfire("stable-yard"), {"type": "spawn-wave", "wave": "wave/street"}])],
+                done=[flag("first-fire-lit"), bonfire("fire-square"), {"type": "spawn-wave", "wave": "wave/street"}])],
         "people": [
-            person("maren-at-table", "Maren", at("node-square", -8, 0, 2),
+            person("maren-at-table", "Maren", at("maren-seat"),
                    ("the harbour mistress, who keeps the guest list", "seat every guest for supper",
                     "brisk, kind, always counting heads"), {
-                "the-lamps": [stands(at("node-square", -8, 0, 2), "laying the long table", "maren-table")],
-                "the-feast": [stands(at("node-square", -8, 0, 2), "laying the long table", "maren-table")],
-                "the-turn": [stands(at("node-square", -8, 0, 2), "sitting by with her guest list; nobody can fight her",
+                "the-lamps": [stands(at("maren-seat"), "laying the long table", "maren-table")],
+                "the-feast": [stands(at("maren-seat"), "laying the long table", "maren-table")],
+                "the-turn": [stands(at("maren-seat"), "sitting by with her guest list; nobody can fight her",
                                     ["Don't mind me, dear."])]}, "hedda", "slim", later=True),
             helper("tove", "Tove", at("node-street-3", 2, 0, 0), "winding lamp cord",
                    ("the lamplighter", "see every lamp lit by dark", "cheerful, out of breath"), "sanna", "slim"),
@@ -111,4 +111,4 @@ def part():
         # From the first bite until the ropes burn, nothing else in the town can be done. To the proofs this also says
         # that whatever closes with the day is done before supper: a quest that enters a mode is walked last of its peers.
         "modes": [{"id": "mode/at-the-table", "keeps": ["quest/the-turn"]}],
-        "shops": [endings.guest_list("first-fire", "carter-bell", ["first-fire-lit"])]}
+        "shops": [endings.guest_list("first-fire", "list-square", ["first-fire-lit"])]}

@@ -1,0 +1,55 @@
+"""The festival's pieces, under this campaign's name where its story needs stations of its own: the same blocks, the same
+template files, and the stations of `marks.py` written into the piece's metadata."""
+import json, os
+from dsl import PREFABS
+from marks import MARKS, MEANWHILE, UNLAID
+
+OLD, NEW = "foot-of-the-mountain", "hometide"
+# The world cell of each piece's low corner: `delvec allocation campaigns/hometide --all`, `world_min`.
+ORIGIN = {"square": (107, 83, 229), "cathedral": (138, 83, 215), "quay": (91, 63, 459), "bay": (104, 54, 470),
+          "castle": (169, 160, 41), "road-23": (120, 123, 128), "pond": (170, 72, 360), "shoals": (71, 54, 501),
+          "street-1": (117, 81, 261), "street-4": (116, 75, 327), "street-5": (117, 73, 349), "street-6": (117, 71, 371),
+          "street-7": (117, 69, 393), "street-8": (117, 67, 415)}
+
+
+def inside(cell, boxes):
+    return any(all(a <= c <= b for a, c, b in zip(x["from"], cell, x["to"])) for x in boxes)
+
+
+def holds(contract, cell):
+    """The space, or the region nobody walks, that holds this cell of a piece."""
+    for kind, regions in (("space", contract["spaces"]), ("no_body", contract.get("no_body", {}))):
+        for name, r in regions.items():
+            if inside(cell, r["boxes"]):
+                return "%s:%s" % (kind, name)
+    return None
+
+
+def write():
+    """Answers `{place: [(station, note)]}` for the graph."""
+    out = {}
+    for place, stations in MARKS.items():
+        if place in UNLAID:
+            continue
+        with open(os.path.join(PREFABS, "%s-%s.json" % (OLD, place))) as f:
+            doc = json.load(f)
+        doc["prefab_id"] = "prefab/%s-%s" % (NEW, place)
+        own = {}
+        for name, (cell, facing, note) in stations.items():
+            out.setdefault(place, []).append(("anchor/" + name, note))
+            if cell is None:  # the festival's own station
+                continue
+            cell = MEANWHILE.get(name, cell)
+            pos = [c - o for c, o in zip(cell, ORIGIN[place])]
+            own["anchor/" + name] = {"pos": pos, "facing": facing}
+            where = holds(doc["spatial_contract"], pos)
+            if where:
+                own["anchor/" + name]["resolves_to"] = where
+        # an actor's or a body's own marks stay; the festival's devices do not
+        doc["anchors"] = {**{k: v for k, v in doc["anchors"].items()
+                             if k.startswith(("anchor/node-", "anchor/seam-", "anchor/unlock-"))
+                             or k in ("anchor/spawn", "anchor/arrival") or k[7:] in stations}, **own}
+        with open(os.path.join(PREFABS, "%s-%s.json" % (NEW, place)), "w") as f:
+            json.dump(doc, f, indent=2, sort_keys=True)
+            f.write("\n")
+    return out

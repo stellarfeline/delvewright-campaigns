@@ -37,21 +37,21 @@ def part():
                   done=[leave("cat"), spawn("kelda")]),
             quest("the-cats-sun", 1, "Hear the cat's name, and take down the sheet in her sun before supper.", [
                 hidden("talk-to", "kelda", "pond", npc="npc/kelda", **BY_DAY),
-                nudge("take-the-sheet", "pond", "cat-dish-1", "white_wool", "A bedsheet, drying.", "An empty line.", **BY_DAY)],
+                nudge("take-the-sheet", "pond", "cat-sheet", "white_wool", "A bedsheet, drying.", "An empty line.", **BY_DAY)],
                 "the-cats-nap", optional=True, done=[flag("sheet-down")]),
             # By day or by night, in the same places.
             quest("the-cats-wants", 1, "Three fish that are not fish, and a door three times.", [
-                *(nudge("fish-%d" % i, "pond", "cat-dish-%d" % (i + 1), "decorated_pot", "A cat's dish.", "It fell.")
+                *(nudge("fish-%d" % i, "pond", "cat-fish-%d" % i, "decorated_pot", "A cat's dish.", "It fell.")
                   for i in (1, 2, 3)),
                 # DOOR_THREE_TIMES: one press stands for three. Three objectives on one door are refused (DW0878: their click
                 # boxes coincide), so the three openings are to be counted from the door's own `open` state.
                 nudge("the-door", "apothecary", "still-room", "oak_trapdoor", "A door.", "The cat was only looking.")],
                 "the-cats-sun", optional=True, done=[flag("cat-wants-done")]),
             quest("the-cats-night", 2, "The blanket, the dish that is not it, and her place at the last fire.", [
-                nudge("spread-the-blanket", "castle", "stop-courtyard", "red_carpet", "A slab in the moonlight.",
+                nudge("spread-the-blanket", "castle", "cat-slab", "red_carpet", "A slab in the moonlight.",
                       "It is quite flat.", ["the-town-is-a-ruin"]),
                 hidden("talk-to", "hungry", "pond", ["the-town-is-a-ruin"], npc="npc/kelda"),
-                nudge("bring-a-dish", "pond", "cat-dish-5", "decorated_pot", "A cat's dish.",
+                nudge("bring-a-dish", "pond", "cat-dish-night", "decorated_pot", "A cat's dish.",
                       "Not that. The cat is waiting for the main course.", ["the-town-is-a-ruin"]),
                 hidden("reach-anchor", "her-place", "quay", ["quay-fire-lit"], anchor="anchor/node-quay", radius=6)],
                 "the-cats-wants", ["the-cats-wants", "the-rush"], optional=True,

@@ -3,6 +3,7 @@ festival's own, read from its campaign and re-addressed to this one; only what
 its story hung on them is replaced: its beats, the stations this story puts
 nothing at, and what opens its four hatches."""
 import json, os, re, shutil
+import pieces
 from dsl import CAMPAIGN, REPO, flag, save, scene
 
 FESTIVAL = os.path.join(REPO, "campaigns", "foot-of-the-mountain")
@@ -63,12 +64,21 @@ def write(beats, documents):
     # `town.py`'s OUT_OF_THE_VAULT
     graph["edges"].append({"id": "edge/out-of-the-vault", "class": "carry", "a": "node/castle-vault", "b": "node/castle",
                            "one_way": "a-to-b", "gating": {"flags": ["flag/" + RUINED]}})
+    own = pieces.write()
     stations = {s["anchor"] for n in graph["nodes"] for s in n.get("stations", [])}
     for n in graph["nodes"]:
-        kept = [s for s in n.pop("stations", []) if s["anchor"] in used]
+        mine = own.get(n["id"][len("node/"):], [])
+        names = {a for a, _ in mine} | {n["id"].replace("node/", "anchor/node-")}
+        kept = [s for s in n.pop("stations", []) if s["anchor"] in used and s["anchor"] not in names]
+        kept += [{"anchor": a, "kind": "point", "note": note} for a, note in mine if a != n["id"].replace("node/", "anchor/node-")]
         if kept:
             n["stations"] = kept
     for d in detail["details"]:
+        place = d["place"][len("node/"):]
+        if place in own:
+            d["piece"] = "prefab/%s-%s" % (pieces.NEW, place)
+            d["anchors"].update({a: a for a, _ in own[place]})
+            used |= {a for a, _ in own[place]}
         d["anchors"] = {k: v for k, v in d["anchors"].items() if k in used or k not in stations}
     graph["beats"] = [{"node": "node/" + n, "quest": q, "objective": o} for n, q, o in beats]
     save("layout-graph.json", "layout-graph", graph)
