@@ -32,7 +32,7 @@ def use(id, node, anchor, block, title, hint, done, told):
 def part():
     errands = [
         errand("the-lamps", "Hang the street lamps with Tove.", ask("tove", "Tove", "street-3", "On the main street."),
-               use("hang-the-lamps", "street-4", "sign-tavern", "tripwire_hook", "Use the lamp cord", "On the main street.",
+               use("hang-the-lamps", "street-4", "sign-tavern", "iron_chain", "Use the lamp cord", "On the main street.",
                    "The street lamps are up.", beat("opens", "The street lamps are hung.")), "lamps-hung"),
         errand("the-barrels", "Shift the barrels with Hanne.", ask("hanne", "Hanne", "street-5", "On the main street."),
                use("shift-the-barrels", "smithy", "forge-counter", "barrel", "Use the barrel sled", "By the smithy.",
@@ -53,7 +53,7 @@ def part():
         "quests": [
             quest("first-lamp", 1, "Hang the lamp over the long table.", [
                 task("interact", "hang-the-first-lamp", "square", "Use the winch", "On the square.",
-                     anchor="anchor/stage", prop=prop("tripwire_hook"),
+                     anchor="anchor/stage", prop=prop("iron_chain"),
                      answers={"not_yet": "The winch for the lamp over the long table.", "done": "The lamp is up."},
                      told=beat("opens", "A lamp hangs over the long table, and its cord is tied by the party."))],
                 "ashore", done=[flag("lamp-hung"), leave("maren"), spawn("maren-at-table")],
@@ -73,7 +73,7 @@ def part():
                     *town.falls_down()]}),
             quest("the-turn", 2, "Pull the cord, and get off the table.", [
                 task("interact", "pull-the-cord", "square", "Use the lamp cord", "Over your head.",
-                     anchor="anchor/cake-table", prop=prop("tripwire_hook"),
+                     anchor="anchor/cake-table", prop=prop("iron_chain"),
                      answers={"not_yet": "The long table, laid for tonight.", "done": "The lamp has come down."},
                      told=beat("survives", "The lamp comes down, the ropes burn through, and the party is loose."))],
                 "the-feast", opens=beat("learns", "The whole town means to serve the party for dinner."),
