@@ -118,6 +118,8 @@ def write(stations):
     path = ["node/" + p for p in WAY]
     save("layout-graph.json", "layout-graph", {
         "beats": [{"node": "node/quay", "objective": "obj/set-out", "quest": "quest/up-the-street"},
+                  {"node": "node/street-1", "objective": "obj/climb", "quest": "quest/up-the-street"},
+                  {"node": "node/street-1", "objective": "obj/last", "quest": "quest/up-the-street"},
                   {"node": "node/street-1", "objective": "obj/reach-the-top",
                    "quest": "quest/up-the-street"}],
         "critical_path": path, "edges": kept_edges(), "entry": "node/quay",

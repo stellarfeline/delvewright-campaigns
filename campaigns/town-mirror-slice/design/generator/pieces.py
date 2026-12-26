@@ -243,6 +243,8 @@ def works():
             w.fill(x, yy + 1, z + 3 + i, x + side, yy + 3, z + 3 + i, "air")
         w.fill(x, y, z + 2, x, y + 1, z + 2, "air")
         w.fill(x + side, y, z + 2, x + side, y + 1, z + 2, "air")
+    # The weaver's front has come down over the window: nothing hides the thrower.
+    w.fill(128, 82, 310, 128, 96, 314, "air")
     # What the eaves' lot lie on: the smithy's gutter board, and across from it
     # the frame of a stall that fell against the pen.
     w.fill(115, 79, 353, 116, 79, 356, "dark_oak_planks")

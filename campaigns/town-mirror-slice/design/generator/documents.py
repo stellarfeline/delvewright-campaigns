@@ -70,13 +70,13 @@ def particle(name, anchor, count, spread, speed=0.0, dy=0):
 
 # ---- the fights -----------------------------------------------------------
 
-def blank(base, per, hp=16, dmg=4, speed=0.25, see=24):
+def blank(base, per, hp=20, dmg=5, speed=0.28, see=24):
     return {"entity": "minecraft:zombie", "count": {"base": base, "per_player": per},
             "attributes": {"max_health": hp, "attack_damage": dmg, "movement_speed": speed, "follow_range": see}}
 
 
 def door(base, per, see=24):
-    m = blank(base, per, hp=30, dmg=5, speed=0.2, see=see)
+    m = blank(base, per, hp=34, dmg=8, speed=0.24, see=see)
     m["equipment"] = {"main_hand": "minecraft:shield", "off_hand": "minecraft:shield",
                       "chest": "minecraft:iron_chestplate"}
     return m
@@ -91,20 +91,20 @@ def thrower(base=1, per=0):
 
 WAVES = {
     "mud-1": [blank(2, 1)],
-    "mud-2": [blank(4, 2)],
+    "mud-2": [blank(5, 2)],
     "wall": [door(4, 1)],
-    "wall-behind": [blank(3, 1)],
+    "wall-behind": [blank(4, 2)],
     "fishmonger-window": [thrower()],
     "tannery-window": [thrower(1, 1)],
-    "pack": [blank(6, 2, see=40)],
+    "pack": [blank(8, 3, see=40)],
     "eaves-1": [blank(1, 0)],
     "eaves-2": [blank(1, 1)],
     "eaves-3": [blank(1, 1)],
-    "rush-1": [blank(9, 3, see=60)],
+    "rush-1": [blank(12, 4, see=60)],
     "weaver-window": [thrower()],
     "cottage-window": [thrower()],
     "rush-2-shields": [door(4, 1, see=36)],
-    "rush-2": [blank(8, 3, see=36)],
+    "rush-2": [blank(11, 4, see=36)],
 }
 # which fights can be standing in which lamp's light, or under which casks
 IN_LAMP = {1: ["mud-1", "mud-2"], 2: ["mud-1", "mud-2"], 3: ["wall", "wall-behind", "mud-2"],
@@ -124,7 +124,7 @@ def strike(waves, amount, kind, where):
 
 # a beat: the line that starts it, how near, what it needs, what it sets down
 BEATS = [
-    ("mud-1", "lamp-1", 6, None, ["mud-1"]),
+    ("mud-1", "lamp-1", 5, None, ["mud-1"]),
     ("mud-2", "lamp-2", 7, "mud-1", ["mud-2"]),
     ("wall", "line-wall", 5, None, ["wall", "wall-behind"]),
     ("windows", "line-windows", 5, None, ["fishmonger-window", "tannery-window"]),
@@ -153,7 +153,7 @@ def set_street():
     out += [put("beat-" + b[0], 0) for b in BEATS]
     out += [put("standing", 0), put("done", 0), put("blow", 0), run("clear"),
             # The coat everyone fights in: a kit's armour would lie in the pack until worn.
-            {"type": "give-effect", "effect": "minecraft:resistance", "seconds": 3600, "amplifier": 1,
+            {"type": "give-effect", "effect": "minecraft:resistance", "seconds": 3600, "amplifier": 0,
              "hide_particles": True}]
     yes, no = eq("prepared", 1), eq("prepared", 0)
     for n in stage.LAMPS:
@@ -180,7 +180,7 @@ def lamp_trigger(n):
     rows = [(0, [put(a, 2), clip(a, "fall"), sound("minecraft:block.chain.break", "anchor/" + a, 2.0, 0.7)]),
             (9, [sound("minecraft:block.glass.break", "anchor/" + a, 2.0, 0.6),
                  sound("minecraft:entity.generic.explode", "anchor/" + a, 1.2, 1.3),
-                 particle("explosion", a, 4, (1.5, 0.5, 1.5)), *fire] + burn(22, "fire")),
+                 particle("explosion", a, 4, (1.5, 0.5, 1.5)), *fire] + burn(28, "fire")),
             (10, [put("blow", 0)])]
     for k in range(1, 5):
         rows += [(9 + 20 * k, fire + [sound("minecraft:block.fire.ambient", "anchor/" + a, 1.5)] + burn(6, "fire")),
@@ -200,7 +200,7 @@ def cask_trigger(n):
         r = f"roll-{x}-{z}"
         rows += [(tick, [sound("minecraft:block.barrel.close", "anchor/" + r, 2.0, 0.55),
                          particle("dust_plume", r, 8, (1.0, 0.1, 0.3)),
-                         put("blow", 2)] + strike(UNDER[n], 20, "generic", box(r, 1, 1, 1))
+                         put("blow", 2)] + strike(UNDER[n], 26, "generic", box(r, 1, 1, 1))
                   # No damage type the engine offers knocks a body back, so what lives is
                   # tossed off its feet instead, and lands slow.
                   + [{"type": "give-effect", "effect": "minecraft:" + e, "seconds": s, "amplifier": a, "hide_particles": True,
@@ -265,7 +265,7 @@ LINES = {
     "mud-1": [on(say(t("Something is getting up out of the mud. Fight it in the lamplight.",
                        "泥里有东西爬起来了。引到灯底下打。"), "chat"), eq("prepared", 1)),
               on(say(t("Something is getting up out of the mud.", "泥里有东西爬起来了。"), "chat"), eq("prepared", 0))],
-    "mud-2": [on(say(t("Four of them. The winch drops the lamp, once.", "来了一群。绞盘能放灯，只有一回。"), "chat"),
+    "mud-2": [on(say(t("A crowd of them. The winch drops the lamp, once.", "来了一群。绞盘能放灯，只有一回。"), "chat"),
                  eq("prepared", 1))],
     "wall": [say(t("They have taken the doors off the houses.", "他们把各家的门板都卸下来了。"), "chat")],
     "windows": [say(t("Upstairs windows, both sides. Do not stand still.", "两边楼上窗口都有。别站着不动。"), "chat")],
@@ -334,6 +334,7 @@ def write():
 
     conditions = [
         {"id": "condition/not-begun", "subject": "party", "test": ["if " + score("begun", "0")]},
+        {"id": "condition/taken", "subject": "party", "test": ["if " + score("done", "1")]},
         {"id": "condition/second", "subject": "party", "test": ["if score second tms.clock matches 1"],
          "note": "The lamplight's beat: content/function/clock turns it over twice a second."},
         {"id": "condition/last-stands", "subject": "party",
@@ -369,10 +370,16 @@ def write():
                 "hint": t("First press the board by the fire: everything prepared, or nothing.",
                           "先按火堆边的牌子选一个：全备齐了，还是什么都没备。"),
                 "happening": {"verb": "arrives", "text": "The party comes to the foot of the ruined street."}}, {
-                "after": ["obj/set-out"],
+                "after": ["obj/set-out"], "id": "obj/climb", "type": "reach-anchor", "anchor": "anchor/line-top",
+                "radius": 3,
+                "title": t("Fight your way up the street", "一路打上大街"),
+                "happening": {"verb": "arrives", "text": "The party reaches the head of the street."}}, {
+                "after": ["obj/climb"], "id": "obj/last", "type": "when", "condition": "condition/taken",
+                "title": t("Put down the last of them", "收拾掉最后一拨"),
+                "happening": {"verb": "survives", "text": "The last of the Blanks go down."}}, {
+                "after": ["obj/last"],
                 "id": "obj/reach-the-top", "type": "reach-anchor", "anchor": "anchor/fire-top", "radius": 3,
-                "requires_state": [ge("done", 1)],
-                "title": t("Take the street, up to the fire at the top", "打上大街，到坡顶的火堆去"),
+                "title": t("Go to the fire at the top", "到坡顶的火堆去"),
                 "happening": {"verb": "survives", "text": "The party holds the head of the street."}}],
             "on_objective_complete": {},
             "on_complete": [bonfire("top"), {"type": "campaign-complete", "ending": "ending/the-street-is-taken",
