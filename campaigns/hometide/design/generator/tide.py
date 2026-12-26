@@ -76,8 +76,7 @@ def layers(water):
     return out
 
 
-def stations():
-    return {cell for place in ("bay", "quay") for cell, _, _ in MARKS[place].values() if cell}
+HELD = {MARKS["bay"]["lock"][0]}  # a block the story stands on its station: the engine's, and the water goes round it
 
 
 def round_(lo, hi, held):
@@ -101,15 +100,20 @@ def round_(lo, hi, held):
 def states(t):
     """What each act writes, as cells: `(empty, aground, water, wet, afloat)`."""
     water, bank = basin(t), crest(t)
-    wet = {c: t.get(*c) for c in water if "waterlogged=true" in t.get(*c)}
+    wet, drunk = {c: t.get(*c) for c in water if "waterlogged=true" in t.get(*c)}, {}
+    # whatever can hold water has drunk it by now, standing in the sea: all of it is laid again dry
+    (x0, z0), (x1, z1) = [[f(c[i] for c in water) for i in (0, 2)] for f in (min, max)]
+    for x in range(x0 - 1, x1 + 2):
+        for y in LAYERS:
+            for z in range(z0 - 1, z1 + 2):
+                if "waterlogged=false" in t.get(x, y, z):
+                    drunk[(x, y, z)] = t.get(x, y, z)
     dry = {c: s.replace("waterlogged=true", "waterlogged=false") for c, s in wet.items()}
     up, down = hull(), hull(AGROUND)
     down = {c: s for c, s in down.items() if s != AIR and (c in up or c in water or c[1] > SEA)}
     empty = {c: AIR for c in {**dict.fromkeys(water), **up} if c not in dry and c not in down}
     afloat = {**{c: "water[level=0]" if c[1] <= SEA else AIR for c in {**down, **bank}}, **hull(sail=True)}
-    # what the story stands on a station of the harbour's (its lock) is the engine's: the water goes round it
-    held = stations() - set(up) - set(down)
-    acts = [{c: s for c, s in act.items() if c not in held} for act in (empty, {**dry, **down, **bank}, wet, afloat)]
+    acts = [{c: s for c, s in act.items() if c not in HELD} for act in (empty, {**drunk, **dry, **down, **bank}, wet, afloat)]
     # a layer's water is laid over whatever is air in its box: nothing dry may lie in there but what the tide emptied
     ours = {**acts[0], **acts[1]}
     for lo, hi in layers(water):
@@ -134,7 +138,7 @@ def write(t):
     for i, (lo, hi) in enumerate(boxes, 1):
         files["tide_in_%d" % i] = ("The water comes back, layer %d of %d from the floor." % (i, len(boxes)), [
             "fill %s %s minecraft:water replace minecraft:air" % (rel(*a), rel(*b))
-            for a, b in round_(lo, hi, stations() - {MARKS["bay"]["boat"][0], MARKS["bay"]["boat-aground"][0]})]
+            for a, b in round_(lo, hi, HELD)]
             + lay({c: s for c, s in wet.items() if c[1] == lo[1]}))
     os.makedirs(FUNCTIONS, exist_ok=True)
     for name, (note, lines) in files.items():
