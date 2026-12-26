@@ -2,7 +2,7 @@
 template files, and the stations of `marks.py` written into the piece's metadata."""
 import json, os
 from dsl import PREFABS
-from marks import MARKS, MEANWHILE, UNLAID
+from marks import MARKS, MEANWHILE
 
 OLD, NEW = "foot-of-the-mountain", "hometide"
 # The world cell of each piece's low corner: `delvec allocation campaigns/hometide --all`, `world_min`.
@@ -35,8 +35,6 @@ def write():
     out = {}
     for place in ORIGIN:
         stations = MARKS.get(place, {})
-        if place in UNLAID:
-            continue
         out[place] = []
         with open(os.path.join(PREFABS, "%s-%s.json" % (OLD, place))) as f:
             doc = json.load(f)
@@ -48,6 +46,10 @@ def write():
             c["edges"] = [e for e in c["edges"] if e.get("bar", {}).get("region") != seam]
             c["faces"] = [f for f in c["faces"] if not (f["class"] == "barred" and f["dir"] == "down")]
             del doc["anchors"]["anchor/" + seam]
+        if place == "cathedral":  # the festival's bell tower was shut; here a door and a stair make it a room (dress.py)
+            c = doc["spatial_contract"]
+            c["spaces"]["part-tower"] = {"boxes": c["no_body"].pop("part-tower")["boxes"], "envelope": "sealed", "part": "part/tower"}
+            c["edges"].append({"a": "part-church", "b": "part-tower", "class": "walk", "rise": 0})
         for name, (cell, facing, note) in stations.items():
             out[place].append(("anchor/" + name, note))
             if cell is None:  # the festival's own station

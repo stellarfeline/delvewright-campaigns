@@ -6,7 +6,7 @@ silt on the paving and against the walls, weed under every eave, dead coral wher
 it: weak cold lights, in the old lanterns, in the pools and inside the houses, so that no street is black."""
 import json, os
 from cells import AIR, h, smooth, split, pick
-from dress import BEAM_Z, floor
+from dress import TOWER, floor
 from dsl import PREFABS
 from marks import MARKS, MEANWHILE, walk
 from pieces import NEW, OLD, ORIGIN
@@ -112,6 +112,9 @@ class Ruin:
 
     def turn(self, x, y, z, state):
         n, p = split(state)
+        (x0, x1, z0, z1) = TOWER
+        if x0 <= x <= x1 and z0 <= z <= z1 and 84 <= y <= 105:  # the stair to the bells holds, and is lit
+            return "soul_lantern" + p if n == "lantern" else state
         r, up = h(11, x, y, z), y - self.base(x, z)
         open_top = thin(self.w.get(x, y + 1, z))
         ground = open_top and up <= 0 and up >= -9

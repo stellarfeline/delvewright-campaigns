@@ -14,6 +14,13 @@ SKIES = [
                     "visual/fog_end_distance": 150.0, "visual/sky_color": "#5a9ab4", "visual/sky_light_color": "#a8ffa8",
                     "visual/sky_light_factor": 1.0, "visual/water_fog_color": "#020405"},
      "tint": {"grass": "#8a9a78", "foliage": "#6f8068", "dry_foliage": "#8a7a58", "water": "#2c6468"}}]
+SKIES += [
+    {"id": "atmosphere/a-year-later", "precipitation": "none", "attributes": {
+        "audio/background_music": {}, "visual/fog_color": "#dcecf4", "visual/fog_start_distance": 30.0, "visual/fog_end_distance": 95.0,
+        "visual/sky_color": "#8cc4f0"}},
+    {"id": "atmosphere/open-sea", "precipitation": "none", "attributes": {
+        "audio/background_music": {}, "visual/fog_color": "#f4c8a4", "visual/fog_start_distance": 10.0, "visual/fog_end_distance": 64.0,
+        "visual/sky_color": "#e8b8a8"}}]
 # Around the square: from the castle's back wall to past the harbour's mouth, and short of the open sea's own sets.
 EVERYWHERE = {"anchor": "anchor/node-square", "extent": [232, 128, 340]}
 
@@ -41,6 +48,27 @@ def tide_in():
     `boat_afloat`."""
     return [scene("town/tide-in", "The water rushes back, and the boat floats."),
             *(run("tide_in_%d" % n) for n in range(1, 9)), run("boat_afloat")]
+
+
+def sky(name, anchor, extent):
+    return {"type": "set-atmosphere", "atmosphere": "atmosphere/" + name, "region": {"anchor": "anchor/" + anchor, "extent": extent}}
+
+
+def later_year():
+    """The quay and the smithy's yard a year later, by day, out in the open sea: fire it in the black before the shot, and
+    `night_again()` after if the night goes on. The stations are `later-*`."""
+    return [{"type": "set-time", "time": {"daytime": DAY + 2000}}, sky("a-year-later", "later-stand", [52, 48, 44]),
+            {"type": "apply-edits", "batch": "batch/sets-later"}]
+
+
+def dawn():
+    """Two boats on the open sea as the sun comes up, one going, one coming. The stations are `dawn-boat`, `dawn-other`."""
+    return [{"type": "set-time", "time": {"daytime": 23300}}, sky("open-sea", "dawn-boat", [40, 48, 36]),
+            {"type": "apply-edits", "batch": "batch/sets-dawn"}]
+
+
+def night_again():
+    return [{"type": "set-time", "time": {"daytime": NIGHT}}]
 
 
 def part():

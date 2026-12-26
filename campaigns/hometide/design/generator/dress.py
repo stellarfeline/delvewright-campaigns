@@ -205,6 +205,44 @@ def castle(c):
     c.fill(x, 202, z, x, 203, z, "red_wool")
 
 
+# --- the bell tower ---------------------------------------------------------------------------------------------------
+TOWER = (150, 155, 235, 240)  # its inside, which the festival's church keeps shut
+ROPE = (153, 238)
+
+
+def tower(t):
+    """A stair round the inside of the walls, from a door off the aisle to the ringing floor under the bells; its rail; the
+    rope's upper half, with its lower end gone."""
+    x0, x1, z0, z1 = TOWER
+    t.fill(x0, 84, z0, x1, 103, z1, AIR)
+    t.fill(x1 + 1, 84, 237, x1 + 1, 86, 237, AIR)
+    t.put(x1 + 1, 87, 237, "chiseled_tuff_bricks")
+    way = ([(x1, z, "south") for z in (238, 239)] + [(x1, z1, None)] + [(x, z1, "west") for x in (154, 153, 152, 151)] + [(x0, z1, None)]
+           + [(x0, z, "north") for z in (239, 238, 237, 236)] + [(x0, z0, None)] + [(x, z0, "east") for x in (151, 152, 153, 154)]
+           + [(x1, z0, None)] + [(x1, z, "south") for z in (236, 237, 238, 239)] + [(x1, z1, None)] + [(x, z1, "west") for x in (154, 153, 152)])
+    y = 83
+    for n, (x, z, up) in enumerate(way):
+        if up:
+            y += 1
+            t.put(x, y, z, stair("spruce_stairs", up))
+            if y > 84:
+                t.put(x, y - 1, z, "spruce_planks")
+            a, b = min(max(x, x0 + 1), x1 - 1), min(max(z, z0 + 1), z1 - 1)
+            for k in (1, 2):  # two high, so that each post joins the next step's
+                if y + k < 104:
+                    t.put(a, y + k, b, fence("dark_oak_fence", **({"north": 1, "south": 1} if up in ("north", "south") else {"east": 1, "west": 1})))
+        else:
+            t.put(x, y, z, "spruce_planks")
+            if n > 4 and n < len(way) - 4:
+                t.put(x, y - 1, z, lantern(True))
+        if y >= 101:  # the hole the stair comes up through, and its rail
+            t.put(x, 104, z, stair("spruce_stairs", up) if y == 104 else AIR)
+    for x, z, to in ((154, 238, {"south": 1, "east": 1}), (154, 239, {"north": 1, "west": 1}), (153, 239, {"east": 1, "west": 1}), (152, 239, {"east": 1})):
+        t.put(x, 105, z, fence("dark_oak_fence", **to))
+    x, z = ROPE
+    t.fill(x, 89, z, x, 109, z, chain("y"))
+
+
 def floors(town, c):
     """The floors over the festival's hidden places, whole, with what stood on each."""
     c.fill(193, 163, 115, 195, 163, 117, "cobblestone")
@@ -216,6 +254,7 @@ def floors(town, c):
 
 def day(town, castle_box):
     floors(town, castle_box)
+    tower(town)
     streets(town)
     quay(town)
     harbour(town)

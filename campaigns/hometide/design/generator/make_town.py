@@ -3,7 +3,7 @@
 It writes the pieces the edit batches stamp (`prefabs/hometide-dress-*`, `-ruin-*`), the tide's functions, and
 `design/source/stamps.json`, which `site_plan.py` turns into batches. It reads `design/source/*.cells` (`cut.py`)."""
 import glob, json, os
-import dress, ruin, tide
+import dress, pieces, ruin, sets, tide
 from cells import SOURCE, Box, write_pieces
 from dsl import NAME, PREFABS
 
@@ -20,13 +20,17 @@ def split_up(cells):
 
 
 def main():
-    for old in glob.glob(os.path.join(PREFABS, NAME + "-dress-*")) + glob.glob(os.path.join(PREFABS, NAME + "-ruin-*")):
-        os.remove(old)
+    pieces.write()  # the ruin keeps clear of every station in them
+    for kind in ("dress", "ruin", "set"):
+        for old in glob.glob(os.path.join(PREFABS, "%s-%s-*" % (NAME, kind))):
+            os.remove(old)
     town, castle = Box("town"), Box("castle")
     town.layer(), castle.layer()
     dress.day(town, castle)
     stamps = {"dress": {"town": write_pieces("dress-town", town.changed(), "what this campaign's day adds to the town."),
                         "castle": write_pieces("dress-castle", castle.changed(), "the sail over the castle.")}, "ruin": {}}
+    stamps["sets"] = {"later": write_pieces("set-later", sets.later(town), "the quay and the smithy's yard a year later."),
+                      "dawn": write_pieces("set-dawn", sets.dawn(), "two boats on the open sea.")}
     ruin.night(town, castle)
     parts = {**split_up(town.changed()), "castle": castle.changed()}
     for name, cells in parts.items():
