@@ -311,7 +311,7 @@ def part():
                 for w in LAST]},
             carries, {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
             {"id": "trigger/the-board", "at": "anchor/board-note", "on": {"on": "use"}, "once": False, "audience": "presser",
-             "prop": prop("spruce_wall_sign[facing=south,waterlogged=false]"), "highlight": {"within": 6}, "effects": [say(NOTE)]},
+             "prop": prop("birch_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"), "highlight": {"within": 6}, "effects": [say(NOTE)]},
             waits("under-the-eaves", "cord-5", 5, ["eaves"], []),
             waits("on-the-road", "node-road-14", 6, ["road"], ["street-won"]),
             waits("high-on-the-road", "node-road-33", 6, ["road-high"], ["street-won"]),
