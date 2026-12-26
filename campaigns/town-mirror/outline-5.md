@@ -26,7 +26,7 @@ You open your eyes. You are lying in the middle of the long table, tied hand and
 
 The bell rings. The pretty town peels away, layer by layer, and leaves a ruin. The sea drowned Kelderby three hundred years ago; the Guest of Honour made it pretty again, for one dinner a year; and on the night of the dinner the town shows what it really is.
 
-The one thing you can reach is the lamp cord overhead, which you tied yourself this morning. Pull, and the lamp comes down, the ropes burn through, and the whole table screams. On the rack beside you are the blades you sharpened. Fight.
+The one thing you can reach is the lamp cord overhead, which you tied yourself this morning. Pull, and the lamp comes down, the ropes burn through, and it goes on burning on the ground: the night's first bonfire. On the rack beside you are the blades you sharpened. Fight.
 
 ## Six errands
 
@@ -67,15 +67,14 @@ Slip onto the boat in the confusion, sit down and join, or go on fighting. Knock
 ## Three bad endings
 
 - **A little bad: Slipping Away.** You are alive. At dawn a boat comes the other way, full of people singing: last night's dinner was spoiled, so new guests have been sent for. You wave and wave at them to turn back. They wave back, delighted.
-- **Worse: Dinner Is Served** (the whole party falls). The long table again, the ropes again. Maren straightens your collar, and the mouth opens. Black. A year later, new guests are sharpening old weapons, and the one on the stone is yours. "Whose was this?" "Some earlier guests left them." (After the first time it stops at the black screen: three or four seconds.)
+- **Worse: Dinner Is Served** (the whole party falls). The long table again, the ropes again. Maren straightens your collar, and the mouth opens. Black. A year later, new guests are sharpening old weapons, and the one on the stone is yours. "Whose was this?" "Some earlier guests left them." (After the first time it stops at the black screen, three or four seconds; the rest plays again only if you end the evening there.)
 - **Very bad: A Chair at the Table** (you join). A year later, the quay, a fine day. Some guests are getting off the boat. A dialogue box opens. This time the one speaking is you, and there is one thing to choose: **"Perfect timing, we're short of hands!"**
 
-## Checkpoints
+## Bonfires
 
-After a bad ending, choose either:
+The night's bonfires are the checkpoints. The last is on the quay, just before the last fight. After a bad ending, go back to the fire, or end the evening here.
 
-- **The latest one:** before each fight, at each phase of the last fight, and at the moment it falls.
-- **Late afternoon, before the feast:** the day's work and the night's keys are kept. The feast doesn't begin until you sit down.
+**Once you have won, you have won.** If you have ever knocked it down, walk from the last fire to the square and it is lying there still, one finger just moving. All three choices are open again, and another ending is a few minutes away.
 
 ## The cat
 
@@ -83,15 +82,15 @@ Kelda is the same kind of thing as the Guest of Honour, only stronger. She does 
 
 **But she is a cat, and nobody touches what belongs to a cat.** The senseless errands below are how she makes you hers.
 
-Other animals behave as usual. Only she opens a dialogue box, and its one button is "walk away". Her first eight lines are those in `cat-line.md`, beginning with a purr. The first four steps can be done at any time before the feast, so **from the late-afternoon checkpoint the whole line can still be finished.**
+Other animals behave as usual. Only she opens a dialogue box, and its one button is "walk away". Her first eight lines are those in `cat-line.md`, beginning with a purr. **Take down the bedsheet before the feast, and there is still time for all the rest, even after a bad ending. If you didn't, you have missed her for this run.**
 
 1. **By the pond, the ninth line:** "Kelda. That's the cat's name. Remember it or don't. That bedsheet is in the cat's sun. Take it down. Don't come back after."
 2. **She wants a fish.** You put it on the bench. She pushes it off. "It fell." You pick it up; she pushes it off again. The third time, she eats it.
-3. **She wants a door opened.** You open it and she doesn't go in. You shut it and she wants it open. Three times. "The cat was only looking."
-4. **She wants the red blanket** spread in the castle's highest courtyard. You smooth it flat. She lies down on the stone beside it.
-5. **At supper** she takes your chair. "This is the cat's." You eat standing up.
-6. **At bedtime** she takes your pillow. You lie down on the floor, and she comes over and rubs her face on you, once. Now you have cat hair on you, and nothing gets it off.
-7. **At night,** with the whole town out to kill you, she is sitting by the ruined pond. "Hungry." Steal her a fish from the long table. This time she doesn't push it off. "So you know. The cat helps nobody."
+3. **She wants a door opened.** You open it and she doesn't go in. You shut it and she wants it open. Three times. "The cat was only looking." (The fish and the door can still be done at night.)
+4. **At supper** she takes your chair. "This is the cat's." You eat standing up.
+5. **At night,** with the whole town out to kill you, she wants the red blanket spread in the castle's highest courtyard. You smooth it flat. She sits down on the slab beside it.
+6. **By the ruined pond:** "Hungry." Steal her a fish from the long table. This time she doesn't push it off.
+7. **At the last bonfire** she takes your place, and rubs her face on you, once. Now you have cat hair on you, and nothing gets it off. "So you know. The cat helps nobody."
 
 Miss a step and she doesn't come. The main story goes on as before.
 
@@ -132,11 +131,13 @@ The Guest of Honour goes over the edge of the town. It is a long time before you
 - **The cat line belongs to the party.** Anyone may carry on a step. If one player did it all, the others still go free: they came with what is hers.
 - **Winning is a real win.** The thing falls, the town backs off, and only then does it stir. It takes nothing back: the boat is open because the party won. Staying is honest too, since Maren has said it doesn't die, and every knock-down offers the same choice again. Without the cat the fight has no end of its own; it ends when the party leaves, sits down or falls.
 - **The choice needs everybody in one place.** The boat, the chairs and the thing itself are all in view, and nothing is decided until the party stands together.
-- **A wipe is quick.** The full death ending plays once per party. After that: collar, mouth, black, and the two checkpoint buttons, with the latest one first. Used lamps, barrels, dishes, bell ropes and oil come back.
-- **The moment it falls is a checkpoint,** so running and joining can both be seen within minutes.
-- **Going back to the afternoon doesn't mean doing the night again.** Everything won stays won. The party goes through supper, bed and the table, breaks out of the square, and can walk to the pond and then the quay. Cat steps already done are kept, on either checkpoint.
-- **When each cat step can be done.** One to four: any time before the feast, late afternoon included, since there is no clock. Five: at the feast. Six: at bedtime. Seven: at night, until the tide comes in. Any one missed can be made up from the late-afternoon checkpoint.
-- **Nothing points at her.** The checkpoint is called only "late afternoon, before the feast". No ending, loading line or villager mentions a cat, and she is simply where she always was.
+- **A wipe is quick.** The full death ending plays once per party. After that: collar, mouth, black, and two buttons, "back to the fire" first and "end the evening here" second. Used lamps, barrels, dishes, bell ropes and oil come back.
+- **Every bad ending can be the last one.** Each closes on its own image, and credits follow if the party stops there. Nothing says that a better ending exists.
+- **The win is remembered.** The last fire keeps the fact that the thing has been knocked down, so running, joining and fighting on are all a short walk away: the chairs and the thing in the square, the boat on the quay. A party that has not yet won starts the last fight again from its beginning.
+- **When each cat step can be done.** The sheet: only by day, before the feast. The fish and the door: by day, or at night by the ruined pond and at the same door. The chair: it happens by itself at the feast once the sheet is down, so nobody can miss it. The blanket, the second fish and the last bonfire: at night, up to the last fight, and again after any bad ending. She asks for them in order.
+- **What is lost for good.** A party that never took down the sheet cannot start her line at night, and has to play the campaign again. At night she only purrs. That is the price of a hidden line, and nothing in the game remarks on it.
+- **The blanket needs the castle's top courtyard,** where the third key is. A party that took its two keys elsewhere must still get past the old couple, or beat them.
+- **Nothing points at her.** No ending, loading line, bonfire or villager mentions a cat. At night she is sitting by the ruined pond, where she sat by day.
 - **Why each bad ending sends people back.** Running: they have just failed to warn a boatload of people. Falling: they want their weapon back, and another go. Joining: they are looking at a box with only one button, and it is the wrong one.
 - **The ninth cat line is new.** The old one had the pond watching her, which is no longer in the story. The other eight stay.
 
@@ -147,7 +148,7 @@ The Guest of Honour goes over the edge of the town. It is a long time before you
 - **The townsfolk not eating.** It must pass as good manners: one line, nobody staring. It is what the turn pays off, so it should be noticed only afterwards.
 - **Sharpening weapons.** They need a dull day reason, such as old arms cleaned for show.
 - **Lamps in one line to one table,** which should also light an ordinary walk home.
-- **The watchman's "lock your door"** and **the cat's "this is the cat's"** must each be said once and lightly.
+- **The watchman's "lock your door"** and **the cat's "this is the cat's"** must each be said lightly.
 - **The trailer, the title and the store text.** The premise is one sentence long, and any hint of it spoils the day.
 
 ## Risks
@@ -157,9 +158,9 @@ The Guest of Honour goes over the edge of the town. It is a long time before you
 3. **Fighting on without the cat has no reward.** Some will take it as a puzzle and look for the trick. Maren's words must be plain, and the second round must not look as if it is getting anywhere.
 4. **A party can reach the good ending by losing in phase three,** without ever knocking the thing down. That is deliberate, since she comes to a sacrifice and not to a victory, but some may feel they skipped the win.
 5. **The scene works best on a party that has already died once.** One that never has knows the table only from the turn, so the two must be staged alike.
-6. **A returning party replays the feast and the turn.** Both need to be quick to get through the second time.
+6. **The last fight has one checkpoint, before it begins.** A party that falls late in it plays eight minutes or more again, by an untested estimate. If that grates, the fix is a shorter fight.
 7. **Cannibal horror with comic manners** needs a steady tone. Nobody is seen being eaten, and there is no gore.
-8. **Hard to build, suspected and not checked:** checkpoints that go back to the afternoon while keeping the night's keys, the cleared fights and the cat's progress; restoring used pieces; a huge body that walks a street, sits and grabs; barrels rolling reliably; the beam holding an enemy at a distance; the paw in the sky, for which a shadow over the square is the fallback; players held on the table while only the cat can be clicked; players as the speaker in the very bad ending.
+8. **Hard to build, suspected and not checked:** the last bonfire remembering that the thing was beaten, and keeping the cat's progress through a bad ending; restoring used pieces; a huge body that walks a street, sits and grabs; barrels rolling reliably; the beam holding an enemy at a distance; the paw in the sky, for which a shadow over the square is the fallback; players held on the table while only the cat can be clicked; players as the speaker in the very bad ending.
 9. **Playing time and the difficulty of an unprepared last fight** are untested.
 
 ## Near works, and what is its own
