@@ -60,9 +60,20 @@ class Box:
         self.name, self.lo, self.size, self.palette = name, head["lo"], head["size"], head["palette"]
         self.a = array.array("H", zlib.decompress(body))
         self.layers = [{}]
+        self.owed = []  # for each layer over the first, the cells it lays though they read the same
 
     def layer(self):
         self.layers.append({})
+        self.owed.append(set())
+
+    def again(self, x0, y0, z0, x1, y1, z1):
+        """Lays this ground once more as it is: the plan no longer draws it, since what stood under it is gone."""
+        for x in range(x0, x1 + 1):
+            for y in range(y0, y1 + 1):
+                for z in range(z0, z1 + 1):
+                    if self.get(x, y, z) != AIR:
+                        self.put(x, y, z, self.get(x, y, z))
+                        self.owed[-1].add((x, y, z))
 
     def holds(self, x, y, z):
         return all(0 <= c - l < s for c, l, s in zip((x, y, z), self.lo, self.size))
@@ -110,7 +121,7 @@ class Box:
     def changed(self):
         """The last layer, without the cells it leaves as they were."""
         top = self.layers.pop()
-        out = {c: s for c, s in top.items() if s != self.get(*c)}
+        out = {c: s for c, s in top.items() if s != self.get(*c) or c in self.owed[-1]}
         self.layers.append(top)
         return out
 
