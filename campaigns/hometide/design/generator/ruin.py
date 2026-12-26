@@ -82,6 +82,9 @@ def off(x, y, z):
     return any(a[0] <= x <= b[0] and a[1] <= y <= b[1] and a[2] <= z <= b[2] for a, b in HANDS_OFF)
 
 
+BELFRY = (150, 105, 240)  # the one warm light in the town, high up, where the key is
+
+
 def lane(x, z):
     """Where the fights go: kept clear of everything a body could catch on."""
     return abs(x - 122) <= 4 and 254 <= z < 459 or 459 <= z <= 469 or 107 <= x <= 147 and 229 <= z <= 254
@@ -125,8 +128,8 @@ class Ruin:
             if silt > 0.62:
                 return self.silt(x, y, z, r)
             if silt < 0.3:
-                return pick(r, (5, "pale_moss_block"), (3, "moss_block"), (3, state))
-            return pick(r, (6, state), (1, "coarse_dirt"), (1, "rooted_dirt"))
+                return pick(r, (7, "pale_moss_block"), (2, "moss_block"), (1, state))
+            return pick(r, (5, "pale_moss_block" if smooth(36, x, z, 3.0) > 0.45 else "coarse_dirt"), (2, state), (1, "rooted_dirt"))
         if n in ("dirt_path", "coarse_dirt"):
             return self.silt(x, y, z, r)
         if n in ("sand", "sandstone"):
@@ -179,7 +182,7 @@ class Ruin:
             return AIR if smooth(17, x, z + y, 2.2) > 0.6 else FADED[n]
         if n == "lantern":
             hung = "hanging=true" in p
-            return pick(r, (4, "soul_lantern" + p), (5 if hung else 0, "iron_chain[axis=y,waterlogged=false]"), (5, AIR))
+            return pick(r, (7, "soul_lantern" + p), (3 if hung else 0, "iron_chain[axis=y,waterlogged=false]"), (3, AIR))
         if n in FLOWERS:
             if "half=upper" in p:
                 return AIR
@@ -364,6 +367,7 @@ def night(town, castle):
         r.grow()
         if box is town:
             r.lights()
+            box.put(*BELFRY, "ochre_froglight[axis=y]")
         r.settle()
 
 
