@@ -95,6 +95,7 @@ LEFT = {
     "nave": ("shore-west", [blank(3, 1, see=60)]), "stair": ("shore-west", [blank(2, 0, see=60), named("Brann", 60)]),
     "gate": ("doors", [blank(2, 1, see=60), named("Sigurd", 60)]), "tower": ("doors", [blank(2, 0, see=60)]),
     "yard": ("doors", [blank(2, 0, see=60)]), "mud": ("shore-west", [blank(2, 1, see=60), named("Tove", 60)])}
+STREET = ["low", "mid", "hanne", "doors"]  # each has to be won before the party goes on
 LATE = {"late-" + w: x for w, x in LEFT.items()}
 LAST = [*devices.RUSH, *LATE]  # everyone who has to be down before the night goes on
 for _n in (1, 2):
@@ -246,7 +247,16 @@ EVERYWHERE = box("node-square", *town.EVERYWHERE["extent"])
 def counted():
     """How many of each fight still stand, wherever they are."""
     return [{"id": "state/up-" + w, "scope": "party", "note": "Bodies of wave/%s still standing." % w,
-             "counts": {"of": {"wave": "wave/" + w}, "region": EVERYWHERE}} for w in [*LEFT, *LAST]]
+             "counts": {"of": {"wave": "wave/" + w}, "region": EVERYWHERE}} for w in [*STREET, *LEFT, *LAST]]
+
+
+NORTH = 400  # rows the box of the town above the street's fire is long
+
+
+def seen(waves, condition):
+    """The last few of a fight show through walls, so that nobody has to look for them."""
+    return {"id": "trigger/" + condition, "on": {"on": "when", "condition": "condition/" + condition}, "once": False,
+            "effects": lay(waves, "glowing", 2, 0)}
 
 
 def functions():
@@ -262,13 +272,17 @@ def functions():
                                      "scoreboard players operation left %s += some %s" % (S, S))),
           "execute store result bossbar %s value run scoreboard players get left %s" % (bar, S),
           'bossbar set %s name ["Townsfolk still standing: ",{"score":{"name":"left","objective":"%s"}}]' % (bar, S),
-          "bossbar set %s players @a" % bar, "schedule function {{own:night/rush_count}} 10t")
+          "bossbar set %s players @a" % bar,
+          "# `south`: nobody of the party is up in the town, and whoever chased somebody up there has lost them.",
+          "scoreboard players set south %s 1" % S,
+          "execute positioned {{pos:anchor/rack-1}} positioned ~-200 ~-100 ~-250 if entity @a[dx=400,dy=250,dz=%d] run scoreboard players set south %s 0" % (NORTH - 1, S), "schedule function {{own:night/rush_count}} 10t")
     write("rush_ends", "scoreboard players set rush %s 0" % S, "bossbar remove %s" % bar)
 
 
 def part():
     functions()
     hides.write()
+    BEAT = "if score beat %s matches 1" % S
     score = lambda s, m: "score {{score:state/%s}} matches %s" % (s, m)
     carries = {"id": "trigger/sail-weighs", "on": {"on": "when", "condition": "condition/carries-the-sail"}, "once": False,
                "effects": [{"type": "give-effect", "effect": "minecraft:" + e, "seconds": 3, "amplifier": 0, "hide_particles": True}
@@ -278,14 +292,22 @@ def part():
         "waves": [wave(w, *x) for w, x in {**WAVES, **LATE}.items()],
         "state": [*counted(), {"id": "state/last-stand", "scope": "party", "initial": 0, "note": "0 not yet, 1 called, 2 they stand."}],
         "conditions": [
-            {"id": "condition/night-beat", "subject": "party", "test": ["if score beat %s matches 1" % S],
+            {"id": "condition/night-beat", "subject": "party", "test": [BEAT],
              "note": "content/function/night/clock turns it over once a second."},
             {"id": "condition/carries-the-sail", "subject": "player", "test": [
-                "if score beat %s matches 1" % S, flag_set("have-the-sail"), "if items entity @s container.* " + SAIL]},
+                BEAT, flag_set("have-the-sail"), "if items entity @s container.* " + SAIL]},
             {"id": "condition/no-sail", "subject": "party", "test": ["unless items entity @a container.* " + SAIL]},
+            *({"id": "condition/few-" + w, "subject": "party", "test": [BEAT, "if " + score("up-" + w, "1..2")]} for w in STREET),
+            {"id": "condition/few-at-last", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score left %s matches 1..4" % S]},
+            {"id": "condition/strays", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score south %s matches 1" % S]},
             {"id": "condition/they-stand", "subject": "party", "test": ["if " + score("last-stand", "1"), "if " + score("up-rush-west", "1..")]},
             {"id": "condition/all-down", "subject": "party", "test": ["if " + score("last-stand", "2"), *("if " + score("up-" + w, "0") for w in LAST)]}],
         "triggers": [
+            *(seen([w], "few-" + w) for w in STREET), seen(LAST, "few-at-last"),
+            # a body that lost the party up in the town would never find the quay again: the silt takes it back
+            {"id": "trigger/strays", "on": {"on": "when", "condition": "condition/strays"}, "once": False, "effects": [
+                {"type": "damage", "amount": 1000, "damage_type": "generic", "audience": {"wave": "wave/" + w}, "in": box("rack-1", 200, 100, 150)}
+                for w in LAST]},
             carries, {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
             {"id": "trigger/the-board", "at": "anchor/board-note", "on": {"on": "use"}, "once": False, "audience": "presser",
              "prop": prop("spruce_wall_sign[facing=south,waterlogged=false]"), "highlight": {"within": 6}, "effects": [say(NOTE)]},

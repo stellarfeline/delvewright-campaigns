@@ -456,6 +456,56 @@
         ]
       },
       {
+        "id": "condition/few-low",
+        "subject": "party",
+        "test": [
+          "if score beat ht_night matches 1",
+          "if score {{score:state/up-low}} matches 1..2"
+        ]
+      },
+      {
+        "id": "condition/few-mid",
+        "subject": "party",
+        "test": [
+          "if score beat ht_night matches 1",
+          "if score {{score:state/up-mid}} matches 1..2"
+        ]
+      },
+      {
+        "id": "condition/few-hanne",
+        "subject": "party",
+        "test": [
+          "if score beat ht_night matches 1",
+          "if score {{score:state/up-hanne}} matches 1..2"
+        ]
+      },
+      {
+        "id": "condition/few-doors",
+        "subject": "party",
+        "test": [
+          "if score beat ht_night matches 1",
+          "if score {{score:state/up-doors}} matches 1..2"
+        ]
+      },
+      {
+        "id": "condition/few-at-last",
+        "subject": "party",
+        "test": [
+          "if score beat ht_night matches 1",
+          "if score {{score:state/last-stand}} matches 2",
+          "if score left ht_night matches 1..4"
+        ]
+      },
+      {
+        "id": "condition/strays",
+        "subject": "party",
+        "test": [
+          "if score beat ht_night matches 1",
+          "if score {{score:state/last-stand}} matches 2",
+          "if score south ht_night matches 1"
+        ]
+      },
+      {
         "id": "condition/they-stand",
         "subject": "party",
         "test": [
@@ -10474,6 +10524,78 @@
       {
         "counts": {
           "of": {
+            "wave": "wave/low"
+          },
+          "region": {
+            "anchor": "anchor/node-square",
+            "extent": [
+              232,
+              128,
+              300
+            ]
+          }
+        },
+        "id": "state/up-low",
+        "note": "Bodies of wave/low still standing.",
+        "scope": "party"
+      },
+      {
+        "counts": {
+          "of": {
+            "wave": "wave/mid"
+          },
+          "region": {
+            "anchor": "anchor/node-square",
+            "extent": [
+              232,
+              128,
+              300
+            ]
+          }
+        },
+        "id": "state/up-mid",
+        "note": "Bodies of wave/mid still standing.",
+        "scope": "party"
+      },
+      {
+        "counts": {
+          "of": {
+            "wave": "wave/hanne"
+          },
+          "region": {
+            "anchor": "anchor/node-square",
+            "extent": [
+              232,
+              128,
+              300
+            ]
+          }
+        },
+        "id": "state/up-hanne",
+        "note": "Bodies of wave/hanne still standing.",
+        "scope": "party"
+      },
+      {
+        "counts": {
+          "of": {
+            "wave": "wave/doors"
+          },
+          "region": {
+            "anchor": "anchor/node-square",
+            "extent": [
+              232,
+              128,
+              300
+            ]
+          }
+        },
+        "id": "state/up-doors",
+        "note": "Bodies of wave/doors still standing.",
+        "scope": "party"
+      },
+      {
+        "counts": {
+          "of": {
             "wave": "wave/upstairs"
           },
           "region": {
@@ -11610,6 +11732,496 @@
         "requires_flags": [
           "flag/stone-turning"
         ]
+      },
+      {
+        "effects": [
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/low"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          }
+        ],
+        "id": "trigger/few-low",
+        "on": {
+          "condition": "condition/few-low",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/mid"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          }
+        ],
+        "id": "trigger/few-mid",
+        "on": {
+          "condition": "condition/few-mid",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/hanne"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          }
+        ],
+        "id": "trigger/few-hanne",
+        "on": {
+          "condition": "condition/few-hanne",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/doors"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          }
+        ],
+        "id": "trigger/few-doors",
+        "on": {
+          "condition": "condition/few-doors",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/rush-west"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/rush-east"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/rush-town"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-upstairs"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-cooper"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-netloft"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-eaves"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-road"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-road-high"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-nave"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-stair"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-gate"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-tower"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-yard"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/late-mud"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          }
+        ],
+        "id": "trigger/few-at-last",
+        "on": {
+          "condition": "condition/few-at-last",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/rush-west"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/rush-east"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/rush-town"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-upstairs"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-cooper"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-netloft"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-eaves"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-road"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-road-high"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-nave"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-stair"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-gate"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-tower"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-yard"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/late-mud"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                150
+              ]
+            },
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/strays",
+        "on": {
+          "condition": "condition/strays",
+          "on": "when"
+        },
+        "once": false
       },
       {
         "effects": [
