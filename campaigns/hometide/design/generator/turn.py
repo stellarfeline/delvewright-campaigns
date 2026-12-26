@@ -29,7 +29,7 @@ def supper():
         shot(SUPPER["dance"], [(121, 86, 231), (122, 87, 230)], (128, 85, 233)),
         shot(SUPPER["street"], [(122, 96, 256), (122, 104, 262)], (122, 80, 330)),
         black(SUPPER["black"])],
-        "then": [run("day/open_places"), {"type": "teleport", "from": "party", "to": mark(table.PLACES[1], WALK, MID)}, flag("woken")]}
+        "then": [run("day/open_places"), flag("woken")]}
     s, b = a["street"], a["black"]
     return [{"type": "set-time", "time": {"daytime": 12700}},
             *(clip("dish-" + d, "rest") for d in ("chicken", "stew", "cakes")),
@@ -47,7 +47,8 @@ def supper():
 
 
 def awake():
-    return [run("day/wake"), {"type": "give-effect", "effect": "minecraft:blindness", "seconds": 1, "hide_particles": True},
+    # the places were opened under the black: by this step they are floor, and wherever a member was, they are in one now
+    return [{"type": "teleport", "from": "party", "to": mark(table.PLACES[1], WALK, MID)}, run("day/wake"), {"type": "give-effect", "effect": "minecraft:blindness", "seconds": 1, "hide_particles": True},
             {"type": "set-time", "time": {"daytime": 13800}}, steps(
         (4, [run("day/hold")]),
         (20, [said("You are on the table.")]),
