@@ -1,0 +1,60 @@
+"""Write the campaign's documents: `python3 make.py`.
+
+One module per package, each answering `part()`; the order here is the order the story is walked in."""
+import os
+import shutil
+
+import cat
+import day
+import endings
+import guest
+import night
+import site_plan
+import story
+import town
+from dsl import CAMPAIGN, GONE, HERE, as_it_was, save
+
+PARTS = [story, day, cat, night, guest, endings, town]
+DEVICES = ("triggers", "shops", "waves", "actors", "modes", "state", "conditions", "signs", "loot")
+
+
+def wardrobe(skins):
+    """The festival's skins, for the townsfolk who wear them until they are re-dressed."""
+    os.makedirs(os.path.join(CAMPAIGN, "skins"), exist_ok=True)
+    for s in sorted(skins):
+        shutil.copyfile(os.path.join(site_plan.FESTIVAL, "skins", s + ".png"), os.path.join(CAMPAIGN, "skins", s + ".png"))
+
+
+def write():
+    parts = [m.part() for m in PARTS]
+    joined = {k: [x for p in parts for x in p.get(k, [])] for k in ("quests", "people", "dialogues", *DEVICES)}
+    # The cast ledger: a body's own scenes, and between them whatever its last scene left.
+    here = {p["npc"]["id"]: p["here"] for p in joined["people"]}
+    rows, quests = joined["quests"], []
+    beats = []
+    for r in rows:
+        cast = {}
+        for p in joined["people"]:
+            id = p["npc"]["id"]
+            opens = p["scenes"].get(r["quest"]["id"][len("quest/"):])
+            here[id] = here[id] if opens is None else opens != GONE
+            cast[id] = opens if isinstance(opens, list) else as_it_was(p) if here[id] else GONE
+        q = dict(r["quest"], cast=cast)
+        q["objectives"] = [{k: v for k, v in o.items() if k != "_node"} for o in q["objectives"]]
+        beats += [(o["_node"], q["id"], o["id"]) for o in r["quest"]["objectives"]]
+        r["plan"]["npcs"] = sorted({o["npc"] for o in q["objectives"] if "npc" in o})
+        quests.append(q)
+    save("quests.json", "quests", {"quests": quests, "containers": story.CONTAINERS,
+                                   **{k: joined[k] for k in DEVICES if joined[k]}})
+    save("quest-plan.json", "quest-plan", {"finale": "quest/" + endings.FINALE, "branch_points": endings.branch_points(),
+                                           "quests": [r["plan"] for r in rows]})
+    save("npcs.json", "npcs", {"npcs": [p["npc"] for p in joined["people"]]})
+    wardrobe({p["npc"]["skin"]["texture_id"] for p in joined["people"] if "skin" in p["npc"]})
+    save("dialogue.json", "dialogue", {"dialogues": joined["dialogues"]})
+    save("classes.json", "classes", story.CLASSES)
+    save("world.json", "world", story.WORLD)
+    site_plan.write(beats, ["quests.json", "npcs.json"])
+
+
+if __name__ == "__main__":
+    write()

@@ -1,0 +1,392 @@
+{
+  "campaign_id": "hometide",
+  "content": {
+    "branch_points": [
+      {
+        "branches": [
+          {
+            "flags": [
+              "flag/seen-slipping-away",
+              "flag/closed-on-slipping-away"
+            ],
+            "id": "branch/slipping-away",
+            "leads_to": "ending/slipping-away"
+          },
+          {
+            "flags": [
+              "flag/seen-slipping-away",
+              "flag/seen-a-chair-at-the-table",
+              "flag/closed-on-a-chair-at-the-table"
+            ],
+            "id": "branch/slipping-away-then-a-chair-at-the-table",
+            "leads_to": "ending/a-chair-at-the-table"
+          },
+          {
+            "flags": [
+              "flag/seen-slipping-away",
+              "flag/seen-dinner-is-served",
+              "flag/closed-on-dinner-is-served"
+            ],
+            "id": "branch/slipping-away-then-dinner-is-served",
+            "leads_to": "ending/dinner-is-served"
+          },
+          {
+            "flags": [
+              "flag/seen-slipping-away",
+              "flag/she-came",
+              "flag/she-found-them-fallen"
+            ],
+            "id": "branch/she-found-them-fallen",
+            "leads_to": "ending/the-cats-breakfast"
+          },
+          {
+            "flags": [
+              "flag/seen-slipping-away",
+              "flag/she-came",
+              "flag/she-found-them-waiting"
+            ],
+            "id": "branch/she-found-them-waiting",
+            "leads_to": "ending/the-cats-breakfast"
+          }
+        ],
+        "forks_on": [
+          "flag/seen-slipping-away",
+          "flag/seen-a-chair-at-the-table",
+          "flag/seen-dinner-is-served",
+          "flag/closed-on-slipping-away",
+          "flag/closed-on-dinner-is-served",
+          "flag/closed-on-a-chair-at-the-table",
+          "flag/she-came",
+          "flag/she-found-them-fallen",
+          "flag/she-found-them-waiting"
+        ],
+        "id": "branch-point/how-the-evening-ends",
+        "opens_at": "quest/the-evening"
+      }
+    ],
+    "finale": "quest/the-evening",
+    "quests": [
+      {
+        "act": 1,
+        "activity": [
+          "talk"
+        ],
+        "area": "area/site",
+        "depends_on": [],
+        "goal": "Land on the quay and be put to work.",
+        "id": "quest/ashore",
+        "mandatory": true,
+        "npcs": [
+          "npc/maren"
+        ]
+      },
+      {
+        "act": 1,
+        "activity": [
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/ashore"
+        ],
+        "goal": "Hang the lamp over the long table.",
+        "id": "quest/first-lamp",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 1,
+        "activity": [
+          "talk",
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/first-lamp"
+        ],
+        "goal": "Hang the street lamps with Tove.",
+        "id": "quest/the-lamps",
+        "mandatory": false,
+        "npcs": [
+          "npc/tove"
+        ]
+      },
+      {
+        "act": 1,
+        "activity": [
+          "talk",
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/first-lamp"
+        ],
+        "goal": "Shift the barrels with Hanne.",
+        "id": "quest/the-barrels",
+        "mandatory": false,
+        "npcs": [
+          "npc/hanne"
+        ]
+      },
+      {
+        "act": 1,
+        "activity": [
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/first-lamp"
+        ],
+        "goal": "Sharpen the old weapons for show.",
+        "id": "quest/the-weapons",
+        "mandatory": false,
+        "npcs": []
+      },
+      {
+        "act": 1,
+        "activity": [
+          "talk",
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/first-lamp"
+        ],
+        "goal": "Mend the bell with Brann.",
+        "id": "quest/the-bell",
+        "mandatory": false,
+        "npcs": [
+          "npc/brann"
+        ]
+      },
+      {
+        "act": 1,
+        "activity": [
+          "talk",
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/first-lamp"
+        ],
+        "goal": "Cook the side dishes with Sigurd.",
+        "id": "quest/the-dishes",
+        "mandatory": false,
+        "npcs": [
+          "npc/sigurd"
+        ]
+      },
+      {
+        "act": 1,
+        "activity": [
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/first-lamp"
+        ],
+        "goal": "Carry oil up to the lighthouse.",
+        "id": "quest/the-oil",
+        "mandatory": false,
+        "npcs": []
+      },
+      {
+        "act": 1,
+        "activity": [
+          "talk"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/first-lamp"
+        ],
+        "goal": "Sit down to supper.",
+        "id": "quest/the-feast",
+        "mandatory": true,
+        "npcs": [
+          "npc/maren-at-table"
+        ]
+      },
+      {
+        "act": 2,
+        "activity": [
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-feast"
+        ],
+        "goal": "Pull the cord, and get off the table.",
+        "id": "quest/the-turn",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 1,
+        "activity": [
+          "talk"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/ashore"
+        ],
+        "goal": "Bother a sleeping cat until she wakes up properly.",
+        "id": "quest/the-cats-nap",
+        "mandatory": false,
+        "npcs": [
+          "npc/cat"
+        ]
+      },
+      {
+        "act": 1,
+        "activity": [
+          "talk",
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-cats-nap"
+        ],
+        "goal": "Hear the cat's name, and take down the sheet in her sun before supper.",
+        "id": "quest/the-cats-sun",
+        "mandatory": false,
+        "npcs": [
+          "npc/kelda"
+        ]
+      },
+      {
+        "act": 1,
+        "activity": [
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-cats-sun"
+        ],
+        "goal": "Three fish that are not fish, and a door three times.",
+        "id": "quest/the-cats-wants",
+        "mandatory": false,
+        "npcs": []
+      },
+      {
+        "act": 2,
+        "activity": [
+          "use",
+          "talk",
+          "reach"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-cats-wants",
+          "quest/the-rush"
+        ],
+        "goal": "The blanket, the dish that is not it, and her place at the last fire.",
+        "id": "quest/the-cats-night",
+        "mandatory": false,
+        "npcs": [
+          "npc/kelda"
+        ]
+      },
+      {
+        "act": 2,
+        "activity": [
+          "kill",
+          "reach"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-turn"
+        ],
+        "goal": "Fight down the main street to the quay.",
+        "id": "quest/the-street",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 2,
+        "activity": [
+          "take"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-street"
+        ],
+        "goal": "Find the key in the cathedral.",
+        "id": "quest/the-key",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 2,
+        "activity": [
+          "take"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-street"
+        ],
+        "goal": "Fetch the sail from the top of the castle.",
+        "id": "quest/the-sail",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 2,
+        "activity": [
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-key",
+          "quest/the-sail"
+        ],
+        "goal": "Undo the lock on the harbour floor.",
+        "id": "quest/the-lock",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 2,
+        "activity": [
+          "kill"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-lock"
+        ],
+        "goal": "Stand until the last of the townsfolk is down.",
+        "id": "quest/the-rush",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 3,
+        "activity": [
+          "kill"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-rush"
+        ],
+        "goal": "Bring the Guest of Honour down.",
+        "id": "quest/the-guest",
+        "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 3,
+        "activity": [],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-turn",
+          "quest/the-guest"
+        ],
+        "goal": "End the evening, on whichever ending the party stops at.",
+        "id": "quest/the-evening",
+        "mandatory": true,
+        "npcs": []
+      }
+    ]
+  },
+  "dsl_version": "0.94.0",
+  "stage": "quest-plan"
+}
