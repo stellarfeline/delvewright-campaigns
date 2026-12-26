@@ -2,7 +2,8 @@
 import town
 from dsl import *
 
-GUEST = {"id": "wave/guest", "anchor": "anchor/guest-stand", "tier": "boss", "mobs": [
+# A wave is seated on the ground of the world as it is built, and there the harbour's floor lies under the sea.
+GUEST = {"id": "wave/guest", "anchor": "anchor/guest-shore", "tier": "boss", "mobs": [
     {"entity": "minecraft:zombie", "name": "The Guest of Honour", "count": 1,
      "attributes": {"attack_damage": 10, "follow_range": 48, "max_health": 300, "movement_speed": 0.15}}]}
 
