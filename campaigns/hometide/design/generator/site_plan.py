@@ -103,7 +103,8 @@ def write(beats, documents):
     save("geometry-brief.json", "geometry-brief", read("geometry-brief.json"))
     # what the festival builds into its town for good; its festival-night and race batches stay behind
     save("world-edits.json", "world-edits",
-         {"batches": [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect" and "node-cat-den" not in json.dumps(b)]
-          + [NOTCH, lanterns(), *stamped(), table.batch()]})
+         # the woods are surveyed for dark cells after every batch: the new trees' lanterns are up before the first
+         {"batches": [lanterns()] + [b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect" and "node-cat-den" not in json.dumps(b)]
+          + [NOTCH, *stamped(), table.batch()]})
     os.makedirs(os.path.join(CAMPAIGN, "terrain"), exist_ok=True)
     shutil.copyfile(os.path.join(FESTIVAL, "terrain", "island.png"), os.path.join(CAMPAIGN, "terrain", "island.png"))
