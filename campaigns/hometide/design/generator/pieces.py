@@ -9,7 +9,12 @@ OLD, NEW = "foot-of-the-mountain", "hometide"
 ORIGIN = {"square": (107, 83, 229), "cathedral": (138, 83, 215), "quay": (91, 63, 459), "bay": (104, 54, 470),
           "castle": (169, 160, 41), "road-23": (120, 123, 128), "pond": (170, 72, 360), "shoals": (71, 54, 501),
           "street-1": (117, 81, 261), "street-4": (116, 75, 327), "street-5": (117, 73, 349), "street-6": (117, 71, 371),
-          "street-7": (117, 69, 393), "street-8": (117, 67, 415)}
+          "street-7": (117, 69, 393), "street-8": (117, 67, 415),
+          "apothecary": (127, 81, 262), "merchant": (127, 79, 284), "terrace-cottage": (75, 69, 382)}
+# The festival's hidden ways down: the piece each opened in, and the cells of its hatch. Here they are floor.
+HATCHES = {"castle": ("castle-vault", (24, 3, 74), (26, 3, 76)), "apothecary": ("apothecary-to-den-shaft", (6, 1, 9), (6, 1, 9)),
+           "merchant": ("merchant-to-free-traders-cellar", (8, 1, 5), (8, 1, 5)),
+           "terrace-cottage": ("terrace-cottage-to-nisse-hall", (4, 1, 3), (4, 1, 3))}
 
 
 def inside(cell, boxes):
@@ -28,15 +33,23 @@ def holds(contract, cell):
 def write():
     """Answers `{place: [(station, note)]}` for the graph."""
     out = {}
-    for place, stations in MARKS.items():
+    for place in ORIGIN:
+        stations = MARKS.get(place, {})
         if place in UNLAID:
             continue
+        out[place] = []
         with open(os.path.join(PREFABS, "%s-%s.json" % (OLD, place))) as f:
             doc = json.load(f)
         doc["prefab_id"] = "prefab/%s-%s" % (NEW, place)
         own = {}
+        if place in HATCHES:
+            seam = "seam-" + HATCHES[place][0]
+            c = doc["spatial_contract"]
+            c["edges"] = [e for e in c["edges"] if e.get("bar", {}).get("region") != seam]
+            c["faces"] = [f for f in c["faces"] if not (f["class"] == "barred" and f["dir"] == "down")]
+            del doc["anchors"]["anchor/" + seam]
         for name, (cell, facing, note) in stations.items():
-            out.setdefault(place, []).append(("anchor/" + name, note))
+            out[place].append(("anchor/" + name, note))
             if cell is None:  # the festival's own station
                 continue
             cell = MEANWHILE.get(name, cell)
@@ -48,7 +61,7 @@ def write():
         # an actor's or a body's own marks stay; the festival's devices do not
         doc["anchors"] = {**{k: v for k, v in doc["anchors"].items()
                              if k.startswith(("anchor/node-", "anchor/seam-", "anchor/unlock-"))
-                             or k in ("anchor/spawn", "anchor/arrival") or k[7:] in stations}, **own}
+                             or k in ("anchor/spawn", "anchor/arrival") or k[7:] in stations or not stations}, **own}
         with open(os.path.join(PREFABS, "%s-%s.json" % (NEW, place)), "w") as f:
             json.dump(doc, f, indent=2, sort_keys=True)
             f.write("\n")

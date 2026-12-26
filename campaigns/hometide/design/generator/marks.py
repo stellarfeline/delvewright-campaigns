@@ -38,11 +38,11 @@ MARKS = {
     },
     # The harbour of the story is the cove before the quay. By day it is full to y 62.
     "bay": {
-        "boat": ((110, 63, 480), "west", "the deck of the party's boat, at the end of its jetty"),
-        "boat-aground": ((110, 59, 480), "west", "the same deck when the tide is out"),
-        "lock": ((117, 56, 481), "north", "the lock on the harbour floor, on the chain beside the boat"),
-        "guest-stand": ((124, 55, 490), "north", "where the Guest of Honour stands and waits"),
-        "harbour-floor": ((120, 58, 476), "south", "the harbour floor at the foot of the slip"),
+        "boat": ((118, 63, 489), "west", "the deck of the party's boat, at the end of its jetty"),
+        "boat-aground": ((118, 58, 489), "west", "the same deck when the tide is out"),
+        "lock": ((123, 56, 487), "north", "the lock on the harbour floor, on the chain beside the boat"),
+        "guest-stand": ((128, 55, 493), "north", "where the Guest of Honour stands and waits"),
+        "harbour-floor": ((122, 57, 480), "south", "the harbour floor at the foot of the slip"),
     },
     "castle": {
         "sail": ((185, 179, 129), "north", "the foot of the mast on the south-west tower, where the sail is made fast"),
@@ -106,11 +106,7 @@ CASKS = {1: (119, 339), 2: (125, 339), 3: (119, 335), 4: (119, 272), 5: (125, 27
 
 
 # Stations whose own blocks are not laid yet stand here until they are: the same names, on ground a body can reach.
-MEANWHILE = {"table-winch": (117, 84, 247), "list-square": (110, 84, 243), "rack-4": (125, 84, 249),
-             "bell-rope": (143, 84, 246), "tower-key": (181, 84, 229),
-             "cask-1": (121, 76, 339), "cask-2": (123, 76, 339), "cask-3": (122, 76, 335),
-             "boat": (113, 63, 472), "boat-aground": (113, 63, 471), "lock": (112, 63, 471), "guest-stand": (114, 63, 471),
-             "harbour-floor": (114, 63, 472)}
+MEANWHILE = {"bell-rope": (143, 84, 246), "tower-key": (181, 84, 229)}
 UNLAID = ("shoals",)
 
 
