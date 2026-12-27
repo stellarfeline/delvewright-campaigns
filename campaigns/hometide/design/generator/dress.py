@@ -122,7 +122,7 @@ FLOOR = (124, 131, 229, 235)  # the dancers' boards, flush with the paving
 POLES = ((136, 229), (136, 250))
 STALLS = {  # low corner, high corner of each roof, the way it sells, its two colours, what is on its boards
     "flowers": ((115, 229), (119, 231), "south", ("lime_wool", "white_wool"),
-                ("potted_red_tulip", "potted_azure_bluet", "flowering_azalea", "potted_pink_tulip", "potted_cornflower")),
+                ("potted_red_tulip", "potted_azure_bluet", "flowering_azalea_leaves[distance=1,persistent=true,waterlogged=false]", "potted_pink_tulip", "potted_cornflower")),
     "pies": ((109, 229), (113, 231), "south", ("red_wool", "white_wool"),
              ("cake[bites=0]", "white_candle[candles=3,lit=true,waterlogged=false]", "melon", "cake[bites=3]", "pumpkin")),
     "fish": ((136, 458), (140, 460), "south", ("blue_wool", "white_wool"),

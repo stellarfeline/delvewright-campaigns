@@ -199,7 +199,7 @@ class Ruin:
             return pick(r, (3, "pale_oak_leaves" + p), (4, "mangrove_roots[waterlogged=false]")) if "azalea" not in n else "mangrove_roots[waterlogged=false]" if r < 0.35 else AIR
         if n in ("hay_block", "melon", "pumpkin", "jack_o_lantern"):
             return pick(r, (3, "dried_kelp_block"), (2, "dead_horn_coral_block"), (1, "pale_moss_block"))
-        if n.endswith(("carpet", "banner", "torch")) or n in ("water_cauldron", "cake") or n.endswith("_bed"):
+        if n.endswith(("carpet", "banner", "torch")) or n in ("water_cauldron", "cake"):
             return "cauldron" if n == "water_cauldron" else AIR
         if n.endswith("_door"):
             return state if h(19, x, z) < 0.45 else AIR

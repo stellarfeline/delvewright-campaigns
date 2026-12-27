@@ -69,7 +69,7 @@ def stamped():
     """The batches `make_town.py` worked out: the day's own building at build, and the ruin's districts by effect."""
     with open(os.path.join(cells.SOURCE, "stamps.json")) as f:
         stamps = json.load(f)
-    mark = {"castle": ("castle", "fire-castle"), "later": ("shoals", "later-stand"), "dawn": ("shoals", "dawn-boat")}
+    mark = {"castle": ("castle", "fire-castle"), "before-castle": ("castle", "fire-castle"), "later": ("shoals", "later-stand"), "dawn": ("shoals", "dawn-boat")}
     out = []
     for kind, note in (("dress", "What this campaign's day adds."), ("ruin", "The town drowned."), ("sets", "A set an ending shows.")):
         for name, pieces_ in stamps[kind].items():
