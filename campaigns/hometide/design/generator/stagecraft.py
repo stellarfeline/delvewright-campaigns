@@ -250,8 +250,8 @@ def whet():
     write("whet/spoilt", ["scoreboard players set on %s 0" % S, around + "playsound minecraft:entity.item.break block @a ~ ~ ~ 1 0.8",
                           around + say("Too long. Lay it on again.")])
     write("whet/off", ["scoreboard players set on %s 0" % S,
-                       "execute if score heat %s matches ..%d positioned {{pos:anchor/%s}} run %s" % (S, SINGS - 1, stone, say("Too soon. Lay it on again.")),
-                       "execute if score heat %s matches ..%d run return 0" % (S, SINGS - 1),
+                       "execute if score heat %s matches 1..%d positioned {{pos:anchor/%s}} run %s" % (S, SINGS - 1, stone, say("Too soon. Lay it on again.")),
+                       "execute if score heat %s matches 1..%d run return 0" % (S, SINGS - 1),
                        "scoreboard players add blades %s 1" % S,
                        around + "playsound minecraft:block.anvil.use block @a ~ ~ ~ 0.5 1.8"]
           + ["execute if score blades %s matches %d positioned {{pos:anchor/%s}} run %s" % (S, n, stone, say(

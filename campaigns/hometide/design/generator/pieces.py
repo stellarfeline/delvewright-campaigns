@@ -23,22 +23,29 @@ HATCHES = {"castle": ("castle-vault", (24, 3, 74), (26, 3, 76)), "apothecary": (
 
 # What stands loose on a block this campaign takes away: the load writes a clearing from the bottom up, and a lantern whose
 # table goes first falls to the ground as an item. These are left out of the piece. `(low corner, high corner)`, in the world.
-LOOSE = {"square": ((109, 85, 231), (135, 95, 252)), "merchant": ((145, 80, 287), (146, 80, 294))}
+LOOSE = {"square": ((109, 85, 231), (135, 95, 252)), "merchant": ((145, 80, 287), (146, 80, 294)),
+         "cathedral": ((155, 105, 240), (155, 105, 240))}
 
 
-def template(place):
-    """The piece's own template, without the lanterns and carpets of its `LOOSE` box."""
-    t = nbt.read(os.path.join(PREFABS, "%s-%s.nbt" % (OLD, place)))
-    palette = t["palette"][1][1]
-    names = [p["Name"][1] for p in palette]
-    if "minecraft:air" not in names:
-        names.append("minecraft:air")
-        palette.append({"Name": (nbt.STR, "minecraft:air")})
-    for b in t["blocks"][1][1]:
-        cell = [p + o for p, o in zip(b["pos"][1][1], ORIGIN[place])]
-        if names[b["state"][1]].endswith(("lantern", "carpet")) and all(a <= c <= z for a, c, z in zip(LOOSE[place][0], cell, LOOSE[place][1])):
-            b["state"] = (nbt.INT, names.index("minecraft:air"))
-    nbt.write(os.path.join(PREFABS, "%s-%s.nbt" % (NEW, place)), t)
+def template(place, doc):
+    """The piece's own template, or templates where it is laid in parts, without the lanterns and carpets of its `LOOSE` box."""
+    old, new, (lo, hi) = "%s-%s" % (OLD, place), "%s-%s" % (NEW, place), LOOSE[place]
+    whole = doc.get("structure_set")
+    if whole:
+        whole["base"] = new
+    for part in whole["parts"] if whole else [doc["structure"]]:
+        t = nbt.read(os.path.join(PREFABS, part["file"]))
+        palette = t["palette"][1][1]
+        names = [p["Name"][1] for p in palette]
+        if "minecraft:air" not in names:
+            names.append("minecraft:air")
+            palette.append({"Name": (nbt.STR, "minecraft:air")})
+        for b in t["blocks"][1][1]:
+            cell = [p + d + o for p, d, o in zip(b["pos"][1][1], part.get("offset", (0, 0, 0)), ORIGIN[place])]
+            if names[b["state"][1]].endswith(("lantern", "carpet")) and all(a <= c <= z for a, c, z in zip(lo, cell, hi)):
+                b["state"] = (nbt.INT, names.index("minecraft:air"))
+        part.update(file=part["file"].replace(old, new), id=part["id"].replace(old, new))
+        nbt.write(os.path.join(PREFABS, part["file"]), t)
 
 
 def inside(cell, boxes):
@@ -64,8 +71,7 @@ def write():
             doc = json.load(f)
         doc["prefab_id"] = "prefab/%s-%s" % (NEW, place)
         if place in LOOSE:
-            template(place)
-            doc["structure"].update(file="%s-%s.nbt" % (NEW, place), id="%s-%s" % (NEW, place))
+            template(place, doc)
         own = {}
         if place in HATCHES:
             seam = "seam-" + HATCHES[place][0]
