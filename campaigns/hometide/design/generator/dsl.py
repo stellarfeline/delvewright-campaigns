@@ -6,7 +6,7 @@ CAMPAIGN = os.path.dirname(os.path.dirname(HERE))
 REPO = os.path.dirname(os.path.dirname(CAMPAIGN))
 PREFABS = os.path.join(REPO, "prefabs")
 NAME = "hometide"
-DSL = "0.94.0"
+DSL = "0.95.0"
 
 
 def save(name, stage, content):

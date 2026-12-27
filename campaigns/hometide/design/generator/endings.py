@@ -16,11 +16,6 @@ BAD = (1, 3, 2)
 FINALE = "the-evening"
 WAYS = ("she-found-them-fallen", "she-found-them-waiting")  # The two ways into the cat's scene.
 
-# Stands in for a `wipe` trigger (spec-0153 part A), which the engine does not have yet: a sign one player uses. Search
-# for WIPE_STAND_IN to find every one: each becomes `{"on": "wipe"}` with no `at`, `prop` or `answers`.
-WIPE_STAND_IN = {"on": "use"}
-
-
 def sees(n):
     return "seen-" + ENDINGS[n]
 
@@ -45,12 +40,19 @@ def back_to_the_fire():
     return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"])]
 
 
-def cats_breakfast(id, anchor, on, way):
+WIPE = {"on": "wipe"}
+
+
+def on_a_fall(id, needs, forbids, effects, once=False):
+    """The whole party has fallen, and stands at its last fire again."""
+    return {"id": "trigger/" + id, "on": WIPE, "once": once, **gate(needs, forbids), "effects": effects}
+
+
+def breakfast(way):
     """Her scene. It ends the evening itself. Two ways in: the whole party falls, or waits for the Guest to stand."""
-    return use_sign(id, anchor, on, ["cat-hair"], (), [
-        scene("cat/she-comes", "The long table again, the ropes again. Next comes the black screen. It doesn't come."),
-        scene("cat/breakfast", "The sun is on the ruins, and there is a plate in front of everyone. Prrrrrr…"),
-        flag(closes(4)), flag(way), flag("evening-over")], True)
+    return [scene("cat/she-comes", "The long table again, the ropes again. Next comes the black screen. It doesn't come."),
+            scene("cat/breakfast", "The sun is on the ruins, and there is a plate in front of everyone. Prrrrrr…"),
+            flag(closes(4)), flag(way), flag("evening-over")]
 
 
 def guest_list(id, anchor, needs):
@@ -91,7 +93,8 @@ def part():
                        text="At dawn a boat comes the other way, full of people singing.", shows=town.dawn()),
             bad_ending(3, "chair-1", {"on": "use"}, ["guest-felled"],
                        text="A year later, the quay, a fine day. \"Perfect timing, we're short of hands!\"", shows=town.later_year()),
-            bad_ending(2, "chair-2", WIPE_STAND_IN, ["first-fire-lit"], ["cat-hair"],
-                       "The long table again. Maren straightens your collar, and the mouth opens."),
-            cats_breakfast("she-comes-to-the-fallen", "chair-3", WIPE_STAND_IN, WAYS[0]),
-            cats_breakfast("she-comes-to-the-waiting", "chair-4", {"on": "use"}, WAYS[1])]}
+            on_a_fall(ENDINGS[2], ["first-fire-lit"], ["cat-hair"], [
+                scene("endings/" + ENDINGS[2], "The long table again. Maren straightens your collar, and the mouth opens."),
+                flag(sees(2)), put("last-seen", 2), *back_to_the_fire()]),
+            on_a_fall("she-comes-to-the-fallen", ["cat-hair"], (), breakfast(WAYS[0]), True),
+            use_sign("she-comes-to-the-waiting", "chair-4", {"on": "use"}, ["cat-hair"], (), breakfast(WAYS[1]), True)]}

@@ -32,7 +32,7 @@ def rack():
         return {"label": name, "tooltip": tip, **gate(["first-fire-lit"]),
                 "effects": [when(plain, forbids=["weapons-sharp"]),
                             when(dict(plain, enchantments={"minecraft:" + k: v for k, v in moves.items()}), ["weapons-sharp"]), *rest]}
-    return {"id": "shop/rack", "anchor": "anchor/rack-1", "title": "The Weapon Rack", "prop": prop("barrel"),
+    return {"id": "shop/rack", "anchor": "anchor/rack-1", "title": "The Weapon Rack", "prop": prop("fletching_table"),
             "offers": [offer(*w) for w in WEAPONS]}
 
 
