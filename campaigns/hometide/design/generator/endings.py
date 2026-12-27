@@ -8,6 +8,7 @@ Two rules of the engine this shape rests on:
 - the main line pays for its last objective with the FIRST bad ending declared, so that one must be reachable by a party
   that did nothing optional and did not lose (`BAD[0]`);
 - a guest list's offer repeats its gate on its effects, because the producer table reads the offer's own gate as open."""
+import devices
 import scenes
 import town
 from acts import *
@@ -190,6 +191,8 @@ def part():
             {"id": "trigger/off-the-later-quay", "on": {"on": "when", "condition": "condition/off-the-later-quay"}, "once": False, "effects": [carry("later-stand")]},
             *shown(2, {"on": WIPE, "needs": ["first-fire-lit"], "forbids": ["cat-hair"]},
                    scenes.the_table("whole", scenes.the_stone("first", after(2))), scenes.the_table("short", after(2))),
+            # A party that never rested comes back to a fire that only remembers where it stands: what a rest sets up is set up here.
+            on_a_fall("ready-again", ["first-fire-lit"], (), devices.restored()),
             on_a_fall("she-comes-to-the-fallen", ["cat-hair"], (), breakfast(WAYS[0]), True),
             # A sign stands in for her scene's own start. A `when` over `guest-stood-again` (guest.py) closes every other branch: the
             # act that sets it is in every run the proofs walk.

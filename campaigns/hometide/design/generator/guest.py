@@ -116,7 +116,7 @@ def functions():
     put_on = lambda yaw, pitch, up: "rotated ~%s %g positioned ~ ~%g ~ run tp %s ~ ~ ~ ~ ~" % ("%g" % yaw if yaw else "", pitch, up, PARTS)
     sway = [(0, -2, 0), (4, -1, 0.25), (6, 1, 0.45), (4, 2, 0.25), (0, 2, 0), (-4, 1, 0.25), (-6, -1, 0.45), (-4, -2, 0.25), (-2, -2, 0.1), (0, -2, 0)]
     jaws = [
-        "# Its mouth opens before every bite, and shuts on it. `mild`: with its mouth shut its touch does no harm.",
+        "# Its mouth opens before every bite, and shuts on it. `mild` is 0 only while it may bite: with its mouth shut its touch does no harm.",
         "execute if %s if %s run function %s" % (on("hold", "1.."), on("jaws", "1.."), fn("mouth_shut")),
         "execute if %s run return run %s" % (on("hold", "1.."), score("jaws", 0)),
         "execute if %s run return run scoreboard players add jaws %s 2" % (on("jaws", "..-1"), S),
@@ -132,7 +132,7 @@ def functions():
     guest("bites", score("jaws", -44), "function " + fn("mouth_shut"), here("entity.evoker_fangs.attack", 1.6, 0.5))
     guest("walks", "# As the body, where it stands.",
           "function " + fn("jaws"),
-          "execute if %s run %s" % (on("jaws", "14.."), score("mild", 0)), "execute unless %s run %s" % (on("jaws", "14.."), score("mild", 1)),
+          "execute if %s run %s" % (on("jaws", "14.."), score("mild", 0)), "execute unless %s run scoreboard players add mild %s 1" % (on("jaws", "14.."), S), "execute if %s run %s" % (on("mild", "3.."), score("mild", 1)),
           "execute if %s run particle minecraft:falling_water ~ ~5 ~ 2.4 2 2.4 0 8" % on("coats", "3"),
           "execute if %s %s" % (on("held", str(STAGGER)), put_on(0, -24, 0.2)),
           "execute if %s if %s %s" % (on("held", str(FLOORED)), on("hold", "14.."), put_on(0, -76, 2.6)),
@@ -332,7 +332,7 @@ def part():
             {"id": "condition/guest-lies", "subject": "party", "test": LIES}, cond("guest-ashore", STATE % "2", "score {{score:state/up-guest}} matches 1.."),
             cond("guest-falls", STATE % "3", "score {{score:state/up-guest}} matches 0"),
             *(cond("guest-coat-%d" % n, STATE % "3", on("beat", "1"), on("coats", str(n)), on("settled", "4..")) for n in (3, 2, 1)),
-            cond("guest-mild", STATE % "2..3", on("mild", "1"), on("gait", "1..5"), note="Its mouth is shut: guest/jaws."),
+            cond("guest-mild", STATE % "2..3", on("mild", "1"), note="Its mouth is shut: guest/jaws. The score goes 1, 2, 1, so that this comes true again every four ticks."),
             cond("guest-dines", *["score {{score:state/guest}} matches 3"], on("held", str(FED)), on("beat", "1")),
             cond("guest-glares", STATE % "3", on("glare", "1")),
             cond("guest-forgets", STATE % "3", on("lost", "6..8"), "entity @s[gamemode=adventure]", subject="player", note="Nobody nearer for six seconds: guest/heeds."),
@@ -363,6 +363,7 @@ def part():
 def arrives():
     """The last of the townsfolk is down: it stands up in the harbour."""
     return [built("guest"), *(built("dish-%d" % n) for n in DISHES), run("night/guest/fresh"), clip("guest", "rise"), put("guest", 1),
+            {"type": "set-checkpoint", "anchor": "anchor/fire-quay"},
             sound("entity.warden.emerge", "guest-stand", 8.0, 0.5), steps(
                 (angler.TICKS["rise"], [clip("guest", "wait"), say("Something stands up in the harbour. It smells of fish.")]),
                 (angler.TICKS["rise"] + 60, [say("Maren, down on the quay: There. The guest of honour. Always so punctual.")]))]

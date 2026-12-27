@@ -1,4 +1,4 @@
-# Its mouth opens before every bite, and shuts on it. `mild`: with its mouth shut its touch does no harm.
+# Its mouth opens before every bite, and shuts on it. `mild` is 0 only while it may bite: with its mouth shut its touch does no harm.
 execute if score hold ht_night matches 1.. if score jaws ht_night matches 1.. run function {{own:night/guest/mouth_shut}}
 execute if score hold ht_night matches 1.. run return run scoreboard players set jaws ht_night 0
 execute if score jaws ht_night matches ..-1 run return run scoreboard players add jaws ht_night 2

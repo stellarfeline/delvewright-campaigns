@@ -792,12 +792,11 @@
       },
       {
         "id": "condition/guest-mild",
-        "note": "Its mouth is shut: guest/jaws.",
+        "note": "Its mouth is shut: guest/jaws. The score goes 1, 2, 1, so that this comes true again every four ticks.",
         "subject": "party",
         "test": [
           "if score {{score:state/guest}} matches 2..3",
-          "if score mild ht_night matches 1",
-          "if score gait ht_night matches 1..5"
+          "if score mild ht_night matches 1"
         ]
       },
       {
@@ -11113,6 +11112,10 @@
             "state": "state/guest",
             "type": "set-state",
             "value": 1
+          },
+          {
+            "anchor": "anchor/fire-quay",
+            "type": "set-checkpoint"
           },
           {
             "at": {
@@ -37463,6 +37466,511 @@
         "requires_flags": [
           "flag/first-fire-lit",
           "flag/seen-dinner-is-served"
+        ]
+      },
+      {
+        "effects": [
+          {
+            "state": "state/spent-lamp-1",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-1"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-1",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-1"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_1",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-1"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-lamp-2",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-2"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-2",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-2"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_2",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-2"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-lamp-3",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-3"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-3",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-3"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_3",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-3"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-lamp-4",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-4"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-4",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-4"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_4",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-4"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-lamp-5",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-5"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-5",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-5"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_5",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-5"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-1",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-1",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-2",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-2",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-3",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-3",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-4",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-4",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-5",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-5",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-6",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-6",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-bell",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-bell"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-dish",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-dish-1",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/dish-1",
+            "clip": "gone",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-dish-2",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/dish-2",
+            "clip": "gone",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-dish-3",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/dish-3",
+            "clip": "gone",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "function": "night/guest/fresh",
+            "type": "run",
+            "when": {
+              "forbids_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/guest",
+            "clip": "wait",
+            "type": "play-clip",
+            "when": {
+              "forbids_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/guest",
+            "when": {
+              "forbids_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "state": "state/guest",
+            "type": "set-state",
+            "value": 1,
+            "when": {
+              "forbids_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "function": "night/guest/fresh",
+            "type": "run",
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "function": "night/guest/lies",
+            "type": "run",
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/guest",
+            "clip": "lie",
+            "type": "play-clip",
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/guest",
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "state": "state/guest",
+            "type": "set-state",
+            "value": 4,
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ],
+        "id": "trigger/ready-again",
+        "on": {
+          "on": "wipe"
+        },
+        "once": false,
+        "requires_flags": [
+          "flag/first-fire-lit"
         ]
       },
       {
