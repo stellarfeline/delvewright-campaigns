@@ -30,7 +30,7 @@ TEXTURE = {"id": "guest-body", "replaces": "minecraft:entity/illager/vindicator"
 GUEST = {"id": "wave/guest", "anchor": "anchor/guest-shore", "health_bar": {"range": 64, "title": "The Guest of Honour", "color": "blue", "style": "notched_6"},
          "mobs": [{"entity": "minecraft:vindicator", "name": "The Guest of Honour", "count": 1,
                    "attributes": {"attack_damage": 10, "follow_range": 64, "max_health": HEALTH, "movement_speed": 0.2,
-                                  "scale": 4, "knockback_resistance": 1}}]}
+                                  "scale": 3.2, "knockback_resistance": 1}}]}
 DISHES = {1: "chicken", 2: "stew", 3: "cakes"}  # the lamp each is set down under
 
 
@@ -97,11 +97,11 @@ def functions():
               "data merge entity @s {start_interpolation:0,interpolation_duration:%d}" % ticks)
     guest("gone", "kill @e[type=minecraft:block_display,tag=ht_guest]")
     guest("fresh", "# Whole again: every coat on, and nothing of the last fight kept.", "scoreboard objectives add %s dummy" % S,
-          score("coats", 3), score("owed", 0), score("down", 0), score("met", 0))
+          score("ashore", 0), score("coats", 3), score("owed", 0), score("down", 0), score("met", 0))
     guest("comes", "# It is ashore: what it looks like, and the clock of the fight.", "scoreboard objectives add %s dummy" % S,
           *(score(n, 0) for n in ("hold", "held", "lost", "jaws", "gait", "settled", "far", "beam", "still", "at-x", "at-z")), score("mild", 1),
           "execute store result score guests %s if entity @a[gamemode=!spectator]" % S,
-          "execute if %s run %s" % (on("met", "1"), score("guests", 0)), score("met", 1),
+          "execute if %s run %s" % (on("met", "1"), score("guests", 0)), score("met", 1), score("ashore", 1),
           "function " + fn("made"),
           "execute at %s run %s" % (BODY, heard("entity.elder_guardian.curse", 2, 0.6)),
           "schedule function %s 2t" % fn("step"))
@@ -211,7 +211,7 @@ def functions():
     # it goes under, and what it had lost is owed when it comes up
     guest("under", "execute as %s store result score hp %s run data get entity @s Health" % (BODY, S),
           "scoreboard players set owed %s %d" % (S, HEALTH), "scoreboard players operation owed %s -= hp %s" % (S, S),
-          "execute if %s run %s" % (on("owed", "..9"), score("owed", 0)), score("lost", 0), score("far", 1),
+          "execute if %s run %s" % (on("owed", "..9"), score("owed", 0)), score("lost", 0), score("far", 1), score("ashore", 0),
           "execute positioned {{pos:anchor/guest-shore}} if entity @a[distance=..72,gamemode=adventure] run %s" % score("far", 0),
           "execute at %s run particle minecraft:splash ~ ~3 ~ 2.6 3 2.6 0.2 500 force" % BODY,
           "execute at %s run %s" % (BODY, heard("entity.generic.splash", 2, 0.5)), "function " + fn("gone"))
@@ -337,7 +337,7 @@ def part():
         "conditions": [
             {"id": "condition/guest-struck", "subject": "party", "test": [flag_set("guest-struck")]},
             {"id": "condition/guest-is-down", "subject": "party", "test": ["if " + STATE % "4.."]},
-            {"id": "condition/guest-lies", "subject": "party", "test": LIES}, cond("guest-ashore", STATE % "2", "score {{score:state/up-guest}} matches 1.."),
+            {"id": "condition/guest-lies", "subject": "party", "test": LIES}, cond("guest-ashore", STATE % "2", "score {{score:state/up-guest}} matches 1..", on("ashore", "1")),
             cond("guest-falls", STATE % "3", "score {{score:state/up-guest}} matches 0"),
             *(cond("guest-coat-%d" % n, STATE % "3", on("beat", "1"), on("coats", str(n)), on("settled", "4..")) for n in (3, 2, 1)),
             cond("guest-mild", STATE % "2..3", on("mild", "1"), note="Its mouth is shut: guest/jaws. The score goes 1, 2, 1, so that this comes true again every four ticks."),
