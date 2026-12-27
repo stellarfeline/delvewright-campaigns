@@ -130,6 +130,6 @@ def write(beats, documents):
     # what the festival builds into its town for good; its festival-night and race batches stay behind
     save("world-edits.json", "world-edits",
          {"batches": lit([b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect" and "node-cat-den" not in json.dumps(b)])
-          + [NOTCH, table.batch(), *stamped(), scenes.floor_at_sea()]})
+          + [NOTCH, table.batch(), *table.by_effect(), *stamped(), scenes.floor_at_sea()]})
     os.makedirs(os.path.join(CAMPAIGN, "terrain"), exist_ok=True)
     shutil.copyfile(os.path.join(FESTIVAL, "terrain", "island.png"), os.path.join(CAMPAIGN, "terrain", "island.png"))

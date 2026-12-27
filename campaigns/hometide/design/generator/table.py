@@ -1,8 +1,9 @@
 """The long table in the square, under its lamp: laid once, and there by day and by night.
 
 It runs west to east down the middle of the square, under a pergola (`dress.py`), its head under the cathedral's front. Four places are left open in
-its middle row, under a runner by day (`assembly/cloth`): a party can only be set down where the shipped world has floor (DW1141).
-The turn sinks them, and holds whoever is in them. Cells are the world's."""
+its middle row: a party can only be set down where the shipped world has floor (DW1141). The runner is laid over them as the first
+of the party comes onto the square (`COVERED`), so that the table carries whoever walks on it by day, and taken up as the party is
+laid there (`OPEN`). The turn sinks them, and holds whoever is in them. Cells are the world's."""
 from cells import AIR
 from marks import MARKS
 
@@ -72,6 +73,21 @@ def batch():
                      if block else {"verb": "carve", "region": name})
     return {"id": "batch/the-long-table", "area": "area/site", "edits": edits,
             "note": "The long table in the square, its chairs, the beam its lamp hangs from, and the black box under the paving."}
+
+
+def places(id, edit, note):
+    lo, hi = ((x - BASE[0], WALK - BASE[1], MID - BASE[2]) for x in PLACES)
+    return {"id": "batch/" + id, "area": "area/site", "applied": "by-effect", "note": note, "edits": [
+        {"verb": "select", "name": "region/places", "shape": {"kind": "box", "frame": {"kind": "anchor-relative", "anchor": "anchor/table"},
+                                                             "min": list(lo), "max": list(hi)}}, {**edit, "region": "region/places"}]}
+
+
+def by_effect():
+    return [places("places-covered", {"verb": "fill", "recipe": {"blocks": [{"block": "minecraft:" + RUNNER, "weight": 1.0}]}}, "The runner over the party's four places."),
+            places("places-open", {"verb": "carve"}, "The party's four places, open again.")]
+
+
+COVERED, OPEN = ({"type": "apply-edits", "batch": "batch/places-" + n} for n in ("covered", "open"))
 
 
 def mark(x, y, z):

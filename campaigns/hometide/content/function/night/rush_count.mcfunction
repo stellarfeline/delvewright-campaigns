@@ -37,6 +37,32 @@ execute if score owe-late-home ht_night matches 2 if score age ht_night matches 
 execute if score owe-late-mud ht_night matches 2 if score {{score:state/up-late-mud}} matches 1.. run scoreboard players set owe-late-mud ht_night 0
 execute if score owe-late-mud ht_night matches 2 if score age ht_night matches 8.. run scoreboard players set owe-late-mud ht_night 0
 # Those standing, and those still to come: as many as the game will send for a party of this size.
+execute store result score some ht_night run scoreboard players get {{score:state/up-upstairs}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-cooper}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-netloft}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-eaves}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-road}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-road-high}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-nave}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-stair}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-gate}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-tower}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-yard}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-home}}
+scoreboard players operation standing ht_night += some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-mud}}
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-rush-west}}
 scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-rush-east}}
@@ -132,6 +158,19 @@ bossbar set hometide:left players @a
 scoreboard objectives add ht_away dummy
 scoreboard objectives add ht_called dummy
 scoreboard players set @a ht_called 0
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/upstairs}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/cooper}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/netloft}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/eaves}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/road}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/road-high}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/nave}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/stair}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/gate}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/tower}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/yard}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/home}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/mud}} at @s run function {{own:night/last_looks}}
 execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/rush-west}} at @s run function {{own:night/last_looks}}
 execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/rush-east}} at @s run function {{own:night/last_looks}}
 execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/rush-town}} at @s run function {{own:night/last_looks}}

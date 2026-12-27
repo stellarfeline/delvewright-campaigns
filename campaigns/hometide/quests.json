@@ -482,16 +482,6 @@
       },
       {
         "at": {
-          "anchor": "anchor/table"
-        },
-        "facing": "south",
-        "id": "assembly/cloth",
-        "initial": "laid",
-        "rig": "rig/hometide-cloth",
-        "seen_from": 96
-      },
-      {
-        "at": {
           "anchor": "anchor/lamp-room"
         },
         "facing": "south",
@@ -1284,6 +1274,19 @@
         "subject": "party",
         "test": [
           "if score {{score:state/last-stand}} matches 2",
+          "if score {{score:state/up-upstairs}} matches 0",
+          "if score {{score:state/up-cooper}} matches 0",
+          "if score {{score:state/up-netloft}} matches 0",
+          "if score {{score:state/up-eaves}} matches 0",
+          "if score {{score:state/up-road}} matches 0",
+          "if score {{score:state/up-road-high}} matches 0",
+          "if score {{score:state/up-nave}} matches 0",
+          "if score {{score:state/up-stair}} matches 0",
+          "if score {{score:state/up-gate}} matches 0",
+          "if score {{score:state/up-tower}} matches 0",
+          "if score {{score:state/up-yard}} matches 0",
+          "if score {{score:state/up-home}} matches 0",
+          "if score {{score:state/up-mud}} matches 0",
           "if score {{score:state/up-rush-west}} matches 0",
           "if score {{score:state/up-rush-east}} matches 0",
           "if score {{score:state/up-rush-town}} matches 0",
@@ -1300,6 +1303,110 @@
           "if score {{score:state/up-late-yard}} matches 0",
           "if score {{score:state/up-late-home}} matches 0",
           "if score {{score:state/up-late-mud}} matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-upstairs",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-upstairs ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-cooper",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-cooper ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-netloft",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-netloft ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-eaves",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-eaves ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-road",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-road ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-road-high",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-road-high ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-nave",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-nave ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-stair",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-stair ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-gate",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-gate ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-tower",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-tower ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-yard",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-yard ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-home",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-home ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/unseen-mud",
+        "note": "Nobody was near them when the lock came off: night/rush_begins.",
+        "subject": "party",
+        "test": [
+          "if score near-mud ht_night matches 0"
         ]
       },
       {
@@ -2384,10 +2491,6 @@
           },
           {
             "assembly": "assembly/dish-cakes",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/cloth",
             "type": "spawn-assembly"
           },
           {
@@ -7439,6 +7542,10 @@
           ],
           "obj/wake-on-the-table": [
             {
+              "batch": "batch/places-open",
+              "type": "apply-edits"
+            },
+            {
               "from": "party",
               "to": {
                 "anchor": "anchor/table",
@@ -7449,11 +7556,6 @@
                 ]
               },
               "type": "teleport"
-            },
-            {
-              "assembly": "assembly/cloth",
-              "clip": "gone",
-              "type": "play-clip"
             },
             {
               "function": "day/wake",
@@ -8136,6 +8238,214 @@
               {
                 "function": "night/rush_again",
                 "type": "run",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/upstairs",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/cooper",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/netloft",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/eaves",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/road",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/road-high",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/nave",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/stair",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/gate",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/tower",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/yard",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/home",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/last-stand",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/mud",
                 "when": {
                   "forbids_flags": [
                     "flag/quay-fire-lit"
@@ -10879,6 +11189,214 @@
                 },
                 {
                   "type": "despawn-wave",
+                  "wave": "wave/upstairs",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/cooper",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/netloft",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/eaves",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/road",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/road-high",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/nave",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/stair",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/gate",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/tower",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/yard",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/home",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/mud",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
                   "wave": "wave/rush-west",
                   "when": {
                     "forbids_flags": [
@@ -11698,6 +12216,214 @@
                 {
                   "function": "night/rush_again",
                   "type": "run",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/upstairs",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/cooper",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/netloft",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/eaves",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/road",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/road-high",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/nave",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/stair",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/gate",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/tower",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/yard",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/home",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/mud",
                   "when": {
                     "forbids_flags": [
                       "flag/quay-fire-lit"
@@ -12582,6 +13308,214 @@
                 },
                 {
                   "type": "despawn-wave",
+                  "wave": "wave/upstairs",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/cooper",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/netloft",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/eaves",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/road",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/road-high",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/nave",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/stair",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/gate",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/tower",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/yard",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/home",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
+                  "wave": "wave/mud",
+                  "when": {
+                    "forbids_flags": [
+                      "flag/quay-fire-lit"
+                    ],
+                    "requires_state": [
+                      {
+                        "op": "at-least",
+                        "state": "state/last-stand",
+                        "value": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "despawn-wave",
                   "wave": "wave/rush-west",
                   "when": {
                     "forbids_flags": [
@@ -13233,225 +14167,339 @@
             "type": "run"
           },
           {
-            "function": "night/ran_past_upstairs",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-upstairs",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_cooper",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-cooper",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_netloft",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-netloft",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_eaves",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-eaves",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_road",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-road",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_road-high",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-road-high",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_nave",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-nave",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_stair",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-stair",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_gate",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-gate",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_tower",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-tower",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_yard",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-yard",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_home",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-home",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "function": "night/ran_past_mud",
-            "type": "run",
-            "when": {
-              "requires_state": [
-                {
-                  "op": "at-least",
-                  "state": "state/up-mud",
-                  "value": 1
-                }
-              ]
-            }
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/upstairs"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/cooper"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/netloft"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/eaves"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/road"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/road-high"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/nave"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/stair"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/gate"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/tower"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/yard"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/home"
-          },
-          {
-            "type": "despawn-wave",
-            "wave": "wave/mud"
+            "steps": [
+              {
+                "at_ticks": 4,
+                "effects": [
+                  {
+                    "function": "night/ran_past_upstairs",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-upstairs"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-upstairs",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/upstairs",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-upstairs"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_cooper",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-cooper"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-cooper",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/cooper",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-cooper"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_netloft",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-netloft"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-netloft",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/netloft",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-netloft"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_eaves",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-eaves"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-eaves",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/eaves",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-eaves"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_road",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-road"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-road",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/road",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-road"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_road-high",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-road-high"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-road-high",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/road-high",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-road-high"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_nave",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-nave"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-nave",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/nave",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-nave"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_stair",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-stair"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-stair",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/stair",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-stair"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_gate",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-gate"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-gate",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/gate",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-gate"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_tower",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-tower"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-tower",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/tower",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-tower"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_yard",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-yard"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-yard",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/yard",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-yard"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_home",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-home"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-home",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/home",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-home"
+                      ]
+                    }
+                  },
+                  {
+                    "function": "night/ran_past_mud",
+                    "type": "run",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-mud"
+                      ],
+                      "requires_state": [
+                        {
+                          "op": "at-least",
+                          "state": "state/up-mud",
+                          "value": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/mud",
+                    "when": {
+                      "requires_conditions": [
+                        "condition/unseen-mud"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
           },
           {
             "at": {
@@ -14051,11 +15099,59 @@
               },
               {
                 "type": "despawn-wave",
-                "wave": "wave/mud"
+                "wave": "wave/doors"
               },
               {
                 "type": "despawn-wave",
-                "wave": "wave/doors"
+                "wave": "wave/upstairs"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/cooper"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/netloft"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/eaves"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/road"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/road-high"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/nave"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/stair"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/gate"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/tower"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/yard"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/home"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/mud"
               },
               {
                 "type": "despawn-wave",
@@ -14261,6 +15357,54 @@
             "state": "state/last-stand",
             "type": "set-state",
             "value": 2
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/upstairs"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/cooper"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/netloft"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/eaves"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/road"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/road-high"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/nave"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/stair"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/gate"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/tower"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/yard"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/home"
           },
           {
             "type": "despawn-wave",
@@ -18182,6 +19326,136 @@
           {
             "amplifier": 0,
             "audience": {
+              "wave": "wave/upstairs"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/cooper"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/netloft"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/eaves"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/road"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/road-high"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/nave"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/stair"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/gate"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/tower"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/yard"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/home"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/mud"
+            },
+            "effect": "minecraft:glowing",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          },
+          {
+            "amplifier": 0,
+            "audience": {
               "wave": "wave/rush-west"
             },
             "effect": "minecraft:glowing",
@@ -18353,6 +19627,123 @@
           {
             "amount": 1,
             "audience": {
+              "wave": "wave/upstairs"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/cooper"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/netloft"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/eaves"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/road"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/road-high"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/nave"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/stair"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/gate"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/tower"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/yard"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/home"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
+              "wave": "wave/mud"
+            },
+            "by": "actor",
+            "damage_type": "generic",
+            "type": "damage"
+          },
+          {
+            "amount": 1,
+            "audience": {
               "wave": "wave/rush-west"
             },
             "by": "actor",
@@ -18504,6 +19895,214 @@
       },
       {
         "effects": [
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/upstairs"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/cooper"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/netloft"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/eaves"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/road"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/road-high"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/nave"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/stair"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/gate"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/tower"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/yard"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/home"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
+          {
+            "amount": 1000,
+            "audience": {
+              "wave": "wave/mud"
+            },
+            "damage_type": "generic",
+            "in": {
+              "anchor": "anchor/rack-1",
+              "extent": [
+                200,
+                100,
+                130
+              ]
+            },
+            "type": "damage"
+          },
           {
             "amount": 1000,
             "audience": {
@@ -20014,6 +21613,214 @@
           {
             "function": "night/rush_again",
             "type": "run",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/upstairs",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/cooper",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/netloft",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/eaves",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/road",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/road-high",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/nave",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/stair",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/gate",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/tower",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/yard",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/home",
+            "when": {
+              "forbids_flags": [
+                "flag/quay-fire-lit"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/last-stand",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/mud",
             "when": {
               "forbids_flags": [
                 "flag/quay-fire-lit"
@@ -48231,6 +50038,10 @@
           {
             "assembly": "assembly/bunting-castle-west",
             "type": "spawn-assembly"
+          },
+          {
+            "batch": "batch/places-covered",
+            "type": "apply-edits"
           }
         ],
         "id": "trigger/the-cords-hang",
