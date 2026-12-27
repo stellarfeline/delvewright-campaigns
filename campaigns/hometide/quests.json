@@ -1705,20 +1705,6 @@
         ]
       },
       {
-        "id": "condition/the-boat-grounds",
-        "subject": "party",
-        "test": [
-          "if score {{score:flag/tide-is-out}} matches 1"
-        ]
-      },
-      {
-        "id": "condition/the-boat-lifts",
-        "subject": "party",
-        "test": [
-          "if score {{score:flag/tide-is-in}} matches 1"
-        ]
-      },
-      {
         "id": "condition/tell-whet-on",
         "note": "Cued by content/function/tell/whet_on.",
         "subject": "player",
@@ -11863,8 +11849,8 @@
               "type": "run"
             },
             {
-              "flag": "flag/tide-is-out",
-              "type": "set-flag"
+              "function": "boat_aground",
+              "type": "run"
             },
             {
               "style": "chat",
@@ -14249,6 +14235,10 @@
               {
                 "at_ticks": 132,
                 "effects": [
+                  {
+                    "function": "boat_afloat",
+                    "type": "run"
+                  },
                   {
                     "flag": "flag/tide-is-in",
                     "type": "set-flag"
@@ -46470,34 +46460,6 @@
         "id": "trigger/the-town-falls",
         "on": {
           "condition": "condition/the-town-falls",
-          "on": "when"
-        },
-        "once": true
-      },
-      {
-        "effects": [
-          {
-            "function": "boat_aground",
-            "type": "run"
-          }
-        ],
-        "id": "trigger/the-boat-grounds",
-        "on": {
-          "condition": "condition/the-boat-grounds",
-          "on": "when"
-        },
-        "once": true
-      },
-      {
-        "effects": [
-          {
-            "function": "boat_afloat",
-            "type": "run"
-          }
-        ],
-        "id": "trigger/the-boat-lifts",
-        "on": {
-          "condition": "condition/the-boat-lifts",
           "on": "when"
         },
         "once": true

@@ -1,5 +1,36 @@
 # The water comes back, layer 8 of 8 from the floor. Written by design/generator/tide.py.
-execute positioned {{pos:anchor/quay-board}} run fill ~-18 ~-2 ~11 ~29 ~-2 ~41 minecraft:water replace minecraft:air
+execute positioned {{pos:anchor/quay-board}} run fill ~-8 ~-2 ~11 ~4 ~-2 ~11 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~14 ~-2 ~11 ~21 ~-2 ~11 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-8 ~-2 ~12 ~21 ~-2 ~13 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-8 ~-2 ~14 ~22 ~-2 ~15 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-9 ~-2 ~16 ~22 ~-2 ~16 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-9 ~-2 ~17 ~24 ~-2 ~17 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-10 ~-2 ~18 ~24 ~-2 ~19 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-11 ~-2 ~20 ~25 ~-2 ~21 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-12 ~-2 ~22 ~25 ~-2 ~23 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-13 ~-2 ~24 ~26 ~-2 ~25 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-13 ~-2 ~26 ~27 ~-2 ~26 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-14 ~-2 ~27 ~27 ~-2 ~27 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-14 ~-2 ~28 ~28 ~-2 ~28 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-15 ~-2 ~29 ~29 ~-2 ~29 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-15 ~-2 ~30 ~4 ~-2 ~30 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-2 ~30 ~29 ~-2 ~30 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-16 ~-2 ~31 ~28 ~-2 ~31 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-18 ~-2 ~32 ~-18 ~-2 ~32 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-16 ~-2 ~32 ~27 ~-2 ~32 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-18 ~-2 ~33 ~-15 ~-2 ~33 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-13 ~-2 ~33 ~26 ~-2 ~33 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-14 ~-2 ~34 ~25 ~-2 ~34 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-14 ~-2 ~35 ~20 ~-2 ~35 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~23 ~-2 ~35 ~23 ~-2 ~35 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-13 ~-2 ~36 ~19 ~-2 ~36 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-11 ~-2 ~37 ~18 ~-2 ~37 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-9 ~-2 ~38 ~-3 ~-2 ~38 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-1 ~-2 ~38 ~17 ~-2 ~38 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-7 ~-2 ~39 ~9 ~-2 ~39 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~13 ~-2 ~39 ~14 ~-2 ~39 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-2 ~-2 ~40 ~9 ~-2 ~40 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~3 ~-2 ~41 ~6 ~-2 ~41 minecraft:water
 execute positioned {{pos:anchor/quay-board}} run setblock ~25 ~-2 ~19 minecraft:sea_pickle[pickles=3,waterlogged=true]
 execute positioned {{pos:anchor/quay-board}} run fill ~23 ~-2 ~16 ~24 ~-2 ~16 minecraft:sea_pickle[pickles=4,waterlogged=true]
 execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-2 ~11 ~12 ~-2 ~11 minecraft:stone_brick_stairs[facing=north,half=bottom,shape=straight,waterlogged=true]

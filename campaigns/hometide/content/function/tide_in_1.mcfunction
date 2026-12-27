@@ -1,3 +1,30 @@
 # The water comes back, layer 1 of 8 from the floor. Written by design/generator/tide.py.
-execute positioned {{pos:anchor/quay-board}} run fill ~-6 ~-9 ~23 ~20 ~-9 ~35 minecraft:water replace minecraft:air
+execute positioned {{pos:anchor/quay-board}} run fill ~3 ~-9 ~23 ~4 ~-9 ~23 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~23 ~7 ~-9 ~23 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~2 ~-9 ~24 ~4 ~-9 ~24 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~24 ~9 ~-9 ~24 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~ ~-9 ~25 ~4 ~-9 ~25 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~25 ~15 ~-9 ~25 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-1 ~-9 ~26 ~4 ~-9 ~26 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~26 ~13 ~-9 ~26 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~15 ~-9 ~26 ~17 ~-9 ~26 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-2 ~-9 ~27 ~4 ~-9 ~27 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~27 ~7 ~-9 ~27 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~11 ~-9 ~27 ~18 ~-9 ~27 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-3 ~-9 ~28 ~4 ~-9 ~28 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~28 ~19 ~-9 ~28 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-3 ~-9 ~29 ~-2 ~-9 ~29 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~ ~-9 ~29 ~4 ~-9 ~29 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~29 ~16 ~-9 ~29 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~18 ~-9 ~29 ~19 ~-9 ~29 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-4 ~-9 ~30 ~4 ~-9 ~30 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~30 ~20 ~-9 ~30 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-5 ~-9 ~31 ~4 ~-9 ~31 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~31 ~18 ~-9 ~31 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-6 ~-9 ~32 ~4 ~-9 ~32 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~32 ~15 ~-9 ~32 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-4 ~-9 ~33 ~4 ~-9 ~33 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-9 ~33 ~11 ~-9 ~33 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~-1 ~-9 ~34 ~8 ~-9 ~34 minecraft:water
+execute positioned {{pos:anchor/quay-board}} run fill ~5 ~-9 ~35 ~5 ~-9 ~35 minecraft:water
 execute positioned {{pos:anchor/quay-board}} run fill ~8 ~-9 ~27 ~9 ~-9 ~27 minecraft:iron_chain[axis=x,waterlogged=true]
