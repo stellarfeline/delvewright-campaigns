@@ -34,7 +34,7 @@ Do all of it, or some, or none, in any order. Then go and find Maren, and sit do
 
 **Lending a hand.** Winches, ropes, wedges, grindstones, mats: right-click the thing itself. If you've been given something to bring, hold it in your hand first.
 
-**Finding your way.** Your compass points to what you're doing, and your journal lists everything you've taken on. If you're lost, remember that the square is up and the quay is down.
+**Finding your way.** Your compass points to what you're doing, and your book of Notes for Our Guests lists everything you've taken on. If you're lost, remember that the square is up and the quay is down.
 
 **Supper ends the errands.** Once you've sat down, the day's work is over, so finish what you want to finish first.
 

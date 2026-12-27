@@ -168,7 +168,7 @@ def weapons():
             task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Once to lay a blade on, and again to take it off while it sings. There are four.",
                  condition="condition/four-edges", told=beat("opens", "The old weapons are sharp."), **BY_DAY)],
             "weapons-sharp", {"ask-torvald": [flag("stone-turning")], "sharpen-the-weapons": [
-                run("day/whet/racked"), say("Torvald: Look at that. You could shave a cloud. They'll look very fine on the rack in the square.")]}),
+                run("day/whet/racked"), say("Torvald: Look at that. You could shave a cloud. I'll set them out on the rack in the square.")]}),
         "condition": {"id": "condition/four-edges", "subject": "party", "test": ["if score blades ht_day matches 4.."],
                       "note": "Counted by content/function/day/whet: a blade taken off the stone while it sings."},
         "triggers": [{"id": "trigger/grindstone", "at": "anchor/forge-anvil", "highlight": {"within": 6},
@@ -229,7 +229,7 @@ def dishes():
         cook("cakes", "cook-cakes", "carved_pumpkin[facing=east]", "Use the pumpkin", "In the bakery too.", "The cakes are iced."),
         lay("cakes", "mat-3", "paper", "The heap of cakes")],
         "dishes-cooked", {
-            "cook-chicken": [hands("bone", "Sigurd's Chicken", "cooked_chicken"), *smell("bakery-counter"), say("Sigurd: Golden! No nibbling on the way. ...Oh, go on. Have some more!")],
+            "cook-chicken": [hands("bone", "Roast Chicken", "cooked_chicken"), *smell("bakery-counter"), say("Sigurd: Golden! No nibbling on the way. ...Oh, go on. Have some more!")],
             "lay-chicken": down("chicken"),
             "cook-stew": [hands("bowl", "Turnip Stew", "beetroot_soup"), *smell("cook-stew"), say("Sigurd: Turnips! They'll put some flesh on you.")],
             "lay-stew": down("stew"),

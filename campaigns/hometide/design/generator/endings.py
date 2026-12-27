@@ -167,7 +167,7 @@ def part():
     x, y, z = scenes.SPOT["later-stand"]
     return {
         "quests": [quest(FINALE, 3, "End the evening.", [
-            task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Board the boat, take the chairs on the quay, or wait. To stop playing for the night, see Maren's guest list by the fire.",
+            task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Board the boat, take the chairs, or do nothing until it gets up. To end on what you saw, take Maren's guest list by the fire.",
                  condition="condition/evening-over", told=beat("survives", "The evening is over."))],
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
             done=[when({"type": "campaign-complete", "ending": "ending/" + slug,

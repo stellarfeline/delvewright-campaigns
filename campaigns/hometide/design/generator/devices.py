@@ -112,7 +112,7 @@ def cask(n):
                                          puff("splash", foot, 60, (1.5, 0.3, 1.0))]))
     first = {3: "cask-1", 6: "cask-4"}.get(n)  # it lies behind another
     return device("let-go-" + a, "wedge-%d" % n, "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
-                  "Let the barrel in front go first." if first else "A wedge. There is nothing behind it.", a, [steps(*rows)], first)
+                  "The barrel in front has to go first. Pull its wedge." if first else "A wedge. There is nothing behind it.", a, [steps(*rows)], first)
 
 
 DAZED = ["nave", "stair"]
