@@ -105,11 +105,13 @@ LAST = [*devices.RUSH, *LATE]  # everyone who has to be down before the night go
 # They come to the quay one group after another, each from another side: (who, from where, what is heard and seen of them first).
 WET = [("entity.generic.splash", 0.7), ("entity.drowned.ambient_water", 0.8)]
 DOORS = [("entity.zombie.attack_wooden_door", 0.7), ("block.bell.use", 0.6)]
+LIGHTS = [("soul_fire_flame", 90), ("splash", 120)]  # over the place they will come from, bright enough for the night
 GROUPS = [(["rush-west"], "shore-west", WET), (["rush-town"], "doors", DOORS), (["rush-east"], "guest-shore", WET),
           (["late-" + w for w in LEFT if LEFT[w][0] == "doors"], "doors", DOORS),
           (["late-" + w for w in LEFT if LEFT[w][0] == "shore-west"], "shore-west", WET)]
 AT_THE_QUAY = 45  # blocks from the last fire: nobody is sent while the whole party is farther away
-SOON, PATIENCE = 8, 50  # half seconds after a group is called: the next may follow once few still stand, and follows whatever stands
+SOON, PATIENCE = 8, 36  # half seconds after a group is called: the next may follow once few still stand, and follows whatever stands
+FEW = 2  # few: this many more than the party counts
 for _n in (1, 2):
     devices.IN_LAMP[_n] = devices.IN_LAMP[_n] + list(LATE)
 
@@ -243,9 +245,8 @@ def group(k):
     """One group: heard and seen where it will come from, and there two seconds later. Whoever it is stays owed until then."""
     who, side, noise = GROUPS[k]
     return {"id": "trigger/group-%d" % (k + 1), "on": {"on": "when", "condition": "condition/group-%d-is-next" % (k + 1)}, "once": False, "effects": [
-        run("night/rush_called"), *(sound(n, side, 5.0, pitch, "hostile") for n, pitch in noise), puff("large_smoke", side, 60, (2.5, 1.0, 2.5), 0.02),
-        puff("splash" if noise is WET else "cloud", side, 80, (2.5, 0.6, 2.5), 0.05),
-        steps((40, [*(dict(comes(w)[0], when={"requires_conditions": ["condition/owes-" + w]}) for w in who), run("night/rush_came_%d" % (k + 1))]),
+        run("night/rush_called"), *(sound(n, side, 5.0, pitch, "hostile") for n, pitch in noise), *(puff(what, (side, 0, 2, 0), n, (2.0, 1.6, 2.0), 0.02) for what, n in LIGHTS),
+        steps((20, [puff(what, (side, 0, 2, 0), n, (2.0, 1.6, 2.0), 0.02) for what, n in LIGHTS]), (40, [*(dict(comes(w)[0], when={"requires_conditions": ["condition/owes-" + w]}) for w in who), run("night/rush_came_%d" % (k + 1))]),
               (44, [*lay(who, "glowing", 5, 0), *(devices.if_up(e, "oil") for e in lay(who, "glowing", 30, 0))]))]}
 
 
@@ -307,20 +308,24 @@ def functions():
           'bossbar add %s ""' % bar, "bossbar set %s color red" % bar, "bossbar set %s max 40" % bar, n("rush", 1), n("age", PATIENCE), n("next", 0), n("came", 0),
           "schedule function {{own:night/rush_count}} 10t")
     write("rush_again", "# Whoever still stands is owed again; they are sent away after this.",
-          *("execute if score {{score:state/up-%s}} matches 1.. run %s" % (w, n(owe(w), 1)) for w in LAST), n("age", PATIENCE), n("next", 0), n("came", 0))
+          *("execute if score {{score:state/up-%s}} matches 1.. run %s" % (w, n(owe(w), 1)) for w in LAST), *("execute if score %s %s matches 2 run %s" % (owe(w), S, n(owe(w), 1)) for w in LAST),
+          n("age", PATIENCE), n("next", 0), n("came", 0))
     write("rush_called", "# A group is on its way: the next one waits for it.", n("age", 0), n("next", 0))
     for k, (who, _, _) in enumerate(GROUPS):
-        write("rush_came_%d" % (k + 1), "# These are there.", *(n(owe(w), 0) for w in who), n("came", 1))
+        write("rush_came_%d" % (k + 1), "# These are sent: owed still, until they are seen to stand.", *(n(owe(w), 2) for w in who), n("came", 1))
     more = lambda w: [(m["count"]["base"], m["count"]["per_player"]) if isinstance(m["count"], dict) else (m["count"], 0) for m in {**WAVES, **LATE}[w][1]]
     size = {w: (sum(b for b, _ in more(w)), sum(p for _, p in more(w))) for w in LAST}
     write("rush_count", "execute unless score rush %s matches 1 run return 0" % S, n("left", 0), n("standing", 0), n("owed", 0), n("group", 0),
+          "# Whoever was sent is owed until the count of the living has them.",
+          *(x for w in LAST for x in ("execute if score %s %s matches 2 if score {{score:state/up-%s}} matches 1.. run %s" % (owe(w), S, w, n(owe(w), 0)),
+                                     "execute if score %s %s matches 2 if score age %s matches %d.. run %s" % (owe(w), S, S, SOON, n(owe(w), 0)))),
           "# Those standing, and those still to come: as many as the game will send for a party of this size.",
           *(x for w in LAST for x in ("execute store result score some %s run scoreboard players get {{score:state/up-%s}}" % (S, w),
                                      "scoreboard players operation standing %s += some %s" % (S, S))),
           "execute store result score few %s if entity @a[tag=!dw_cutscene]" % S, "scoreboard players operation more %s = few %s" % (S, S), n("more", 1, "remove"),
-          "execute if score more %s matches ..-1 run %s" % (S, n("more", 0)), n("few", 1, "add"),
-          *(x for w in LAST for x in ("execute if score %s %s matches 1 run %s" % (owe(w), S, n("owed", size[w][0], "add")),
-                                     *["execute if score %s %s matches 1 run scoreboard players operation owed %s += more %s" % (owe(w), S, S, S)] * size[w][1])),
+          "execute if score more %s matches ..-1 run %s" % (S, n("more", 0)), n("few", FEW, "add"),
+          *(x for w in LAST for x in ("execute if score %s %s matches 1.. run %s" % (owe(w), S, n("owed", size[w][0], "add")),
+                                     *["execute if score %s %s matches 1.. run scoreboard players operation owed %s += more %s" % (owe(w), S, S, S)] * size[w][1])),
           "scoreboard players operation left %s += standing %s" % (S, S), "scoreboard players operation left %s += owed %s" % (S, S),
           "# The next group is the first with somebody owed. It comes when few still stand, or after a while; and only to a party that is there.",
           *("execute if score %s %s matches 1 run %s" % (owe(w), S, n("group", k + 1)) for k in range(len(GROUPS) - 1, -1, -1) for w in GROUPS[k][0]),

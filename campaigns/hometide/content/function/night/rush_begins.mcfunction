@@ -32,7 +32,7 @@ bossbar add hometide:left ""
 bossbar set hometide:left color red
 bossbar set hometide:left max 40
 scoreboard players set rush ht_night 1
-scoreboard players set age ht_night 50
+scoreboard players set age ht_night 36
 scoreboard players set next ht_night 0
 scoreboard players set came ht_night 0
 schedule function {{own:night/rush_count}} 10t
