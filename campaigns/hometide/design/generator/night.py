@@ -298,7 +298,7 @@ def counted():
              "counts": {"of": {"wave": "wave/" + w}, "region": EVERYWHERE}} for w in [*STREET, *LEFT, *LAST]]
 
 
-STRAYS, NEAR, LOST = 6, 16, 16  # the last so many are looked after: nobody within so many blocks for so many half seconds
+STRAYS, NEAR, LOST = 12, 16, 16  # the last so many are looked after: nobody within so many blocks for so many half seconds
 NORTH = 400  # rows the box of the town above the street's fire is long
 
 

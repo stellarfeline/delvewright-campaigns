@@ -132,22 +132,22 @@ bossbar set hometide:left players @a
 scoreboard objectives add ht_away dummy
 scoreboard objectives add ht_called dummy
 scoreboard players set @a ht_called 0
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/rush-west}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/rush-east}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/rush-town}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-upstairs}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-cooper}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-netloft}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-eaves}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-road}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-road-high}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-nave}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-stair}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-gate}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-tower}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-yard}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-home}} at @s run function {{own:night/last_looks}}
-execute if score left ht_night matches 1..6 if score owed ht_night matches 0 as {{body:wave/late-mud}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/rush-west}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/rush-east}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/rush-town}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-upstairs}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-cooper}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-netloft}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-eaves}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-road}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-road-high}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-nave}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-stair}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-gate}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-tower}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-yard}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-home}} at @s run function {{own:night/last_looks}}
+execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-mud}} at @s run function {{own:night/last_looks}}
 # `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.
 execute if score left ht_night matches 1..4 run scoreboard players add south ht_night 1
 execute unless score left ht_night matches 1..4 run scoreboard players set south ht_night 0
