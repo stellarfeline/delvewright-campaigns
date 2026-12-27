@@ -302,7 +302,7 @@ def part():
             talk("maren-at-table",
                  node("maren-table", "Sit down whenever you're ready! If there's something you'd still like to finish, off you go, I'll keep your "
                       "places. We have a guest of honour tonight, you know.",
-                      option("We're ready for supper.", "sit-down", "Once supper begins, the day's errands are over."),
+                      option("We're ready for supper.", "sit-down", "Once supper begins, the errands are over."),
                       option("A guest of honour?", next="maren-guest")),
                  node("maren-guest", "Oh, look at you, blushing! Every year they ask, and every year they blush.")),
             talk("tove", node("tove-day", "Are you the helpers? Oh, good! I'm Tove, I do the lamps. Five of them, all the way down to the water! There's a "

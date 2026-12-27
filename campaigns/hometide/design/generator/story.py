@@ -18,13 +18,13 @@ CLASSES = {"classes": [{"id": "class/guest", "name": "A Guest", "blurb": "You ca
                                  "contents": {"potion": "minecraft:strong_healing"}}]}]}
 
 CONTAINERS = {"decoration_notice": {
-    "style": "chat", "text": "The barrels, crates and cupboards belong to the townsfolk. There is nothing in them for you."}}
+    "style": "chat", "text": "Leave the barrels, crates and cupboards alone. If you need something, your journal says where it is."}}
 
 # The journal's own pages, as the town hands them to whoever comes ashore.
 GUIDANCE = {"manual": {"title": "Notes for Our Guests", "pages": [
     "Welcome to Kelderby, and a happy Hometide!\n\nMaren on the quay will find you something to do. The lamp on the square "
     "comes first. After that, help whoever you like, in any order, or nobody at all.",
-    "Winches, ropes, wedges, mats: look at the thing and press [[key|use]].\n\nIf you were given something to bring, hold it in "
+    "Winches, ropes, wedges, grindstones, mats: look at the thing and press [[key|use]].\n\nIf you were given something to bring, hold it in "
     "your hand first.\n\nWhat you have taken on is written in this book.",
     "Bread when you are hungry. Hometide Cordial when you have taken a tumble.\n\nWhen you have done enough, talk to Maren at the "
     "long table, and supper begins."]}}

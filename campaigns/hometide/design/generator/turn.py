@@ -66,7 +66,7 @@ def awake():
             {"type": "set-time", "time": {"daytime": town.NIGHT}}, steps(
         (2, [run("day/sink")]),
         (6, [run("day/hold")]),
-        (20, [said("You are on the table.")]),
+        (20, [said("You are tied to the long table.")]),
         (LINE, [said("\"The guest of honour?\"")]),
         (LINE + 30, [said("\"Oh, no, dear. Not you.\"")]),
         (LINE + 62, [said("\"They're just coming ashore.\"")]),

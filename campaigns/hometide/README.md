@@ -32,9 +32,9 @@ Do all of it, or some, or none, in any order. Then go and find Maren, and sit do
 
 **Talking.** Right-click a townsperson, and pick an answer.
 
-**Lending a hand.** Winches, ropes, wedges, grindstones: right-click the thing itself. If you've been given something to bring, hold it in your hand first.
+**Lending a hand.** Winches, ropes, wedges, grindstones, mats: right-click the thing itself. If you've been given something to bring, hold it in your hand first.
 
-**Finding your way.** Your compass points to what you're doing, and your journal lists everything you've taken on. If you're lost, remember that the square is up and the harbour is down.
+**Finding your way.** Your compass points to what you're doing, and your journal lists everything you've taken on. If you're lost, remember that the square is up and the quay is down.
 
 **Supper ends the errands.** Once you've sat down, the day's work is over, so finish what you want to finish first.
 
@@ -53,4 +53,4 @@ To stay on one exact version, use the `:vX.Y.Z` tag from a release page. When yo
 
 ---
 
-*Everything else in this folder gives the story away. Play first.*
+*The other files in this folder are for people who make maps. Play first.*

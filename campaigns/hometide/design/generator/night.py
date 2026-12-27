@@ -177,7 +177,7 @@ def street():
             "the-top-of-the-street": [*comes("low"), *comes("upstairs"), sound("entity.zombie.ambient", "low", 2.0, 0.6),
                                       say("They're coming up the steps!"),
                                       devices.if_up(say("The barrels! Pull the wedges!"), "casks-high")],
-            "past-the-steps": [*comes("mid"), say("Torvald, from below: Those are my blades you have."),
+            "past-the-steps": [*comes("mid"), say("Torvald, from below: Gently with those. A chip in the edge would break my heart."),
                                devices.if_up(say("There are three more barrels right behind you."), "casks-low")],
             "past-the-smithy": [*comes("hanne"), *comes("cooper"), sound("entity.witch.celebrate", "hanne-comes", 2.0, 0.8),
                                 say("Hanne, behind you: Hahaha! Wait for me!"),
