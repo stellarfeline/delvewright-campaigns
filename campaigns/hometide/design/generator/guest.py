@@ -126,11 +126,12 @@ def functions():
         "scoreboard players add jaws %s 2" % S,
         "execute if %s run function %s" % (on("jaws", "2"), fn("mouth_open")),
         "execute if %s run %s" % (on("jaws", "2"), here("entity.ravager.roar", 1.6, 0.5)),
-        *("execute if %s if entity @a[distance=..9,nbt={HurtTime:%ds}] run return run function %s" % (on("jaws", "14.."), k, fn("bites"))
+        *("execute if %s if entity @a[distance=..9,nbt={HurtTime:%ds}] run return run function %s" % (on("jaws", "14.."), k, fn("bitten"))
           for k in (10, 9, 8)),  # this runs every second tick, before or after the hurt body's own
         "execute if %s run function %s" % (on("jaws", "80.."), fn("bites"))]
     guest("jaws", *jaws)
-    guest("bites", score("jaws", -44), score("still", 0), "function " + fn("mouth_shut"), here("entity.evoker_fangs.attack", 1.6, 0.5))
+    guest("bitten", "# Somebody was in the way of it.", score("still", 0), "function " + fn("bites"))
+    guest("bites", score("jaws", -44), "function " + fn("mouth_shut"), here("entity.evoker_fangs.attack", 1.6, 0.5))
     guest("walks", "# As the body, where it stands.",
           "function " + fn("jaws"),
           "execute if %s run %s" % (on("jaws", "14.."), score("mild", 0)), "execute unless %s run scoreboard players add mild %s 1" % (on("jaws", "14.."), S), "execute if %s run %s" % (on("mild", "3.."), score("mild", 1)),
