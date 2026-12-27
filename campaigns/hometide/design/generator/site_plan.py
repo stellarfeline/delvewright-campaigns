@@ -112,6 +112,16 @@ def write(beats, documents):
         for e in dropped:
             d["anchors"].pop(e.replace("edge/", "anchor/seam-"), None)
         d["anchors"] = {k: v for k, v in d["anchors"].items() if k in used or k not in stations}
+    # the party comes by boat, and Maren meets it on the quay: its way begins there, up the main street
+    graph["entry"] = "node/quay"
+    way = graph["critical_path"]
+    if way[0] == "node/square":
+        climb = ["node/quay"] + ["node/%s-%d" % (k, n) for n in range(10, 0, -1) for k in ("street", "flight") if (k, n) != ("street", 10)]
+        graph["critical_path"] = climb + way
+    for d in detail["details"]:
+        d["anchors"].pop("spawn", None)
+        if d["place"] == "node/quay":
+            d["anchors"]["spawn"] = "anchor/spawn"
     graph["beats"] = [{"node": "node/" + n, "quest": q, "objective": o} for n, q, o in beats]
     save("layout-graph.json", "layout-graph", graph)
     save("detail-plan.json", "detail-plan", detail)

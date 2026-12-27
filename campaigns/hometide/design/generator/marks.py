@@ -38,6 +38,7 @@ MARKS = {
         "chair-3": ((107, 64, 460), "south", "the third chair"),
         "chair-4": ((108, 64, 460), "south", "the fourth chair"),
         "fire-quay": ((128, 64, 461), "south", "the night's last fire"),
+        "spawn": ((122, 64, 468), "north", "where the party comes ashore, at the head of the slip"),
         "list-quay": ((130, 64, 461), "south", "the guest list beside it"),
     },
     # The harbour of the story is the cove before the quay. By day it is full to y 62.
