@@ -1,37 +1,97 @@
 execute unless score rush ht_night matches 1 run return 0
 scoreboard players set left ht_night 0
+scoreboard players set standing ht_night 0
+scoreboard players set owed ht_night 0
+scoreboard players set group ht_night 0
+# Those standing, and those still to come: as many as the game will send for a party of this size.
 execute store result score some ht_night run scoreboard players get {{score:state/up-rush-west}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-rush-east}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-rush-town}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-upstairs}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-cooper}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-netloft}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-eaves}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-road}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-road-high}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-nave}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-stair}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-gate}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-tower}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-yard}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-home}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-mud}}
-scoreboard players operation left ht_night += some ht_night
+scoreboard players operation standing ht_night += some ht_night
+execute store result score few ht_night if entity @a[tag=!dw_cutscene]
+scoreboard players operation more ht_night = few ht_night
+scoreboard players remove more ht_night 1
+execute if score more ht_night matches ..-1 run scoreboard players set more ht_night 0
+scoreboard players add few ht_night 1
+execute if score owe-rush-west ht_night matches 1 run scoreboard players add owed ht_night 4
+execute if score owe-rush-west ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-rush-west ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-rush-east ht_night matches 1 run scoreboard players add owed ht_night 4
+execute if score owe-rush-east ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-rush-east ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-rush-town ht_night matches 1 run scoreboard players add owed ht_night 4
+execute if score owe-rush-town ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-rush-town ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-rush-town ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-late-upstairs ht_night matches 1 run scoreboard players add owed ht_night 1
+execute if score owe-late-cooper ht_night matches 1 run scoreboard players add owed ht_night 1
+execute if score owe-late-netloft ht_night matches 1 run scoreboard players add owed ht_night 1
+execute if score owe-late-eaves ht_night matches 1 run scoreboard players add owed ht_night 2
+execute if score owe-late-road ht_night matches 1 run scoreboard players add owed ht_night 2
+execute if score owe-late-road-high ht_night matches 1 run scoreboard players add owed ht_night 2
+execute if score owe-late-nave ht_night matches 1 run scoreboard players add owed ht_night 3
+execute if score owe-late-nave ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-late-stair ht_night matches 1 run scoreboard players add owed ht_night 3
+execute if score owe-late-gate ht_night matches 1 run scoreboard players add owed ht_night 3
+execute if score owe-late-gate ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-late-tower ht_night matches 1 run scoreboard players add owed ht_night 2
+execute if score owe-late-yard ht_night matches 1 run scoreboard players add owed ht_night 2
+execute if score owe-late-home ht_night matches 1 run scoreboard players add owed ht_night 2
+execute if score owe-late-home ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+execute if score owe-late-mud ht_night matches 1 run scoreboard players add owed ht_night 3
+execute if score owe-late-mud ht_night matches 1 run scoreboard players operation owed ht_night += more ht_night
+scoreboard players operation left ht_night += standing ht_night
+scoreboard players operation left ht_night += owed ht_night
+# The next group is the first with somebody owed. It comes when few still stand, or after a while; and only to a party that is there.
+execute if score owe-late-nave ht_night matches 1 run scoreboard players set group ht_night 5
+execute if score owe-late-stair ht_night matches 1 run scoreboard players set group ht_night 5
+execute if score owe-late-mud ht_night matches 1 run scoreboard players set group ht_night 5
+execute if score owe-late-upstairs ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-late-cooper ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-late-netloft ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-late-eaves ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-late-road ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-late-road-high ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-late-gate ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-late-tower ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-late-yard ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-late-home ht_night matches 1 run scoreboard players set group ht_night 4
+execute if score owe-rush-east ht_night matches 1 run scoreboard players set group ht_night 3
+execute if score owe-rush-town ht_night matches 1 run scoreboard players set group ht_night 2
+execute if score owe-rush-west ht_night matches 1 run scoreboard players set group ht_night 1
+scoreboard players add age ht_night 1
+scoreboard players set next ht_night 0
+execute if score age ht_night matches 8.. if score standing ht_night <= few ht_night run scoreboard players set next ht_night 1
+execute if score age ht_night matches 50.. run scoreboard players set next ht_night 1
+execute positioned {{pos:anchor/fire-quay}} unless entity @a[distance=..45,gamemode=adventure] run scoreboard players set next ht_night 0
 execute store result bossbar hometide:left value run scoreboard players get left ht_night
 bossbar set hometide:left name [{"translate": "delve.hometide.obj.the-rush.the-last-of-them.title", "fallback": "Defeat the townsfolk still standing"},": ",{"score":{"name":"left","objective":"ht_night"}}]
 bossbar set hometide:left players @a
