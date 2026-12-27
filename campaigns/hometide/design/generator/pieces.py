@@ -84,7 +84,8 @@ def write():
             c["spaces"]["part-tower"] = {"boxes": c["no_body"].pop("part-tower")["boxes"], "envelope": "sealed", "part": "part/tower"}
             c["edges"].append({"a": "part-church", "b": "part-tower", "class": "walk", "rise": 0})
         for name, (cell, facing, note) in stations.items():
-            out[place].append(("anchor/" + name, note))
+            if name != "spawn":  # the engine's own name, which no story file uses
+                out[place].append(("anchor/" + name, note))
             if cell is None:  # the festival's own station
                 continue
             cell = MEANWHILE.get(name, cell)
@@ -96,7 +97,7 @@ def write():
         # an actor's or a body's own marks stay; the festival's devices do not
         doc["anchors"] = {**{k: v for k, v in doc["anchors"].items()
                              if k.startswith(("anchor/node-", "anchor/seam-", "anchor/unlock-"))
-                             or k in ("anchor/spawn", "anchor/arrival", "anchor/lamp-room", "anchor/bakery-counter") or k[7:] in stations or not stations}, **own}
+                             or k in ("anchor/arrival", "anchor/lamp-room", "anchor/bakery-counter") or k[7:] in stations or not stations}, **own}
         with open(os.path.join(PREFABS, "%s-%s.json" % (NEW, place)), "w") as f:
             json.dump(doc, f, indent=2, sort_keys=True)
             f.write("\n")

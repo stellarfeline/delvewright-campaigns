@@ -44,7 +44,8 @@ BY_DAY = dict(forbids=["feast-begun"])  # her line starts by day or not at all
 PERSONA = ("a large grey cat", "a warm place and no conversation", "short, in the third person")
 SPOT = at("cat-spot")
 OPENING, FISHING, SUPPER = 1, 2, 3
-BY_THE_DOOR, HER_STONE, HER_PLACE = at("cat-door", 0, 0, 1), at("cat-slab"), at("fire-quay", 1, 0, 2)
+# beside the door, never in front of it: a hand that reaches for the door would find her instead
+BY_THE_DOOR, HER_STONE, HER_PLACE = at("cat-door", 1, 0, 1), at("cat-slab"), at("fire-quay", 1, 0, 2)
 PUSH, LANDS = 26, 41  # ticks after a thing is laid on the bench
 
 
@@ -220,7 +221,7 @@ def part():
             she("kelda", SPOT, {
                 "the-cats-sun": [stands(SPOT, "awake, and put out about a bedsheet", "kelda-name", forbids=["feast-begun"]), *purrs],
                 "the-cats-fish": [stands(SPOT, "beside an empty bench", "kelda-fish")],
-                "the-cats-door": [stands(BY_THE_DOOR, "before a shut door", "kelda-door")],
+                "the-cats-door": [stands(BY_THE_DOOR, "beside a shut door", "kelda-door")],
                 "the-cats-blanket": GONE}),
             she("kelda-yard", HER_STONE, {"the-cats-blanket": [stands(HER_STONE, "beside a folded blanket", "kelda-yard")], "the-cats-supper": GONE}),
             she("kelda-hungry", SPOT, {"the-cats-supper": pond, "the-cats-place": [stands(HER_PLACE, "in the party's place by the fire", "kelda-fire")],
