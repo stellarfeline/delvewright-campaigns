@@ -1462,8 +1462,17 @@
         ]
       },
       {
+        "id": "condition/guest-bites",
+        "note": "Its mouth has shut on this player: guest/bites.",
+        "subject": "player",
+        "test": [
+          "if score {{score:state/guest}} matches 2..3",
+          "if score @s ht_bitten matches 1"
+        ]
+      },
+      {
         "id": "condition/guest-mild",
-        "note": "Its mouth is shut: guest/jaws. The score goes 1, 2, 1, so that this comes true again every four ticks.",
+        "note": "Its body's own blows take nothing: the bite is guest/bites. The score goes 1, 2, 1, so that this comes true again every four ticks.",
         "subject": "party",
         "test": [
           "if score {{score:state/guest}} matches 2..3",
@@ -40279,6 +40288,22 @@
         "audience": "presser",
         "effects": [
           {
+            "amount": 10,
+            "damage_type": "generic",
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/guest-bites",
+        "on": {
+          "condition": "condition/guest-bites",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
             "amount": 1,
             "audience": {
               "wave": "wave/guest"
@@ -49400,7 +49425,7 @@
         "mobs": [
           {
             "attributes": {
-              "attack_damage": 10,
+              "attack_damage": 1,
               "follow_range": 64,
               "knockback_resistance": 1,
               "max_health": 300,

@@ -1,7 +1,6 @@
 # As the body, where it stands.
 function {{own:night/guest/jaws}}
-execute if score jaws ht_night matches 14.. run scoreboard players set mild ht_night 0
-execute unless score jaws ht_night matches 14.. run scoreboard players add mild ht_night 1
+scoreboard players add mild ht_night 1
 execute if score mild ht_night matches 3.. run scoreboard players set mild ht_night 1
 execute if score coats ht_night matches 3 run particle minecraft:falling_water ~ ~5 ~ 2.4 2 2.4 0 8
 execute if score held ht_night matches 1 rotated ~ -24 positioned ~ ~0.2 ~ run tp @e[type=minecraft:block_display,tag=ht_guest,limit=250] ~ ~ ~ ~ ~
