@@ -324,8 +324,9 @@ def save():
     lengths = rigs.write()
     lengths = {"paw": lengths[0], **lengths[1]}
     write(f("setup"), ["scoreboard objectives add %s dummy" % S] + [score(n, 0) for n in ("clicks", "rest", "purr", "listens", "over", "phase")])
-    for n in range(1, 6):
+    for n in (3, 4, 5):
         write(f("phase_%d" % n), [score("phase", n)])
+    write(f("here"), ["scoreboard objectives add %s dummy" % S, score("phase", 1)])
     write(f("staring"), ["# Nobody at the table has seen this before."] + [sc.wear(w, "staring") for w in TABLE])
     laid(), first(), beside(), smell(), second(lengths), third(), morning(), offers(20)
     coat.write()

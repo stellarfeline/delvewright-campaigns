@@ -53,19 +53,19 @@ def cut(shots, then, party="absent"):
 def she_is_coming(way, t):
     """From tick `t`: the Guest is nowhere in the harbour any more, a wave breaks over everybody, and it is dark."""
     return [(t, [put("guest", 1), {"type": "despawn-wave", "wave": "wave/guest"}, run("night/guest/fresh"), run("night/guest/gone"),
-                 f("wave"), blind(3), flag(way)]),
-            (t + 3, [clip("guest", "gone")]), (t + 22, [put("breakfast", 1)])]
+                 f("wave"), blind(3)]),
+            (t + 3, [clip("guest", "gone")]), (t + 22, [f("here")])]
 
 
 def comes(id, on, needs, way, *rows, t=0):
-    return {"id": "trigger/" + id, "on": on, "once": True, **gate(["cat-hair", *needs], state=[eq("breakfast", 0)]),
-            "effects": [steps(*rows, *she_is_coming(way, t))]}
+    return {"id": "trigger/" + id, "on": on, "once": True, **gate(["cat-hair", *needs], [w for w in endings.WAYS if w != way]),
+            "effects": [put("breakfast", 1), flag(way), steps(*rows, *she_is_coming(way, t))]}
 
 
 def ways_in():
     up = angler.TICKS["rise"]
     return [comes("she-comes-to-the-fallen", {"on": "wipe"}, ["guest-struck"], endings.WAYS[0], t=4),
-            comes("she-comes-to-the-waiting", {"on": "when", "condition": "condition/guest-rises"}, [], endings.WAYS[1],
+            comes("she-comes-to-the-waiting", {"on": "when", "condition": "condition/guest-rises"}, ["guest-felled", "tide-is-in"], endings.WAYS[1],
                   (0, [put("guest", 5), clip("guest", "rise"), sound("entity.warden.emerge", "guest-stand", 6.0, 0.6),
                        say("The Guest of Honour gets up.", "subtitle"), say(" ", "title")]),
                   (up, [clip("guest", "wait")]),
@@ -81,7 +81,7 @@ def again():
     a = dict(zip(stage.FIRST, a))
     eye = (118, 85, 240)
     beat = [(a["into"] + k, [from_table("entity.warden.heartbeat", 134, 90, 240, 2.0 + 0.02 * k, 0.7 + k / 160)]) for k in (0, 16, 30, 42, 52)]
-    return [f("setup"), f("laid"), run("day/sink"), blind(1), *(clip("dish-" + n, "gone") for n in DISHES),
+    return [f("setup"), f("laid"), run("day/sink"), *(clip("dish-" + n, "gone") for n in DISHES),
             *(built("cat-" + r) for r in RIGS), clip("cat-guest", "lean"), *(clip("cat-" + n, "rest") for n in DISHES),
             cut([black(1), shot(stage.FIRST["collar"], [eye, eye], (118, 85, 238)), shot(stage.FIRST["mouth"], [eye, eye], (134, 91, 240)),
                  shot(stage.FIRST["into"], [(122, 87, 240), (131, 90, 240)], (140, 91, 240)), shot(stage.FIRST["held"], [(131, 90, 240)], (140, 91, 240))],
@@ -175,7 +175,12 @@ def last_word():
     # the Guest is down for good: a party that never felled it itself is done with it too. The trigger that closes the evening
     # may not say so, or the build finds no run that ends on a chair and leaves her out.
     return [put("guest", 5), from_table("entity.cat.purr", 114, 86, 238, 1.0, 0.9, "neutral"), steps(
-        *said(0, lines.PURR, 75), (84, [say(" ", "subtitle"), say(lines.TITLE, "title")]), (170, [f("eaten")]))]
+        *said(0, lines.PURR, 75), (84, [say(" ", "title"), say(lines.TITLE, "subtitle")]), (170, [f("eaten")]))]
+
+
+def closing():
+    """The end of the evening, one for each way she came: the build pays a flag with the act that sets it, so each asks for its own."""
+    return [dict(on("breakfast-over", [flag(endings.closes(4)), flag("evening-over")]), id="trigger/breakfast-over-" + way, **gate([way])) for way in endings.WAYS]
 
 
 # --- faces -------------------------------------------------------------------------------------------------
@@ -219,14 +224,14 @@ def part():
     lengths = stage.save()
     return {
         "state": [{"id": "state/breakfast", "scope": "party", "initial": 0, "note": "1 from the moment she comes."}],
-        "conditions": [{"id": "condition/she-comes", "subject": "party", "test": ["if score {{score:state/breakfast}} matches 1"]},
+        "conditions": [counted("she-comes", ("kelda-phase", 1)),
                        *(counted("touched-%d" % n, ("kelda-clicks", n)) for n in (1, 2, 3)), counted("she-inspects", ("kelda-phase", 3)),
                        counted("the-main-course", ("kelda-phase", 4)), counted("the-morning", ("kelda-phase", 5)), counted("her-last-word", ("kelda-clicks", 101)),
                        counted("breakfast-over", ("kelda-over", 1))],
         "triggers": [*ways_in(), on("she-comes", again()), *her_talk(), on("she-inspects", inspects(lengths)), on("the-main-course", served()),
                      on("the-morning", breakfast()), on("her-last-word", last_word()),
-                     dict(on("breakfast-over", [flag(endings.closes(4)), flag("evening-over")]), **gate(["cat-hair"], state=[eq("breakfast", 1)]))],
-        "plays": [{"id": "play/the-cats-breakfast", "given": gate(["cat-hair"], state=[eq("breakfast", 1)]), "steps": [{"do": "wait", "ticks": 3600}],
+                     *closing()],
+        "plays": [{"id": "play/the-cats-breakfast", "given": gate(["cat-hair"]), "steps": [{"do": "wait", "ticks": 3600}],
                    "then": {"condition": "condition/breakfast-over"}, "within": 1200, "note": "Nobody touches her: she goes on by herself."}],
         "actors": faces(),
         "assemblies": [{"id": "assembly/cat-" + r, "rig": "rig/%s-cat-%s" % (NAME, r), "at": {"anchor": "anchor/table", "offset": list(at_)}, "facing": facing,
