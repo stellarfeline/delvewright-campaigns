@@ -4,6 +4,8 @@ Every fight is a wave of ordinary bodies billed `elite`: a rest, or a party that
 stands back as it was, and a fight already won stays won. The street's fights are the way down it; those of the road, the
 cathedral, the castle and the mud may be run past, and whoever is left of them comes to the quay when the lock is off
 (`LEFT`). `devices.py` holds what the day prepared."""
+import json
+
 import devices
 import endings
 import guest
@@ -17,11 +19,11 @@ TEXTURES = hides.TEXTURES
 
 # --- the rack ----------------------------------------------------------------------
 
-WEAPONS = [("The lamplighter's spear", "iron_spear", {"lunge": 3, "knockback": 1}, "Long. Sharpened, it carries you forward.", []),
-           ("The ferryman's great axe", "iron_axe", {"knockback": 2, "sharpness": 2}, "Slow and heavy. Sharpened, it sends them back.", []),
-           ("The cook's cleaver", "iron_sword", {"sweeping_edge": 3, "sharpness": 1}, "With a pot lid for a shield. Sharpened, it cuts a whole row.",
+WEAPONS = [("The lamplighter's spear", "iron_spear", {"lunge": 3, "knockback": 1}, "Long reach. If you sharpened it by day, it also lunges.", []),
+           ("The ferryman's great axe", "iron_axe", {"knockback": 2, "sharpness": 2}, "Slow and heavy. If you sharpened it by day, it also knocks them flying.", []),
+           ("The cook's cleaver", "iron_sword", {"sweeping_edge": 3, "sharpness": 1}, "Comes with a pot lid for a shield. If you sharpened it by day, it also cuts a whole row.",
             [("shield", "The cook's pot lid", 1)]),
-           ("The piper's crossbow", "crossbow", {"multishot": 1, "quick_charge": 2}, "Reaches an upstairs window. Sharpened, three at a time.",
+           ("The piper's crossbow", "crossbow", {"multishot": 1, "quick_charge": 2}, "Reaches an upstairs window. If you sharpened it by day, it also shoots three at a time.",
             [("arrow", None, 64), ("arrow", None, 64)])]
 
 
@@ -128,20 +130,20 @@ def guest_list(id, anchor, needs):
     """Beside each fire. Maren keeps everything left lying about: a sail nobody has any more is had back here."""
     s = endings.guest_list(id, anchor, needs)
     gone = {"requires_flags": ["flag/have-the-sail"], "forbids_flags": ["flag/lock-off"], "requires_conditions": ["condition/no-sail"]}
-    s["offers"] = [{"label": "Take the sail back", "tooltip": "It was found lying about.", **gone, "effects": [dict(HANDED, when=gone)]}, *s["offers"]]
+    s["offers"] = [{"label": "Take the sail back", "tooltip": "Somebody found it lying about.", **gone, "effects": [dict(HANDED, when=gone)]}, *s["offers"]]
     return s
 
 
 def fire(anchor):
-    return dict(bonfire(anchor), prompt="A Fire", rest_label="Rest", rest_tooltip="You are whole again. Lamps and casks stand ready, and "
-                "so does every monster still on its feet.", save_label="Only remember it", on_rest=devices.restored())
+    return dict(bonfire(anchor), prompt="A Fire", rest_label="Rest", rest_tooltip="Heals you, and makes lamps, barrels, bell and dish "
+                "ready again. Every fight you have not won starts over.", save_label="Don't rest, just save", on_rest=devices.restored())
 
 
 def begins():
     """The first fire: what the turn ends on."""
     return [flag("first-fire-lit"), fire("fire-square"), {"type": "set-checkpoint", "anchor": "anchor/fire-square"},
             run("night/clock"), *devices.restored(), built("dish-gate"),
-            say("The weapons are on the rack. The way out is down the street, to the harbour.")]
+            say("The weapons are on the rack. The only way out is down the main street, to the harbour.")]
 
 
 # --- the quests ---------------------------------------------------------------------------
@@ -160,13 +162,13 @@ QUIET = {"announcement": "hidden"}
 def street():
     on = "On the main street."
     return quest("the-street", 2, "Fight down the main street to the quay.", [
-        reach("the-top-of-the-street", "street-1", "walk-1", "Go down the main street", "It leaves the square on the harbour side.",
+        reach("the-top-of-the-street", "street-1", "walk-1", "Go down the main street", "From the square, down towards the harbour.",
               beat("arrives", "The party leaves the square.")),
         down("the-first-of-them", "street-3", "low", "Defeat the first of them", on, beat("survives", "The first of the townsfolk go down."), "the-top-of-the-street"),
         reach("past-the-steps", "street-4", "walk-2", "Go on down the street", on, beat("arrives", "The party goes on down."), after=["obj/the-first-of-them"]),
         down("torvald-and-his", "street-6", "mid", "Defeat Torvald and the rest", on, beat("survives", "Torvald goes down."), "past-the-steps"),
         reach("past-the-smithy", "street-6", "walk-3", "Go on down the street", on, beat("arrives", "The party passes the smithy."), after=["obj/torvald-and-his"]),
-        down("hanne-and-hers", "street-5", "hanne", "Defeat Hanne and the rest", "Behind you.", beat("survives", "Hanne goes down laughing."), "past-the-smithy"),
+        down("hanne-and-hers", "street-5", "hanne", "Defeat Hanne and the rest", "They are behind you.", beat("survives", "Hanne goes down laughing."), "past-the-smithy"),
         reach("half-way-down", "street-7", "walk-4", "Go on down the street", on, beat("arrives", "The party is half way down."), 4, after=["obj/hanne-and-hers"]),
         down("the-doors", "street-9", "doors", "Defeat the ones with the doors", on, beat("survives", "The way to the quay is open."), "half-way-down"),
         reach("down-to-the-quay", "quay", "node-quay", "Go to the quay", "At the bottom of the main street.",
@@ -174,16 +176,15 @@ def street():
         "the-turn", opens=beat("opens", "The street is full of them."), done=[flag("street-won")], after_each={
             "the-top-of-the-street": [*comes("low"), *comes("upstairs"), sound("entity.zombie.ambient", "low", 2.0, 0.6),
                                       say("They're coming up the steps!"),
-                                      devices.if_up(say("The casks! Use the wedges!"), "casks-high")],
+                                      devices.if_up(say("The barrels! Pull the wedges!"), "casks-high")],
             "past-the-steps": [*comes("mid"), say("Torvald, from below: Those are my blades you have."),
-                               devices.if_up(say("There are three more casks, here behind you."), "casks-low")],
+                               devices.if_up(say("There are three more barrels right behind you."), "casks-low")],
             "past-the-smithy": [*comes("hanne"), *comes("cooper"), sound("entity.witch.celebrate", "hanne-comes", 2.0, 0.8),
                                 say("Hanne, behind you: Hahaha! Wait for me!"),
-                                devices.if_up(say("She has to come under the lamp to reach you, and here is its cord."), "lamp-4")],
-            "hanne-and-hers": [fire("fire-street"), say("There are cold ashes by the wall. They will burn now.")],
-            "half-way-down": [*comes("doors"), *comes("netloft"), say("They have taken the doors off the houses.")],
+                                devices.if_up(say("She has to pass under the lamp to reach you. Its cord is right here."), "lamp-4")],
+            "hanne-and-hers": [fire("fire-street"), say("The fire by the wall is burning. You can rest here.")],
+            "half-way-down": [*comes("doors"), *comes("netloft"), say("They have taken the doors off the houses to hide behind.")],
             "down-to-the-quay": [fire("fire-road"), fire("fire-castle"), *town.tide_out(),
-                                 say("The boat is chained up, down on the mud, and has no sail."),
                                  say(NOTE)]})
 
 
@@ -197,7 +198,7 @@ def key():
              told=beat("gains", "The party has the harbour key.", "item/harbour-key"))],
         "the-street", opens=beat("opens", "A light burns in the bell tower."),
         done=[flag("have-the-key"), *comes("stair"), say("Brann, on the stairs below: Up there! Left! No, right! ...It only goes one way, doesn't it."),
-              devices.if_up(say("The bell's rope hangs beside you."), "bell")])
+              devices.if_up(say("The bell rope is right beside you."), "bell")])
 
 
 def sail():
@@ -207,33 +208,36 @@ def sail():
              told=beat("gains", "The party has the sail.", "item/the-sail"))],
         "the-street", opens=beat("opens", "The whole town can see the white sail."),
         done=[flag("have-the-sail"), *comes("yard"),
-              say("The sail is heavy. Whoever carries it strikes weakly. Drop it to fight; if it is ever lost, it turns up at Maren's list, by a fire.")])
+              say("The sail is heavy: whoever carries it is slow and hits weakly. Cover them, or drop it to fight. If it gets lost, take it back at Maren's guest list, beside any fire.")])
 
 
 def lock():
     return quest("the-lock", 2, "Undo the lock on the harbour floor.", [
-        reach("onto-the-mud", "bay", "harbour-floor", "Go down to the harbour floor", "Down the slip, with the key and the sail. Rest at the fire on the main street first.",
+        reach("onto-the-mud", "bay", "harbour-floor", "Go down to the harbour floor", "Down the slip from the quay, with the key and the sail. Once the lock is off, there is no rest until it is over.",
               beat("arrives", "The party walks where the sea was."), 4, needs=["have-the-key", "have-the-sail"]),
-        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain by the boat. Hold the sail.",
+        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain, by the boat. Hold the sail in your hand.",
              anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/onto-the-mud"],
              requires_item=SAIL, takes_item=True,
-             answers={"not_yet": "The lock wants its key, and the boat wants its sail.", "done": "The lock is off.",
-                      "missing_item": "Hold the sail. Lost? See Maren's list, by a fire."},
+             answers={"not_yet": "The lock needs its key, and the boat needs its sail.", "done": "The lock is off.",
+                      "missing_item": "Hold the sail in your hand. If it is lost, take it back at Maren's guest list, beside a fire."},
              told=beat("opens", "The lock is off the boat."))],
         "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
-        after_each={"onto-the-mud": [*comes("mud"), say("Tove, far off with a lantern: Is somebody down there? Stay where you are! I'll light you."),
+        after_each={"onto-the-mud": [*comes("mud"), say("Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!"),
                                      devices.if_up(steps((40, lay(["mud"], "glowing", 30, 0))), "oil")]},
         done=[flag("lock-off"), put("last-stand", 1), *(e for w in LEFT for e in (
                   dict(comes("late-" + w)[0], when={"requires_state": [{"op": "at-least", "state": "state/up-" + w, "value": 1}]}),
                   {"type": "despawn-wave", "wave": "wave/" + w})),
               *(e for w in devices.RUSH for e in comes(w)), run("night/rush_begins"),
               sound("block.bell.use", "bell-rope", 8.0, 0.5), devices.if_up(steps((40, lay(LAST, "glowing", 30, 0))), "oil"),
-              say("The lock is off. The whole town heard it."), say("Up on the quay there are lamps. Get up out of the harbour!")])
+              say("The lock is off. The whole town heard it."), say("Get up out of the harbour, onto the quay!"), devices.if_up(say("Two lamps hang over the quay. Pull their cords."), "lamp-1")])
+
+
+LEFT_STANDING = "Defeat the townsfolk still standing"  # and over the screen, with their number
 
 
 def rush():
     return quest("the-rush", 2, "Stand until the last of the townsfolk is down.", [
-        task("when", "the-last-of-them", "quay", "Defeat every one of them", "They are all coming to the quay.",
+        task("when", "the-last-of-them", "quay", LEFT_STANDING, "They are all coming to the quay.",
                         condition="condition/all-down",
                         told=beat("survives", "The last of the townsfolk is down."))],
         "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
@@ -265,6 +269,8 @@ def functions():
           "scoreboard objectives add %s dummy" % S,
           "execute store success score beat %s unless score beat %s matches 1" % (S, S), "schedule function {{own:night/clock}} 10t")
     bar = NAME + ":left"
+    # the objective's own title, in the player's own language: the key is the line's (docs/reference/i18n.md of the engine)
+    words = json.dumps({"translate": "delve.%s.obj.the-rush.the-last-of-them.title" % NAME, "fallback": LEFT_STANDING})
     write("rush_begins", "# How many are left, over everybody's screen, until none is.", 'bossbar add %s ""' % bar,
           "bossbar set %s color red" % bar, "bossbar set %s max 40" % bar, "scoreboard players set rush %s 1" % S,
           "schedule function {{own:night/rush_count}} 10t")
@@ -272,7 +278,7 @@ def functions():
           *(x for w in LAST for x in ("execute store result score some %s run scoreboard players get {{score:state/up-%s}}" % (S, w),
                                      "scoreboard players operation left %s += some %s" % (S, S))),
           "execute store result bossbar %s value run scoreboard players get left %s" % (bar, S),
-          'bossbar set %s name ["Townsfolk still standing: ",{"score":{"name":"left","objective":"%s"}}]' % (bar, S),
+          'bossbar set %s name [%s,": ",{"score":{"name":"left","objective":"%s"}}]' % (bar, words, S),
           "bossbar set %s players @a" % bar,
           "# `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.",
           "execute if score left %s matches 1..4 run scoreboard players add south %s 1" % (S, S),
@@ -319,7 +325,7 @@ def part():
             waits("in-the-nave", "node-cathedral", 6, ["nave"], ["street-won"], [say("Something gets up from between the pews.")]),
             waits("at-the-gate", "bridge", 6, ["gate"], ["street-won"], [
                 say("Sigurd, in the gate: You've hardly touched it! Have some more!"),
-                devices.if_up(say("There is a mat before the gate, and you know what he likes to see on it."), "dish")]),
+                devices.if_up(say("There is a mat before the gate. A dish on it would keep them busy."), "dish")]),
             waits("the-way-home", "walk-1", 7, ["home"], ["have-the-sail"], [say("More of them are coming up the street. They have seen the sail.")]),
             waits("on-the-tower", "wall-walk", 5, ["tower"], ["street-won"])],
         "shops": [rack(), *(guest_list(f, "list-" + f, ["street-won"]) for f in ("street", "road", "castle")),

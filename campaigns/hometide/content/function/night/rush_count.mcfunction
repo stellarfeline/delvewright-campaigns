@@ -33,7 +33,7 @@ scoreboard players operation left ht_night += some ht_night
 execute store result score some ht_night run scoreboard players get {{score:state/up-late-mud}}
 scoreboard players operation left ht_night += some ht_night
 execute store result bossbar hometide:left value run scoreboard players get left ht_night
-bossbar set hometide:left name ["Townsfolk still standing: ",{"score":{"name":"left","objective":"ht_night"}}]
+bossbar set hometide:left name [{"translate": "delve.hometide.obj.the-rush.the-last-of-them.title", "fallback": "Defeat the townsfolk still standing"},": ",{"score":{"name":"left","objective":"ht_night"}}]
 bossbar set hometide:left players @a
 # `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.
 execute if score left ht_night matches 1..4 run scoreboard players add south ht_night 1

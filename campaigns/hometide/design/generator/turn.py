@@ -8,6 +8,7 @@ import table
 import town
 from acts import *
 from dsl import *
+from guest import only
 from table import MID, TOP, WALK, black, mark, shot
 
 SUPPER = {"table": 6, "chair": 4, "dance": 6, "street": 5, "black": 4}
@@ -18,6 +19,16 @@ FALL, FALL_ENDS = starts((5, 5))
 
 def said(text):
     return say(text, "subtitle")
+
+
+# what the day set up (`devices.up`), and who the credits say did it
+CREDITS = [("lamp-1", "Lighting: our guests"), ("casks-high", "Drinks: our guests"), (None, "Knives: our guests"),
+           ("bell", "Sound: our guests"), ("dish", "Catering: our guests"), ("oil", "Lighthouse: our guests")]
+
+
+def credits():
+    """The credits thank the party for what it did today, and for nothing else."""
+    return [only(say(words, "actionbar"), "up-" + k if k else "four-edges") for k, words in CREDITS]
 
 
 def supper():
@@ -38,10 +49,11 @@ def supper():
         (a["table"] + 64, [said("Nobody else takes a bite.")]),
         (a["table"] + 92, [said("\"Guests first. We can wait.\"")]),
         (a["chair"] + 10, [when(said("Your chair. \"This is the cat's.\""), ["sheet-down"]),
-                           when(said("Your chair, at the foot."), forbids=["sheet-down"])]),
+                           when(said("Your chair, at the foot of the table."), forbids=["sheet-down"])]),
         (a["chair"] + 46, [when(said("You eat standing up."), ["sheet-down"])]),
-        (s + 6, [say("Hometide", "title"), said("with the whole town")]),
-        (b, [say("The End", "title"), said(" ")]),
+        (s + 6, card("Hometide", "Starring the whole town")),
+        *((s + 20 + 13 * k, [thanks]) for k, thanks in enumerate(credits())),
+        (b, card("The End")),
         (b + 30, [said("\"...is it done?\"")]),
         (b + 56, [said("\"Don't poke it.\"")]))]
 
@@ -75,7 +87,7 @@ def falls():
                 sound("entity.generic.splash", volume=1.5, pitch=0.5)]),
         (late + FALL[1] + 30, [sound("entity.warden.nearby_closest", volume=1.0, pitch=0.7)]),
         (late + FALL_ENDS + 2, [run("day/watched"), flag("tied")]),
-        (late + FALL_ENDS + 6, [said("The cord hangs over your head.")]))]
+        (late + FALL_ENDS + 6, [said("The lamp cord is overhead.")]))]
 
 
 def pulled():

@@ -112,7 +112,7 @@ def cask(n):
                                          puff("splash", foot, 60, (1.5, 0.3, 1.0))]))
     first = {3: "cask-1", 6: "cask-4"}.get(n)  # it lies behind another
     return device("let-go-" + a, "wedge-%d" % n, "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
-                  "The one in front goes first." if first else "A wedge, with nothing to let go.", a, [steps(*rows)], first)
+                  "Let the barrel in front go first." if first else "A wedge. There is nothing behind it.", a, [steps(*rows)], first)
 
 
 DAZED = ["nave", "stair"]
@@ -120,11 +120,11 @@ DAZED = ["nave", "stair"]
 
 def bell():
     """One ring for dinner, one when it is over. They stand and listen to either."""
-    return device("ring-the-bell", "bell-top", "iron_chain[axis=y,waterlogged=false]", "The bell's rope.", "bell", [
+    return device("ring-the-bell", "bell-top", "iron_chain[axis=y,waterlogged=false]", "The bell rope.", "bell", [
         sound("block.bell.use", "bell-top", 4.0, 0.6), sound("block.bell.resonate", "bell-top", 4.0, 0.7),
         *lay(DAZED, "slowness", 15, 6), *lay(DAZED, "weakness", 15, 4), *lay(DAZED, "glowing", 15, 0),
         *lay(["guest"], "slowness", 10, 6), *lay(["guest"], "weakness", 10, 5), run("night/guest/dazed"),
-        say("The bell rings. All of them in the cathedral stop, and look up.")])
+        say("The bell rings. Everything in the cathedral stops and looks up.")])
 
 
 AT_THE_GATE = ["gate"]
@@ -132,10 +132,10 @@ AT_THE_GATE = ["gate"]
 
 def dish():
     """A side dish on the mat before the gate."""
-    return device("set-a-dish-down", "gate-mat", "white_carpet", "A mat, before the castle gate.", "dish", [
+    return device("set-a-dish-down", "gate-mat", "white_carpet", "A mat before the castle gate.", "dish", [
         clip("dish-gate", "rest"), sound("block.decorated_pot.place", "gate-mat", 1.4, 1.1),
         *lay(AT_THE_GATE, "slowness", 14, 6), *lay(AT_THE_GATE, "weakness", 14, 4),
-        say("A roast chicken on the mat. Every one of them stops to look at it."),
+        say("A roast chicken, on the mat. Everyone at the gate stops to look at it."),
         steps((280, [clip("dish-gate", "gone"), sound("entity.generic.eat", "gate-mat", 1.4, 0.8)]))])
 
 

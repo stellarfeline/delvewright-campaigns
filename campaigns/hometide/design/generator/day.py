@@ -66,30 +66,31 @@ def rise(lamp, at, pitch=0.0):
 
 def first_lamp():
     up = steps(*rise("lamp-table", "table"), (rigs.RISE, [run("day/lamps/lit_table")]),
-               (rigs.RISE + 10, [flag("cord-hangs"), say("Maren, from the steps: Lovely. Now give that cord a tug. We always test it.")]))
+               (rigs.RISE + 10, [flag("cord-hangs"), say("Maren: Lovely! Now give that cord a tug. We always test it.")]))
     # let go by its cord, and wound up again: what saves the party at night, done once for a joke
     drops = steps((0, [flag("cord-tugged"), clip("lamp-table", "fall"), run("day/lamps/out_table"), sound("block.chain.break", "table", 1.6, 0.8)]),
                   (rigs.FALL, [sound("block.glass.break", "table", 1.8, 0.7), sound("entity.generic.explode", "table", 0.8, 1.4),
                                puff("flame", ("table", 2, 0, 0), 60, (1.0, 0.3, 0.6), 0.03), puff("lava", ("table", 2, 0, 0), 8, (0.8, 0.2, 0.5))]),
-                  (30, [say("Maren: There! It has to let go when it's told. That's the only thing that matters about a lamp.")]),
+                  (30, [say("Maren: There! One tug and down it comes. That's a lamp hung properly.")]),
                   (60, [clip("lamp-table", "rest"), sound("block.fire.extinguish", "table", 0.8, 1.2)]),
                   *[(80 + t, e) for t, e in rise("lamp-table", "table")], (80 + rigs.RISE, [run("day/lamps/lit_table")]),
-                  (84, [say("Maren: Up it goes again. Remember that cord, dear.")]),
+                  (84, [say("Maren: And up it goes again. That's all I need! But half the town could use a hand: a lamplighter called Tove, "
+                           "Hanne with her barrels, Torvald the smith, Brann the bell-ringer, Sigurd the cook. Help whoever you like. Supper is when you say so.")]),
                   (90, [flag("cord-tried")]))
     return {
         "quest": quest("first-lamp", 1, "Hang the lamp over the long table.", [
-            task("interact", "hang-the-first-lamp", "square", "Use the winch", "On the square, by the long table.",
+            task("interact", "hang-the-first-lamp", "square", "Use the winch", "At the top of the main street, on the square, beside the long table.",
                  anchor="anchor/table-winch", prop=prop("grindstone[face=floor,facing=west]"),
-                 answers={"not_yet": "The winch for the lamp over the long table.", "done": "The lamp is up."},
+                 answers={"not_yet": "The winch of the lamp over the long table.", "done": "The lamp is up."},
                  told=beat("opens", "A lamp hangs over the long table, tied off by the party.")),
-            task("when", "try-the-cord", "square", "Use the lamp cord", "It hangs down over the middle of the table.",
+            task("when", "try-the-cord", "square", "Use the lamp cord", "It hangs over the middle of the long table.",
                  condition="condition/cord-tried", after=["obj/hang-the-first-lamp"],
                  told=beat("learns", "One pull of its cord brings the lamp down."))],
             "ashore", done=[flag("lamp-hung"), spawn("maren-at-table")], opens=beat("opens", "There is a lamp to hang."),
             after_each={"hang-the-first-lamp": [up]}),
         "trigger": {"id": "trigger/cord", "at": "anchor/table-cord", "on": {"on": "use"}, "once": False,
                     "prop": prop("iron_chain[axis=y,waterlogged=false]"), **gate(["cord-hangs"], endings.WAYS),
-                    "answers": {"not_yet": "The cord of the lamp over the table."}, "highlight": {"within": 6},
+                    "answers": {"not_yet": "The cord of the lamp over the long table."}, "highlight": {"within": 6},
                     "effects": [when(drops, forbids=["cord-tugged"]), when(turn.pulled(), ["tied"], ["cord-struck"])]}}
 
 
@@ -101,19 +102,19 @@ TUNE = {1: 0.6, 2: 0.67, 3: 0.75, 4: 0.9, 5: 1.0}
 def street_lamps():
     places = {1: "quay", 2: "quay", 3: "street-8", 4: "street-6", 5: "street-5"}
     order = [5, 4, 3, 2, 1]  # down to the water, as Tove says
-    tasks = [ask("tove", "Tove", "street-3", "On the main street.")]
+    tasks = [ask("tove", "Tove", "street-3", "The lamplighter. On the main street, a little way down from the square.")]
     each = {}
     for k, n in enumerate(order):
         tasks.append(use("raise-lamp-%d" % n, places[n], "winch-%d" % n, "grindstone[face=floor,facing=south]",
                          "Use the lamp winches" if not k else "Use the next lamp winch",
-                         "Five of them, down the main street to the quay.", "This one is up.", "A street lamp goes up.",
+                         "Five of them, one at every lamp, down the main street to the quay.", "This lamp is up.", "A street lamp goes up.",
                          "The winch of a street lamp.", look=SHOWN if not k else QUIET))
         at = "lamp-%d" % n
         each["raise-lamp-%d" % n] = [devices.up("lamp-%d" % n), steps(
             *rise("lamp-%d" % n, at, 0.05 * k), (rigs.RISE, [run("day/lamps/lit_%d" % n), sound("block.note_block.bell", at, 2.0, TUNE[n] * 1.2),
                                                              puff("end_rod", ("lamp-%d" % n, 0, 4, 0), 20, (0.6, 0.6, 0.6), 0.05)]))]
     q = errand("the-lamps", "Hang the street lamps with Tove.", tasks, "lamps-hung", each)
-    q["quest"]["on_complete"].append(steps((50, [say("Tove: All the way down to the water! Now nobody can lose the way up to us.")])))
+    q["quest"]["on_complete"].append(steps((50, [say("Tove: All five! Now nobody can miss the way up, not even from the sea!")])))
     return q
 
 
@@ -126,28 +127,28 @@ def barrels():
     first, second = rigs.TICKS[2]["up"], rigs.TICKS[5]
     rocks = second["up"] + 24
     each = {
-        "heave-1": [steps(*roll(2, 0), (first, [clip("cask-2", "teeter"), flag("cask-rocks"), say("Hanne: It won't stay! Get the wedge in, up at the top!")]))],
+        "heave-1": [steps(*roll(2, 0), (first, [clip("cask-2", "teeter"), flag("cask-rocks"), say("Hanne: It won't stay! Up you go, get the wedge in!")]))],
         "wedge-1": [devices.up("casks-low"), steps(in_place(2, 0), *roll(1, 16), in_place(1, 16 + rigs.TICKS[1]["up"]), *roll(3, 44), in_place(3, 44 + rigs.TICKS[3]["up"]),
-                          (20, [say("Hanne: Ha! See that? The others follow, like geese.")]))],
+                          (20, [say("Hanne: Ha! See that? The other two go up after it, like geese.")]))],
         "heave-2": [steps(*roll(5, 0), (second["up"], [clip("cask-5", "teeter")]), (second["up"] + 12, [say("Hanne: Wedge! Wedge! ...Too late. Mind your toes!")]),
                           (rocks, [clip("cask-5", "slip")]), (rocks + second["slip"], [clip("cask-5", "foot"), sound("block.barrel.close", "heave-2", 2.0, 0.5),
-                                                                                       flag("cask-slipped"), say("Hanne: Hahaha! Again. Shoulder under it this time.")]))],
+                                                                                       flag("cask-slipped"), say("Hanne: Hahaha! Again, again! There's a pole. Put your shoulder to it this time!")]))],
         "shoulder-2": [steps(*roll(5, 0), (second["up"], [clip("cask-5", "teeter"), flag("cask-rocks-again")]))],
         "wedge-2": [devices.up("casks-high"), steps(in_place(5, 0), *roll(4, 16), in_place(4, 16 + rigs.TICKS[4]["up"]), *roll(6, 44), in_place(6, 44 + rigs.TICKS[6]["up"]),
-                          (20, [say("Hanne: And there they stay, till somebody lets them go. Don't stand under them when somebody does.")]))]}
+                          (20, [say("Hanne: And there they stay! Unless somebody pulls a wedge out. Don't you dare! Hahaha!")]))]}
     wedge = "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
     q = errand("the-barrels", "Roll the barrels up the hill with Hanne.", [
-        ask("hanne", "Hanne", "street-5", "On the main street, by the smithy."),
-        use("heave-1", "street-5", "heave-1", wedge, "Use the wedge to let the cask go", "By Hanne, at the foot of the steps.",
-            "The rest are Hanne's.", "The first cask goes up the hill.", "The wedge behind Hanne's casks."),
-        use("wedge-1", "street-4", "wedge-day-1", wedge, "Use the wedge up at the top", "At the top of the steps, under the cask.", "Wedged tight.",
-            "Three casks stand wedged.", "A wedge, with nothing to hold yet.", needs=["cask-rocks"]),
-        use("heave-2", "street-2", "heave-2", wedge, "Use the wedge of the next casks", "Further up the main street.",
-            "Those have gone up.", "The next cask goes up, and comes down again.", "The wedge behind three more casks."),
-        use("shoulder-2", "street-2", "shoulder-2", "stripped_spruce_log[axis=x]", "Use the pole, with a shoulder to it", "Beside the wedge, at the foot of the steps.",
-            "Those have gone up.", "Up it goes a second time.", "A pole for heaving casks.", needs=["cask-slipped"]),
-        use("wedge-2", "street-1", "wedge-day-2", wedge, "Use the wedge up at the top", "At the top of the steps, under the cask.", "Wedged tight.",
-            "Six casks stand at the top of the street.", "A wedge, with nothing to hold yet.", needs=["cask-rocks-again"])],
+        ask("hanne", "Hanne", "street-5", "She has the barrels. On the main street, by the smithy."),
+        use("heave-1", "street-5", "heave-1", wedge, "Use the wedge by Hanne", "Pull it out, and the first barrel starts up the steps.",
+            "These barrels have gone up.", "The first cask goes up the hill.", "The wedge under Hanne's barrels."),
+        use("wedge-1", "street-4", "wedge-day-1", wedge, "Use the wedge up at the top", "At the top of the steps, under the barrel.", "Wedged tight.",
+            "Three casks stand wedged.", "A wedge. There is nothing for it to hold yet.", needs=["cask-rocks"]),
+        use("heave-2", "street-2", "heave-2", wedge, "Use the wedge of the next barrels", "Further up the main street, at the foot of the next steps.",
+            "These barrels have gone up.", "The next cask goes up, and comes down again.", "The wedge under three more barrels."),
+        use("shoulder-2", "street-2", "shoulder-2", "stripped_spruce_log[axis=x]", "Use the pole to heave it up", "Beside the wedge, at the foot of the steps.",
+            "These barrels have gone up.", "Up it goes a second time.", "A pole for heaving barrels.", needs=["cask-slipped"]),
+        use("wedge-2", "street-1", "wedge-day-2", wedge, "Use the wedge up at the top", "At the top of the steps, under the barrel.", "Wedged tight.",
+            "Six casks stand at the top of the street.", "A wedge. There is nothing for it to hold yet.", needs=["cask-rocks-again"])],
         "barrels-up", each)
     return q
 
@@ -163,11 +164,11 @@ def weapons():
                                              {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 10})]
     return {
         "quest": errand("the-weapons", "Sharpen the old weapons with Torvald.", [
-            ask("torvald", "Torvald", "smithy", "In the smithy, half way down the main street."),
-            task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Lay a blade on. Take it off while it sings. Four of them.",
+            ask("torvald", "Torvald", "smithy", "The smith. In the smithy, half way down the main street."),
+            task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Once to lay a blade on, and again to take it off while it sings. There are four.",
                  condition="condition/four-edges", told=beat("opens", "The old weapons are sharp."), **BY_DAY)],
             "weapons-sharp", {"ask-torvald": [flag("stone-turning")], "sharpen-the-weapons": [
-                run("day/whet/racked"), say("Torvald: Look at that. Sharp enough to shave a cloud. They'll look a treat on the rack in the square.")]}),
+                run("day/whet/racked"), say("Torvald: Look at that. You could shave a cloud. They'll look very fine on the rack in the square.")]}),
         "condition": {"id": "condition/four-edges", "subject": "party", "test": ["if score blades ht_day matches 4.."],
                       "note": "Counted by content/function/day/whet: a blade taken off the stone while it sings."},
         "triggers": [{"id": "trigger/grindstone", "at": "anchor/forge-anvil", "highlight": {"within": 6},
@@ -186,23 +187,23 @@ def bell():
         (20, [say("Brann: Stand back. No, forward. There. Now... LISTEN.")]),
         (50, [sound("block.bell.use", "bell-rope", 4.0, 0.6)]), (53, [sound("block.bell.resonate", "bell-rope", 4.0, 0.7)]),
         (90, [sound("block.bell.use", "bell-rope", 4.0, 0.6)]),
-        (110, [say("All down the street the heads come up, smiling. Then, all together, they look out to sea.")]),
-        (150, [say("Brann: One ring for dinner. One when it's over. In that order!")]))]
+        (110, [say("All down the street, people stop, look up at the tower and smile.")]),
+        (150, [say("Brann: One ring for dinner, one when it's over. Never the other way round!")]))]
     return [errand("the-bell", "Find the bell a rope, with Brann.", [
-        ask("brann", "Brann", "cathedral", "At the cathedral."),
+        ask("brann", "Brann", "cathedral", "The bell-ringer. By the cathedral, next to the square."),
         use("rope-locker", "chandler", "rope-locker", "beehive[facing=north,honey_level=0]", "Use the rope locker",
-            "\"At the chandler's, down the hill. You can't miss it.\"", "Empty, but for the note.", "The rope is not at the chandler's.", "Ropes, and none of them yours."),
+            "At the ship's chandler, half way down the main street. Brann says you can't miss it.", "Nothing in it but the note.", "The rope is not at the chandler's.", "The chandler's rope locker."),
         use("rain-barrel", "street-2", "rain-barrel", "water_cauldron[level=3]", "Use the rain barrel",
-            "\"Lent to the weaver, who left it in the rain barrel.\" On the main street, near the top.", "Only rain in it.", "The rope is not in the rain barrel.", "A rain barrel.")], None, {
-            "rope-locker": [say("A note, where a rope should be: \"Lent to the weaver, who left it in the rain barrel. B.\"")],
-            "rain-barrel": [say("Rain. And a note, very wet: \"Took it back. Wearing it. B.\"")]},
+            "On the main street, near the top of the hill.", "Nothing in it but rain.", "The rope is not in the rain barrel.", "A rain barrel.")], None, {
+            "rope-locker": [say("No rope. A note: \"Lent to the weaver, who left it in the rain barrel. Brann.\"")],
+            "rain-barrel": [say("No rope. A very wet note: \"Got it back. Wearing it. Brann.\"")]},
             done=[leave("brann"), spawn("brann-belted")]),
         errand("the-rope", "Mend the bell with Brann.", [
-        task("talk-to", "ask-for-the-rope", "cathedral", "Talk to Brann again", "At the cathedral.", npc="npc/brann-belted",
+        task("talk-to", "ask-for-the-rope", "cathedral", "Talk to Brann again", "He is still by the cathedral.", npc="npc/brann-belted",
              told=beat("gains", "Brann is wearing the bell rope."), **BY_DAY),
-        use("mend-the-bell", "cathedral", "bell-rope", "iron_chain[axis=y,waterlogged=false]", "Use the bell pull with the rope",
-            "Hold the rope, at the foot of the bell tower.", "The bell is mended.", "The bell is mended, and rings.", "A yard of chain, and nothing between it and the bells.",
-            "lead", "It wants a rope.")],
+        use("mend-the-bell", "cathedral", "bell-rope", "iron_chain[axis=y,waterlogged=false]", "Use the rope to mend the bell",
+            "Hold the bell rope, and tie it to the chain at the foot of the bell tower.", "The bell is mended.", "The bell is mended, and rings.", "A short end of chain. The rope that goes on it is missing.",
+            "lead", "Hold the bell rope in your hand to tie it on.")],
         "bell-mended", {
             "ask-for-the-rope": [hands("lead", "The Bell Rope")], "mend-the-bell": mended}, armed="the-bell")]
 
@@ -211,41 +212,41 @@ def bell():
 
 def dishes():
     def cook(id, anchor, block, title, hint, told):
-        return use("cook-" + id, "bakery", anchor, block, title, hint, "That one is done.", told, "Something smells very good.")
+        return use("cook-" + id, "bakery", anchor, block, title, hint, "This dish is done.", told, "It smells very good.")
 
     def lay(id, mat, item, what, look=SHOWN):
-        return use("lay-" + id, "square", mat, "white_carpet", "Use the mat on the long table", "Hold the dish, and carry it up to the square.",
-                   "It looks very good there.", "%s stands on the long table." % what, "A place on the long table.", item, "It wants a dish.", look=look)
+        return use("lay-" + id, "square", mat, "white_carpet", "Use the mat on the long table", "Hold the dish, and carry it to the square.",
+                   "It looks very good here.", "%s stands on the long table." % what, "A mat on the long table, for a dish.", item, "Hold the dish in your hand to set it down.", look=look)
 
     smell = lambda a: [sound("block.smoker.smoke", a, 1.5, 1.0), puff("campfire_cosy_smoke", a, 6, (0.2, 0.3, 0.2), 0.01)]
     down = lambda d: [clip("dish-" + d, "rest"), sound("block.decorated_pot.place", "table", 1.4, 1.1)]
     return errand("the-dishes", "Cook the side dishes with Sigurd.", [
-        ask("sigurd", "Sigurd", "bakery", "In the bakery."),
+        ask("sigurd", "Sigurd", "bakery", "The cook. In the bakery, just below the square."),
         cook("chicken", "bakery-counter", "decorated_pot[cracked=false,facing=south,waterlogged=false]", "Use the roasting pot", "On the counter, in the bakery.", "The chicken is roasted."),
         lay("chicken", "mat-1", "bone", "The chicken"),
         cook("stew", "cook-stew", "water_cauldron[level=3]", "Use the stew pot", "In the bakery, by the window.", "The turnips are stewed."),
         lay("stew", "mat-2", "bowl", "The stew"),
-        cook("cakes", "cook-cakes", "carved_pumpkin[facing=east]", "Use the pumpkin", "In the bakery.", "The cakes are iced."),
+        cook("cakes", "cook-cakes", "carved_pumpkin[facing=east]", "Use the pumpkin", "In the bakery too.", "The cakes are iced."),
         lay("cakes", "mat-3", "paper", "The heap of cakes")],
         "dishes-cooked", {
-            "cook-chicken": [hands("bone", "Sigurd's Chicken", "cooked_chicken"), *smell("bakery-counter"), say("Sigurd: Golden! Don't you nibble. Well, nibble. Have some more!")],
+            "cook-chicken": [hands("bone", "Sigurd's Chicken", "cooked_chicken"), *smell("bakery-counter"), say("Sigurd: Golden! No nibbling on the way. ...Oh, go on. Have some more!")],
             "lay-chicken": down("chicken"),
-            "cook-stew": [hands("bowl", "Turnip Stew", "beetroot_soup"), *smell("cook-stew"), say("Sigurd: Turnips. They give a body flavour.")],
+            "cook-stew": [hands("bowl", "Turnip Stew", "beetroot_soup"), *smell("cook-stew"), say("Sigurd: Turnips! They'll put some flesh on you.")],
             "lay-stew": down("stew"),
-            "cook-cakes": [hands("paper", "Pumpkin Cakes", "pumpkin_pie"), *smell("cook-cakes"), say("Sigurd: And the cakes! Is that all you're having? You're skin and bone!")],
-            "lay-cakes": down("cakes") + [devices.up("dish"), say("Sigurd, from the bakery door: Beautiful! I couldn't touch a thing myself. Saving room.")]})
+            "cook-cakes": [hands("paper", "Pumpkin Cakes", "pumpkin_pie"), *smell("cook-cakes"), say("Sigurd: And cakes! Is that all you're having? You're skin and bone!")],
+            "lay-cakes": down("cakes") + [devices.up("dish"), say("Sigurd: Beautiful! Me? No, no, I'm saving room.")]})
 
 
 # --- the oil: up three hundred steps with a can ------------------------------------------------------
 
 def oil():
     lit = [clip("beam", "turn"), sound("block.iron_door.open", "lens", 1.5, 0.6), sound("block.beacon.activate", "lens", 3.0, 0.8), steps(
-        (30, [say("The beam goes round over the roofs, over the harbour, and out to sea.")]))]
+        (30, [say("The light sweeps over the roofs, over the harbour, and out to sea.")]))]
     return errand("the-oil", "Carry oil up to the lighthouse.", [
         use("take-the-oil", "quay", "oil-can", "decorated_pot[cracked=false,facing=south,waterlogged=false]", "Take the oil can",
-            "On the quay. A label: \"For the lighthouse. Bad knees. Thank you.\"", "The oil has gone up.", "The party takes the lighthouse's oil.", "Oil for the lighthouse."),
-        use("fill-the-lighthouse", "lighthouse", "lamp-room", "lantern[hanging=false,waterlogged=false]", "Use the lamp with the oil can",
-            "Hold the oil can. At the very top of the lighthouse.", "The lamp is full.", "The lighthouse lamp is filled.", "The great lamp. It is dry.", "bucket", "It wants oil."),
+            "On the quay. The label says: \"For the lighthouse. My knees are bad. Thank you.\"", "The oil has gone to the lighthouse.", "The party takes the lighthouse's oil.", "Oil for the lighthouse."),
+        use("fill-the-lighthouse", "lighthouse", "lamp-room", "lantern[hanging=false,waterlogged=false]", "Use the oil can on the great lamp",
+            "Hold the oil can. The lamp is at the very top of the lighthouse.", "The lamp is full.", "The lighthouse lamp is filled.", "The great lamp. There is no oil in it.", "bucket", "Hold the oil can in your hand to fill it."),
         use("turn-the-lens", "lighthouse", "lens", "grindstone[face=floor,facing=east]", "Use the lens crank", "Beside the lamp.",
             "Round and round it goes.", "The lighthouse shines out to sea.", "The crank that turns the lens.")],
         "oil-carried", {"take-the-oil": [hands("bucket", "The Oil Can", "lava_bucket"), sound("item.bucket.fill", "oil-can", 1.0, 0.8)],
@@ -260,7 +261,7 @@ def part():
         "quests": [
             lamp["quest"], street_lamps(), barrels(), blades["quest"], *bell(), dishes(), oil(),
             quest("the-feast", 1, "Sit down to supper.", [
-                task("talk-to", "sit-down", "square", "Talk to Maren", "At the long table, when you have done enough.",
+                task("talk-to", "sit-down", "square", "Talk to Maren", "At the long table, whenever you want supper to begin.",
                      npc="npc/maren-at-table", told=beat("opens", "The party sits down to supper.")), *rest],
                 "first-lamp", opens=beat("opens", "Supper is whenever the party likes."),
                 after_each={"sit-down": [
@@ -299,28 +300,31 @@ def part():
                    ("the cook", "see everybody eat", "\"Have some more!\""), "oskar")],
         "dialogues": [
             talk("maren-at-table",
-                 node("maren-table", "Sit, sit, whenever you're ready. Unless there's something you'd still like to finish? "
-                      "There are lamps, and barrels, and the guest of honour isn't here yet.",
-                      option("We're ready for supper.", "sit-down", "Supper begins, and the day's errands are over."),
-                      option("Who is the guest of honour?", next="maren-guest")),
-                 node("maren-guest", "Oh, you'll see! Comes in every year, on the tide. Never misses. Have you met everyone?")),
-            talk("tove", node("tove-day", "Lamps, all the way down to the water! There's a winch at every one. Wind, and up it goes.",
-                              option("We'll hang them.", "ask-tove"))),
-            talk("hanne", node("hanne-day", "Barrels! Ha! I heave, you wedge. No, you heave, and you wedge, and I laugh.",
-                               option("We'll roll them.", "ask-hanne"))),
+                 node("maren-table", "Sit down whenever you're ready! If there's something you'd still like to finish, off you go, I'll keep your "
+                      "places. We have a guest of honour tonight, you know.",
+                      option("We're ready for supper.", "sit-down", "Once supper begins, the day's errands are over."),
+                      option("A guest of honour?", next="maren-guest")),
+                 node("maren-guest", "Oh, look at you, blushing! Every year they ask, and every year they blush.")),
+            talk("tove", node("tove-day", "Are you the helpers? Oh, good! I'm Tove, I do the lamps. Five of them, all the way down to the water! There's a "
+                              "winch at every one. You wind, up it goes, and on to the next. I've only got the two legs!",
+                              option("Leave them to us.", "ask-tove"))),
+            talk("hanne", node("hanne-day", "Ha! Arms, at last! I'm Hanne. These barrels are going up the hill. I heave, you wedge. No! You heave, "
+                               "you wedge, and I'll do the laughing!",
+                               option("We'll get them up there.", "ask-hanne"))),
             talk("torvald",
-                 node("torvald-day", "Four old things for the rack in the square. Lay one on the stone, wait till it sings, "
-                      "and have it off before it stops.", option("We'll sharpen them.", "ask-torvald"),
+                 node("torvald-day", "Come in. I'm Torvald. Four old weapons, for the rack in the square. Lay one on the stone, and then "
+                      "just listen. A good edge sings when it's ready. Take it off then. Don't be greedy.", option("We'll grind them.", "ask-torvald"),
                       option("Whose are they?", next="torvald-whose")),
                  node("torvald-whose", "Some earlier guests left them. Lovely people.")),
-            talk("brann", node("brann-day", "The bell's lost its rope. It's at the chandler's, down the hill on the left. No, the right.",
-                               option("We'll fetch it.", "ask-brann"))),
-            talk("brann-belted", node("brann-belt", "Any luck? Did you try on the right? Funny thing, a rope. You never know what you've got "
-                                      "till it's holding your trousers up.", option("Brann. Your belt.", "ask-for-the-rope", next="brann-oh")),
-                 node("brann-oh", "...Ah. That rope. Turn round a moment. There. Don't tell Maren.")),
+            talk("brann", node("brann-day", "Brann, bell-ringer. Only the bell's lost its rope! I'll have left it at the ship's chandler. Down the hill, on "
+                               "the left. No, the right.",
+                               option("We'll go and look.", "ask-brann"))),
+            talk("brann-belted", node("brann-belt", "Any luck? Did you look on the right? ...Why is everybody staring at my trousers?", option("Brann. Your belt.", "ask-for-the-rope", next="brann-oh")),
+                 node("brann-oh", "...Ah. THAT rope. Turn round. All of you, turn round! ...There. Not a word to Maren.")),
             talk("sigurd",
-                 node("sigurd-day", "Chicken, turnips, pumpkin cakes! Cook them here, carry them up to the long table. Have some more!",
-                      option("We'll do it.", "ask-sigurd"), option("Is there any fish?", next="sigurd-fish")),
+                 node("sigurd-day", "Sigurd, cook! Here, taste this. Chicken, stewed turnips, pumpkin cakes: cook them here with me, and carry "
+                      "them up to the long table. What, one bite? Have some more!",
+                      option("We'll cook.", "ask-sigurd"), option("Is there any fish?", next="sigurd-fish")),
                  node("sigurd-fish", "Fish? ...Have some more!"))],
         "conditions": [{"id": "condition/" + f, "subject": "party", "test": [flag_set(f)]} for f in ("cord-tried", "cord-pulled")]
         + [blades["condition"], *evening["conditions"]],

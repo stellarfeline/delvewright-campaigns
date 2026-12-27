@@ -3,7 +3,7 @@
 import bunting
 import site_plan
 from acts import built, clip
-from dsl import flag, flag_set, scene
+from dsl import flag, flag_set, say
 from make_town import DISTRICTS as TOWN
 
 DISTRICTS = [*TOWN, "castle"]
@@ -35,18 +35,17 @@ def run(function):
 def falls_down():
     """The pretty town is a ruin. It is the flag that does it, on the next tick (`part`), and every night beat stands
     behind the same flag."""
-    return [scene("town/ruin", "The pretty town peels away and leaves a ruin."), flag(site_plan.RUINED)]
+    return [flag(site_plan.RUINED)]
 
 
 def tide_out():
-    return [scene("town/tide-out", "The harbour lies empty, down to the mud."), run("tide_out"), flag("tide-is-out")]
+    return [run("tide_out"), flag("tide-is-out"), say("The harbour is empty. The boat lies on the mud, chained up, with no sail.")]
 
 
 def tide_in():
     """All of it at once, and the boat afloat. For water that creeps, run `tide_in_1` to `tide_in_8` over time and set
     `tide-is-in` after the last."""
-    return [scene("town/tide-in", "The water rushes back, and the boat floats."),
-            *(run("tide_in_%d" % n) for n in range(1, 9)), flag("tide-is-in")]
+    return [*(run("tide_in_%d" % n) for n in range(1, 9)), flag("tide-is-in")]
 
 
 def sky(name, anchor, extent):
