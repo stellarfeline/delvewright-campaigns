@@ -42,6 +42,13 @@ def smoke(name, x, y, z, count, spread, speed=0.0):
     return puff(name, ("table", x - table.BASE[0], y - table.BASE[1], z - table.BASE[2]), count, spread, speed)
 
 
+def below(seconds):
+    """Under the floor of the world, looking down: black from the first frame, wherever the party was and whatever it has loaded.
+    A dark box is sky until the ground round it has come, and the party may be at the other end of the town."""
+    x, _, z = table.DARK
+    return shot(seconds, [(x, -66, z)], (x, -90, z))
+
+
 def cut(shots, then, party="absent"):
     return {"type": "cutscene", "party": party, "shots": shots, "then": then}
 
@@ -77,11 +84,11 @@ def again():
     """Everybody expects the black screen. Everything stops, and it does not come."""
     a, end = starts(stage.FIRST.values())
     a = dict(zip(stage.FIRST, a))
-    eye = (118, 85, 240)
+    eye = stage.EYE
     beat = [(a["into"] + k, [from_table("entity.warden.heartbeat", 134, 90, 240, 2.0 + 0.02 * k, 0.7 + k / 160)]) for k in (0, 16, 30, 42, 52)]
-    return [f("setup"), f("laid"), run("day/sink"), *(clip("dish-" + n, "gone") for n in DISHES),
+    return [f("setup"), f("laid"), f("lid_on"), run("day/sink"), *(clip("dish-" + n, "gone") for n in DISHES),
             *(built("cat-" + r) for r in RIGS), clip("cat-guest", "lean"), *(clip("cat-" + n, "rest") for n in DISHES),
-            cut([black(stage.FIRST["dark"]), shot(stage.FIRST["collar"], [eye, eye], (118, 85, 238)), shot(stage.FIRST["mouth"], [eye, eye], (134, 91, 240)),
+            cut([below(stage.FIRST["dark"]), shot(stage.FIRST["lid"], [eye], (118, 85, 238)), shot(stage.FIRST["collar"], [eye, eye], (118, 85, 238)), shot(stage.FIRST["mouth"], [eye, eye], (134, 91, 240)),
                  shot(stage.FIRST["into"], [(122, 87, 240), (131, 90, 240)], (140, 91, 240)), shot(stage.FIRST["held"], [(131, 90, 240)], (140, 91, 240))],
                 [{"type": "teleport", "from": "party", "to": mark(table.PLACES[1], WALK, MID)}, f("beside")]),
             f("first"), steps(
