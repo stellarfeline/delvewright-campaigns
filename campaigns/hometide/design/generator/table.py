@@ -12,7 +12,7 @@ BASE = SQUARE["table"][0]              # the mark everything loose on the table 
 WALK, TOP, MID = 84, 85, 240
 TABLE = (114, 131, 239, 241)           # x0, x1, z0, z1
 PLACES = (116, 119)                    # the party's four, in the middle row
-LAMP_X = SQUARE["table-lamp"][0][0]
+LAMP_X, CORD_X = SQUARE["table-lamp"][0][0], SQUARE["table-cord"][0][0]
 BEAM = SQUARE["table-lamp"][0][1] + 1  # the row the lamp and its cord hang from
 POSTS = (235, 245)                     # the rows of the pergola's posts
 NORTH, SOUTH = 237, 243
@@ -47,7 +47,7 @@ def fills():
     out += [((x, WALK, z), (x, WALK, z), chair(z)) for x, z in SEATS + [CHAIR]]
     out += [((x, TOP, z), (x, TOP, z), block) for (x, z), block in SETTINGS.items()]
     out += [((LAMP_X, BEAM, POSTS[0]), (LAMP_X, BEAM, POSTS[1]), "stripped_dark_oak_log[axis=z]"),
-            ((LAMP_X, TOP + 2, MID), (LAMP_X, BEAM - 1, MID), "iron_chain[axis=y,waterlogged=false]")]
+            ((CORD_X, TOP + 2, MID), (CORD_X, BEAM, MID), "iron_chain[axis=y,waterlogged=false]")]
     # the weapon rack: two rails between two posts, behind the four stations `rack-1..4`
     (x0, y, z), x1 = SQUARE["rack-1"][0], SQUARE["rack-4"][0][0]
     rail = "dark_oak_fence[east=%s,north=false,south=false,waterlogged=false,west=%s]"

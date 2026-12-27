@@ -13,7 +13,7 @@ MARKS = {
         "table-head": ((133, 84, 240), "west", "the head of the table, under the cathedral's front"),
         "table-lamp": ((120, 91, 240), "south", "where the lamp over the long table hangs"),
         "table-winch": ((117, 84, 246), "north", "the winch of that lamp, on the post south of the table"),
-        "table-cord": ((120, 86, 240), "west", "the end of its cord: what a party tied on the table can reach"),
+        "table-cord": ((119, 86, 240), "west", "the end of its cord, over the party's own places: each of them reaches it from where they are tied"),
         "maren-seat": ((112, 84, 238), "east", "Maren's place at the foot of the table, by day and all night"),
         "fire-square": ((110, 84, 245), "south", "the night's first fire"),
         "list-square": ((110, 84, 248), "north", "the guest list beside it"),
