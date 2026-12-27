@@ -48,10 +48,10 @@ def smoke(name, x, y, z, count, spread, speed=0.0):
 
 
 def below(seconds):
-    """Under the floor of the world, looking down, while the ground round the table is on its way to whoever comes from the other
-    end of the town: what has not come yet has a sky of its own."""
+    """Under the floor of the world, while the ground round the table is on its way to whoever comes from the other end of the town:
+    what has not come yet has a sky of its own. It looks level, since at midnight the sun is straight below and the moon straight above."""
     x, _, z = table.DARK
-    return shot(seconds, [(x, -66, z)], (x, -90, z))
+    return shot(seconds, [(x, -66, z)], (x + 40, -66, z))
 
 
 def lights_out():
