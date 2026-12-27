@@ -113,20 +113,23 @@ def everyone_in(lo, hi):
         slab(k, *side) for k in range(3) for side in (((-FAR, -60, -FAR)[k], lo[k]), (hi[k], (FAR, 320, FAR)[k]))]
 
 
-CHOICE = {  # condition: (where, the anchor the play goes to, what it says when they are all there)
-    "aboard": (everyone_in((115.6, 62.8, 483.0), (121.4, 68, 496.6)), "boat", "Everybody is aboard."),
-    "in-the-chairs": (everyone_in((104.8, 64.3, 459.4), (109.2, 68, 461.8)), "chair-1", "Everybody has a chair.")}
+CHOICE = {  # condition: (where, the anchor the play goes to, what it says when they are all there; who is close by, and what they are told)
+    "aboard": (everyone_in((115.6, 62.8, 483.0), (121.4, 68, 496.6)), "boat", "Everybody is aboard.",
+               "x=114,y=62,z=481,dx=9,dy=5,dz=17", "The boat leaves when everybody is aboard."),
+    "in-the-chairs": (everyone_in((104.8, 64.3, 459.4), (109.2, 68, 461.8)), "chair-1", "Everybody has a chair.",
+                      "x=103,y=63,z=457,dx=8,dy=4,dz=7", "A chair each. Step up onto one, all of you.")}
 SURE = 3  # seconds the whole party stays there before it counts
 
 
 def counted():
     """Once a second while the Guest lies in the harbour: for how long the whole party has been aboard, or in the chairs."""
     out = []
-    for c, (test, _, words) in CHOICE.items():
+    for c, (test, _, words, near, how) in CHOICE.items():
         here = "execute %s run " % " ".join(test)
         out += ["scoreboard players set there %s 0" % S, here + "scoreboard players set there %s 1" % S,
                 "execute if score there %s matches 1 run scoreboard players add %s %s 1" % (S, c, S),
                 "execute unless score there %s matches 1 run scoreboard players set %s %s 0" % (S, c, S),
+                'execute unless score there %s matches 1 run title @a[gamemode=adventure,%s] actionbar "%s"' % (S, near, how),
                 'execute if score %s %s matches 1 run title @a actionbar "%s"' % (c, S, words)]
     return out
 
@@ -151,7 +154,11 @@ def a_chair():
 def newcomer():
     """The one box that opens on next year's quay, and the one thing to say in it. A list with one line, and not a talk with a
     body of the story's: a talk can only set a flag, and a flag only a later body can set closes two of the branches."""
-    now = lambda e: when(e, ["took-a-chair"], state=[eq("year-later", 1)])
+    def now(e):  # and whatever it already waits on
+        g = e.get("when", {})
+        return dict(e, when={**g, "requires_flags": ["flag/took-a-chair", *g.get("requires_flags", [])],
+                             "requires_state": [eq("year-later", 1), *g.get("requires_state", [])]})
+
     return {"id": "shop/newcomer", "anchor": "anchor/later-guest", "title": "\"Hello! Is this Kelderby?\"",
             "prop": prop("decorated_pot[cracked=false,facing=north,waterlogged=false]"),
             "offers": [{"label": "Perfect timing, we're short of hands!", **gate(["took-a-chair"], state=[eq("year-later", 1)]),
@@ -182,7 +189,7 @@ def part():
                        *({"id": "condition/" + c, "subject": "party", "test": ["if score lying %s matches 1" % S, "if score %s %s matches %d.." % (c, S, SURE)],
                           "note": "content/function/night/guest/breathes counts it, a second at a time."} for c in CHOICE)],
         "plays": [{"id": "play/" + c, "given": gate(["guest-felled", "tide-is-in"]), "steps": [{"do": "go", "to": "anchor/" + a}],
-                   "then": {"condition": "condition/" + c}, "within": 120} for c, (_, a, _) in CHOICE.items()]
+                   "then": {"condition": "condition/" + c}, "within": 120} for c, (_, a, *_) in CHOICE.items()]
         + [{"id": "play/the-guest-stands-again", "given": gate(["guest-felled", "tide-is-in"]),
             "steps": [{"do": "go", "to": "anchor/fire-quay"}, {"do": "wait", "ticks": 2500}], "then": {"condition": "condition/guest-rises"}, "within": 200,
             "note": "Nobody chooses anything for two minutes."}],

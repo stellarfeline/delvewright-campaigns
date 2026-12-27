@@ -87,7 +87,7 @@ def slipping_away(which, then):
             t.on(i, "execute at %s run particle minecraft:note ~ ~2.3 ~ 0.3 0.1 0.3 1 2" % (WHO % ("mannequin", "singer_%d" % k)))
     gone(t, end)
     t.save()
-    shots = [shot("dawn-boat", secs[0], [(112, 65, 645), (112, 65, 638)], (126, 65, 634))]
+    shots = [shot("dawn-boat", secs[0], [(115, 66, 645), (115, 66, 638)], (126, 65, 634))]
     words = [(20, [said("At dawn, another boat.")])]
     if which == "whole":
         shots.append(shot("dawn-boat", secs[1], [(115, 65, 637), (116, 65, 636)], (125, 64, 633)))
@@ -118,7 +118,7 @@ def the_table(which, then):
     t.on(end, "function " + sc.own("strike"))
     t.save()
     eye = (118, 85, 240)
-    shots = [table.shot(secs[0], [eye, eye], (118, 86, 238)), table.shot(secs[1], [eye, eye], (134, 91, 240)), table.black(secs[2])]
+    shots = [table.shot(secs[0], [eye, eye], (118, 85, 238)), table.shot(secs[1], [eye, eye], (134, 91, 240)), table.black(secs[2])]
     words = [(0, [built("guest-at-table"), clip("guest-at-table", "lean")]),
              (a[1], [clip("guest-at-table", "swallow"), sound("entity.ravager.roar", "table", 3.0, 0.5)]),
              (a[2], [sound("entity.evoker_fangs.attack", "table", 3.0, 0.5), clip("guest-at-table", "gone")])]
@@ -146,7 +146,7 @@ def the_stone(id, then):
     gone(t, end)
     t.save()
     return [*town.later_year(), {"type": "cutscene", "party": "absent", "shots": [
-        shot("later-yard", 8, [(x - 3, y + 2, z + 2), (x - 2, y + 2, z + 2)], (x + 1, y + 1, z - 1))], "then": then}, run("day/stone_" + id), steps(
+        shot("later-yard", 8, [(x, y + 2, z - 4), (x + 1, y + 2, z - 4)], (x, y + 1, z - 1))], "then": then}, run("day/stone_" + id), steps(
             (14, [said("A year later.")]), (62, [said("\"Whose was this?\"")]), (108, [said(" "), say("\"Some earlier guests left them.\"", "actionbar")]))]
 
 
