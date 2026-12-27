@@ -153,28 +153,16 @@ def laid():
 
 # --- the timelines ------------------------------------------------------------------------------
 
-FIRST = {"dark": 1, "lid": 1, "collar": 6, "mouth": 2, "into": 3, "held": 2}
+FIRST = {"dark": 1, "still": 1, "collar": 6, "mouth": 2, "into": 3, "held": 2}
 
 
 EYE = (118, 85, 240)  # the cell the first shot of the table is seen from
-
-
-def lid():
-    """A black cube round that eye, turned inside out: from within it is dark, while the square beyond it is being drawn."""
-    assert EYE == tuple(BASE)  # a body is made at the mark itself
-    tag, half = S + "_kelda_lid", 0.3
-    write(f("lid_on"), ["kill @e[type=minecraft:block_display,tag=%s]" % tag, placed(
-        'summon minecraft:block_display ~ ~ ~ {Tags:["%s","%s"],block_state:{Name:"minecraft:black_concrete"},brightness:{sky:0,block:0},'
-        'transformation:{translation:[%gf,%gf,%gf],left_rotation:[0f,0f,0f,1f],scale:[%gf,%gf,%gf],right_rotation:[0f,0f,0f,1f]}}'
-        % (S, tag, half, half + 0.5, half, *(-2 * half,) * 3))])
-    write(f("lid_off"), ["kill @e[type=minecraft:block_display,tag=%s]" % tag])
 
 
 def first():
     """The table again: Maren sees to your collar, and the Guest opens its mouth."""
     a, end = starts(FIRST.values())
     t = Timeline(f("first"), end)
-    t.on(a[2], call("lid_off"))
     t.on(0, "function " + own("seated"), "function " + own("faces/smiling"), *sc.all_look(*sc.HEADS))
     t.on(2, placed("tp %s %s 0 26" % (MAREN, at(sc.MAREN_AT[0], WALK, sc.MAREN_AT[1]))))
     collar = a[2]
@@ -357,6 +345,6 @@ def save():
         write(f("phase_%d" % n), [score("phase", n)])
     write(f("here"), ["scoreboard objectives add %s dummy" % S, score("phase", 1)])
     write(f("staring"), ["# Nobody at the table has seen this before."] + [sc.wear(w, "staring") for w in TABLE])
-    laid(), lid(), first(), beside(), smell(), second(lengths), third(), morning(), offers(20)
+    laid(), first(), beside(), smell(), second(lengths), third(), morning(), offers(20)
     coat.write()
     return lengths

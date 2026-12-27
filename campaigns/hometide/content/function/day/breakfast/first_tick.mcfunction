@@ -11,7 +11,6 @@ execute if score breakfast/first_t ht_day matches 0 run rotate @e[type=minecraft
 execute if score breakfast/first_t ht_day matches 0 run rotate @e[type=minecraft:mannequin,tag=ht_day_torvald,limit=1] -169.8 3.0
 execute if score breakfast/first_t ht_day matches 0 run rotate @e[type=minecraft:mannequin,tag=ht_day_inga,limit=1] 101.6 0.6
 execute if score breakfast/first_t ht_day matches 2 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_hedda,limit=1] ~0.1 ~-1 ~-1.84 0 26
-execute if score breakfast/first_t ht_day matches 42 run function {{own:day/breakfast/lid_off}}
 execute if score breakfast/first_t ht_day matches 72 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_hedda,limit=1] ~0.1 ~-1 ~-1.78 0 30
 execute if score breakfast/first_t ht_day matches 72 run execute at @e[type=minecraft:mannequin,tag=ht_day_hedda,limit=1] run playsound minecraft:item.armor.equip_leather neutral @a ~ ~ ~ 1.2 1.2
 execute if score breakfast/first_t ht_day matches 73 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_hedda,limit=1] ~0.1 ~-1 ~-1.7 0 30

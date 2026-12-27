@@ -19,7 +19,12 @@ from table import MID, TOP, WALK, black, mark, shot
 RIGS = {"guest": ((20, stage.rigs.LIFT - 1, 0), "west"), "paw": ((20, -1, 0), "west"), "platter": ((0, 0, 0), "east"), "bones": ((12, -1, 10), "east"),
         "last-piece": ((-4, 0, 0), "west"), **{n: ((x - table.BASE[0], 0, 0), "south") for n, x in DISHES.items()}}
 SKIES = [{"id": "atmosphere/after-the-tide", "precipitation": "none", "attributes": {
-    "audio/background_music": {}, "visual/sky_color": "#8fc4f0", "visual/fog_color": "#f2dcc0", "visual/fog_start_distance": 60.0, "visual/fog_end_distance": 220.0}}]
+    "audio/background_music": {}, "visual/sky_color": "#8fc4f0", "visual/fog_color": "#f2dcc0", "visual/fog_start_distance": 60.0, "visual/fog_end_distance": 220.0}},
+    {"id": "atmosphere/lights-out", "precipitation": "none", "attributes": {  # nothing to see, however near it stands
+        "audio/background_music": {}, "visual/sky_color": "#000000", "visual/fog_color": "#000000", "visual/fog_start_distance": 0.0,
+        "visual/fog_end_distance": 0.1, "visual/sky_fog_end_distance": 0.1, "visual/cloud_color": "#00000000", "visual/cloud_fog_end_distance": 0.1,
+        "visual/star_brightness": 0.0, "visual/sky_light_color": "#000000", "visual/sky_light_factor": 0.0, "visual/water_fog_color": "#000000",
+        "visual/water_fog_start_distance": 0.0, "visual/water_fog_end_distance": 0.1}}]
 HUSH = {"type": "stop-sound"}
 BREAKS = 8  # ticks the wave is seen before it is dark
 SERVED = (1, 5, 4)  # the main course: dark, the table, the cat beside it
@@ -43,10 +48,21 @@ def smoke(name, x, y, z, count, spread, speed=0.0):
 
 
 def below(seconds):
-    """Under the floor of the world, looking down: black from the first frame, wherever the party was and whatever it has loaded.
-    A dark box is sky until the ground round it has come, and the party may be at the other end of the town."""
+    """Under the floor of the world, looking down, while the ground round the table is on its way to whoever comes from the other
+    end of the town: what has not come yet has a sky of its own."""
     x, _, z = table.DARK
     return shot(seconds, [(x, -66, z)], (x, -90, z))
+
+
+def lights_out():
+    """Black, for everybody, wherever they are and whatever their eyes are in: a weather nothing can be seen through. At midnight,
+    since the glow of a sunset goes by the clock and shines through any weather."""
+    return [town.sky("lights-out", "node-square", town.EVERYWHERE["extent"]), town.sky("lights-out", "node-square", [16, 148, 16]),
+            {"type": "set-time", "time": {"daytime": 18000}}]
+
+
+def lights_on():
+    return [town.sky("drowned", "node-square", town.EVERYWHERE["extent"]), {"type": "set-time", "time": {"daytime": town.NIGHT}}]
 
 
 def cut(shots, then, party="absent"):
@@ -59,7 +75,7 @@ def she_is_coming(way, t):
     """From tick `t`: a wave breaks over everybody, and while it is still falling the scene's own dark begins (`again`), a cutscene
     that holds every one of them from there. What the harbour loses, it loses in that dark."""
     return [(t, [put("guest", 1), {"type": "despawn-wave", "wave": "wave/guest"}, f("wave")]),
-            (t + BREAKS, [f("here")]), (t + BREAKS + 5, [run("night/guest/fresh"), run("night/guest/gone"), clip("guest", "gone")])]
+            (t + BREAKS, [*lights_out(), f("here")]), (t + BREAKS + 5, [run("night/guest/fresh"), run("night/guest/gone"), clip("guest", "gone")])]
 
 
 def comes(id, on, needs, way, *rows, t=0):
@@ -86,13 +102,14 @@ def again():
     a = dict(zip(stage.FIRST, a))
     eye = stage.EYE
     beat = [(a["into"] + k, [from_table("entity.warden.heartbeat", 134, 90, 240, 2.0 + 0.02 * k, 0.7 + k / 160)]) for k in (0, 16, 30, 42, 52)]
-    return [f("setup"), f("laid"), f("lid_on"), run("day/sink"), *(clip("dish-" + n, "gone") for n in DISHES),
+    return [f("setup"), f("laid"), run("day/sink"), *(clip("dish-" + n, "gone") for n in DISHES),
             *(built("cat-" + r) for r in RIGS), clip("cat-guest", "lean"), *(clip("cat-" + n, "rest") for n in DISHES),
-            cut([below(stage.FIRST["dark"]), shot(stage.FIRST["lid"], [eye], (118, 85, 238)), shot(stage.FIRST["collar"], [eye, eye], (118, 85, 238)), shot(stage.FIRST["mouth"], [eye, eye], (134, 91, 240)),
+            cut([below(stage.FIRST["dark"]), shot(stage.FIRST["still"], [eye], (118, 85, 238)), shot(stage.FIRST["collar"], [eye, eye], (118, 85, 238)), shot(stage.FIRST["mouth"], [eye, eye], (134, 91, 240)),
                  shot(stage.FIRST["into"], [(122, 87, 240), (131, 90, 240)], (140, 91, 240)), shot(stage.FIRST["held"], [(131, 90, 240)], (140, 91, 240))],
                 [{"type": "teleport", "from": "party", "to": mark(table.PLACES[1], WALK, MID)}, f("beside")]),
             f("first"), steps(
         (6, [run("day/hold")]),
+        (a["collar"], lights_on()),
         (12, [from_table("block.chain.place", 120, 85, 240, 0.7, 1.8)]),
         *said(a["collar"] + 14, lines.AGAIN[0], 46), *said(a["collar"] + 70, lines.AGAIN[1], 46),
         (a["collar"] + 30, [from_table("block.chain.hit", 121, 85, 241, 0.8, 1.7)]),
