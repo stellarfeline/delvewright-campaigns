@@ -112,7 +112,7 @@ SIDEWAYS = 1.45
 SHORE = (-7.0, 6.0, 21.0)  # from where it stands in the harbour to where it comes ashore, along its own axes
 
 
-LIFT = 9  # the rig hangs from a point over its own floor: the parts are lit as that point is, and its feet are in the mud
+LIFT = 3  # the rig hangs from a point over its own floor: the parts are lit as that point is, and its feet are in the mud
 
 
 def standing():

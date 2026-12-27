@@ -166,7 +166,7 @@ def functions():
           "scoreboard players add lost %s 1" % S,
           "execute if score near %s < was %s run %s" % (S, S, score("lost", 0)),
           "execute if entity @a[distance=..8,gamemode=adventure] run %s" % score("lost", 0),
-          "execute if %s run %s" % (on("hold", "1.."), score("lost", 0)), "execute if %s run %s" % (on("hold", "1.."), score("still", 0)),
+          "execute if %s run %s" % (on("hold", "1.."), score("lost", 0)), "execute if %s unless %s run %s" % (on("hold", "1.."), on("held", str(LIT)), score("still", 0)),
           "# Twelve seconds on one spot without a bite: it is after somebody it cannot get to.",
           "execute if %s run %s" % (on("still", "12.."), score("lost", 60)),
           "# Past the harbour's mouth or down off the quay's outer side is the open sea, and it is not fought there.",
