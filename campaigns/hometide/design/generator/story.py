@@ -22,7 +22,7 @@ CONTAINERS = {"decoration_notice": {
 
 # The journal's own pages, as the town hands them to whoever comes ashore.
 GUIDANCE = {"manual": {"title": "Notes for Our Guests", "pages": [
-    "Welcome to Kelderby, and a happy Hometide!\n\nMaren on the quay will find you something to do. The lamp on the square "
+    "Welcome to Kelderby, and a happy Hometide!\n\nMaren meets every boat on the quay: see her first. The lamp on the square "
     "comes first. After that, help whoever you like, in any order, or nobody at all.",
     "Winches, ropes, wedges, grindstones, mats: look at the thing and press [[key|use]].\n\nIf you were given something to bring, hold it in "
     "your hand first.\n\nWhat you have taken on is written in this book.",

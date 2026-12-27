@@ -36,9 +36,9 @@ says({
 
 says({  # 客人须知
     "Notes for Our Guests": "客人须知",
-    "Welcome to Kelderby, and a happy Hometide!\n\nMaren on the quay will find you something to do. The lamp on the square comes "
+    "Welcome to Kelderby, and a happy Hometide!\n\nMaren meets every boat on the quay: see her first. The lamp on the square comes "
     "first. After that, help whoever you like, in any order, or nobody at all.":
-        "欢迎来窖湾过归潮节！\n\n想找点事做，去码头问玛伦。先挂广场上那盏灯，挂完爱帮谁帮谁，不帮也行。",
+        "欢迎来窖湾过归潮节！\n\n上了岸，先去找码头上的玛伦。头一件活儿是挂广场上那盏灯，挂完爱帮谁帮谁，不帮也行。",
     "Winches, ropes, wedges, grindstones, mats: look at the thing and press [[key|use]].\n\nIf you were given something to bring, hold it in your "
     "hand first.\n\nWhat you have taken on is written in this book.":
         "绞盘、绳子、楔子、磨石、餐垫，对准了按[[key|use]]。\n\n要送、要接、要摆的东西，先拿在手上，再对准地方按。\n\n接了哪些活儿，这本册子里都记着。",
@@ -237,7 +237,7 @@ says({
     "We're ready for supper.": "开席吧。",
     "Once supper begins, the errands are over.": "一开席，就不能再干活儿了。",
     "A guest of honour?": "贵客？",
-    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎呀，瞧你们乐的！年年都有人这么问，问完自己先脸红。",
+    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎呀，瞧你们乐的！年年都有人这么问，一问就脸红。",
 })
 
 # --- 晚宴，片尾，黑屏 ----------------------------------------------------------------------
@@ -247,7 +247,7 @@ says({
     "\"Guests first. We can wait.\"": "“先紧着客人，我们不急。”",
     "Your chair. \"This is the cat's.\"": "猫占了你的椅子。“这是猫的。”",
     "Your chair, at the foot of the table.": "你的椅子在长桌尽头。",
-    "You eat standing up.": "这顿饭，你站着吃完的。",
+    "You eat standing up.": "这顿饭，你是站着吃的。",
     "Starring the whole town": "领衔主演：全体镇民",
     "Lighting: our guests": "灯光：各位客人",
     "Drinks: our guests": "酒水：各位客人",
