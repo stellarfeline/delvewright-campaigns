@@ -153,7 +153,10 @@ def laid():
 
 # --- the timelines ------------------------------------------------------------------------------
 
-FIRST = {"dark": 1, "collar": 6, "mouth": 2, "into": 3, "held": 2}
+FIRST = {"dark": 1, "still": 1, "collar": 6, "mouth": 2, "into": 3, "held": 2}
+
+
+EYE = (118, 85, 240)  # the cell the first shot of the table is seen from
 
 
 def first():
@@ -162,11 +165,12 @@ def first():
     t = Timeline(f("first"), end)
     t.on(0, "function " + own("seated"), "function " + own("faces/smiling"), *sc.all_look(*sc.HEADS))
     t.on(2, placed("tp %s %s 0 26" % (MAREN, at(sc.MAREN_AT[0], WALK, sc.MAREN_AT[1]))))
+    collar = a[2]
     for k, tug in enumerate((30, 48, 66)):
         for i, d in enumerate((0.06, 0.14, 0.18, 0.10, 0.04, 0.0)):
-            t.on(a[1] + tug + i, placed("tp %s %s 0 30" % (MAREN, at(sc.MAREN_AT[0], WALK, sc.MAREN_AT[1] + d))))
-        t.on(a[1] + tug, "execute at %s run playsound minecraft:item.armor.equip_leather neutral @a ~ ~ ~ 1.2 1.2" % MAREN)
-    t.on(a[2] - 6, *sc.all_look(136, 92, 240.5))
+            t.on(collar + tug + i, placed("tp %s %s 0 30" % (MAREN, at(sc.MAREN_AT[0], WALK, sc.MAREN_AT[1] + d))))
+        t.on(collar + tug, "execute at %s run playsound minecraft:item.armor.equip_leather neutral @a ~ ~ ~ 1.2 1.2" % MAREN)
+    t.on(a[3] - 6, *sc.all_look(136, 92, 240.5))
     t.save()
 
 
