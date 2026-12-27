@@ -239,6 +239,10 @@ def tower(t):
             t.put(x, 104, z, stair("spruce_stairs", up) if y == 104 else AIR)
     for x, z, to in ((154, 238, {"south": 1, "east": 1}), (154, 239, {"north": 1, "west": 1}), (153, 239, {"east": 1, "west": 1}), (152, 239, {"east": 1})):
         t.put(x, 105, z, fence("dark_oak_fence", **to))
+    # the lamp that stood where the stair now comes up hangs over it from a beam's end
+    t.put(x1, 105, z1, AIR)
+    t.put(x1, 106, z1, lantern(True))
+    t.put(x1, 107, z1, "dark_oak_planks")
     x, z = ROPE
     t.fill(x, 89, z, x, 109, z, chain("y"))
 
