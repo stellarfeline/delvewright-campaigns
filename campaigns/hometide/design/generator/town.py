@@ -1,18 +1,21 @@
 """The town in its two states, as effects the story calls. What each state is built of is worked out by `make_town.py`
 (`dress.py` the day's own work, `ruin.py` the drowned town, `tide.py` the harbour) and laid by `site_plan.py`."""
+import bunting
 import site_plan
+from acts import clip
 from dsl import flag, flag_set, scene
 from make_town import DISTRICTS as TOWN
 
 DISTRICTS = [*TOWN, "castle"]
+APART = 4  # ticks from one district's fall to the next: no tick carries two
 # The hour the drowned town stands at, for good: the light is the dusk's last quarter hour, when the fog can still have a
 # colour. By midnight the game's own clock turns every fog and sky black, whatever an atmosphere says.
 NIGHT, DAY = 13300, 1000
 SKIES = [
     {"id": "atmosphere/drowned", "precipitation": "none",
-     "attributes": {"audio/background_music": {}, "visual/fog_color": "#6cb4bc", "visual/fog_start_distance": 24.0,
-                    "visual/fog_end_distance": 150.0, "visual/sky_color": "#5a9ab4", "visual/sky_light_color": "#a8ffa8",
-                    "visual/sky_light_factor": 1.0, "visual/water_fog_color": "#020405"},
+     "attributes": {"audio/background_music": {}, "visual/fog_color": "#8fd0cc", "visual/fog_start_distance": 16.0,
+                    "visual/fog_end_distance": 120.0, "visual/sky_color": "#6fb4c0", "visual/sky_light_color": "#a8ffa8",
+                    "visual/sky_light_factor": 0.7, "visual/water_fog_color": "#020405"},
      "tint": {"grass": "#8a9a78", "foliage": "#6f8068", "dry_foliage": "#8a7a58", "water": "#2c6468"}}]
 SKIES += [
     {"id": "atmosphere/a-year-later", "precipitation": "none", "attributes": {
@@ -73,9 +76,10 @@ def part():
     acts = {"the-town-falls": (site_plan.RUINED, [
                 {"type": "set-time", "time": {"daytime": NIGHT}},
                 {"type": "set-atmosphere", "atmosphere": "atmosphere/drowned", "region": EVERYWHERE},
-                {"type": "sequence", "steps": [{"at_ticks": n, "effects": [{"type": "apply-edits", "batch": "batch/ruin-" + d}]}
-                                               for n, d in enumerate(DISTRICTS)]}]),
+                {"type": "sequence", "steps": [{"at_ticks": n * APART, "effects": [{"type": "apply-edits", "batch": "batch/ruin-" + b} for b in d]}
+                                               for n, d in enumerate([("before-town", "before-castle"), *zip(DISTRICTS)])]},
+                *(clip("bunting-" + n, "torn") for n in bunting.CORDS)]),
             "the-boat-grounds": ("tide-is-out", [run("boat_aground")]), "the-boat-lifts": ("tide-is-in", [run("boat_afloat")])}
-    return {"conditions": [{"id": "condition/" + n, "subject": "party", "test": [flag_set(f)]} for n, (f, _) in acts.items()],
+    return {"assemblies": bunting.assemblies(), "conditions": [{"id": "condition/" + n, "subject": "party", "test": [flag_set(f)]} for n, (f, _) in acts.items()],
             "triggers": [{"id": "trigger/" + n, "on": {"on": "when", "condition": "condition/" + n}, "once": True, "effects": e}
                          for n, (_, e) in acts.items()]}

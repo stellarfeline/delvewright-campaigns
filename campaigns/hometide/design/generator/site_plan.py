@@ -70,7 +70,7 @@ def stamped():
     """The batches `make_town.py` worked out: the day's own building at build, and the ruin's districts by effect."""
     with open(os.path.join(cells.SOURCE, "stamps.json")) as f:
         stamps = json.load(f)
-    mark = {"castle": ("castle", "fire-castle"), "later": ("shoals", "later-stand"), "dawn": ("shoals", "dawn-boat")}
+    mark = {"castle": ("castle", "fire-castle"), "before-castle": ("castle", "fire-castle"), "later": ("shoals", "later-stand"), "dawn": ("shoals", "dawn-boat")}
     out = []
     for kind, note in (("dress", "What this campaign's day adds."), ("ruin", "The town drowned."), ("sets", "A set an ending shows.")):
         for name, pieces_ in stamps[kind].items():
@@ -120,6 +120,6 @@ def write(beats, documents):
     # what the festival builds into its town for good; its festival-night and race batches stay behind
     save("world-edits.json", "world-edits",
          {"batches": lit([b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect" and "node-cat-den" not in json.dumps(b)])
-          + [NOTCH, *stamped(), table.batch(), scenes.floor_at_sea()]})
+          + [NOTCH, table.batch(), *stamped(), scenes.floor_at_sea()]})
     os.makedirs(os.path.join(CAMPAIGN, "terrain"), exist_ok=True)
     shutil.copyfile(os.path.join(FESTIVAL, "terrain", "island.png"), os.path.join(CAMPAIGN, "terrain", "island.png"))

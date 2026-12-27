@@ -1,13 +1,14 @@
 """What the day has standing that the festival's town did not: the street lamps' posts, the casks' beds, the slip and the
 jetty, the party's boat and its chain, the bar at the harbour's mouth, the board and the chairs on the quay, and the
-sail over the castle. The long table and its lamp are `table.py`'s."""
-from cells import AIR, h, smooth, split
+sail over the castle; and the square's own festival round the long table, which is `table.py`'s with its lamp."""
+import table
+from cells import AIR, h, pick, smooth, split
 from marks import CASKS, LAMPS, walk
 
 POST = "stripped_dark_oak_log[axis=y]"
 BEAM_X, BEAM_Z = "stripped_dark_oak_log[axis=x]", "stripped_dark_oak_log[axis=z]"
 DRY = ",waterlogged=false]"
-WOOLS = ("red_wool", "yellow_wool", "light_blue_wool", "white_wool")
+COLOURS = ("red", "yellow", "light_blue", "white")
 
 
 def stair(kind, facing, wet=False):
@@ -27,6 +28,31 @@ def lantern(hung, kind="lantern", wet=False):
     return "%s[hanging=%s,waterlogged=%s]" % (kind, "true" if hung else "false", "true" if wet else "false")
 
 
+def banner(colour, facing):
+    return "%s_wall_banner[facing=%s]" % (colour, facing)
+
+
+def hang(t, x, y, z, facing, i):
+    """A banner on a wall, where there is a wall and room for it."""
+    dx, dz = {"north": (0, 1), "south": (0, -1), "east": (-1, 0), "west": (1, 0)}[facing]
+    if t.holds(x, y, z) and t.get(x, y, z) == AIR and t.get(x, y - 1, z) == AIR and "brick" in t.get(x + dx, y, z + dz) + "brick" * t.get(x + dx, y, z + dz).startswith(("polished", "tuff", "cobble", "andesite")):
+        t.put(x, y, z, banner(COLOURS[i % 4], facing))
+
+
+def nave(t):
+    """The church dressed for the day: a banner on every pillar, and flowers at the ends of the benches."""
+    for i, x in enumerate(range(158, 195)):
+        hang(t, x, 89, 226, "south", i // 4)
+        hang(t, x, 89, 232, "north", i // 4 + 1)
+
+
+def garland(t, cells, tag, most=0.72):
+    """Green and blossom tied along timber: most of `cells`, where nothing stands."""
+    for c in cells:
+        if t.get(*c) == AIR and h(81, tag, *c) < most:
+            t.put(*c, pick(h(82, tag, *c), (3, "flowering_azalea_leaves"), (2, "azalea_leaves")) + "[distance=1,persistent=true,waterlogged=false]")
+
+
 def streets(t):
     """The lamps' posts and beams, hung with pennants; no lamp yet. The casks' beds, and their way swept."""
     for n, ((x, z), (wx, wz)) in LAMPS.items():
@@ -35,8 +61,10 @@ def streets(t):
             for px in (118, 126):
                 t.fill(px, y, z, px, y + 7, z, POST)
             t.fill(118, y + 8, z, 126, y + 8, z, BEAM_X)
-            for i, px in enumerate((119, 120, 124, 125)):
-                t.put(px, y + 7, z, WOOLS[(i + n) % 4])
+            for i, px in enumerate((119, 121, 123, 125)):  # banners on both faces of the beam, and green along its back
+                for side, facing in ((-1, "north"), (1, "south")):
+                    t.put(px, y + 8, z + side, banner(COLOURS[(i + n) % 4], facing))
+            garland(t, [(px, y + 9, z) for px in range(118, 127)] + [(px, y + 6, z + dz) for px in (118, 126) for dz in (-1, 1)], n)
             wy = walk(wz)
             t.fill(118, wy, wz, 118, wy + 1, wz, fence("dark_oak_fence"))
             t.fill(wx, wy, wz, wx, wy + 1, wz, AIR)
@@ -44,12 +72,18 @@ def streets(t):
             t.fill(x, y, 462, x, y + 7, 462, POST)
             t.fill(x, y + 8, 462, x, y + 8, z, BEAM_Z)
             t.put(x, y + 7, 463, fence("dark_oak_fence", north=1))
-            t.put(x, y + 7, 465, WOOLS[0])
+            for cz in (463, 465):
+                t.put(x + 1, y + 8, cz, banner(COLOURS[cz % 4], "east"))
+                t.put(x - 1, y + 8, cz, banner(COLOURS[cz % 4 + 1 & 3], "west"))
+            garland(t, [(x, y + 9, cz) for cz in range(462, z + 1)], n)
         else:
             t.fill(115, y, z, 115, y + 7, z, POST)
             t.fill(115, y + 8, z, x, y + 8, z, BEAM_X)
             t.put(116, y + 7, z, fence("dark_oak_fence", west=1))
-            t.put(118, y + 7, z, WOOLS[2])
+            for px in (117, 119):
+                t.put(px, y + 8, z - 1, banner(COLOURS[px % 4], "north"))
+                t.put(px, y + 8, z + 1, banner(COLOURS[px % 4], "south"))
+            garland(t, [(px, y + 9, z) for px in range(115, x + 1)], n)
     for x, z in CASKS.values():
         y = walk(z)
         t.fill(x - 1, y, z - 1, x + 1, y + 3, z + 2, AIR)
@@ -68,6 +102,132 @@ def quay(t):
     t.put(113, 64, 459, "spruce_planks")
     t.fill(113, 65, 459, 113, 66, 459, "spruce_planks")
     t.fill(112, 67, 459, 114, 67, 459, "spruce_slab[type=bottom" + DRY)
+    for x in (99, 142):  # poles for the bunting
+        t.fill(x, 64, 458, x, 70, 458, "stripped_spruce_log[axis=y]")
+        t.put(x, 71, 458, lantern(False))
+    for x in (109, 130):  # and two at the water, one on each side of the slip
+        t.fill(x, 64, 470, x, 68, 470, "stripped_spruce_log[axis=y]")
+        t.put(x, 69, 470, lantern(False))
+    stall(t, *STALLS["fish"], y=64)
+    for x, z, s in ((110, 459, "potted_red_tulip"), (116, 459, "barrel[facing=up,open=false]"), (129, 459, "barrel[facing=up,open=false]"),
+                    (130, 459, "hay_block[axis=x]"), (131, 459, "potted_oxeye_daisy"), (143, 459, "barrel[facing=up,open=false]"),
+                    (111, 459, "potted_azure_bluet"), (134, 459, "potted_pink_tulip")):
+        if t.get(x, 64, z) == AIR:
+            t.put(x, 64, z, s)
+
+
+# --- the square --------------------------------------------------------------------------------------------------------
+STAGE = (133, 136, 229, 234)
+FLOOR = (124, 131, 229, 235)  # the dancers' boards, flush with the paving
+POLES = ((136, 229), (136, 250))
+STALLS = {  # low corner, high corner of each roof, the way it sells, its two colours, what is on its boards
+    "flowers": ((115, 229), (119, 231), "south", ("lime_wool", "white_wool"),
+                ("potted_red_tulip", "potted_azure_bluet", "flowering_azalea_leaves[distance=1,persistent=true,waterlogged=false]", "potted_pink_tulip", "potted_cornflower")),
+    "pies": ((109, 229), (113, 231), "south", ("red_wool", "white_wool"),
+             ("cake[bites=0]", "white_candle[candles=3,lit=true,waterlogged=false]", "melon", "cake[bites=3]", "pumpkin")),
+    "fish": ((136, 458), (140, 460), "south", ("blue_wool", "white_wool"),
+             ("dried_kelp_block", "barrel[facing=up,open=false]", "potted_cornflower", "lantern[hanging=false,waterlogged=false]", "sea_pickle[pickles=1,waterlogged=false]")),
+    "lanterns": ((132, 252), (136, 254), "north", ("light_blue_wool", "yellow_wool"),
+                 ("lantern[hanging=false,waterlogged=false]", "decorated_pot[cracked=false,facing=north,waterlogged=false]",
+                  "lantern[hanging=false,waterlogged=false]", "potted_oxeye_daisy", "lantern[hanging=false,waterlogged=false]"))}
+BOARDS = ((114, 249), (133, 247))  # small tables, three long, a bench on both sides
+
+
+def pergola(t):
+    """Over the long table: four posts, beams and slats grown over with blossom, and the lamp's own beam among them."""
+    y, xs, (z0, z1) = table.WALK, (117, 123), table.POSTS
+    top = table.BEAM
+    for x in xs:
+        for z in (z0, z1):
+            t.fill(x, y, z, x, top - 1, z, POST)
+    for z in (z0, z1):
+        t.fill(115, top, z, 125, top, z, BEAM_X)
+    for x in xs:
+        t.fill(x, top, z0 + 1, x, top, z1 - 1, BEAM_Z)
+    slats = range(z0 + 1, z1, 2)
+    for z in slats:
+        t.fill(115, top + 1, z, 125, top + 1, z, "spruce_slab[type=bottom" + DRY)
+    garland(t, [(x, top + 1, z) for x in range(115, 126) for z in range(z0, z1 + 1)], 9, 0.62)
+    garland(t, [(x + dx, top - 1, z) for x in xs for z in (z0, z1) for dx in (-1, 1)]
+            + [(x, top - 1, z + dz) for x in xs for z, dz in ((z0, 1), (z1, -1))], 10, 0.9)
+    garland(t, [(x + dx, y, z + dz) for x in xs for z, dz in ((z0, -1), (z1, 1)) for dx in (-1, 1)], 11, 1.0)
+    for x in xs:
+        for z in (z0 + 3, z1 - 3):
+            t.put(x, top - 1, z, lantern(True))
+    for x in (115, 125):
+        for z in (z0, z1):
+            for k in range(1, 2 + int(3 * h(83, x, z))):
+                t.put(x, top - k, z, "cave_vines_plant[berries=true]")
+            t.put(x, top - k, z, "cave_vines[age=25,berries=true]")
+
+
+def stall(t, lo, hi, sells, wools, goods, y=table.WALK):
+    (x0, z0), (x1, z1) = lo, hi
+    front, back = (z0, z1) if sells == "north" else (z1, z0)
+    for x in (x0, x1):
+        for z in (z0, z1):
+            t.fill(x, y, z, x, y + 2, z, fence("spruce_fence"))
+    for x in range(x0, x1 + 1):
+        t.put(x, y, front, "spruce_planks" if x in (x0, x1) else "barrel[facing=%s,open=false]" % sells)
+        if x in (x0, x1):
+            t.fill(x, y + 1, front, x, y + 2, front, fence("spruce_fence"))
+        for z in range(z0, z1 + 1):
+            t.put(x, y + 3 + (z not in (z0, z1)), z, wools[(x - x0) % 2])
+    for i, x in enumerate(range(x0 + 1, x1)):
+        t.put(x, y + 1, front, goods[i])
+    t.put(x0 + 1, y, back, "barrel[facing=up,open=false]")
+    t.put(x0 + 1, y + 1, back, goods[-1])
+    t.put((x0 + x1) // 2, y + 3, (z0 + z1) // 2, lantern(True))
+
+
+def square(t):
+    """A festival round the long table: boards to dance on and a stage by them, stalls, small tables, flowers, casks."""
+    y = table.WALK
+    for x, z in ((128, 230), (131, 230), (134, 230)):  # the festival's pots, where the dancers are now
+        t.put(x, y, z, AIR)
+    pergola(t)
+    x0, x1, z0, z1 = FLOOR
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            edge = x in (x0, x1), z in (z0, z1)
+            t.put(x, y - 1, z, "stripped_spruce_log[axis=%s]" % ("z" if edge[0] else "x") if any(edge)
+                  else "oak_planks" if (x // 2 + z // 2) % 2 else "spruce_planks")
+    x0, x1, z0, z1 = STAGE
+    t.fill(x0, y, z0, x1, y, z1, "spruce_planks")
+    for z in range(z0, z1 + 1):
+        t.put(x0, y, z, "stripped_spruce_log[axis=z]")
+    for z, s in ((230, "note_block[instrument=harp,note=8,powered=false]"), (233, "jukebox[has_record=false]")):
+        t.put(134, y + 1, z, s)
+    for z in (231, 232):
+        t.put(135, y + 1, z, stair("spruce_stairs", "east"))
+    t.put(133, y + 1, 229, "potted_allium")
+    t.put(133, y + 1, 234, "potted_red_tulip")
+    for x, z in POLES + ((136, 234),):
+        base = y + (STAGE[0] <= x <= STAGE[1] and STAGE[2] <= z <= STAGE[3])
+        t.fill(x, base, z, x, y + 7, z, "stripped_spruce_log[axis=y]")
+        t.put(x, y + 8, z, lantern(False))
+    t.fill(136, y + 6, 230, 136, y + 6, 233, "stripped_spruce_log[axis=z]")
+    for i, z in enumerate(range(230, 234)):
+        t.put(135, y + 6, z, banner(COLOURS[i], "west"))
+    garland(t, [(136, y + 7, z) for z in range(230, 234)], 12, 1.0)
+    for name, row in STALLS.items():
+        if name != "fish":  # hers is on the quay
+            stall(t, *row)
+    for x, z in BOARDS:
+        for i in range(3):
+            t.put(x + i, y, z, "oak_slab[type=top" + DRY)
+            t.put(x + i, y, z - 1, stair("spruce_stairs", "north"))
+            t.put(x + i, y, z + 1, stair("spruce_stairs", "south"))
+        for i, s in enumerate(("white_candle[candles=2,lit=true,waterlogged=false]", "potted_oxeye_daisy", "cake[bites=1]")):
+            t.put(x + i, y + 1, z, s)
+    # casks and the harvest, against the edges
+    for x, dy, z, s in ((108, 0, 233, "barrel[facing=up,open=false]"), (108, 0, 234, "barrel[facing=east,open=false]"), (108, 1, 233, "pumpkin"),
+                        (108, 0, 235, "hay_block[axis=x]"), (108, 0, 236, "hay_block[axis=x]"), (108, 1, 235, "jack_o_lantern[facing=east]"),
+                        (109, 0, 235, "melon"), (108, 0, 251, "barrel[facing=up,open=false]"), (108, 0, 252, "hay_block[axis=z]"),
+                        (137, 0, 251, "barrel[facing=up,open=false]"), (137, 0, 252, "barrel[facing=up,open=false]"), (137, 1, 251, "pumpkin"),
+                        (137, 0, 229, "hay_block[axis=z]"), (137, 0, 230, "pumpkin"), (121, 0, 229, "jack_o_lantern[facing=south]"),
+                        (109, 0, 252, "potted_allium"), (111, 0, 252, "potted_red_tulip"), (113, 0, 252, "potted_azure_bluet")):
+        t.put(x, y + dy, z, s)
 
 
 # --- the harbour -----------------------------------------------------------------------------------------------------
@@ -166,6 +326,7 @@ def harbour(t):
     for x in (121, 122):
         t.put(x, 55, 487, chain("x", True))
     t.fill(123, 54, 487, 123, 55, 487, "polished_deepslate")
+    t.put(123, 56, 487, "iron_block")  # the lock itself, which the story stands here from the start: no water in its cell
     # the bar: a bank of sand and shingle across the mouth, its back just under the water
     for x, z, top in bar():
         for y in range(floor(t, x, z) + 1, min(top, SEA - 1) + 1):
@@ -203,6 +364,12 @@ def castle(c):
         for i in range(x0, x1 + 1):
             c.put(i, y, zs, "white_wool")
     c.fill(x, 202, z, x, 203, z, "red_wool")
+    for i, bx in enumerate(range(194, 244, 8)):  # banners along the inside of the south wall and of the west
+        hang(c, bx, 171, 129, "north", i)
+    for i, bz in enumerate(range(94, 128, 8)):
+        hang(c, 184, 171, bz, "east", i + 1)
+    for bx in (201, 207, 213, 219, 225, 231):
+        hang(c, bx, 171, next((z for z in range(96, 84, -1) if c.get(bx, 171, z) != AIR), 0) + 1, "south", bx)
 
 
 # --- the bell tower ---------------------------------------------------------------------------------------------------
@@ -265,11 +432,21 @@ def grounds(town, c):
     c.again(167, 164, 75, 168, 169, 110)
 
 
+def stowed(town):
+    """Casks under the net loft's stair, level with the one at the wall: a body behind the net table steps off them
+    onto it, and has no hole between the stair and the table to drop into."""
+    for x in (110, 111, 112):
+        town.put(x, 68, 421, "barrel[facing=up,open=false]")
+
+
 def day(town, castle_box):
     grounds(town, castle_box)
     floors(town, castle_box)
     tower(town)
     streets(town)
+    stowed(town)
+    square(town)
+    nave(town)
     quay(town)
     harbour(town)
     castle(castle_box)
