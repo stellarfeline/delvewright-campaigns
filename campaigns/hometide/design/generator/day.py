@@ -317,7 +317,7 @@ def part():
                       option("Whose are they?", next="torvald-whose")),
                  node("torvald-whose", "Some earlier guests left them. Lovely people.")),
             talk("brann", node("brann-day", "Did you hear the bell? No! Nobody did! It's lost its rope. I'll have left it at the ship's chandler. Down the hill, on "
-                               "the left. No, the right.",
+                               "the left. No, the right. You can't miss it!",
                                option("We'll go and look.", "ask-brann"))),
             talk("brann-belted", node("brann-belt", "Any luck? Did you look on the right? ...Why is everybody staring at my trousers?", option("Brann. Your belt.", "ask-for-the-rope", next="brann-oh")),
                  node("brann-oh", "...Ah. THAT rope. Turn round. All of you, turn round! ...There. Not a word to Maren.")),

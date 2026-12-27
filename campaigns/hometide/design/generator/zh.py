@@ -89,7 +89,7 @@ says({
     "Talk to Hanne": "找汉娜说话",
     "She has the barrels. On the main street, by the smithy.": "搬酒的那位，在大街上，铁匠铺旁边。",
     "Ha! Arms, at last! These barrels are going up the hill. I heave, you wedge. No! You heave, you wedge, and I'll do the laughing!":
-        "哈哈，可算来了几条胳膊！这几桶酒得弄到坡上去。楔子一抽，桶就能推。我推，你们塞。不行不行，你们推，你们塞，我在边上笑！",
+        "哈哈，可算来了几个有力气的！这几桶酒得弄到坡上去。楔子一抽，桶就能推。我推，你们塞。不行不行，你们推，你们塞，我在边上笑！",
     "We'll get them up there.": "包在我们身上。",
     "Use the wedge by Hanne": "抽掉汉娜旁边的楔子",
     "Pull it out, and the first barrel starts up the steps.": "楔子就在汉娜脚边。抽了它，头一桶才上得了台阶。",
@@ -144,11 +144,11 @@ says({
     "Find the bell a rope, with Brann.": "帮布兰找钟绳。",
     "Talk to Brann": "找布兰说话",
     "The bell-ringer. By the cathedral, next to the square.": "敲钟的，在大教堂门口，挨着广场。",
-    "Did you hear the bell? No! Nobody did! It's lost its rope. I'll have left it at the ship's chandler. Down the hill, on the left. No, the right.":
-        "听见钟响没有？没有吧！钟绳没了，谁敲得响？准是忘在船具铺了。下坡，左手边。不对，右手边。",
+    "Did you hear the bell? No! Nobody did! It's lost its rope. I'll have left it at the ship's chandler. Down the hill, on the left. No, the right. You can't miss it!":
+        "听见钟响没有？没有吧！钟绳没了，谁敲得响？准是忘在船具铺了。下坡，左手边。不对，右手边。一眼就能看见！",
     "We'll go and look.": "我们去看看。",
     "Use the rope locker": "看看船具铺的绳柜",
-    "At the ship's chandler, half way down the main street. Brann says you can't miss it.": "船具铺在大街半道上。布兰说一眼就能看见。",
+    "At the ship's chandler, half way down the main street. Brann says you can't miss it.": "船具铺在大街半道上。布兰说，一眼就能看见。",
     "The chandler's rope locker.": "船具铺的绳柜。",
     "Nothing in it but the note.": "里头只有那张条子。",
     "No rope. A note: \"Lent to the weaver, who left it in the rain barrel. Brann.\"": "没有绳子，有张条子：“借给织布的了，她给忘在雨水桶里了。布兰。”",
@@ -270,7 +270,7 @@ says({
     "Pull the cord, and get off the table.": "拉灯绳，从桌上下来。",
     "It hangs down right over your head.": "灯绳就垂在头顶，拉一把。",
     "The lamp cord is overhead.": "灯绳就垂在头顶。",
-    "The ropes burn through.": "捆你的绳子烧断了。",
+    "The ropes burn through.": "灯一掉，火烧断了捆你的绳子。",
 })
 
 # --- 第一堆火，兵器架 ----------------------------------------------------------------------
@@ -311,7 +311,7 @@ says({
     "There are three more barrels right behind you.": "你们身后还有三桶酒，楔子还塞着。",
     "Defeat Torvald and the rest": "打倒托瓦尔德那一伙",
     "Hanne, behind you: Hahaha! Wait for me!": "身后，汉娜：哈哈哈哈！等等我呀！",
-    "She has to pass under the lamp to reach you. Its cord is right here.": "她追过来，得从灯底下过。灯绳就在这儿。",
+    "She has to pass under the lamp to reach you. Its cord is right here.": "她追过来，得从灯底下过。灯绳就在你们手边。",
     "Defeat Hanne and the rest": "打倒汉娜那一伙",
     "They are behind you.": "在你们身后。",
     "The fire by the wall is burning. You can rest here.": "墙边那堆火点着了，可以歇一歇。",
@@ -358,7 +358,7 @@ says({
         "带上钥匙和船帆，从码头边的斜坡下去。锁一开就没工夫歇了，先准备好。",
     "Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!": "远处，托韦提着灯：呼……底下有人吗？别动！我给你们送灯来！",
     "Use the lock": "开锁",
-    "On the chain, by the boat. Hold the sail in your hand.": "锁在船边的链子上。拿着船帆，就能开锁。",
+    "On the chain, by the boat. You have the key. Hold the sail in your hand, and open it.": "锁在船边的链子上。钥匙你们有了，把船帆拿在手上，就去开吧。",
     "The lock needs its key, and the boat needs its sail.": "锁要钥匙，船要帆，少一样都不行。",
     "Hold the sail in your hand. If it is lost, take it back at Maren's guest list, beside a fire.": "得把船帆拿在手上。丢了就去火堆边，翻玛伦的宾客名单领回来。",
     "The lock is off.": "锁开了。",
@@ -406,7 +406,7 @@ says({
     "End the evening.": "今晚收场。",
     "Decide how the evening ends": "决定今晚怎么收场",
     "Board the boat, take the chairs, or do nothing until it gets up. To end on what you saw, take Maren's guest list by the fire.":
-        "上船，坐上码头的椅子，或者什么也不干，等它起来：结局各不相同。看过哪个，就能去火堆边翻玛伦的宾客名单，在那儿收场。",
+        "三条路：上船；坐上码头的椅子；就在原地，等它起来。看过结局，想就此收场，去火堆边翻玛伦的宾客名单，点“就这么收场”。",
     "The boat leaves when everybody is aboard.": "人齐了才开船。",
     "Everybody is aboard.": "人齐了。",
     "One chair each. Step up onto one, all of you.": "一人一把椅子，站上去就算入座。",

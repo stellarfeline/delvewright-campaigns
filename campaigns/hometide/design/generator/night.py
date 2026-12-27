@@ -217,7 +217,7 @@ def lock():
     return quest("the-lock", 2, "Undo the lock on the harbour floor.", [
         reach("onto-the-mud", "bay", "harbour-floor", "Go down to the harbour floor", "Down the slip from the quay, with the key and the sail. Once the lock is off, there is no rest until it is over.",
               beat("arrives", "The party walks where the sea was."), 4, needs=["have-the-key", "have-the-sail"]),
-        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain, by the boat. Hold the sail in your hand.",
+        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain, by the boat. You have the key. Hold the sail in your hand, and open it.",
              anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/onto-the-mud"],
              requires_item=SAIL, takes_item=True,
              answers={"not_yet": "The lock needs its key, and the boat needs its sail.", "done": "The lock is off.",

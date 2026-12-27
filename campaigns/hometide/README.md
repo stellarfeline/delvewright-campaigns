@@ -38,7 +38,7 @@ Do all of it, or some, or none, in any order. Then go and find Maren, and sit do
 
 **Supper ends the errands.** Once you've sat down, the day's work is over, so finish what you want to finish first.
 
-**Bring nothing.** You have bread, and four bottles of Hometide Cordial for bumps and bruises.
+**Bring nothing.** You have bread, and some Hometide Cordial for bumps and bruises.
 
 ## Play it
 
