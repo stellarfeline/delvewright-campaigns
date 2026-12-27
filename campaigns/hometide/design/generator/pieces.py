@@ -1,6 +1,7 @@
 """The festival's pieces, under this campaign's name where its story needs stations of its own: the same blocks, the same
 template files, and the stations of `marks.py` written into the piece's metadata."""
 import json, os
+import nbt
 from dsl import PREFABS
 from marks import MARKS, MEANWHILE
 
@@ -17,6 +18,25 @@ ORIGIN = {"square": (107, 83, 229), "cathedral": (138, 83, 215), "quay": (91, 63
 HATCHES = {"castle": ("castle-vault", (24, 3, 74), (26, 3, 76)), "apothecary": ("apothecary-to-den-shaft", (6, 1, 9), (6, 1, 9)),
            "merchant": ("merchant-to-free-traders-cellar", (8, 1, 5), (8, 1, 5)),
            "terrace-cottage": ("terrace-cottage-to-nisse-hall", (4, 1, 3), (4, 1, 3))}
+
+# What stands loose on a block this campaign takes away: the load writes a clearing from the bottom up, and a lantern whose
+# table goes first falls to the ground as an item. These are left out of the piece. `(low corner, high corner)`, in the world.
+LOOSE = {"square": ((109, 85, 231), (135, 95, 252)), "merchant": ((145, 80, 287), (146, 80, 294))}
+
+
+def template(place):
+    """The piece's own template, without the lanterns and carpets of its `LOOSE` box."""
+    t = nbt.read(os.path.join(PREFABS, "%s-%s.nbt" % (OLD, place)))
+    palette = t["palette"][1][1]
+    names = [p["Name"][1] for p in palette]
+    if "minecraft:air" not in names:
+        names.append("minecraft:air")
+        palette.append({"Name": (nbt.STR, "minecraft:air")})
+    for b in t["blocks"][1][1]:
+        cell = [p + o for p, o in zip(b["pos"][1][1], ORIGIN[place])]
+        if names[b["state"][1]].endswith(("lantern", "carpet")) and all(a <= c <= z for a, c, z in zip(LOOSE[place][0], cell, LOOSE[place][1])):
+            b["state"] = (nbt.INT, names.index("minecraft:air"))
+    nbt.write(os.path.join(PREFABS, "%s-%s.nbt" % (NEW, place)), t)
 
 
 def inside(cell, boxes):
@@ -41,6 +61,9 @@ def write():
         with open(os.path.join(PREFABS, "%s-%s.json" % (OLD, place))) as f:
             doc = json.load(f)
         doc["prefab_id"] = "prefab/%s-%s" % (NEW, place)
+        if place in LOOSE:
+            template(place)
+            doc["structure"].update(file="%s-%s.nbt" % (NEW, place), id="%s-%s" % (NEW, place))
         own = {}
         if place in HATCHES:
             seam = "seam-" + HATCHES[place][0]
