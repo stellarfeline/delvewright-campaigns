@@ -904,6 +904,66 @@
         ]
       },
       {
+        "id": "condition/lost-rope",
+        "subject": "party",
+        "test": [
+          "if score carry-rope ht_day matches 1",
+          "if entity @a[gamemode=adventure]",
+          "unless items entity @a container.* minecraft:lead",
+          "unless items entity @a weapon.offhand minecraft:lead",
+          "unless items entity @a player.cursor minecraft:lead",
+          "unless entity @e[type=minecraft:item,nbt={Item:{id:\"minecraft:lead\"}}]"
+        ]
+      },
+      {
+        "id": "condition/lost-chicken",
+        "subject": "party",
+        "test": [
+          "if score carry-chicken ht_day matches 1",
+          "if entity @a[gamemode=adventure]",
+          "unless items entity @a container.* minecraft:bone",
+          "unless items entity @a weapon.offhand minecraft:bone",
+          "unless items entity @a player.cursor minecraft:bone",
+          "unless entity @e[type=minecraft:item,nbt={Item:{id:\"minecraft:bone\"}}]"
+        ]
+      },
+      {
+        "id": "condition/lost-stew",
+        "subject": "party",
+        "test": [
+          "if score carry-stew ht_day matches 1",
+          "if entity @a[gamemode=adventure]",
+          "unless items entity @a container.* minecraft:bowl",
+          "unless items entity @a weapon.offhand minecraft:bowl",
+          "unless items entity @a player.cursor minecraft:bowl",
+          "unless entity @e[type=minecraft:item,nbt={Item:{id:\"minecraft:bowl\"}}]"
+        ]
+      },
+      {
+        "id": "condition/lost-cakes",
+        "subject": "party",
+        "test": [
+          "if score carry-cakes ht_day matches 1",
+          "if entity @a[gamemode=adventure]",
+          "unless items entity @a container.* minecraft:paper",
+          "unless items entity @a weapon.offhand minecraft:paper",
+          "unless items entity @a player.cursor minecraft:paper",
+          "unless entity @e[type=minecraft:item,nbt={Item:{id:\"minecraft:paper\"}}]"
+        ]
+      },
+      {
+        "id": "condition/lost-oil",
+        "subject": "party",
+        "test": [
+          "if score carry-oil ht_day matches 1",
+          "if entity @a[gamemode=adventure]",
+          "unless items entity @a container.* minecraft:bucket",
+          "unless items entity @a weapon.offhand minecraft:bucket",
+          "unless items entity @a player.cursor minecraft:bucket",
+          "unless entity @e[type=minecraft:item,nbt={Item:{id:\"minecraft:bucket\"}}]"
+        ]
+      },
+      {
         "id": "condition/woken",
         "subject": "party",
         "test": [
@@ -6005,9 +6065,17 @@
               "item": "minecraft:lead",
               "name": "The Bell Rope",
               "type": "give-item"
+            },
+            {
+              "function": "day/carry/rope_out",
+              "type": "run"
             }
           ],
           "obj/mend-the-bell": [
+            {
+              "function": "day/carry/rope_in",
+              "type": "run"
+            },
             {
               "function": "day/bell/rope",
               "type": "run"
@@ -6385,6 +6453,10 @@
               "type": "give-item"
             },
             {
+              "function": "day/carry/cakes_out",
+              "type": "run"
+            },
+            {
               "at": {
                 "anchor": "anchor/cook-cakes",
                 "at": "anchor"
@@ -6423,6 +6495,10 @@
               "item": "minecraft:bone",
               "name": "Roast Chicken",
               "type": "give-item"
+            },
+            {
+              "function": "day/carry/chicken_out",
+              "type": "run"
             },
             {
               "at": {
@@ -6465,6 +6541,10 @@
               "type": "give-item"
             },
             {
+              "function": "day/carry/stew_out",
+              "type": "run"
+            },
+            {
               "at": {
                 "anchor": "anchor/cook-stew",
                 "at": "anchor"
@@ -6497,6 +6577,10 @@
           ],
           "obj/lay-cakes": [
             {
+              "function": "day/carry/cakes_in",
+              "type": "run"
+            },
+            {
               "assembly": "assembly/dish-cakes",
               "clip": "rest",
               "type": "play-clip"
@@ -6524,6 +6608,10 @@
           ],
           "obj/lay-chicken": [
             {
+              "function": "day/carry/chicken_in",
+              "type": "run"
+            },
+            {
               "assembly": "assembly/dish-chicken",
               "clip": "rest",
               "type": "play-clip"
@@ -6541,6 +6629,10 @@
             }
           ],
           "obj/lay-stew": [
+            {
+              "function": "day/carry/stew_in",
+              "type": "run"
+            },
             {
               "assembly": "assembly/dish-stew",
               "clip": "rest",
@@ -6724,6 +6816,10 @@
         "on_objective_complete": {
           "obj/fill-the-lighthouse": [
             {
+              "function": "day/carry/oil_in",
+              "type": "run"
+            },
+            {
               "at": {
                 "anchor": "anchor/lamp-room",
                 "at": "anchor"
@@ -6762,6 +6858,10 @@
               "item": "minecraft:bucket",
               "name": "The Oil Can",
               "type": "give-item"
+            },
+            {
+              "function": "day/carry/oil_out",
+              "type": "run"
             },
             {
               "at": {
@@ -19193,6 +19293,133 @@
         "requires_flags": [
           "flag/stone-turning"
         ]
+      },
+      {
+        "effects": [
+          {
+            "item": "minecraft:lead",
+            "name": "The Bell Rope",
+            "type": "give-item"
+          },
+          {
+            "style": "actionbar",
+            "text": "Somebody found it lying about.",
+            "type": "narrate"
+          }
+        ],
+        "forbids_flags": [
+          "flag/feast-begun"
+        ],
+        "id": "trigger/lost-rope",
+        "on": {
+          "condition": "condition/lost-rope",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "components": {
+              "minecraft:item_model": "minecraft:cooked_chicken"
+            },
+            "item": "minecraft:bone",
+            "name": "Roast Chicken",
+            "type": "give-item"
+          },
+          {
+            "style": "actionbar",
+            "text": "Somebody found it lying about.",
+            "type": "narrate"
+          }
+        ],
+        "forbids_flags": [
+          "flag/feast-begun"
+        ],
+        "id": "trigger/lost-chicken",
+        "on": {
+          "condition": "condition/lost-chicken",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "components": {
+              "minecraft:item_model": "minecraft:beetroot_soup"
+            },
+            "item": "minecraft:bowl",
+            "name": "Turnip Stew",
+            "type": "give-item"
+          },
+          {
+            "style": "actionbar",
+            "text": "Somebody found it lying about.",
+            "type": "narrate"
+          }
+        ],
+        "forbids_flags": [
+          "flag/feast-begun"
+        ],
+        "id": "trigger/lost-stew",
+        "on": {
+          "condition": "condition/lost-stew",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "components": {
+              "minecraft:item_model": "minecraft:pumpkin_pie"
+            },
+            "item": "minecraft:paper",
+            "name": "Pumpkin Cakes",
+            "type": "give-item"
+          },
+          {
+            "style": "actionbar",
+            "text": "Somebody found it lying about.",
+            "type": "narrate"
+          }
+        ],
+        "forbids_flags": [
+          "flag/feast-begun"
+        ],
+        "id": "trigger/lost-cakes",
+        "on": {
+          "condition": "condition/lost-cakes",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "components": {
+              "minecraft:item_model": "minecraft:lava_bucket"
+            },
+            "item": "minecraft:bucket",
+            "name": "The Oil Can",
+            "type": "give-item"
+          },
+          {
+            "style": "actionbar",
+            "text": "Somebody found it lying about.",
+            "type": "narrate"
+          }
+        ],
+        "forbids_flags": [
+          "flag/feast-begun"
+        ],
+        "id": "trigger/lost-oil",
+        "on": {
+          "condition": "condition/lost-oil",
+          "on": "when"
+        },
+        "once": false
       },
       {
         "answers": {
