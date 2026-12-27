@@ -3,7 +3,7 @@
 The first showing is whole; after that a short one, for a party that has come back for something else. Bodies are this
 campaign's own (`content/function/day/`, tag `ht_end`), made at the set's own mark once the camera has loaded it, and gone
 when the camera is."""
-import json, os
+import json, os, shutil
 import stagecraft as sc
 import table
 import town
@@ -87,11 +87,11 @@ def slipping_away(which, then):
     gone(t, end)
     t.save()
     shots = [shot("dawn-boat", secs[0], [(112, 65, 645), (112, 65, 638)], (126, 65, 634))]
-    words = [(20, [said("At dawn a boat comes the other way, full of people singing.")])]
+    words = [(20, [said("At dawn, another boat.")])]
     if which == "whole":
         shots.append(shot("dawn-boat", secs[1], [(115, 65, 637), (116, 65, 636)], (125, 64, 633)))
-        words += [(80, [said("Last night's dinner was spoiled.")]), (122, [said("New guests have been sent for.")]),
-                  (a[1] + 8, [said("You wave and wave at them to turn back.")]), (a[1] + 62, [said("They wave back, delighted.")])]
+        words += [(62, [said("Everybody on it is singing.")]), (104, [said("Last night's dinner was spoiled.")]), (136, [said("New guests have been sent for.")]),
+                  (a[1] + 8, [said("You wave at them to turn back.")]), (a[1] + 62, [said("They wave back, delighted.")])]
     words += [(end - 34, [say("Slipping Away", "title"), said(" ")])]
     return [*town.dawn(), {"type": "cutscene", "party": "absent", "shots": shots, "then": then}, run("day/dawn_" + which), steps(*words)]
 
@@ -122,7 +122,7 @@ def the_table(which, then):
              (a[1], [clip("guest-at-table", "swallow"), sound("entity.ravager.roar", "table", 3.0, 0.5)]),
              (a[2], [sound("entity.evoker_fangs.attack", "table", 3.0, 0.5), clip("guest-at-table", "gone")])]
     if which == "whole":
-        words += [(16, [said("The long table again. The ropes again.")]), (70, [said("\"There. Now you're presentable.\"")]),
+        words += [(16, [said("The table again. The ropes again.")]), (70, [said("\"There. Now you're presentable.\"")]),
                   (a[2] + 14, [say("Dinner Is Served", "title"), said(" ")])]
     else:
         words += [(a[2] + 4, [say("Dinner Is Served", "title"), said(" ")])]
@@ -146,7 +146,7 @@ def the_stone(id, then):
     t.save()
     return [*town.later_year(), {"type": "cutscene", "party": "absent", "shots": [
         shot("later-yard", 8, [(x - 3, y + 2, z + 2), (x - 2, y + 2, z + 2)], (x + 1, y + 1, z - 1))], "then": then}, run("day/stone_" + id), steps(
-            (14, [said("A year later.")]), (62, [said("\"Whose was this?\"")]), (108, [said("\"Some earlier guests left them.\"")]))]
+            (14, [said("A year later.")]), (62, [said("\"Whose was this?\"")]), (108, [said(" "), say("\"Some earlier guests left them.\"", "actionbar")]))]
 
 
 # --- A Chair at the Table --------------------------------------------------------------------------
@@ -165,13 +165,15 @@ def the_quay(which, then):
         gone(t, end)
     t.save()
     gx, gy, gz = SPOT["later-stand"]
-    words = steps((16, [said("A year later. A fine day.")]), (72, [said("Some guests are getting off the boat.")])) if which == "whole" else steps(
-        (14, [said("\"Perfect timing, we're short of hands!\"")]), (50, [say("A Chair at the Table", "title"), said(" ")]))
+    words = steps((16, [said("A year later. A fine day.")]), (72, [said("New guests are landing.")])) if which == "whole" else steps(
+        (14, [said("\"Perfect timing!\""), sound("block.wood.step", "later-stand", 1.0, 1.0)]), (50, [say(" ", "title"), say("A Chair at the Table", "subtitle")]))
     return [{"type": "cutscene", "party": "absent", "shots": [shot("later-stand", 6 if which == "whole" else 4, [
         (gx + 5, gy + 4, gz - 3), (gx + 3, gy + 3, gz - 2)], (gx - 3, gy, gz + 18))], "then": then}, run("day/landing_" + which), words]
 
 
 def functions():
+    for w in NEWCOMERS:
+        shutil.copyfile(os.path.join(os.path.dirname(CAMPAIGN), "foot-of-the-mountain", "skins", w + ".png"), os.path.join(CAMPAIGN, "skins", w + ".png"))
     sc.write("end/gone", ["kill @e[type=minecraft:mannequin,tag=%s]" % OWN, "kill @e[type=minecraft:item_display,tag=%s]" % OWN])
 
 

@@ -50,6 +50,8 @@ def on(name, m):
 
 
 STATE = "score {{score:state/guest}} matches %s"
+# It lies in the harbour: it has fallen once, and is not up. A play starts from the flags alone, so 0 counts.
+LIES = ["if score {{score:flag/guest-felled}} matches 1", "unless score {{score:state/guest}} matches 1..3", "unless score {{score:state/guest}} matches 5"]
 
 
 # --- its functions --------------------------------------------------------------------------
@@ -217,10 +219,11 @@ def functions():
     # while it lies there: a second passes only when somebody is by to see it
     near = "positioned {{pos:anchor/node-quay}} if entity @a[distance=..64,gamemode=adventure]"
     guest("lies", "scoreboard objectives add %s dummy" % S, score("down", 0), score("lying", 1), "schedule function %s 20t" % fn("breathes"))
-    guest("breathes", "execute unless %s run return run %s" % (STATE % "4", score("lying", 0)), "schedule function %s 20t" % fn("breathes"),
+    guest("breathes", score("lying", 0), "execute %s run %s" % (" ".join(LIES), score("lying", 1)),
+          "execute unless %s run return 0" % on("lying", "1"), "schedule function %s 20t" % fn("breathes"),
           "execute %s run scoreboard players add down %s 1" % (near, S),
-          *("execute if %s if score down %s matches %s positioned {{pos:anchor/guest-stand}} run playsound minecraft:entity.warden.heartbeat hostile @a ~ ~4 ~ 6 %s"
-            % (STATE % "4", S, m, p) for m, p in (("%d..%d" % (STIRS, HEAVES), 0.5), ("%d.." % HEAVES, 0.9))),
+          *("execute if score down %s matches %s positioned {{pos:anchor/guest-stand}} run playsound minecraft:entity.warden.heartbeat hostile @a ~ ~4 ~ 6 %s"
+            % (S, m, p) for m, p in (("%d..%d" % (STIRS, HEAVES), 0.5), ("%d.." % HEAVES, 0.9))),
           "execute if score down %s matches %d.. positioned {{pos:anchor/guest-stand}} run particle minecraft:bubble_column_up ~ ~8 ~ 5 0.3 6 0.1 60 force" % (S, STIRS),
           *endings.counted())
 
@@ -326,7 +329,7 @@ def part():
         "conditions": [
             {"id": "condition/guest-struck", "subject": "party", "test": [flag_set("guest-struck")]},
             {"id": "condition/guest-is-down", "subject": "party", "test": ["if " + STATE % "4.."]},
-            cond("guest-lies", STATE % "4"), cond("guest-ashore", STATE % "2", "score {{score:state/up-guest}} matches 1.."),
+            {"id": "condition/guest-lies", "subject": "party", "test": LIES}, cond("guest-ashore", STATE % "2", "score {{score:state/up-guest}} matches 1.."),
             cond("guest-falls", STATE % "3", "score {{score:state/up-guest}} matches 0"),
             *(cond("guest-coat-%d" % n, STATE % "3", on("beat", "1"), on("coats", str(n)), on("settled", "4..")) for n in (3, 2, 1)),
             cond("guest-mild", STATE % "2..3", on("mild", "1"), on("gait", "1..5"), note="Its mouth is shut: guest/jaws."),
@@ -337,7 +340,7 @@ def part():
             cond("guest-far", on("far", "1")), cond("guest-close", on("far", "0")),
             *(cond("guest-meets-%d" % n, STATE % "3", on("guests", str(n) if n < 4 else "4..")) for n in helpers),
             *(cond("owes-%d" % v, on("pays-%d" % v, "1")) for v in OWES),
-            *(cond("guest-" + n, STATE % "4", on("down", "%d.." % s)) for n, s in (("stirs", STIRS), ("heaves", HEAVES), ("rises", RISES)))],
+            *(cond("guest-" + n, on("lying", "1"), on("down", "%d.." % s)) for n, s in (("stirs", STIRS), ("heaves", HEAVES), ("rises", RISES)))],
         "assemblies": [
             {"id": "assembly/guest", "rig": "rig/%s-angler" % NAME, "at": {"anchor": "anchor/guest-stand"}, "facing": "north", "initial": "gone",
              "seen_from": 192, "hitbox": {"width": 6, "height": 12, "offset": [0, 0, -2]}},
