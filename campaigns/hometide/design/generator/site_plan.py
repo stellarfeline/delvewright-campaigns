@@ -33,6 +33,8 @@ SHADE = ((91, 125, 133), (130, 168, 90), (143, 143, 159), (90, 116, 145), (140, 
          (108, 128, 133), (151, 163, 147), (152, 147, 164), (175, 161, 170), (211, 147, 11),
          (138, 130, 175), (162, 123, 189), (299, 71, 372))
 
+BRANCH = (177, 143, 2)  # one of the festival's own lanterns lands on a new tree's leaves, which hold nothing up
+
 
 def lanterns():
     frame, foot = {"kind": "anchor-relative", "anchor": "anchor/fire-castle"}, MARKS["castle"]["fire-castle"][0]
@@ -42,6 +44,10 @@ def lanterns():
         edits += [{"verb": "select", "name": "region/shade-%d" % n, "shape": {"kind": "box", "frame": frame, "min": at, "max": at}},
                   {"verb": "fill", "region": "region/shade-%d" % n, "recipe": {"blocks": [
                       {"block": "minecraft:lantern[hanging=false,waterlogged=false]", "weight": 1.0}]}}]
+    at = [a - b for a, b in zip(BRANCH, foot)]
+    edits += [{"verb": "select", "name": "region/branch", "shape": {"kind": "box", "frame": frame, "min": at, "max": at}},
+              {"verb": "fill", "region": "region/branch", "recipe": {"blocks": [
+                  {"block": "minecraft:spruce_log[axis=x]", "weight": 1.0}]}}]
     return {"id": "batch/new-trees-lanterns", "area": "area/site", "note": "A lantern in the shade of each new tree.", "edits": edits}
 
 
