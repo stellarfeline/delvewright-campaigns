@@ -125,8 +125,8 @@ def functions():
         "scoreboard players add jaws %s 2" % S,
         "execute if %s run function %s" % (on("jaws", "2"), fn("mouth_open")),
         "execute if %s run %s" % (on("jaws", "2"), here("entity.ravager.roar", 1.6, 0.5)),
-        "execute if %s if entity @a[distance=..9,nbt={HurtTime:10s}] run return run function %s" % (on("jaws", "14.."), fn("bites")),
-        "execute if %s if entity @a[distance=..9,nbt={HurtTime:9s}] run return run function %s" % (on("jaws", "14.."), fn("bites")),
+        *("execute if %s if entity @a[distance=..9,nbt={HurtTime:%ds}] run return run function %s" % (on("jaws", "14.."), k, fn("bites"))
+          for k in (10, 9, 8)),  # this runs every second tick, before or after the hurt body's own
         "execute if %s run function %s" % (on("jaws", "80.."), fn("bites"))]
     guest("jaws", *jaws)
     guest("bites", score("jaws", -44), "function " + fn("mouth_shut"), here("entity.evoker_fangs.attack", 1.6, 0.5))
