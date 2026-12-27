@@ -189,7 +189,7 @@ says({
     "This dish is done.": "这道做好了。",
     "Use the roasting pot": "把鸡烤上",
     "On the counter, in the bakery.": "鸡在面包房柜台上的陶罐里。",
-    "Sigurd: Golden! No nibbling on the way. ...Oh, go on. Just the one.": "西格德：金黄金黄的！路上不许偷吃。……行吧行吧，就一口。",
+    "Sigurd: Golden! That one is for the table. ...Oh, go on. Have a leg!": "西格德：金黄金黄的！这只是上桌的。……行吧行吧，先撕条腿！",
     "Use the stew pot": "把萝卜炖上",
     "In the bakery, by the window.": "炖锅在面包房里，靠窗。",
     "Sigurd: Turnips! They'll put some flesh on you.": "西格德：萝卜好，萝卜养人！",
@@ -237,7 +237,7 @@ says({
     "We're ready for supper.": "开席吧。",
     "Once supper begins, the errands are over.": "一开席，就不能再干活儿了。",
     "A guest of honour?": "贵客？",
-    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎哟，看把你们美的！年年都有人这么问，年年都脸红。",
+    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎哟，看把你们美的！年年都有人这么问，问完自己先脸红。",
 })
 
 # --- 晚宴，片尾，黑屏 ----------------------------------------------------------------------
@@ -263,14 +263,14 @@ says({
 
 # --- 醒来：玛伦理着你的衣领 -----------------------------------------------------------------
 says({
-    "You are tied to the long table.": "你躺在长桌上，手脚都捆着。",
+    "You are tied to the long table.": "你们躺在长桌上，手脚都捆着。",
     "\"The guest of honour?\"": "“贵客？”",
     "\"Oh, no, dear. Not you.\"": "“哎呀，不是你们。”",
     "\"They're just coming ashore.\"": "“贵客这会儿刚上岸。”",
     "Pull the cord, and get off the table.": "拉灯绳，从桌上下来。",
     "It hangs down right over your head.": "灯绳就垂在头顶，拉一把。",
     "The lamp cord is overhead.": "灯绳就垂在头顶。",
-    "The ropes burn through.": "灯砸下来，火烧断了你身上的绳子。",
+    "The ropes burn through.": "灯砸下来，火烧断了你们身上的绳子。",
 })
 
 # --- 第一堆火，兵器架 ----------------------------------------------------------------------
@@ -285,14 +285,14 @@ says({
     "Cold ashes. It is not lit.": "一堆冷灰，火还没生起来。",
     "The Weapon Rack": "兵器架",
     "The lamplighter's spear": "挂灯人的长矛",
-    "Long reach. If you sharpened it by day, it also lunges.": "够得远。白天磨过，还能挺着矛往前冲一段。",
+    "Long reach. If you sharpened it by day, it also lunges.": "够得远。白天要是磨过，还能挺着矛往前冲一段。",
     "The ferryman's great axe": "船夫的大斧",
-    "Slow and heavy. If you sharpened it by day, it also knocks them flying.": "又慢又重。白天磨过，还能把人劈飞出去。",
+    "Slow and heavy. If you sharpened it by day, it also knocks them flying.": "又慢又重。白天要是磨过，还能把人劈飞出去。",
     "The cook's cleaver": "帮厨的剁刀",
-    "Comes with a pot lid for a shield. If you sharpened it by day, it also cuts a whole row.": "配个锅盖当盾牌。白天磨过，还能一刀扫倒一排。",
+    "Comes with a pot lid for a shield. If you sharpened it by day, it also cuts a whole row.": "配个锅盖当盾牌。白天要是磨过，还能一刀扫倒一排。",
     "The cook's pot lid": "帮厨的锅盖",
     "The piper's crossbow": "吹笛人的弩",
-    "Reaches an upstairs window. If you sharpened it by day, it also shoots three at a time.": "楼上窗户里的也射得着。白天磨过，还能一回射三支。",
+    "Reaches an upstairs window. If you sharpened it by day, it also shoots three at a time.": "楼上窗户里的也射得着。白天要是磨过箭头，还能一回射三支。",
     "Maren's Guest List": "玛伦的宾客名单",
     "Don't mind me, dear.": "别管我，忙你们的。",
 })
@@ -395,7 +395,7 @@ says({
     "The water comes back.": "水回来了。",
     "Maren, at the quay's edge: Well, that was something.": "码头边上，玛伦：真了不起。",
     "Maren: It doesn't die, though. There's your boat.": "玛伦：可它死不了。船在那儿。",
-    "Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands.": "玛伦：要不，留下？椅子都摆好了。你们看，镇上正缺人手。",
+    "Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands.": "玛伦：要不，留下？椅子都摆好了。你看，镇上正缺人手。",
     "The water round it is moving.": "它身边的水在动。",
     "It is getting its breath back.": "它快缓过来了。",
     "The Guest of Honour gets up.": "贵客站起来了。",

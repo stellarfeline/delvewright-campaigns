@@ -229,7 +229,7 @@ def dishes():
         cook("cakes", "cook-cakes", "carved_pumpkin[facing=east]", "Use the pumpkin", "In the bakery too.", "The cakes are iced."),
         lay("cakes", "mat-3", "paper", "The heap of cakes")],
         "dishes-cooked", {
-            "cook-chicken": [hands("bone", "Roast Chicken", "cooked_chicken"), *smell("bakery-counter"), say("Sigurd: Golden! No nibbling on the way. ...Oh, go on. Just the one.")],
+            "cook-chicken": [hands("bone", "Roast Chicken", "cooked_chicken"), *smell("bakery-counter"), say("Sigurd: Golden! That one is for the table. ...Oh, go on. Have a leg!")],
             "lay-chicken": down("chicken"),
             "cook-stew": [hands("bowl", "Turnip Stew", "beetroot_soup"), *smell("cook-stew"), say("Sigurd: Turnips! They'll put some flesh on you.")],
             "lay-stew": down("stew"),
