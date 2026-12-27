@@ -189,6 +189,8 @@ class Ruin:
             if "half=upper" in p:
                 return AIR
             return self.coral(x, y, z)
+        if n == "sugar_cane":
+            return AIR
         if n in GRASSES:
             return AIR if "half=upper" in p else pick(r, (3, "short_dry_grass"), (2, "tall_dry_grass"), (1, "dead_bush"), (3, AIR))
         if n.startswith("potted_"):
