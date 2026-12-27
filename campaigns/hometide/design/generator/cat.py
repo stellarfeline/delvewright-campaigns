@@ -189,7 +189,7 @@ def part():
             quest("the-cats-door", 1, "A door, three times.", [hidden("when", "three-times", "cooper", condition="condition/door-three-times")],
                   "the-cats-fish", optional=True, done=[
                       wants(0), steps((30, [say(LOOKING, "actionbar")]), (70, [pose("standing")]),
-                                                              (76, [walks("kelda", at("cat-door", 9, 0, 4), leave("kelda"), *comes("kelda-yard"))]))]),
+                                                              (76, [walks("kelda", at("cat-door", 5, 0, -4), leave("kelda"), *comes("kelda-yard"))]))]),
             quest("the-cats-blanket", 2, "The red blanket, spread in the castle's highest yard.", [
                 hidden("interact", "spread-the-blanket", "castle", ["the-town-is-a-ruin"], anchor="anchor/cat-blanket", prop=prop("red_carpet"),
                        answers={"not_yet": BLANKET[0], "done": BLANKET[1]})],
