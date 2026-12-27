@@ -12,7 +12,7 @@ execute if score heat ht_day matches 57 positioned {{pos:anchor/forge-anvil}} ru
 execute if score heat ht_day matches 65 positioned {{pos:anchor/forge-anvil}} run playsound minecraft:block.grindstone.use block @a ~ ~ ~ 0.8 1.50
 execute if score heat ht_day matches 73 positioned {{pos:anchor/forge-anvil}} run playsound minecraft:block.grindstone.use block @a ~ ~ ~ 0.8 1.50
 execute positioned {{pos:anchor/forge-anvil}} run particle minecraft:crit ~ ~1.1 ~ 0.15 0.1 0.15 0.3 3
-execute if score heat ht_day matches 40 positioned {{pos:anchor/forge-anvil}} run title @a[distance=..12] actionbar "Now!"
+execute if score heat ht_day matches 40 positioned {{pos:anchor/forge-anvil}} run function {{own:tell/whet_now}}
 execute if score heat ht_day matches 40.. positioned {{pos:anchor/forge-anvil}} run particle minecraft:electric_spark ~ ~1.1 ~ 0.2 0.2 0.2 0.4 6
 execute if score heat ht_day matches 40 positioned {{pos:anchor/forge-anvil}} run playsound minecraft:block.amethyst_block.chime block @a ~ ~ ~ 1.6 1.8
 execute if score heat ht_day matches 46 positioned {{pos:anchor/forge-anvil}} run playsound minecraft:block.amethyst_block.chime block @a ~ ~ ~ 1.6 1.8

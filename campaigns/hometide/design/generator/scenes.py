@@ -91,9 +91,9 @@ def slipping_away(which, then):
     words = [(20, [said("At dawn, another boat.")])]
     if which == "whole":
         shots.append(shot("dawn-boat", secs[1], [(115, 65, 637), (116, 65, 636)], (125, 64, 633)))
-        words += [(62, [said("Everybody on it is singing.")]), (104, [said("Last night's dinner was spoiled.")]), (136, [said("New guests have been sent for.")]),
+        words += [(62, [said("Everybody on it is singing.")]), (104, [said("Last night's dinner was spoiled.")]), (136, [said("They have sent for new guests.")]),
                   (a[1] + 8, [said("You wave at them to turn back.")]), (a[1] + 62, [said("They wave back, delighted.")])]
-    words += [(end - 34, [say("Slipping Away", "title"), said(" ")])]
+    words += [(end - 34, card("Slipping Away"))]
     return [*town.dawn(), {"type": "cutscene", "party": "absent", "shots": shots, "then": then}, run("day/dawn_" + which), steps(*words)]
 
 
@@ -124,9 +124,9 @@ def the_table(which, then):
              (a[2], [sound("entity.evoker_fangs.attack", "table", 3.0, 0.5), clip("guest-at-table", "gone")])]
     if which == "whole":
         words += [(16, [said("The table again. The ropes again.")]), (70, [said("\"There. Now you're presentable.\"")]),
-                  (a[2] + 14, [say("Dinner Is Served", "title"), said(" ")])]
+                  (a[2] + 14, card("Dinner Is Served"))]
     else:
-        words += [(a[2] + 4, [say("Dinner Is Served", "title"), said(" ")])]
+        words += [(a[2] + 4, card("Dinner Is Served"))]
     return [{"type": "cutscene", "party": "absent", "shots": shots, "then": then}, run("day/served_" + which), steps(*words)]
 
 

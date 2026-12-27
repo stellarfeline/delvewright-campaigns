@@ -12,7 +12,7 @@ def t(en, zh):
     return en
 
 
-AGAIN = [t("The table again. The ropes again.", "又是长桌，又是绳子。"), t("\"There. Now you're presentable.\"", "“好了。这样才像样。”")]
+AGAIN = [t("The table again. The ropes again.", "又是长桌，又是绳子。"), t("\"There. Now you're presentable.\"", "“好了。这才像样。”")]
 PURR = t("Prrrrrr…", "呼噜噜……")
 DONT = t("Don't.", "别吵。")
 SNIFFS = t("(She sniffs you.)", "（她闻了闻你。）")
