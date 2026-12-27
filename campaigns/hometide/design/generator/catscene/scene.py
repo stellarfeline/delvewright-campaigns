@@ -206,7 +206,7 @@ def last_word():
 
 def closing():
     """The end of the evening, one for each way she came: the build pays a flag with the act that sets it, so each asks for its own."""
-    return [dict(on("breakfast-over", [flag(endings.closes(4)), flag("evening-over")]), id="trigger/breakfast-over-" + way, **gate([way])) for way in endings.WAYS]
+    return [dict(on("breakfast-over", [flag(endings.closes(4)), flag("may-end"), flag("evening-over")]), id="trigger/breakfast-over-" + way, **gate([way])) for way in endings.WAYS]
 
 
 # --- faces -------------------------------------------------------------------------------------------------

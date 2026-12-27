@@ -20,7 +20,7 @@ S = "ht_night"  # the night's own objective (devices.py)
 ENDINGS = {1: "slipping-away", 2: "dinner-is-served", 3: "a-chair-at-the-table", 4: "the-cats-breakfast"}
 TITLES = {1: "Slipping Away", 2: "Dinner Is Served", 3: "A Chair at the Table"}
 BAD = (1, 3, 2)
-FINALE = "the-evening"
+FINALE = "the-evening"  # its one task is told once the choice is there (`may-end`): when Maren has offered it, or as the evening ends
 WAYS = ("she-found-them-fallen", "she-found-them-waiting")  # The two ways into the cat's scene.
 
 def sees(n):
@@ -66,7 +66,7 @@ def on_a_fall(id, needs, forbids, effects, once=False):
 
 def call_it(n, needs):
     """What `Call it a night` does. Dinner Is Served was short of its last scene since the first time: it plays here."""
-    ends = [flag(closes(n)), flag("evening-over")]
+    ends = [flag(closes(n)), flag("may-end"), flag("evening-over")]
     return [when(e, [*needs, sees(n)]) for e in (scenes.the_stone("last", [*town.night_again(), *ends]) if n == 2 else ends)]
 
 
@@ -170,7 +170,7 @@ def part():
     return {
         "quests": [quest(FINALE, 3, "End the evening.", [
             task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.",
-                 condition="condition/evening-over", told=beat("survives", "The evening is over."))],
+                 condition="condition/evening-over", needs=["may-end"], told=beat("survives", "The evening is over."))],
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
             done=[when({"type": "campaign-complete", "ending": "ending/" + slug,
                         "happening": beat("survives", "The evening ended on: " + slug.replace("-", " ") + ".")}, [closes(n)])
