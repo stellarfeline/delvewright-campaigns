@@ -144,10 +144,10 @@ def guest_list(id, anchor, needs):
     return s
 
 
-def fire(anchor, *more):
+def fire(anchor, last=False):
     return dict(bonfire(anchor), prompt="A Fire", rest_label="Rest", rest_tooltip="Heals you, and makes lamps, barrels, bell and dish "
                 "ready again. Every fight you have not won starts over.", save_label="Don't rest, just save",
-                save_tooltip="If you fall, you come back to this fire. Nothing else changes.", on_rest=[*devices.restored(), *(more or starts_over())])
+                save_tooltip="If you fall, you come back to this fire. Nothing else changes.", on_rest=cleared(devices.restored()) if last else [*devices.restored(), *starts_over()])
 
 
 def begins():
@@ -264,13 +264,18 @@ LEFT_STANDING = "Defeat the townsfolk still standing"  # and over the screen, wi
 CLEAR = [{"type": "despawn-wave", "wave": "wave/" + w} for w in ["mud", "doors", *LAST, "guest"]]
 
 
+def cleared(bundle):
+    """What a rest or a fall does at the last fire: the bundle, and then every one of them goes, whatever has happened."""
+    return [*(e for e in bundle if e["type"] != "despawn-wave"), *CLEAR]
+
+
 def rush():
     return quest("the-rush", 2, "Stand until the last of the townsfolk is down.", [
         task("when", "the-last-of-them", "quay", LEFT_STANDING, "They are all coming to the quay.",
                         condition="condition/all-down",
                         told=beat("survives", "The last of the townsfolk is down."))],
         "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
-        done=[flag("quay-fire-lit"), run("night/rush_ends"), fire("fire-quay", *CLEAR), *guest.arrives(CLEAR)])
+        done=[flag("quay-fire-lit"), run("night/rush_ends"), fire("fire-quay", last=True), *guest.arrives(cleared)])
 
 
 # --- the counts --------------------------------------------------------------------------------
