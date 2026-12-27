@@ -61,13 +61,6 @@ def on_a_fall(id, needs, forbids, effects, once=False):
     return {"id": "trigger/" + id, "on": WIPE, "once": once, **gate(needs, forbids), "effects": effects}
 
 
-def breakfast(way):
-    """Her scene. It ends the evening itself. Two ways in: the whole party falls, or waits for the Guest to stand."""
-    return [scene("cat/she-comes", "The long table again, the ropes again. Next comes the black screen. It doesn't come."),
-            scene("cat/breakfast", "The sun is on the ruins, and there is a plate in front of everyone. Prrrrrr…"),
-            flag(closes(4)), flag(way), flag("evening-over")]
-
-
 def call_it(n, needs):
     """What `Call it a night` does. Dinner Is Served was short of its last scene since the first time: it plays here."""
     ends = [flag(closes(n)), flag("evening-over")]
@@ -201,8 +194,4 @@ def part():
             *shown(2, {"on": WIPE, "needs": ["first-fire-lit"], "forbids": ["cat-hair"]},
                    scenes.the_table("whole", scenes.the_stone("first", after(2))), scenes.the_table("short", after(2))),
             # A party that never rested comes back to a fire that only remembers where it stands: what a rest sets up is set up here.
-            on_a_fall("ready-again", ["first-fire-lit"], (), devices.restored()),
-            on_a_fall("she-comes-to-the-fallen", ["cat-hair"], (), breakfast(WAYS[0]), True),
-            # A sign stands in for her scene's own start. A `when` over `guest-stood-again` (guest.py) closes every other branch: the
-            # act that sets it is in every run the proofs walk.
-            use_sign("she-comes-to-the-waiting", "shore-west", {"on": "use"}, ["cat-hair", "guest-stood-again"], (), breakfast(WAYS[1]), True)]}
+            on_a_fall("ready-again", ["first-fire-lit"], (), devices.restored())]}
