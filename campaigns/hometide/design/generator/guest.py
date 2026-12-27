@@ -250,8 +250,10 @@ def always(condition, effects, needs=(), forbids=(), state=()):
     return {"id": "trigger/" + condition, "on": {"on": "when", "condition": "condition/" + condition}, "once": False, **g, "effects": effects}
 
 
-def only(effect, *conditions):
-    return dict(effect, when={"requires_conditions": ["condition/" + c for c in conditions]})
+def only(effect, condition):
+    """The effect, only while the condition holds; whatever it already waits on stays."""
+    g = effect.get("when", {})
+    return dict(effect, when={**g, "requires_conditions": [*g.get("requires_conditions", []), "condition/" + condition]})
 
 
 def in_state(effect, n):
@@ -260,8 +262,10 @@ def in_state(effect, n):
 
 def ashore(delay):
     """The body, once what it wore has run up the shore; what it had lost before it went under is taken off it again."""
-    pays = [(delay + 4 + 12 * k, [run("night/guest/owes_%d" % v), only({
-        "type": "damage", "amount": v, "damage_type": "generic", "audience": {"wave": "wave/guest"}}, "owes-%d" % v)]) for k, v in enumerate(OWES)]
+    pays = [row for k, v in enumerate(OWES) for row in (
+        (delay + 4 + 12 * k, [run("night/guest/owes_%d" % v)]),
+        # a condition is read once a tick: what the function has just set is true two ticks on
+        (delay + 6 + 12 * k, [only({"type": "damage", "amount": v, "damage_type": "generic", "audience": {"wave": "wave/guest"}}, "owes-%d" % v)]))]
     return [(delay, [{"type": "spawn-wave", "wave": "wave/guest"}, sound("entity.generic.splash", "guest-shore", 3.0, 0.5),
                      puff("splash", ("guest-shore", 0, 3, 0), 500, (2.6, 3.0, 2.6), 0.2)]),
             (delay + 2, [run("night/guest/comes")]), *pays]
