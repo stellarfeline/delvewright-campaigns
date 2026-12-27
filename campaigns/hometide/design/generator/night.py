@@ -259,8 +259,8 @@ def starts_over():
 LEFT_STANDING = "Defeat the townsfolk still standing"  # and over the screen, with their number
 
 
-# The last fire is lit when all of them are down, and whoever comes back to it finds none of them.
-CLEAR = [{"type": "despawn-wave", "wave": "wave/" + w} for w in ["doors", *LAST]]
+# The last fire is lit when all of them are down, and whoever comes back to it finds none of them, nor the Guest ashore.
+CLEAR = [{"type": "despawn-wave", "wave": "wave/" + w} for w in ["mud", "doors", *LAST, "guest"]]
 
 
 def rush():

@@ -377,7 +377,7 @@ def part():
 def arrives(clear):
     """The last of the townsfolk is down: it stands up in the harbour."""
     return [built("guest"), *(built("dish-%d" % n) for n in DISHES), run("night/guest/fresh"), clip("guest", "rise"), put("guest", 1),
-            {"type": "set-checkpoint", "anchor": "anchor/fire-quay", "on_respawn": clear},
+            {"type": "set-checkpoint", "anchor": "anchor/fire-quay", "on_respawn": [*stands_again(), *clear]},  # back in the harbour first: a body that goes while it fights has fallen
             sound("entity.warden.emerge", "guest-stand", 8.0, 0.5), steps(
                 (angler.TICKS["rise"], [clip("guest", "wait"), say("Something stands up in the harbour. It smells of fish.")]),
                 (angler.TICKS["rise"] + 60, [say("Maren, down on the quay: There. The guest of honour. Always so punctual.")]))]

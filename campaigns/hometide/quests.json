@@ -13827,6 +13827,10 @@
               },
               {
                 "type": "despawn-wave",
+                "wave": "wave/mud"
+              },
+              {
+                "type": "despawn-wave",
                 "wave": "wave/doors"
               },
               {
@@ -13892,6 +13896,10 @@
               {
                 "type": "despawn-wave",
                 "wave": "wave/late-mud"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/guest"
               }
             ],
             "prompt": "A Fire",
@@ -13938,6 +13946,158 @@
             "anchor": "anchor/fire-quay",
             "on_respawn": [
               {
+                "function": "night/guest/fresh",
+                "type": "run",
+                "when": {
+                  "forbids_flags": [
+                    "flag/guest-felled"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/guest",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "assembly": "assembly/guest",
+                "clip": "wait",
+                "type": "play-clip",
+                "when": {
+                  "forbids_flags": [
+                    "flag/guest-felled"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/guest",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/guest",
+                "when": {
+                  "forbids_flags": [
+                    "flag/guest-felled"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/guest",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "state": "state/guest",
+                "type": "set-state",
+                "value": 1,
+                "when": {
+                  "forbids_flags": [
+                    "flag/guest-felled"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/guest",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "function": "night/guest/fresh",
+                "type": "run",
+                "when": {
+                  "requires_flags": [
+                    "flag/guest-felled"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/guest",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "function": "night/guest/lies",
+                "type": "run",
+                "when": {
+                  "requires_flags": [
+                    "flag/guest-felled"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/guest",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "assembly": "assembly/guest",
+                "clip": "lie",
+                "type": "play-clip",
+                "when": {
+                  "requires_flags": [
+                    "flag/guest-felled"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/guest",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/guest",
+                "when": {
+                  "requires_flags": [
+                    "flag/guest-felled"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/guest",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "state": "state/guest",
+                "type": "set-state",
+                "value": 4,
+                "when": {
+                  "requires_flags": [
+                    "flag/guest-felled"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "at-least",
+                      "state": "state/guest",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/mud"
+              },
+              {
                 "type": "despawn-wave",
                 "wave": "wave/doors"
               },
@@ -14004,6 +14164,10 @@
               {
                 "type": "despawn-wave",
                 "wave": "wave/late-mud"
+              },
+              {
+                "type": "despawn-wave",
+                "wave": "wave/guest"
               }
             ],
             "type": "set-checkpoint"
