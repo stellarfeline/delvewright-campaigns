@@ -6,6 +6,7 @@ windows empty, cloth gone to one colour, silt on the paving and against the wall
 where the flowers were. The light is part of
 it: weak cold lights, in the old lanterns, in the pools and inside the houses, so that no street is black."""
 import json, os
+import pits
 from cells import AIR, h, smooth, split, pick
 from dress import TOWER, floor
 from dsl import PREFABS
@@ -407,6 +408,7 @@ def night(town, castle):
                     down.loosen(row, y0, y0 + 8, {})
         r.settle()
         box.flatten()
+        pits.fill(box, r.keep)
 
 
 # --- the harbour's floor, laid while the water still stands over it, to be seen when the tide is out ------------------

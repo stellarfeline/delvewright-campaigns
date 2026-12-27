@@ -293,8 +293,7 @@ def part():
     BEAT = "if score beat %s matches 1" % S
     score = lambda s, m: "score {{score:state/%s}} matches %s" % (s, m)
     carries = {"id": "trigger/sail-weighs", "on": {"on": "when", "condition": "condition/carries-the-sail"}, "once": False,
-               "effects": [{"type": "give-effect", "effect": "minecraft:" + e, "seconds": 3, "amplifier": 0, "hide_particles": True}
-                           for e in ("weakness", "slowness")]}
+               "effects": [{"type": "give-effect", "effect": "minecraft:weakness", "seconds": 3, "amplifier": 0, "hide_particles": True}]}
     return {
         "quests": [street(), key(), sail(), lock(), rush()],
         "waves": [wave(w, *x) for w, x in {**WAVES, **LATE}.items()],
