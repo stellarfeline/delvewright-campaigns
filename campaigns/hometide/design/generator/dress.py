@@ -326,6 +326,7 @@ def harbour(t):
     for x in (121, 122):
         t.put(x, 55, 487, chain("x", True))
     t.fill(123, 54, 487, 123, 55, 487, "polished_deepslate")
+    t.put(123, 56, 487, "iron_block")  # the lock itself, which the story stands here from the start: no water in its cell
     # the bar: a bank of sand and shingle across the mouth, its back just under the water
     for x, z, top in bar():
         for y in range(floor(t, x, z) + 1, min(top, SEA - 1) + 1):
