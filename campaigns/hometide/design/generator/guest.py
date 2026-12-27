@@ -348,7 +348,7 @@ def part():
                "initial": "gone", "seen_from": 96} for n, d in DISHES.items())],
         "triggers": [
             {"id": "trigger/strike-the-guest", "on": {"on": "strike-assembly", "assembly": "assembly/guest"}, "once": False, "answers": {"not_yet": "Like hitting the sea."},
-             **gate(["quay-fire-lit"], state=[eq("guest", 1)]), "effects": [flag("guest-struck"), steps(*struck())]},
+             **gate(["quay-fire-lit"]), "effects": [flag("guest-struck"), when(steps(*struck()), state=[eq("guest", 1)])]},
             always("guest-ashore", [put("guest", 3)]), always("guest-falls", falls),
             *coats, always("guest-mild", lay(["guest"], "weakness", 1, 5)), always("guest-dines", slow(2)),
             always("guest-glares", lay(["guest"], "slowness", 3, 4)),

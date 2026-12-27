@@ -34845,7 +34845,16 @@
                 ]
               }
             ],
-            "type": "sequence"
+            "type": "sequence",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "equals",
+                  "state": "state/guest",
+                  "value": 1
+                }
+              ]
+            }
           }
         ],
         "id": "trigger/strike-the-guest",
@@ -34856,13 +34865,6 @@
         "once": false,
         "requires_flags": [
           "flag/quay-fire-lit"
-        ],
-        "requires_state": [
-          {
-            "op": "equals",
-            "state": "state/guest",
-            "value": 1
-          }
         ]
       },
       {
