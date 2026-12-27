@@ -275,7 +275,7 @@ def rush():
                         condition="condition/all-down",
                         told=beat("survives", "The last of the townsfolk is down."))],
         "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
-        done=[flag("quay-fire-lit"), run("night/rush_ends"), fire("fire-quay", last=True), *guest.arrives(cleared)])
+        done=[flag("quay-fire-lit"), run("night/rush_ends"), fire("fire-quay", last=True), *guest.arrives()])
 
 
 # --- the counts --------------------------------------------------------------------------------
