@@ -192,7 +192,7 @@ def beside():
     # a box on her for the first of the party; for each of the others, whose way to her is past a friend's head, one on that
     # way and short of the head
     write(f("click_in"), box(x, y, z, 0.9) + [line for i in (1, 2, 3) for line in box(HELD[0] - i + 0.5, TOP, MID + 0.62, 0.4, i)])
-    hers = "@e[type=minecraft:interaction,tag=%s_kelda-box]" % S
+    hers = "@e[type=minecraft:interaction,tag=%s_kelda-box,limit=8]" % S
     write(f("listen"), [
         "# Whoever touches her, the party has: once in a while, not once a tick.",
         "execute unless score kelda-listens %s matches 1 run return 0" % S,

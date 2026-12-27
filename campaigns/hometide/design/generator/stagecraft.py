@@ -204,9 +204,9 @@ def fall(a, end):
 def loose():
     """The lamp has come down: whoever sat by it burns, and the party's four places are a way out."""
     write("burn", ["# Everybody at the table goes up with it."] + [
-        "execute at @e[type=minecraft:mannequin,tag=%s] run particle minecraft:%s ~ ~0.8 ~ 0.3 0.5 0.3 %s %d" % (S, p, v, n)
+        "execute at @e[type=minecraft:mannequin,tag=%s,limit=16] run particle minecraft:%s ~ ~0.8 ~ 0.3 0.5 0.3 %s %d" % (S, p, v, n)
         for p, v, n in (("flame", 0.05, 40), ("large_smoke", 0.02, 16))] + [
-        "execute at @e[type=minecraft:mannequin,tag=%s] run playsound minecraft:entity.zombie.death hostile @a ~ ~ ~ 0.8 0.6" % S,
+        "execute at @e[type=minecraft:mannequin,tag=%s,limit=16] run playsound minecraft:entity.zombie.death hostile @a ~ ~ ~ 0.8 0.6" % S,
         "function " + own("strike")])
 
 

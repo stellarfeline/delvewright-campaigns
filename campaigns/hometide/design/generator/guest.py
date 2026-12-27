@@ -25,7 +25,7 @@ STIRS, HEAVES, RISES = 45, 90, 120  # seconds down, with somebody near
 LATELY = 60  # seconds a death still counts towards the whole party having lost to it
 STAGGER, FLOORED, FED, DAZED, LIT = 1, 2, 3, 4, 5  # `held`
 BODY = "{{body:wave/guest}}"
-PARTS = "@e[type=minecraft:block_display,tag=ht_guest]"
+PARTS = "@e[type=minecraft:block_display,tag=ht_guest,limit=250]"
 TEXTURE = {"id": "guest-body", "replaces": "minecraft:entity/illager/vindicator", "license": {
     "source": "original", "spdx": "original", "note": "An empty 64x64 picture: the body under the Guest's own parts."}}
 
@@ -93,9 +93,9 @@ def here(*a):
 
 def functions():
     made()
-    mouth = "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth] run data modify entity @s transformation set from entity @s data.%s"
+    mouth = "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth,limit=100] run data modify entity @s transformation set from entity @s data.%s"
     for name, ticks in (("open", 8), ("shut", 3)):
-        guest("mouth_" + name, mouth % name, "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth] run "
+        guest("mouth_" + name, mouth % name, "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth,limit=100] run "
               "data merge entity @s {start_interpolation:0,interpolation_duration:%d}" % ticks)
     guest("gone", "kill @e[type=minecraft:block_display,tag=ht_guest]")
     guest("fresh", "# Whole again: every coat on, and nothing of the last fight kept.", "scoreboard objectives add %s dummy" % S,
