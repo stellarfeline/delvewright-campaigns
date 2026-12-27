@@ -26,7 +26,16 @@ def hangs(box):
     top = box.layers.pop()
     was = {c: box.get(*c) for c in top}
     box.layers.append(top)
-    return {c: AIR for c, s in was.items() if s != top[c] and ruin.thin(s) and split(s)[0] not in (AIR, "water", "light", "cobweb")}
+    return {c: glow(s) for c, s in was.items() if s != top[c] and ruin.thin(s) and split(s)[0] not in (AIR, "water", "light", "cobweb")}
+
+
+def glow(state):
+    """What stands where a lamp hung until its own house falls: its light alone, so no room goes dark before it goes."""
+    name, p = split(state)
+    level = 15 if name == "lantern" else 14 if name in ("torch", "wall_torch") else 0
+    if "candle" in name and "lit=true" in p:
+        level = 3 * int(p.split("candles=")[1][0])
+    return "light[level=%d,waterlogged=false]" % level if level else AIR
 
 
 def main():
