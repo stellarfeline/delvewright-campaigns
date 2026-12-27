@@ -127,7 +127,7 @@ says({
     "Once to lay a blade on, and again to take it off while it sings. There are four.": "按一下放上去，等它唱起来，再按一下拿下来。一共四件。",
     "Torvald's grindstone.": "托瓦尔德的磨石。",
     "Wait for it to sing...": "等它唱起来……",
-    "Now!": "就是现在！",
+    "Now!": "唱了！快拿！",
     "Too soon. Lay it on again.": "拿早了，重磨。",
     "Too late. Lay it on again.": "磨过头了，重磨。",
     "That's an edge. 3 to go.": "磨好一件，还差三件。",
@@ -237,7 +237,7 @@ says({
     "We're ready for supper.": "开席吧。",
     "Once supper begins, the errands are over.": "一开席，就不能再干活儿了。",
     "A guest of honour?": "贵客？",
-    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎呀，看把你们美的！年年都有人这么问，问完自己先脸红。",
+    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎呀，瞧你们乐的！年年都有人这么问，问完自己先脸红。",
 })
 
 # --- 晚宴，片尾，黑屏 ----------------------------------------------------------------------
@@ -246,7 +246,7 @@ says({
     "Nobody else takes a bite.": "镇上的人，自己一口没动。",
     "\"Guests first. We can wait.\"": "“先紧着客人，我们不急。”",
     "Your chair. \"This is the cat's.\"": "猫占了你的椅子。“这是猫的。”",
-    "Your chair, at the foot of the table.": "你的椅子在长桌最末。",
+    "Your chair, at the foot of the table.": "你的椅子在长桌尽头。",
     "You eat standing up.": "这顿饭，你站着吃完的。",
     "Starring the whole town": "领衔主演：全体镇民",
     "Lighting: our guests": "灯光：各位客人",
@@ -280,7 +280,7 @@ says({
     "Rest": "歇一歇",
     "Heals you, and makes lamps, barrels, bell and dish ready again. Every fight you have not won starts over.":
         "伤全好，灯、酒桶、钟和菜都变回原样。没打完的仗，得从头打。",
-    "Don't rest, just save": "不歇，只认个地方",
+    "Don't rest, just save": "不歇，只记个地方",
     "If you fall, you come back to this fire. Nothing else changes.": "以后再倒下，就从这堆火边起来。别的都不变。",
     "Cold ashes. It is not lit.": "一堆冷灰，火还没生起来。",
     "The Weapon Rack": "兵器架",
@@ -408,15 +408,15 @@ says({
     "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.":
         "三条路：上船；坐上码头的椅子；什么也不干，等它起来。",
     "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.":
-        "这个结局看过了。想就此收场，到火堆边翻玛伦的宾客名单；还想看别的，就换条路走。",
+        "这个结局看过了。想就这么收场，到火堆边翻玛伦的宾客名单；还想看别的，就换条路走。",
     "The boat leaves when everybody is aboard.": "人齐了才开船。",
     "Everybody is aboard.": "人齐了。",
     "One chair each. Step up onto one, all of you.": "一人一把椅子，站上去就算入座。",
     "Everybody has a chair.": "都入座了。",
     "Call it a night": "就这么收场",
-    "The evening ends here, on \"Slipping Away\". To play on, put the list down.": "今晚就以“趁乱逃走”收场。还想接着玩，合上名单就行。",
-    "The evening ends here, on \"Dinner Is Served\". To play on, put the list down.": "今晚就以“开席了”收场。还想接着玩，合上名单就行。",
-    "The evening ends here, on \"A Chair at the Table\". To play on, put the list down.": "今晚就以“坐下入伙”收场。还想接着玩，合上名单就行。",
+    "The evening ends here, on \"Slipping Away\". To play on, put the list down.": "今晚就这么收场：“趁乱逃走”。还想接着玩，合上名单就行。",
+    "The evening ends here, on \"Dinner Is Served\". To play on, put the list down.": "今晚就这么收场：“开席了”。还想接着玩，合上名单就行。",
+    "The evening ends here, on \"A Chair at the Table\". To play on, put the list down.": "今晚就这么收场：“坐下入伙”。还想接着玩，合上名单就行。",
 })
 
 says({  # 趁乱逃走
