@@ -3,7 +3,7 @@
 It writes the pieces the edit batches stamp (`prefabs/hometide-dress-*`, `-ruin-*`), the tide's functions, and
 `design/source/stamps.json`, which `site_plan.py` turns into batches. It reads `design/source/*.cells` (`cut.py`)."""
 import glob, json, os
-import dress, pieces, ruin, sets, tide
+import dress, pieces, ruin, sets, table, tide
 from cells import SOURCE, Box, write_pieces
 from dsl import NAME, PREFABS
 
@@ -25,6 +25,8 @@ def main():
         for old in glob.glob(os.path.join(PREFABS, "%s-%s-*" % (NAME, kind))):
             os.remove(old)
     town, castle = Box("town"), Box("castle")
+    town.layer()
+    table.lay(town)  # its batch goes before the day's own
     town.layer(), castle.layer()
     dress.day(town, castle)
     stamps = {"dress": {"town": write_pieces("dress-town", town.changed(), "what this campaign's day adds to the town."),

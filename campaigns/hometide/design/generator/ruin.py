@@ -1,13 +1,15 @@
 """The town drowned for three hundred years and stood up out of the sea again: every cell the night changes.
 
-The houses keep their walls, their roofs and their timber, so that each is the one the party passed that afternoon. What
-the sea did is laid over them by rule: plaster off to the mud behind it, roofs open, cloth gone to the colour of clay,
-silt on the paving and against the walls, weed under every eave, dead coral where the flowers were. The light is part of
+First the houses come down, each to its own broken line (`collapse.py`), with enough of each left standing that it is the
+one the party passed that afternoon. What the sea did is laid over the rest by rule: plaster off to the mud behind it,
+windows empty, cloth gone to one colour, silt on the paving and against the walls, weed under every eave, dead coral
+where the flowers were. The light is part of
 it: weak cold lights, in the old lanterns, in the pools and inside the houses, so that no street is black."""
 import json, os
 from cells import AIR, h, smooth, split, pick
 from dress import TOWER, floor
 from dsl import PREFABS
+from collapse import CASTLE, CATHEDRAL, FESTIVAL, HOUSES as FALLEN, Collapse
 from marks import MARKS, MEANWHILE, walk
 from pieces import NEW, OLD, ORIGIN
 
@@ -21,10 +23,9 @@ FLOWERS = {"poppy", "dandelion", "allium", "cornflower", "oxeye_daisy", "red_tul
            "orange_tulip", "azure_bluet", "blue_orchid", "lily_of_the_valley", "lilac", "rose_bush", "wildflowers",
            "pink_petals", "sweet_berry_bush", "peony", "sunflower"}
 GRASSES = {"short_grass", "fern", "large_fern", "tall_grass", "leaf_litter", "bush"}
-FADED = {"red_wool": "red_terracotta", "yellow_wool": "yellow_terracotta", "light_blue_wool": "light_blue_terracotta",
-         "blue_wool": "blue_terracotta", "white_wool": "white_terracotta", "green_wool": "green_terracotta",
-         "lime_wool": "lime_terracotta", "light_gray_wool": "light_gray_terracotta", "brown_wool": "brown_terracotta",
-         "cyan_wool": "cyan_terracotta", "orange_wool": "orange_terracotta"}
+CLOTHS = {"red_wool": "brown_wool", "yellow_wool": "brown_wool", "light_blue_wool": "gray_wool", "blue_wool": "gray_wool",
+          "white_wool": "light_gray_wool", "green_wool": "gray_wool", "lime_wool": "gray_wool", "light_gray_wool": "gray_wool",
+          "brown_wool": "brown_wool", "cyan_wool": "gray_wool", "orange_wool": "brown_wool"}
 GROUND = {"grass_block", "dirt_path", "coarse_dirt", "packed_mud", "rooted_dirt", "podzol", "gravel", "moss_block", "dirt"}
 EARTH = {"grass_block", "dirt", "coarse_dirt", "rooted_dirt", "podzol", "moss_block", "pale_moss_block"}
 CORAL = ("tube", "brain", "bubble", "fire", "horn")
@@ -33,7 +34,7 @@ PART = ("stairs", "slab", "fence", "wall", "pane", "leaves", "gate", "bars", "tr
         "grindstone", "hopper", "composter", "chest", "lectern", "campfire", "bell", "path", "farmland", "roots")
 THIN = {AIR, "water", "cobweb", "light", "vine", "glow_lichen", "ladder", "tripwire", "lever", "iron_chain", "lily_pad", "flower_pot",
         "cake", "scaffolding", "lightning_rod", "decorated_pot", "sugar_cane", "sea_pickle", "pale_hanging_moss",
-        "pale_moss_carpet", "dead_bush", "short_dry_grass", "tall_dry_grass", "hanging_roots", "kelp", "kelp_plant", "seagrass"}
+        "pale_moss_carpet", "cave_vines", "cave_vines_plant", "moss_carpet", "dead_bush", "short_dry_grass", "tall_dry_grass", "hanging_roots", "kelp", "kelp_plant", "seagrass"}
 
 
 def thin(state):
@@ -68,8 +69,10 @@ SPOTS = dict(ORIGIN)
 SPOTS.update({"bakery": (94, 81, 262), "apothecary": (127, 81, 262), "smithy": (92, 73, 350), "lighthouse": (186, 67, 468),
               "harbour": (152, 56, 457), "inn": (78, 83, 229), "street-2": (117, 79, 283), "street-3": (117, 77, 305),
               "street-9": (117, 65, 437)})
-# the day's own work that is not the sea's to touch: the long table, the box under the square, the party's boat
-HANDS_OFF = (((109, 84, 231), (135, 100, 252)), ((116, 83, 240), (119, 83, 240)), ((108, 60, 231), (136, 82, 253)), ((115, 50, 482), (121, 80, 496)))
+# the day's own work that is not the sea's to touch: the party's end of the long table, the lamp's beam and all under it,
+# the rack's rail, the box under the square, the party's boat
+HANDS_OFF = (((115, 83, 239), (120, 87, 241)), ((113, 84, 237), (120, 84, 238)), ((120, 85, 235), (120, 92, 245)), ((125, 84, 250), (130, 85, 250)),
+             ((108, 60, 231), (136, 82, 253)), ((115, 50, 482), (121, 80, 496)))
 # whole houses that keep a light: the low corner and the size of each
 HOUSES = {"bakery": (94, 81, 262, 24, 14), "apothecary": (127, 81, 262, 20, 14), "cottages": (96, 79, 284, 22, 14),
           "merchant": (127, 79, 284, 28, 14), "weaver": (127, 77, 306, 24, 14), "townhall": (91, 75, 329, 26, 13),
@@ -88,6 +91,10 @@ HEAPS = ((232, 172, 79), (250, 183, 76), (244, 172, 75), (247, 193, 73), (243, 2
 def off(x, y, z):
     return any(a[0] <= x <= b[0] and a[1] <= y <= b[1] and a[2] <= z <= b[2] for a, b in HANDS_OFF)
 
+
+# the broken upper floors the night's throwers stand on, with what holds each up
+HELD = tuple(((x - 2, y - 9, z - 2), (x + 2, y + 1, z + 2)) for x, y, z in (
+    MARKS["cooper"]["cooper-window"][0], MARKS["netloft"]["netloft-window"][0], MARKS["weaver"]["weaver-window"][0], MARKS["smithy"]["eaves"][0]))
 
 BELFRY = (150, 105, 240)  # the one warm light in the town, high up, where the key is
 
@@ -126,67 +133,50 @@ class Ruin:
         if x0 <= x <= x1 and z0 <= z <= z1 and 84 <= y <= 105:  # the stair to the bells holds, and is lit
             return "soul_lantern" + p if n == "lantern" else state
         r, up = h(11, x, y, z), y - self.base(x, z)
+        if y >= 180 and (z > 92 or x < 184 or x > 258) and n in STONE:  # the castle's walls have lost their teeth in long runs
+            return AIR if smooth(39, x + z, y, 7.0) > 0.42 else state
         open_top = thin(self.w.get(x, y + 1, z))
         ground = open_top and up <= 0 and up >= -9
-        wall = smooth(12, x + z, y * 1.4, 3.6)
-        silt = smooth(13, x, z, 5.5)
-        low = up <= 3
-        if n == "grass_block":
-            if silt > 0.62:
-                return self.silt(x, y, z, r)
-            if silt < 0.3:
-                return pick(r, (7, "pale_moss_block"), (2, "moss_block"), (1, state))
-            return pick(r, (5, "pale_moss_block" if smooth(36, x, z, 3.0) > 0.45 else "coarse_dirt"), (2, state), (1, "rooted_dirt"))
-        if n in ("dirt_path", "coarse_dirt"):
-            return self.silt(x, y, z, r)
+        wall = smooth(12, x + z, y * 1.4, 4.2) + 0.08 * (r - 0.5)
+        if n in EARTH or n in ("dirt_path", "packed_mud"):
+            return self.silt(x, y, z, r) if open_top else state
         if n in ("sand", "sandstone"):
-            return self.silt(x, y, z, r) if ground and silt > 0.4 else state
+            return self.silt(x, y, z, r) if ground and smooth(13, x, z, 5.5) > 0.4 else state
         if n in STONE:
-            if ground and silt > 0.66:
-                return self.silt(x, y, z, r)
-            bite = wall if not ground else smooth(14, x, z, 3.5)
-            if ground:  # weed in patches, sea-green stone in the heart of the largest
-                bite += 0.1 * (r - 0.5)
-                if bite > 0.86:
-                    return "prismarine_bricks" if smooth(35, x, z, 2.5) > 0.45 else "prismarine"
-                if bite > 0.6:
+            if ground:  # the paving, under drifts of silt, with weed in the joints beside them
+                drift = smooth(13, x, z, 6.0) + 0.1 * (r - 0.5)
+                if drift > 0.64:
+                    return self.silt(x, y, z, r)
+                if drift > 0.5:
                     return "mossy_stone_bricks" if "brick" in n else "mossy_cobblestone"
-                return state if r < 0.8 else "tuff" if n in ("cobblestone", "andesite", "stone") else "cracked_stone_bricks" if "stone_bricks" in n else state
-            if low and bite > 0.72:
-                return pick(r, (3, "prismarine_bricks"), (3, "prismarine"), (2, "dark_prismarine"), (4, "mossy_stone_bricks"))
-            if n in ("cobblestone", "mossy_cobblestone", "andesite", "stone", "tuff"):
-                return pick(r, (4, n), (4, "mossy_cobblestone"), (1, "tuff"), (1, "cobbled_deepslate"))
+                return "cracked_stone_bricks" if n == "stone_bricks" and r < 0.3 else "cobblestone" if n == "polished_andesite" and r < 0.5 else state
+            wet = wall + 0.09 * max(0, 3 - up)  # what stood longest in the weed is greenest
             if n in ("stone_bricks", "cracked_stone_bricks", "mossy_stone_bricks"):
-                return pick(r, (4, "stone_bricks"), (4 if low else 2, "mossy_stone_bricks"), (3, "cracked_stone_bricks"))
-            if n == "tuff_bricks":
-                return pick(r, (6, n), (2 if low else 1, "mossy_stone_bricks"), (1, "cracked_stone_bricks"), (1, "tuff"))
-            return state
-        if n in PLASTER:
-            if wall > 0.64:
-                return pick(r, (6, "mud_bricks"), (3, "packed_mud"))
-            return pick(r, (5, "calcite"), (3, "dead_brain_coral_block"), (2, "diorite"), (2, "light_gray_terracotta"))
+                return "mossy_stone_bricks" if wet > 0.62 else "cracked_stone_bricks" if r < 0.25 else "stone_bricks"
+            if n in ("cobblestone", "mossy_cobblestone", "andesite", "stone", "polished_andesite"):
+                return "mossy_cobblestone" if wet > 0.55 else "cobblestone" if n == "polished_andesite" else n
+            return "mossy_stone_bricks" if wet > 0.72 and n == "tuff_bricks" else state
+        if n in PLASTER:  # plaster off to the mud behind it, in whole patches; what is left is grey to the old water's height
+            return "mud_bricks" if wall > 0.6 else "packed_mud" if wall > 0.55 else "light_gray_terracotta" if up < 5 else "calcite"
         if n == "bricks":
-            return pick(r, (5, n), (3, "mud_bricks"), (1, "granite"))
+            return "mud_bricks" if wall > 0.6 else n
         if n.endswith("_planks"):
             if up >= 3 and wall > 0.8 and not self.floor(x, y, z):
                 return AIR
-            return pick(r, (6, n), (2, "dark_oak_planks"), (2, "warped_planks"))
-        if n in ("spruce_log", "oak_log", "dark_oak_log") and wall > 0.7:
-            return "warped_stem" + p
-        if up > 3 and n.startswith(("deepslate_tile", "spruce_stairs", "spruce_slab", "dark_oak_stairs", "dark_oak_slab", "oak_stairs", "oak_slab")):
-            if smooth(15, x + 0.6 * y, z, 3.4) > 0.75:  # the roof is open here
-                return AIR
-            if smooth(16, x, z + 0.6 * y, 3.0) > 0.68:
-                if n.startswith("deepslate_tile"):
-                    return "dark_prismarine" + n[len("deepslate_tile"):].removeprefix("s") + p if n != "deepslate_tiles" else "dark_prismarine"
-                return "warped_" + n.rpartition("_")[2] + p
-            return state
+            return "dark_oak_planks" if n != "dark_oak_planks" and wall > 0.5 else n
+        if n.endswith("oak_log") and "dark" not in n:  # bright timber has gone dark with the rest
+            return ("stripped_" if "stripped" in n else "") + "dark_oak_log" + p
         if "glass" in n:
             if n.startswith(("red", "blue", "yellow")):  # the rose windows
                 return state if wall < 0.55 else AIR
             return pick(r, (6, AIR), (1, "cobweb"), (2, ("cyan_" if n == "glass_pane" else "gray_") + ("stained_glass_pane" if "pane" in n else "stained_glass") + p))
-        if n in FADED:
-            return AIR if smooth(17, x, z + y, 2.2) > 0.6 else FADED[n]
+        if n in CLOTHS:  # the cloth of the long table, and every awning: rotted through in places, and one colour
+            low = y == 84 and 114 <= x <= 131 and 239 <= z <= 241
+            return CLOTHS[n] if low else AIR if smooth(17, x, z + y, 2.2) > 0.52 else CLOTHS[n]
+        if n.endswith("_wall_banner"):
+            return AIR if h(37, x, z) < 0.45 else ("brown" if h(38, x, z) < 0.5 else "gray") + "_wall_banner" + p
+        if n.startswith("cave_vines"):
+            return "pale_hanging_moss[tip=%s]" % ("false" if n.endswith("plant") else "true")
         if n == "lantern":
             return "soul_lantern" + p
         if n in FLOWERS:
@@ -200,13 +190,15 @@ class Ruin:
         if n.endswith("_leaves"):
             if smooth(18, x + y, z - y, 2.6) > 0.42:
                 return AIR
-            return pick(r, (5, state), (2, "mangrove_roots[waterlogged=false]"))
+            return pick(r, (3, state), (4, "mangrove_roots[waterlogged=false]")) if "azalea" not in n else "mangrove_roots[waterlogged=false]" if r < 0.35 else AIR
         if n in ("hay_block", "melon", "pumpkin", "jack_o_lantern"):
             return pick(r, (3, "dried_kelp_block"), (2, "dead_horn_coral_block"), (1, "moss_block"))
         if n.endswith(("carpet", "banner", "torch")) or n in ("water_cauldron", "cake") or n.endswith("_bed"):
             return "cauldron" if n == "water_cauldron" else AIR
         if n.endswith("_door"):
             return state if h(19, x, z) < 0.45 else AIR
+        if n == "spruce_stairs" and y == 84 and lane(x, z) and h(36, x, z) < 0.4:  # a chair or a bench gone
+            return AIR
         if "candle" in n or n == "campfire":
             return state.replace("lit=true", "lit=false")
         if n == "lightning_rod":
@@ -215,9 +207,12 @@ class Ruin:
 
     def silt(self, x, y, z, r):
         """What the sea laid down: grey, and never deep enough to hold a foot."""
-        loose = full(self.w.get(x, y - 1, z))
-        m = smooth(34, x, z, 3.2) + 0.16 * (r - 0.5)  # in drifts, not cell by cell
-        return "clay" if m < 0.46 else "gravel" if m < 0.78 and loose else "tuff" if m < 0.78 else "packed_mud"
+        m = smooth(34, x, z, 4.5) + 0.3 * (r - 0.5)  # one drift into the next, a cell at a time
+        if m < 0.36:
+            return "tuff"
+        if m < 0.56:
+            return "gravel" if full(self.w.get(x, y - 1, z)) else "tuff"
+        return "mud" if m < 0.8 else "moss_block"
 
     def floor(self, x, y, z):
         return thin(self.w.get(x, y + 1, z)) and thin(self.w.get(x, y - 1, z))
@@ -279,7 +274,7 @@ class Ruin:
                 pools.append((x, y, z))
                 continue
             if at_wall and not clear and smooth(30, x, z, 4.0) > 0.56:
-                w.put(*c, pick(r, (4, "clay"), (2, "packed_mud"), (2, "dead_brain_coral_block"), (2, "pale_moss_block")))
+                w.put(*c, pick(r, (4, "mud"), (2, "packed_mud"), (1, "dead_brain_coral_block"), (2, "moss_block")))
                 if r > 0.5 and w.get(x, y + 2, z) == AIR:
                     w.put(x, y + 2, z, self.coral(x, y + 2, z))
                 continue
@@ -312,6 +307,13 @@ class Ruin:
                         best = (score, x, z)
             if best:
                 self.heap(i, best[1], y, best[2])
+        for i, z in enumerate(range(268, 456, 11)):  # and at the street's edge, now one side, now the other, with dark between
+            side = 1 if i % 2 else -1
+            spots = [(x, y, z + k) for k in (0, 1, -1, 2, -2, 3) for x in (122 + 5 * side, 122 + 6 * side, 122 + 7 * side) for y in range(town_base(x, z + k) + 2, town_base(x, z + k) - 1, -1)]
+            for x, y, zz in spots:
+                if (x, zz) not in self.near and w.get(x, y, zz) == AIR == w.get(x, y + 1, zz) and full(w.get(x, y - 1, zz)):
+                    self.heap(i, x, y, zz)
+                    break
 
     def heap(self, i, x, y, z):
         w = self.w
@@ -369,6 +371,14 @@ def night(town, castle):
     """Everything the turn changes, as one layer over each box."""
     town.layer()
     castle.layer()
+    down = Collapse(town, keeps(), thin, full, lane, HELD + HANDS_OFF)
+    down.bring_down(FALLEN, 1000)
+    down.bring_down(FESTIVAL, 2000)
+    great = HELD + HANDS_OFF + (((TOWER[0], 84, TOWER[2]), (TOWER[1], 107, TOWER[3])),)
+    Collapse(town, keeps(), thin, full, lambda x, z: lane(x, z) or 224 <= z <= 234, great).bring_down(CATHEDRAL, 3000)
+    Collapse(castle, keeps(), thin, full, lambda x, z: False).bring_down(CASTLE, 4000)
+    town.layer()
+    castle.layer()
     seabed(town)
     for box, base in ((town, town_base), (castle, lambda x, z: 164)):
         r = Ruin(box, base)
@@ -378,9 +388,10 @@ def night(town, castle):
             r.lights()
             box.put(*BELFRY, "ochre_froglight[axis=y]")
         for i, cell in enumerate(HEAPS):
-            if box.holds(*cell):
+            if box.holds(*cell) and full(box.get(cell[0], cell[1] - 1, cell[2])) and thin(box.get(*cell)):
                 r.heap(i, *cell)
         r.settle()
+        box.flatten()
 
 
 # --- the harbour's floor, laid while the water still stands over it, to be seen when the tide is out ------------------

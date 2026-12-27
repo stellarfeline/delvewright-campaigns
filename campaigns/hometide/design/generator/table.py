@@ -1,8 +1,9 @@
 """The long table in the square, under its lamp: laid once, and there by day and by night.
 
-It runs west to east down the middle of the square, its head under the cathedral's front. Four places are left open in
+It runs west to east down the middle of the square, under a pergola (`dress.py`), its head under the cathedral's front. Four places are left open in
 its middle row, under a runner by day (`assembly/cloth`): a party can only be set down where the shipped world has floor (DW1141).
 The turn sinks them, and holds whoever is in them. Cells are the world's."""
+from cells import AIR
 from marks import MARKS
 
 SQUARE = MARKS["square"]
@@ -12,21 +13,23 @@ TABLE = (114, 131, 239, 241)           # x0, x1, z0, z1
 PLACES = (116, 119)                    # the party's four, in the middle row
 LAMP_X = SQUARE["table-lamp"][0][0]
 BEAM = SQUARE["table-lamp"][0][1] + 1  # the row the lamp and its cord hang from
-POSTS = (235, 245)
+POSTS = (235, 245)                     # the rows of the pergola's posts
 NORTH, SOUTH = 237, 243
-SEATS = [(x, NORTH) for x in (117, 122, 125, 128, 131)] + [(x, SOUTH) for x in (114, 117, 131)]
+SEATS = [(x, NORTH) for x in (117, 122, 125, 128, 131)] + [(x, SOUTH) for x in (114, 117, 122, 125, 128, 131)]
 CHAIR = (114, NORTH)                   # the party's own chair, at the foot of the table
 CANDLES = "white_candle[candles=%d,lit=true,waterlogged=false]"
 SETTINGS = {(115, 241): CANDLES % 2, (121, 241): "potted_poppy", (123, 241): CANDLES % 3, (126, 241): "potted_cornflower",
             (129, 241): CANDLES % 2, (131, 239): "potted_azure_bluet", (130, 239): CANDLES % 1, (124, 239): CANDLES % 1,
-            (115, 239): CANDLES % 4, (120, 239): CANDLES % 4}  # either side of the party, so that who leans over them has a face
+            (115, 239): CANDLES % 4, (120, 239): CANDLES % 4, (114, 240): "potted_red_tulip", (126, 240): "cake[bites=0]",
+            (127, 240): CANDLES % 3, (128, 241): "decorated_pot[cracked=false,facing=north,waterlogged=false]",
+            (129, 240): "potted_pink_tulip", (130, 240): "cake[bites=2]", (131, 241): CANDLES % 4, (114, 239): CANDLES % 1}  # either side of the party, so that who leans over them has a face
 # The harvest, heaped on both sides of the four places, so that the row itself is the only floor near its mark: a party is
 # set down on the nearest floor there is, which else is the table's top (a candle or a pot is no wall to that rule).
 # Cleared when the party is laid there.
 CROWDED = {(117, 239): "pumpkin", (118, 239): "melon", (119, 239): "jack_o_lantern[facing=north]",
            (117, 241): "jack_o_lantern[facing=south]", (118, 241): "pumpkin", (119, 241): "melon"}
 SETTINGS.update(CROWDED)
-CLOTH, RUNNER, WOOD = "white_wool", "red_wool", "stripped_dark_oak_log[axis=y]"
+CLOTH, RUNNER = "white_wool", "red_wool"
 DARK = (112, 75, 236)                  # the middle of a sealed black box under the paving: a shot in it is a black screen
 
 
@@ -42,8 +45,7 @@ def fills():
             ((PLACES[0], WALK, MID), (PLACES[1], WALK, MID), None)]
     out += [((x, WALK, z), (x, WALK, z), chair(z)) for x, z in SEATS + [CHAIR]]
     out += [((x, TOP, z), (x, TOP, z), block) for (x, z), block in SETTINGS.items()]
-    out += [((LAMP_X, WALK, z), (LAMP_X, BEAM, z), WOOD) for z in POSTS]
-    out += [((LAMP_X, BEAM, POSTS[0] + 1), (LAMP_X, BEAM, POSTS[1] - 1), "stripped_dark_oak_log[axis=z]"),
+    out += [((LAMP_X, BEAM, POSTS[0]), (LAMP_X, BEAM, POSTS[1]), "stripped_dark_oak_log[axis=z]"),
             ((LAMP_X, TOP + 2, MID), (LAMP_X, BEAM - 1, MID), "iron_chain[axis=y,waterlogged=false]")]
     # the weapon rack: two rails between two posts, behind the four stations `rack-1..4`
     (x0, y, z), x1 = SQUARE["rack-1"][0], SQUARE["rack-4"][0][0]
@@ -52,6 +54,12 @@ def fills():
     x, y, z = DARK
     out += [((x - 3, y - 3, z - 3), (x + 3, y + 3, z + 3), "black_concrete"), ((x - 2, y - 2, z - 2), (x + 2, y + 2, z + 2), None)]
     return out
+
+
+def lay(t):
+    """The same, as cells of the town's box: what the day's dress and the ruin are worked out over."""
+    for lo, hi, block in fills():
+        t.fill(*lo, *hi, block or AIR)
 
 
 def batch():
