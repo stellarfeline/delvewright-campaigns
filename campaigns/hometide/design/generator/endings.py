@@ -37,10 +37,10 @@ def use_sign(id, anchor, on, needs, forbids, effects, once):
             **gate(needs, forbids), "effects": effects}
 
 
-def shown(n, fires, whole, short):
+def shown(n, fires, whole, short, way=""):
     """The whole of it the first time, and after that the short of it: two triggers on one act. Either ends with `after(n)`."""
     needs, forbids = fires.pop("needs"), fires.pop("forbids")
-    return [{"id": "trigger/" + ENDINGS[n] + tag, "once": False, **fires, **gate([*needs, *seen], [*forbids, *unseen]), "effects": e}
+    return [{"id": "trigger/" + ENDINGS[n] + way + tag, "once": False, **fires, **gate([*needs, *seen], [*forbids, *unseen]), "effects": e}
             for tag, seen, unseen, e in (("", [], [sees(n)], whole), ("-again", [sees(n)], [], short))]
 
 
@@ -56,6 +56,7 @@ def back_to_the_fire():
 
 
 WIPE = {"on": "wipe"}
+LOST = {"on": "when", "condition": "condition/lost-to-the-guest"}  # Beaten one after another, and each up again before the last fell.
 
 
 def on_a_fall(id, needs, forbids, effects, once=False):
@@ -193,7 +194,8 @@ def part():
         "triggers": [
             *slipping_away(), *a_chair(),
             {"id": "trigger/off-the-later-quay", "on": {"on": "when", "condition": "condition/off-the-later-quay"}, "once": False, "effects": [carry("later-stand")]},
-            *shown(2, {"on": WIPE, "needs": ["first-fire-lit"], "forbids": ["cat-hair"]},
-                   scenes.the_table("whole", scenes.the_stone("first", after(2))), scenes.the_table("short", after(2))),
+            *(t for way, on in (("", WIPE), ("-one-by-one", LOST)) for t in shown(2, {"on": on, "needs": ["first-fire-lit"], "forbids": ["cat-hair"]},
+              scenes.the_table("whole", scenes.the_stone("first", after(2))), scenes.the_table("short", after(2)), way)),
             # A party that never rested comes back to a fire that only remembers where it stands: what a rest sets up is set up here.
-            on_a_fall("ready-again", ["first-fire-lit"], (), devices.restored())]}
+            on_a_fall("ready-again", ["first-fire-lit"], (), devices.restored()),
+            {"id": "trigger/ready-again-one-by-one", "on": LOST, "once": False, "effects": devices.restored()}]}

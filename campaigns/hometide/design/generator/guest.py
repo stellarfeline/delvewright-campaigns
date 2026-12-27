@@ -22,6 +22,7 @@ from dsl import *
 HEALTH = 300
 WORN = {3: 210, 2: 130, 1: 60}  # a coat no lamp burns off comes off by itself at this much of its health
 STIRS, HEAVES, RISES = 45, 90, 120  # seconds down, with somebody near
+LATELY = 60  # seconds a death still counts towards the whole party having lost to it
 STAGGER, FLOORED, FED, DAZED, LIT = 1, 2, 3, 4, 5  # `held`
 BODY = "{{body:wave/guest}}"
 PARTS = "@e[type=minecraft:block_display,tag=ht_guest]"
@@ -102,18 +103,32 @@ def functions():
     guest("comes", "# It is ashore: what it looks like, and the clock of the fight.", "scoreboard objectives add %s dummy" % S,
           *(score(n, 0) for n in ("hold", "held", "lost", "jaws", "gait", "settled", "far", "beam", "still", "at-x", "at-z")), score("mild", 1),
           "execute store result score guests %s if entity @a[gamemode=!spectator]" % S,
+          "execute unless %s run function %s" % (on("met", "1"), fn("nobody_lost")),
           "execute if %s run %s" % (on("met", "1"), score("guests", 0)), score("met", 1), score("ashore", 1),
           "function " + fn("made"),
           "execute at %s run %s" % (BODY, heard("entity.elder_guardian.curse", 2, 0.6)),
           "schedule function %s 2t" % fn("step"))
     guest("step", "# Two ticks of the fight.", "execute unless %s run return run function %s" % (STATE % "2..3", fn("topples")),
-          "schedule function %s 2t" % fn("step"), "execute unless entity %s run return 0" % BODY,
+          "schedule function %s 2t" % fn("step"), "function " + fn("tallies"), "execute unless entity %s run return 0" % BODY,
           "scoreboard players add gait %s 1" % S, "scoreboard players add beam %s 2" % S,
           "execute if %s run %s" % (on("beam", "160.."), score("beam", 0)),
           "execute if %s run scoreboard players remove hold %s 2" % (on("hold", "1.."), S),
           "execute unless %s run %s" % (on("hold", "1.."), score("held", 0)),
           "execute as %s at @s run function %s" % (BODY, fn("walks")),
           "execute if %s as %s at @s run function %s" % (on("gait", "10.."), BODY, fn("heeds")))
+    # who has lost to it: everybody present has died in this fight within the last LATELY, however soon each came back
+    guest("nobody_lost", "# A new fight: nobody has died in it.", "scoreboard objectives add ht_died deathCount", "scoreboard objectives add ht_lost dummy",
+          "scoreboard players set @a ht_died 0", "scoreboard players reset * ht_lost", score("beaten", 0), score("all-back", 0))
+    guest("tallies", "# `ht_lost`: for how long yet a death of this player's in this fight still counts, in steps of the fight.",
+          "scoreboard players remove @a[scores={ht_lost=1..}] ht_lost 1", "scoreboard players add @a ht_lost 0",
+          "scoreboard players set @a[scores={ht_died=1..}] ht_lost %d" % (LATELY * 10), "scoreboard players set @a ht_died 0",
+          "# Whoever still lies there has lost, and the party is not asked before everybody is up: that moment is the wipe's own, if they all lay there at once.",
+          "scoreboard players add all-back %s 1" % S,
+          'execute as @a[gamemode=!spectator] if data entity @s {Health:0.0f} run scoreboard players set all-back %s 0' % S,
+          'execute as @a[gamemode=!spectator] if data entity @s {Health:0.0f} run scoreboard players set @s ht_lost %d' % (LATELY * 10),
+          score("beaten", 0),
+          "execute if %s if entity %s if entity @a[gamemode=!spectator] unless entity @a[gamemode=!spectator,scores={ht_lost=..0}] run %s" % (
+              on("all-back", "3.."), BODY, score("beaten", 1)))
     # how it goes: a waddle on its fins, and what each thing that holds it does to it, by the turn and height of the whole
     put_on = lambda yaw, pitch, up: "rotated ~%s %g positioned ~ ~%g ~ run tp %s ~ ~ ~ ~ ~" % ("%g" % yaw if yaw else "", pitch, up, PARTS)
     sway = [(0, -2, 0), (4, -1, 0.25), (6, 1, 0.45), (4, 2, 0.25), (0, 2, 0), (-4, 1, 0.25), (-6, -1, 0.45), (-4, -2, 0.25), (-2, -2, 0.1), (0, -2, 0)]
@@ -344,6 +359,7 @@ def part():
             {"id": "condition/guest-struck", "subject": "party", "test": [flag_set("guest-struck")]},
             {"id": "condition/guest-is-down", "subject": "party", "test": ["if " + STATE % "4.."]},
             {"id": "condition/guest-lies", "subject": "party", "test": LIES}, cond("guest-ashore", STATE % "2", "score {{score:state/up-guest}} matches 1..", on("ashore", "1")),
+            cond("lost-to-the-guest", STATE % "2..3", on("beaten", "1"), note="Everybody present has died in this fight within a minute: guest/tallies."),
             cond("guest-falls", STATE % "3", "score {{score:state/up-guest}} matches 0"),
             *(cond("guest-coat-%d" % n, STATE % "3", on("beat", "1"), on("coats", str(n)), on("settled", "4..")) for n in (3, 2, 1)),
             cond("guest-mild", STATE % "2..3", on("mild", "1"), note="Its mouth is shut: guest/jaws. The score goes 1, 2, 1, so that this comes true again every four ticks."),

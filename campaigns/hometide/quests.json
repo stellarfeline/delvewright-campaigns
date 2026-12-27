@@ -1406,6 +1406,15 @@
         ]
       },
       {
+        "id": "condition/lost-to-the-guest",
+        "note": "Everybody present has died in this fight within a minute: guest/tallies.",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/guest}} matches 2..3",
+          "if score beaten ht_night matches 1"
+        ]
+      },
+      {
         "id": "condition/guest-falls",
         "subject": "party",
         "test": [
@@ -42497,6 +42506,620 @@
       {
         "effects": [
           {
+            "party": "absent",
+            "shots": [
+              {
+                "look_at": {
+                  "anchor": "anchor/table",
+                  "offset": [
+                    0,
+                    0,
+                    -2
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 6,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/table",
+                  "offset": [
+                    16,
+                    6,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 2,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/table",
+                  "offset": [
+                    -5,
+                    -10,
+                    -4
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      -7,
+                      -10,
+                      -4
+                    ]
+                  }
+                ],
+                "seconds": 2,
+                "subject": "landscape"
+              }
+            ],
+            "then": [
+              {
+                "time": {
+                  "daytime": 3000
+                },
+                "type": "set-time"
+              },
+              {
+                "atmosphere": "atmosphere/a-year-later",
+                "region": {
+                  "anchor": "anchor/later-stand",
+                  "extent": [
+                    68,
+                    48,
+                    56
+                  ]
+                },
+                "type": "set-atmosphere"
+              },
+              {
+                "batch": "batch/sets-later",
+                "type": "apply-edits"
+              },
+              {
+                "party": "absent",
+                "shots": [
+                  {
+                    "look_at": {
+                      "anchor": "anchor/later-yard",
+                      "offset": [
+                        0,
+                        1,
+                        -1
+                      ]
+                    },
+                    "path": [
+                      {
+                        "anchor": "anchor/later-yard",
+                        "offset": [
+                          0,
+                          2,
+                          -4
+                        ]
+                      },
+                      {
+                        "anchor": "anchor/later-yard",
+                        "offset": [
+                          1,
+                          2,
+                          -4
+                        ]
+                      }
+                    ],
+                    "seconds": 8,
+                    "subject": "landscape"
+                  }
+                ],
+                "then": [
+                  {
+                    "time": {
+                      "daytime": 13300
+                    },
+                    "type": "set-time"
+                  },
+                  {
+                    "flag": "flag/seen-dinner-is-served",
+                    "type": "set-flag"
+                  },
+                  {
+                    "state": "state/last-seen",
+                    "type": "set-state",
+                    "value": 2
+                  },
+                  {
+                    "function": "night/guest/lies",
+                    "type": "run"
+                  },
+                  {
+                    "from": "party",
+                    "to": {
+                      "anchor": "anchor/fire-quay",
+                      "offset": [
+                        0,
+                        0,
+                        2
+                      ]
+                    },
+                    "type": "teleport",
+                    "when": {
+                      "requires_flags": [
+                        "flag/quay-fire-lit"
+                      ]
+                    }
+                  },
+                  {
+                    "from": "party",
+                    "to": {
+                      "anchor": "anchor/fire-square",
+                      "offset": [
+                        0,
+                        0,
+                        2
+                      ]
+                    },
+                    "type": "teleport",
+                    "when": {
+                      "forbids_flags": [
+                        "flag/quay-fire-lit"
+                      ]
+                    }
+                  },
+                  {
+                    "style": "chat",
+                    "text": "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.",
+                    "type": "narrate"
+                  }
+                ],
+                "type": "cutscene"
+              },
+              {
+                "function": "day/stone_first",
+                "type": "run"
+              },
+              {
+                "steps": [
+                  {
+                    "at_ticks": 14,
+                    "effects": [
+                      {
+                        "style": "subtitle",
+                        "text": "A year later.",
+                        "type": "narrate"
+                      }
+                    ]
+                  },
+                  {
+                    "at_ticks": 62,
+                    "effects": [
+                      {
+                        "style": "subtitle",
+                        "text": "\"Whose was this?\"",
+                        "type": "narrate"
+                      }
+                    ]
+                  },
+                  {
+                    "at_ticks": 108,
+                    "effects": [
+                      {
+                        "style": "subtitle",
+                        "text": " ",
+                        "type": "narrate"
+                      },
+                      {
+                        "style": "actionbar",
+                        "text": "\"Some earlier guests left them.\"",
+                        "type": "narrate"
+                      }
+                    ]
+                  }
+                ],
+                "type": "sequence"
+              }
+            ],
+            "type": "cutscene"
+          },
+          {
+            "function": "day/served_whole",
+            "type": "run"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 0,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest-at-table",
+                    "type": "spawn-assembly"
+                  },
+                  {
+                    "assembly": "assembly/guest-at-table",
+                    "clip": "lean",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 16,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "The table again. The ropes again.",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 70,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": "\"There. Now you're presentable.\"",
+                    "type": "narrate"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 121,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest-at-table",
+                    "clip": "swallow",
+                    "type": "play-clip"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/table",
+                      "at": "anchor"
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:entity.ravager.roar",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 162,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/table",
+                      "at": "anchor"
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:entity.evoker_fangs.attack",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  },
+                  {
+                    "assembly": "assembly/guest-at-table",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 176,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": " ",
+                    "type": "narrate"
+                  },
+                  {
+                    "style": "title",
+                    "text": "Dinner Is Served",
+                    "type": "narrate"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "forbids_flags": [
+          "flag/cat-hair",
+          "flag/seen-dinner-is-served"
+        ],
+        "id": "trigger/dinner-is-served-one-by-one",
+        "on": {
+          "condition": "condition/lost-to-the-guest",
+          "on": "when"
+        },
+        "once": false,
+        "requires_flags": [
+          "flag/first-fire-lit"
+        ]
+      },
+      {
+        "effects": [
+          {
+            "party": "absent",
+            "shots": [
+              {
+                "look_at": {
+                  "anchor": "anchor/table",
+                  "offset": [
+                    0,
+                    0,
+                    -2
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 2,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/table",
+                  "offset": [
+                    16,
+                    6,
+                    0
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "seconds": 1,
+                "subject": "landscape"
+              },
+              {
+                "look_at": {
+                  "anchor": "anchor/table",
+                  "offset": [
+                    -5,
+                    -10,
+                    -4
+                  ]
+                },
+                "path": [
+                  {
+                    "anchor": "anchor/table",
+                    "offset": [
+                      -7,
+                      -10,
+                      -4
+                    ]
+                  }
+                ],
+                "seconds": 1,
+                "subject": "landscape"
+              }
+            ],
+            "then": [
+              {
+                "time": {
+                  "daytime": 13300
+                },
+                "type": "set-time"
+              },
+              {
+                "flag": "flag/seen-dinner-is-served",
+                "type": "set-flag"
+              },
+              {
+                "state": "state/last-seen",
+                "type": "set-state",
+                "value": 2
+              },
+              {
+                "function": "night/guest/lies",
+                "type": "run"
+              },
+              {
+                "from": "party",
+                "to": {
+                  "anchor": "anchor/fire-quay",
+                  "offset": [
+                    0,
+                    0,
+                    2
+                  ]
+                },
+                "type": "teleport",
+                "when": {
+                  "requires_flags": [
+                    "flag/quay-fire-lit"
+                  ]
+                }
+              },
+              {
+                "from": "party",
+                "to": {
+                  "anchor": "anchor/fire-square",
+                  "offset": [
+                    0,
+                    0,
+                    2
+                  ]
+                },
+                "type": "teleport",
+                "when": {
+                  "forbids_flags": [
+                    "flag/quay-fire-lit"
+                  ]
+                }
+              },
+              {
+                "style": "chat",
+                "text": "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.",
+                "type": "narrate"
+              }
+            ],
+            "type": "cutscene"
+          },
+          {
+            "function": "day/served_short",
+            "type": "run"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 0,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest-at-table",
+                    "type": "spawn-assembly"
+                  },
+                  {
+                    "assembly": "assembly/guest-at-table",
+                    "clip": "lean",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 41,
+                "effects": [
+                  {
+                    "assembly": "assembly/guest-at-table",
+                    "clip": "swallow",
+                    "type": "play-clip"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/table",
+                      "at": "anchor"
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:entity.ravager.roar",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 62,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/table",
+                      "at": "anchor"
+                    },
+                    "category": "block",
+                    "pitch": 0.5,
+                    "sound": "minecraft:entity.evoker_fangs.attack",
+                    "type": "play-sound",
+                    "volume": 3.0
+                  },
+                  {
+                    "assembly": "assembly/guest-at-table",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 66,
+                "effects": [
+                  {
+                    "style": "subtitle",
+                    "text": " ",
+                    "type": "narrate"
+                  },
+                  {
+                    "style": "title",
+                    "text": "Dinner Is Served",
+                    "type": "narrate"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "forbids_flags": [
+          "flag/cat-hair"
+        ],
+        "id": "trigger/dinner-is-served-one-by-one-again",
+        "on": {
+          "condition": "condition/lost-to-the-guest",
+          "on": "when"
+        },
+        "once": false,
+        "requires_flags": [
+          "flag/first-fire-lit",
+          "flag/seen-dinner-is-served"
+        ]
+      },
+      {
+        "effects": [
+          {
             "state": "state/spent-lamp-1",
             "type": "set-state",
             "value": 0,
@@ -43002,6 +43625,509 @@
       {
         "effects": [
           {
+            "state": "state/spent-lamp-1",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-1"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-1",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-1"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_1",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-1"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-lamp-2",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-2"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-2",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-2"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_2",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-2"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-lamp-3",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-3"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-3",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-3"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_3",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-3"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-lamp-4",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-4"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-4",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-4"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_4",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-4"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-lamp-5",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-5"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/lamp-5",
+            "clip": "hang",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-5"
+              ]
+            }
+          },
+          {
+            "function": "day/lamps/lit_5",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-lamp-5"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-1",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-1",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-2",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-2",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-3",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-3",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-4",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-4",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-5",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-5",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-cask-6",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/cask-6",
+            "clip": "rest",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-bell",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-bell"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-dish",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-dish-1",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/dish-1",
+            "clip": "gone",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-dish-2",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/dish-2",
+            "clip": "gone",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "state": "state/spent-dish-3",
+            "type": "set-state",
+            "value": 0,
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/dish-3",
+            "clip": "gone",
+            "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-dish"
+              ]
+            }
+          },
+          {
+            "function": "night/guest/fresh",
+            "type": "run",
+            "when": {
+              "forbids_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/guest",
+            "clip": "wait",
+            "type": "play-clip",
+            "when": {
+              "forbids_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/guest",
+            "when": {
+              "forbids_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "state": "state/guest",
+            "type": "set-state",
+            "value": 1,
+            "when": {
+              "forbids_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "function": "night/guest/fresh",
+            "type": "run",
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "function": "night/guest/lies",
+            "type": "run",
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "assembly": "assembly/guest",
+            "clip": "lie",
+            "type": "play-clip",
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/guest",
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "state": "state/guest",
+            "type": "set-state",
+            "value": 4,
+            "when": {
+              "requires_flags": [
+                "flag/guest-felled"
+              ],
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/guest",
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ],
+        "id": "trigger/ready-again-one-by-one",
+        "on": {
+          "condition": "condition/lost-to-the-guest",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
             "state": "state/breakfast",
             "type": "set-state",
             "value": 1
@@ -43102,6 +44228,126 @@
         "requires_flags": [
           "flag/cat-hair",
           "flag/guest-struck"
+        ],
+        "requires_state": [
+          {
+            "op": "equals",
+            "state": "state/breakfast",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "effects": [
+          {
+            "state": "state/breakfast",
+            "type": "set-state",
+            "value": 1
+          },
+          {
+            "flag": "flag/she-found-them-fallen",
+            "type": "set-flag"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 4,
+                "effects": [
+                  {
+                    "state": "state/guest",
+                    "type": "set-state",
+                    "value": 1
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/guest"
+                  },
+                  {
+                    "function": "day/breakfast/wave",
+                    "type": "run"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 12,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/lights-out",
+                    "region": {
+                      "anchor": "anchor/node-square",
+                      "extent": [
+                        232,
+                        128,
+                        300
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  },
+                  {
+                    "atmosphere": "atmosphere/lights-out",
+                    "region": {
+                      "anchor": "anchor/node-square",
+                      "extent": [
+                        16,
+                        148,
+                        16
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  },
+                  {
+                    "time": {
+                      "daytime": 18000
+                    },
+                    "type": "set-time"
+                  },
+                  {
+                    "function": "day/breakfast/here",
+                    "type": "run"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 17,
+                "effects": [
+                  {
+                    "function": "night/guest/fresh",
+                    "type": "run"
+                  },
+                  {
+                    "function": "night/guest/gone",
+                    "type": "run"
+                  },
+                  {
+                    "assembly": "assembly/guest",
+                    "clip": "gone",
+                    "type": "play-clip"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "forbids_flags": [
+          "flag/she-found-them-waiting"
+        ],
+        "id": "trigger/she-comes-to-the-beaten",
+        "on": {
+          "condition": "condition/lost-to-the-guest",
+          "on": "when"
+        },
+        "once": true,
+        "requires_flags": [
+          "flag/cat-hair",
+          "flag/guest-struck"
+        ],
+        "requires_state": [
+          {
+            "op": "equals",
+            "state": "state/breakfast",
+            "value": 0
+          }
         ]
       },
       {
@@ -43287,6 +44533,13 @@
           "flag/cat-hair",
           "flag/guest-felled",
           "flag/tide-is-in"
+        ],
+        "requires_state": [
+          {
+            "op": "equals",
+            "state": "state/breakfast",
+            "value": 0
+          }
         ]
       },
       {

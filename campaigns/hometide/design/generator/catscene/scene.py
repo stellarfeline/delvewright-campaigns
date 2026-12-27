@@ -79,13 +79,14 @@ def she_is_coming(way, t):
 
 
 def comes(id, on, needs, way, *rows, t=0):
-    return {"id": "trigger/" + id, "on": on, "once": True, **gate(["cat-hair", *needs], [w for w in endings.WAYS if w != way]),
+    return {"id": "trigger/" + id, "on": on, "once": True, **gate(["cat-hair", *needs], [w for w in endings.WAYS if w != way], state=[eq("breakfast", 0)]),
             "effects": [put("breakfast", 1), flag(way), steps(*rows, *she_is_coming(way, t))]}
 
 
 def ways_in():
     up = angler.TICKS["rise"]
     return [comes("she-comes-to-the-fallen", {"on": "wipe"}, ["guest-struck"], endings.WAYS[0], t=4),
+            comes("she-comes-to-the-beaten", endings.LOST, ["guest-struck"], endings.WAYS[0], t=4),
             comes("she-comes-to-the-waiting", {"on": "when", "condition": "condition/guest-rises"}, ["guest-felled", "tide-is-in"], endings.WAYS[1],
                   (0, [put("guest", 5), clip("guest", "rise"), sound("entity.warden.emerge", "guest-stand", 6.0, 0.6),
                        say("The Guest of Honour gets up.", "subtitle"), say(" ", "title")]),
