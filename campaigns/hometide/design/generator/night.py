@@ -27,11 +27,14 @@ WEAPONS = [("The lamplighter's spear", "iron_spear", {"lunge": 3, "knockback": 1
             [("arrow", None, 64), ("arrow", None, 64)])]
 
 
+LASTS = {"minecraft:unbreakable": {}}  # an evening is longer than an iron blade: at the last fire nobody stands with a bare hand
+
+
 def rack():
     """All four weapons, always there, as often as anyone likes. A day's sharpening adds each one's move."""
     def offer(name, item, moves, tip, more):
-        plain = {"type": "give-item", "item": "minecraft:" + item, "name": name, "carrier": "one"}
-        rest = [{"type": "give-item", "item": "minecraft:" + i, "count": n, "carrier": "one", **({"name": w} if w else {})} for i, w, n in more]
+        plain = {"type": "give-item", "item": "minecraft:" + item, "name": name, "carrier": "one", "components": LASTS}
+        rest = [{"type": "give-item", "item": "minecraft:" + i, "count": n, "carrier": "one", **({"name": w, "components": LASTS} if w else {})} for i, w, n in more]
         return {"label": name, "tooltip": tip, **gate(["first-fire-lit"]),
                 "effects": [when(plain, forbids=["weapons-sharp"]),
                             when(dict(plain, enchantments={"minecraft:" + k: v for k, v in moves.items()}), ["weapons-sharp"]), *rest]}
