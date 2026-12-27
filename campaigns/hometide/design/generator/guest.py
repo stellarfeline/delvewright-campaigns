@@ -30,7 +30,7 @@ TEXTURE = {"id": "guest-body", "replaces": "minecraft:entity/illager/vindicator"
 GUEST = {"id": "wave/guest", "anchor": "anchor/guest-shore", "health_bar": {"range": 64, "title": "The Guest of Honour", "color": "blue", "style": "notched_6"},
          "mobs": [{"entity": "minecraft:vindicator", "name": "The Guest of Honour", "count": 1,
                    "attributes": {"attack_damage": 10, "follow_range": 64, "max_health": HEALTH, "movement_speed": 0.2,
-                                  "scale": 3.2, "knockback_resistance": 1}}]}
+                                  "scale": 3.5, "knockback_resistance": 1}}]}
 DISHES = {1: "chicken", 2: "stew", 3: "cakes"}  # the lamp each is set down under
 
 
@@ -167,8 +167,8 @@ def functions():
           "execute if score near %s < was %s run %s" % (S, S, score("lost", 0)),
           "execute if entity @a[distance=..8,gamemode=adventure] run %s" % score("lost", 0),
           "execute if %s run %s" % (on("hold", "1.."), score("lost", 0)), "execute if %s unless %s run %s" % (on("hold", "1.."), on("held", str(LIT)), score("still", 0)),
-          "# Twelve seconds on one spot without a bite: it is after somebody it cannot get to.",
-          "execute if %s run %s" % (on("still", "12.."), score("lost", 60)),
+          "# Eight seconds on one spot without a bite: it is after somebody it cannot get to.",
+          "execute if %s run %s" % (on("still", "8.."), score("lost", 60)),
           "# Past the harbour's mouth or down off the quay's outer side is the open sea, and it is not fought there.",
           *("execute if %s run %s" % (c, score("lost", 60)) for c in (on("gz", "506.."), "%s if %s" % (on("gz", "464.."), on("gx", "156..")),
                                                                     "%s if %s" % (on("gz", "464.."), on("gx", "..96")), on("gy", "..52"))),
@@ -303,7 +303,8 @@ def part():
     functions()
     hides.png("guest-body", 64, 64, lambda x, y: hides.CLEAR)
     slow = lambda seconds: [*lay(["guest"], "slowness", seconds, 6), *lay(["guest"], "weakness", seconds, 5)]
-    coats = [always("guest-coat-%d" % n, lay(["guest"], "resistance", 2, n)) for n in (3, 2, 1)]
+    # three coats turn 80 parts in 100 of a blow, two turn 60, the last only 20: most of what a lamp is worth is the second one
+    coats = [always("guest-coat-%d" % n, lay(["guest"], "resistance", 2, a)) for n, a in ((3, 3), (2, 2), (1, 0))]
     helpers = {2: 21, 3: 43, 4: 65}  # more hands, more of it: 88 health over its own for each one after the first
     falls = [put("guest", 4), *lay(["guest"], "slowness", 1, 0), run("night/guest/fresh"), steps(
         (30, [clip("guest", "crash"), sound("entity.warden.death", "guest-stand", 6.0, 0.5)]),

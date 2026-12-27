@@ -32,8 +32,8 @@ execute if score near ht_night < was ht_night run scoreboard players set lost ht
 execute if entity @a[distance=..8,gamemode=adventure] run scoreboard players set lost ht_night 0
 execute if score hold ht_night matches 1.. run scoreboard players set lost ht_night 0
 execute if score hold ht_night matches 1.. unless score held ht_night matches 5 run scoreboard players set still ht_night 0
-# Twelve seconds on one spot without a bite: it is after somebody it cannot get to.
-execute if score still ht_night matches 12.. run scoreboard players set lost ht_night 60
+# Eight seconds on one spot without a bite: it is after somebody it cannot get to.
+execute if score still ht_night matches 8.. run scoreboard players set lost ht_night 60
 # Past the harbour's mouth or down off the quay's outer side is the open sea, and it is not fought there.
 execute if score gz ht_night matches 506.. run scoreboard players set lost ht_night 60
 execute if score gz ht_night matches 464.. if score gx ht_night matches 156.. run scoreboard players set lost ht_night 60

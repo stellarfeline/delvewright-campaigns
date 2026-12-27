@@ -185,7 +185,7 @@ def actors():
 
 
 def assemblies():
-    return [{"id": "assembly/guest-at-table", "rig": "rig/%s-angler" % NAME, "at": {"anchor": "anchor/table", "offset": [21, angler.LIFT - 1, 0]},
+    return [{"id": "assembly/guest-at-table", "rig": "rig/%s-angler" % NAME, "at": {"anchor": "anchor/table", "offset": [20, angler.LIFT - 1, 0]},
              "facing": "west", "initial": "gone", "seen_from": 64}]
 
 
