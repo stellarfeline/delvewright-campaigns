@@ -2,7 +2,7 @@
 (`dress.py` the day's own work, `ruin.py` the drowned town, `tide.py` the harbour) and laid by `site_plan.py`."""
 import bunting
 import site_plan
-from acts import clip
+from acts import built, clip
 from dsl import flag, flag_set, scene
 from make_town import DISTRICTS as TOWN
 
@@ -81,5 +81,8 @@ def part():
                 *(clip("bunting-" + n, "torn") for n in bunting.CORDS)]),
             "the-boat-grounds": ("tide-is-out", [run("boat_aground")]), "the-boat-lifts": ("tide-is-in", [run("boat_afloat")])}
     return {"assemblies": bunting.assemblies(), "conditions": [{"id": "condition/" + n, "subject": "party", "test": [flag_set(f)]} for n, (f, _) in acts.items()],
-            "triggers": [{"id": "trigger/" + n, "on": {"on": "when", "condition": "condition/" + n}, "once": True, "effects": e}
-                         for n, (_, e) in acts.items()]}
+            # the cords go up in the moment the party is set down on the square, before anybody has looked
+            "triggers": [{"id": "trigger/the-cords-hang", "at": "anchor/node-square", "on": {"on": "approach", "range": 12}, "once": True,
+                          "effects": [built("bunting-" + n) for n in bunting.CORDS]},
+                         *({"id": "trigger/" + n, "on": {"on": "when", "condition": "condition/" + n}, "once": True, "effects": e}
+                           for n, (_, e) in acts.items())]}
