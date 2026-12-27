@@ -116,8 +116,7 @@ GROUPS = [(["rush-west"], "shore-west", WET), (["rush-town"], "doors", DOORS), (
 AT_THE_QUAY = 45  # blocks from the last fire: nobody is sent while the whole party is farther away
 SOON, PATIENCE = 8, 36  # half seconds after a group is called: the next may follow once few still stand, and follows whatever stands
 FEW = 2  # few: this many more than the party counts
-for _n in (1, 2):
-    devices.IN_LAMP[_n] = devices.IN_LAMP[_n] + list(LATE)
+devices.WALKS += list(LATE)
 
 
 def wave(id, anchor, mobs):
