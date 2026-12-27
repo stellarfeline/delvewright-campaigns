@@ -53,8 +53,8 @@ MARKS = {
         "sail": ((185, 179, 129), "north", "the foot of the mast on the south-west tower, where the sail is made fast"),
         "fire-castle": ((196, 164, 112), "west", "a fire in the castle yard"),
         "list-castle": ((196, 164, 115), "west", "the guest list beside it"),
-        "cat-blanket": ((206, 164, 116), "north", "where the red blanket is spread in the yard"),
-        "cat-slab": ((207, 164, 116), "west", "the bare slab beside it, where she sits"),
+        "cat-blanket": ((206, 164, 116), "north", "the red blanket: folded, and then spread round this cell"),
+        "cat-slab": ((208, 164, 116), "west", "the bare stone beside it, where she sits"),
         "stop-courtyard": (None, None, "the castle yard before the well"),
     },
     "road-23": {
@@ -64,10 +64,7 @@ MARKS = {
     "pond": {
         "cat-spot": (None, None, "where the cat lies"),
         "cat-sheet": ((186, 74, 372), "west", "the bedsheet on its line, between her and the sun"),
-        "cat-fish-1": ((177, 74, 374), "north", "the first of three dishes that are not fish"),
-        "cat-fish-2": ((178, 74, 374), "north", "the second"),
-        "cat-fish-3": ((179, 74, 374), "north", "the third"),
-        "cat-dish-night": ((185, 74, 375), "west", "the dish she pushes away at night"),
+        "cat-bench": ((182, 74, 374), "south", "the bench beside her: whatever is laid on it goes over the edge"),
     },
     # Sets, out past the shoals where nobody rows: laid by the endings that show them (`sets.py`).
     "shoals": {
@@ -133,6 +130,8 @@ MARKS["street-7"].update({
 MARKS.update({"bakery": {
     "cook-stew": ((115, 83, 267), "west", "the stew pot, on the bakery's counter by the window"),
     "cook-cakes": ((112, 83, 270), "west", "the tray of pumpkin cakes"),
+}, "cooper": {
+    "cat-door": ((144, 72, 380), "south", "the cooper's front door: she wants it open, and she wants it shut"),
 }, "chandler": {
     "rope-locker": ((114, 72, 380), "north", "the chandler's rope locker"),
 }, "lighthouse": {
