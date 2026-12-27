@@ -3,11 +3,12 @@
 It writes the pieces the edit batches stamp (`prefabs/hometide-dress-*`, `-ruin-*`), the tide's functions, and
 `design/source/stamps.json`, which `site_plan.py` turns into batches. It reads `design/source/*.cells` (`cut.py`)."""
 import glob, json, os
-import dress, pieces, ruin, sets, tide
-from cells import SOURCE, Box, write_pieces
+import dress, pieces, ruin, sets, table, tide
+from cells import AIR, SOURCE, Box, split, write_pieces
 from dsl import NAME, PREFABS
 
-# The ruin comes down in districts, each a batch of its own, a tick apart: from the square, where the party is, outward.
+# The ruin comes down in districts, each a batch of its own, a few ticks apart (`town.py`): from the
+# square, where the party is, outward.
 DISTRICTS = {"square": lambda x, z: z < 261, "upper-street": lambda x, z: z < 327, "middle-street": lambda x, z: z < 393,
              "lower-street": lambda x, z: z < 456, "harbour": lambda x, z: True}
 
@@ -19,12 +20,23 @@ def split_up(cells):
     return out
 
 
+def hangs(box):
+    """What of the day hangs or grows on something else where the ruin comes: taken away first, or the ground goes from under
+    it and it drops as an item."""
+    top = box.layers.pop()
+    was = {c: box.get(*c) for c in top}
+    box.layers.append(top)
+    return {c: AIR for c, s in was.items() if s != top[c] and ruin.thin(s) and split(s)[0] not in (AIR, "water", "light", "cobweb")}
+
+
 def main():
     pieces.write()  # the ruin keeps clear of every station in them
     for kind in ("dress", "ruin", "set"):
         for old in glob.glob(os.path.join(PREFABS, "%s-%s-*" % (NAME, kind))):
             os.remove(old)
     town, castle = Box("town"), Box("castle")
+    town.layer()
+    table.lay(town)  # its batch goes before the day's own
     town.layer(), castle.layer()
     dress.day(town, castle)
     stamps = {"dress": {"town": write_pieces("dress-town", town.changed(), "what this campaign's day adds to the town."),
@@ -32,6 +44,7 @@ def main():
     stamps["sets"] = {"later": write_pieces("set-later", sets.later(town), "the quay and the smithy's yard a year later."),
                       "dawn": write_pieces("set-dawn", sets.dawn(), "two boats on the open sea.")}
     ruin.night(town, castle)
+    stamps["ruin"].update({"before-" + b.name: write_pieces("ruin-before-" + b.name, hangs(b), "what hung in the day.") for b in (town, castle)})
     parts = {**split_up(town.changed()), "castle": castle.changed()}
     for name, cells in parts.items():
         stamps["ruin"][name] = write_pieces("ruin-" + name, cells, "the town drowned, %s." % name.replace("-", " "))

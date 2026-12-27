@@ -66,6 +66,12 @@ class Box:
         self.layers.append({})
         self.owed.append(set())
 
+    def flatten(self):
+        """The last layer laid into the one under it."""
+        top, owed = self.layers.pop(), self.owed.pop()
+        self.layers[-1].update(top)
+        self.owed[-1] |= owed
+
     def again(self, x0, y0, z0, x1, y1, z1):
         """Lays this ground once more as it is: the plan no longer draws it, since what stood under it is gone."""
         for x in range(x0, x1 + 1):
