@@ -69,7 +69,7 @@ CASTLE = {
 ROOF = ("deepslate_tile", "cracked_deepslate_tiles", "spruce_stairs", "spruce_slab", "dark_oak_stairs", "dark_oak_slab", "oak_stairs", "oak_slab")
 LOGS = ("_log", "_wood", "_stem")
 DRY = ",waterlogged=false]"
-NEXT = [(a, b, c) for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1) if 0 < abs(a) + abs(b) + abs(c) < 3]
+NEXT = [(a, b, c) for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1) if abs(a) + abs(b) + abs(c) == 1]
 RING = ((-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0))
 
 
@@ -104,10 +104,12 @@ def chip(state, r):
 
 
 class Collapse:
-    def __init__(self, box, keep, thin, full, lane, holds=()):
-        """`holds`: boxes of cells, corner to corner, that stay as they are whatever comes down round them."""
+    def __init__(self, box, keep, thin, full, lane, holds=(), aloft=()):
+        """`holds`: boxes of cells, corner to corner, that stay as they are whatever comes down round them; `aloft`: those of
+        them that no rubble may make a way up to."""
         self.w, self.keep, self.thin, self.full, self.lane, self.holds = box, keep, thin, full, lane, holds
         self.near = {(x + a, z + b) for x, y, z in keep for a in (-1, 0, 1) for b in (-1, 0, 1)}
+        self.near |= {(x, z) for (a, _, b), (c, _, d) in aloft for x in range(a - 3, c + 4) for z in range(b - 3, d + 4)}
 
     def held(self, x, y, z):
         return (x, y, z) in self.keep or any(a <= x <= d and b <= y <= e and c <= z <= f for (a, b, c), (d, e, f) in self.holds)
@@ -121,7 +123,7 @@ class Collapse:
     def fell(self, tag, box, y0, heights, ribs=0):
         """Takes away what is over the line; answers what it was, by column."""
         w, (x0, x1, z0, z1), lost = self.w, box, {}
-        high = y0 + 46
+        under, high = [], y0 + 46
         for x in range(x0 - 1, x1 + 2):
             for z in range(z0 - 1, z1 + 2):
                 top = y0 + line(tag, box, heights, x, z)
@@ -130,7 +132,7 @@ class Collapse:
                 post = top + 1 + 2.6 * h(tag + 2, x, z)
                 for y in range(y0 + 2, high):
                     s = w.get(x, y, z)
-                    if s == AIR or "leaves" in s or self.held(x, y, z):
+                    if s == AIR or "leaves" in s and "azalea" not in s or self.held(x, y, z):
                         continue
                     n, p = split(s)
                     if n.startswith(ROOF) and y >= y0 + 4:
@@ -139,10 +141,15 @@ class Collapse:
                         new = s if y <= post else AIR
                     else:
                         new = s if y <= top else AIR
+                    if new.startswith(("dark_oak_stairs", "spruce_stairs", "oak_stairs")) and n.startswith(ROOF):
+                        under.append((x, y - 1, z))
                     if new != s:
                         w.put(x, y, z, new)
                         if new == AIR and not self.thin(s):
                             lost.setdefault((x, z), []).append(s)
+        for x, y, z in under:  # a rafter is a whole timber, not a row of steps that touch by their corners
+            if w.get(x, y, z) == AIR and not self.held(x, y, z):
+                w.put(x, y, z, "dark_oak_slab[type=top" + DRY)
         self.loosen(box, y0, high, lost)
         return lost
 
@@ -156,7 +163,7 @@ class Collapse:
         return ("dark_oak_slab" + p if "slab" in n else "dark_oak_planks") if h(tag + 4, x, z) < 0.7 else AIR
 
     def loosen(self, box, y0, high, lost):
-        """What hangs on nothing falls: a cell holds by a face or an edge to one that holds."""
+        """What hangs on nothing falls: a cell holds by a face to one that holds."""
         w, (x0, x1, z0, z1) = self.w, box
         cells = {(x, y, z) for x in range(x0 - 1, x1 + 2) for z in range(z0 - 1, z1 + 2) for y in range(y0 + 1, high)
                  if w.get(x, y, z) != AIR and not self.thin(w.get(x, y, z))}

@@ -120,7 +120,7 @@ class Ruin:
         top = w.layers.pop()
         out = {}
         for (x, y, z), state in w.cells():
-            if off(x, y, z) or (x, y, z) in self.keep or not self.shown(x, y, z):
+            if off(x, y, z) or (x, y, z) in self.keep and not state.startswith("potted_") or not self.shown(x, y, z):
                 continue
             new = self.turn(x, y, z, state)
             if new != state:
@@ -169,7 +169,7 @@ class Ruin:
         if n.endswith("oak_log") and "dark" not in n:  # bright timber has gone dark with the rest
             return ("stripped_" if "stripped" in n else "") + "dark_oak_log" + p
         if "glass" in n:
-            if n.startswith(("red", "blue", "yellow")):  # the rose windows
+            if n.startswith(("red", "blue")):  # the rose windows
                 return state if wall < 0.55 else AIR
             return pick(r, (6, AIR), (1, "cobweb"), (2, ("cyan_" if n == "glass_pane" else "gray_") + ("stained_glass_pane" if "pane" in n else "stained_glass") + p))
         if n in CLOTHS:  # the cloth of the long table, and every awning: rotted through in places, and one colour
@@ -216,7 +216,7 @@ class Ruin:
             return "tuff"
         if m < 0.56:
             return "gravel" if full(self.w.get(x, y - 1, z)) else "tuff"
-        return "mud" if m < 0.8 else "pale_moss_block"
+        return ("coarse_dirt" if r < 0.3 else "tuff") if m < 0.8 else "pale_moss_block"
 
     def floor(self, x, y, z):
         return thin(self.w.get(x, y + 1, z)) and thin(self.w.get(x, y - 1, z))
@@ -378,7 +378,7 @@ def night(town, castle):
     """Everything the turn changes, as one layer over each box."""
     town.layer()
     castle.layer()
-    down = Collapse(town, keeps(), thin, full, lane, HELD + HANDS_OFF)
+    down = Collapse(town, keeps(), thin, full, lane, HELD + HANDS_OFF, HELD)
     down.bring_down(FALLEN, 1000)
     down.bring_down(FESTIVAL, 2000)
     great = HELD + HANDS_OFF + (((TOWER[0], 84, TOWER[2]), (TOWER[1], 107, TOWER[3])),)
@@ -432,7 +432,7 @@ def seabed(t):
                 continue
             n, r = smooth(41, x, z, 5.0), h(42, x, z)
             n += 0.4 * (r - 0.5)
-            t.put(x, y, z, "dead_brain_coral_block" if n < 0.22 else "gravel" if n < 0.45 else "tuff" if n < 0.6 else "mud")
+            t.put(x, y, z, "dead_brain_coral_block" if n < 0.22 else "gravel" if n < 0.45 else "tuff" if n < 0.7 else "packed_mud")
             if any(abs(x - a) < 3 and abs(z - b) < 3 for a, b in ((123, 487), (128, 493), (122, 480))) or 115 <= x <= 121 and z > 481:
                 continue
             q = h(43, x, z)
