@@ -116,8 +116,8 @@ def inspects(lengths):
     # from where the dish will go: the dish, the cat behind it, and behind her those who are watching
     dish = lambda n: row(n, x[n] - 2, 86, 242, (x[n], 85, 240))
     shots = [dish("chicken"), dish("stew"), dish("cakes"), row("rows", 133, 87, 240, (122, 84, 240)), row("head", 125, 85, 241, (137, 88, 240)),
-             row("cat", 133, 86, 241, (131, 85, 240)), shot(SECOND["guest"], [(123, 92, 240), (124, 93, 240)], (137, 95, 240)),
-             row("again", 125, 85, 241, (137, 88, 240)), row("maren", 130, 86, 240, (129, 85, 238)), row("answer", 130, 86, 238, (131, 85, 240)),
+             row("cat", 132, 85, 241, (131, 85, 240)), shot(SECOND["guest"], [(123, 92, 240), (124, 93, 240)], (137, 95, 240)),
+             row("again", 125, 85, 241, (137, 88, 240)), row("maren", 130, 86, 240, (129, 85, 238)), row("answer", 130, 85, 239, (131, 85, 240)),
              row("paw", 121, 91, 256, (137, 91, 240)), black(SECOND["dark"])]
     rows = []
     for n in x:
@@ -154,7 +154,7 @@ def served():
     a, end = starts((1, 5, 4))
     steam = [(a[1] + k, [smoke("campfire_cosy_smoke", 118, 89, 240, 3, (2.2, 0.4, 1.0), 0.01), smoke("cloud", 118, 88, 240, 4, (2.4, 0.4, 1.0), 0.01)])
              for k in range(0, 180, 8)]
-    return [cut([black(1), shot(5, [(129, 88, 245), (128, 87, 245)], (119, 87, 240)), shot(4, [(127, 86, 242)], (120, 86, 241))], [f("phase_5")]), f("third"), steps(
+    return [cut([black(1), shot(5, [(129, 88, 245), (128, 87, 245)], (119, 87, 240)), shot(4, [(127, 85, 242)], (120, 86, 241))], [f("phase_5")]), f("third"), steps(
         (a[1], [f("lamps_up"), from_table("block.note_block.bell", 118, 88, 240, 2.0, 1.4), from_table("block.fire.extinguish", 118, 87, 240, 0.7, 1.2)]),
         *steam, *said(a[2] + 10, lines.FIRST, 66))]
 
@@ -162,7 +162,7 @@ def served():
 def breakfast():
     a, end = starts((2, 6, 5))
     gulls = [(a[1] + k, [from_table("entity.parrot.ambient", x, 94, 232, 1.0, p, "neutral")]) for k, x, p in ((8, 112, 1.6), (52, 130, 1.9), (96, 104, 1.7))]
-    return [cut([black(2), shot(6, [(108, 104, 230), (110, 103, 231)], (126, 84, 246)), shot(5, [(113, 86, 241)], (114, 85, 238))],
+    return [cut([black(2), shot(6, [(108, 104, 230), (110, 103, 231)], (126, 84, 246)), shot(5, [(113, 86, 241)], (115, 85, 238))],
                 [f("last_click")], "present"), steps(
         (4, [HUSH, clip("cat-platter", "gone"), clip("cat-bones", "lie"), clip("cat-last-piece", "rest"), f("morning"),
              {"type": "set-time", "time": {"daytime": 1200}},

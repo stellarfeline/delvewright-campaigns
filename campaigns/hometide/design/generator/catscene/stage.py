@@ -277,32 +277,35 @@ def second(lengths):
     c.until(AT["head"] + 14).nod(-38, 8).wait(8)
     for _ in range(2):
         c.sound("entity.fox.sniff", 1.0, 1.2).nod(-46, 2).nod(-38, 3).wait(6)
-    # to the great thing over her, and so nearly to the camera, whose eye is just above hers
-    c.until(AT["cat"]).to(*HEAD, -94, -6)
+    # to the great thing over her, and so nearly to the camera, whose eye is as high as hers
+    c.until(AT["cat"]).to(131.5, 240.66, -76, 2)
     c.until(AT["guest"]).to(HEAD[0] - 0.5, HEAD[1], -90, -38)
     # Maren, and the answer over the shoulder
     c.until(AT["maren"]).nod(0, 3)
     t.on(AT["maren"], "rotate %s 0 22" % MAREN)
     for i in range(0, 76, 2):  # she shakes
         t.on(AT["maren"] + i, placed("tp %s %s -20 10" % (MAREN, at(SHAKES[0] + (0.02 if i % 4 else -0.02), WALK, SHAKES[1]))))
-    to_maren = yaw_to(HEAD[0], HEAD[1], *SHAKES) - 12  # Maren, by whose shoulder the camera stands
-    c.until(AT["answer"]).to(HEAD[0] + 0.1, 240.62, -90, -20).wait(8).turn(to_maren, 6, -3)
+    to_maren = yaw_to(131.42, 240.36, *SHAKES) + 16  # Maren, by whose shoulder the camera stands
+    c.until(AT["answer"]).to(131.42, 240.36, -90, -20).wait(8).turn(to_maren, 6, 12)
     c.until(AT["answer"] + 146).turn(-90, 7, -14)
     t.on(AT["paw"] + 14, *sc.all_look(138, 110, 240.5), "rotate %s -90 -50" % MAREN)
     t.on(BLOW + lengths["paw"] + 2, "function " + own("faces/smiling"))
     t.on(AT["dark"], call("off_the_table"))
-    c.until(AT["dark"] + 5).to(125.62, 241.5, 72, -14)
+    c.until(AT["dark"] + 5).to(*BY_IT, 72, -14)
     t.save()
+
+
+BY_IT = (126.05, 241.62)  # beside the main course
 
 
 def third():
     """Lamps up: the main course, and the cat beside it."""
     t = Timeline(f("third"), 190)
-    c = Cat(t, 125.62, 241.5, 72)
+    c = Cat(t, *BY_IT, 72)
     c.until(108).turn(-36, 7, -4)  # over her shoulder, to the party
     c.until(176).turn(110, 6, 4)
     t.save()
-    write(f("off_the_table"), ["# Nobody who sat there stayed for the main course.", "function " + own("strike")] + summoned(125.62, TOP, 241.5, 72, 1))
+    write(f("off_the_table"), ["# Nobody who sat there stayed for the main course.", "function " + own("strike")] + summoned(BY_IT[0], TOP, BY_IT[1], 72, 1))
 
 
 def morning():
