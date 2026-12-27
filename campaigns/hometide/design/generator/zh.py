@@ -105,7 +105,7 @@ says({
     "Further up the main street, at the foot of the next steps.": "顺大街再往上走，下一段台阶底下。",
     "The wedge under three more barrels.": "塞在另外三桶酒底下的楔子。",
     "Hanne: Wedge! Wedge! ...Too late. Mind your toes!": "汉娜：楔子！楔子！……晚啦。当心脚！",
-    "Hanne: Hahaha! Again, again! There's a pole. Put your shoulder to it this time!": "汉娜：哈哈哈哈！再来再来！那儿有根杠子，这回拿肩膀顶！",
+    "Hanne: Hahaha! Again, again! There's a pole. Put your shoulder to it this time!": "汉娜：哈哈哈哈！再来再来！那儿有根杠子，这回拿它顶！",
     "Use the pole to heave it up": "用杠子把酒桶顶上去",
     "Beside the wedge, at the foot of the steps.": "台阶底下，楔子旁边。",
     "A pole for heaving barrels.": "顶酒桶用的杠子。",
@@ -119,7 +119,7 @@ says({
     "Talk to Torvald": "找托瓦尔德说话",
     "The smith. In the smithy, half way down the main street.": "铁匠，在大街半道上的铁匠铺里。",
     "Come in. Four old weapons, for the rack in the square. Lay one on the stone, and then just listen. A good edge sings when it's ready. Take it off then. Don't be greedy.":
-        "进来吧。这儿有四件旧兵器，磨好了我摆到广场的架子上去。放上磨石，别急，听着。磨到火候，刃自己会唱。一唱就拿下来，别贪。",
+        "进来吧。这儿有四件旧兵器，磨好了我摆到广场的架子上去。搁到磨石上，别急，听着。磨到火候，刃自己会唱。一唱就拿下来，别贪。",
     "We'll grind them.": "我们来磨。",
     "Whose are they?": "谁的？",
     "Some earlier guests left them. Lovely people.": "以前的客人留下的。人都挺好。",
@@ -343,7 +343,7 @@ says({
     "A mat before the castle gate.": "古堡门前的餐垫。",
     "A roast chicken, on the mat. Everyone at the gate stops to look at it.": "烤鸡一摆上，堵门的全都转过来盯着它，不动了。",
     "The sail is heavy: whoever carries it hits weakly. Cover them, or drop it to fight.":
-        "船帆很沉，扛着它使不上劲。让同伴护着，或者先扔地上再打。",
+        "船帆很沉，扛着它抡不开兵器。让同伴护着，或者先扔地上再打。",
     "If the sail gets lost, take it back at Maren's guest list, beside any fire.": "帆丢了不要紧，随便哪堆火边，翻翻玛伦的宾客名单就能领回来。",
     "More of them are coming up the street. They have seen the sail.": "大街上又上来一拨，他们看见船帆了。",
     "Take the sail back": "领回船帆",
@@ -384,7 +384,7 @@ says({
     "Like hitting the sea.": "像打在海水上。",
     "Bring the Guest of Honour down": "打倒贵客",
     "It is slow. Everything you set up by day works on it too.": "它走得慢。白天备下的东西，对它也管用。",
-    "The sea water runs off it. There is weed underneath.": "海水从它身上流干了，底下是一层海草。",
+    "The sea water runs off it. There is weed underneath.": "它身上的海水淌尽了，底下是一层海草。",
     "The weed is gone. There is stone underneath.": "海草没了，底下是一层石头。",
     "The stone is gone. Now it is only the Guest.": "石头也没了，只剩它自己。",
     "It thinks dinner is over.": "它以为散席了。",
@@ -408,7 +408,7 @@ says({
     "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.":
         "三条路：上船；坐上码头的椅子；什么也不干，等它起来。",
     "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.":
-        "今晚可以就这么收场，也可以再试试别的路。想收场，翻翻这堆火边上玛伦的宾客名单。",
+        "结局看过了。想就此收场，翻翻火堆边玛伦的宾客名单；不想，就再试别的路。",
     "The boat leaves when everybody is aboard.": "人齐了才开船。",
     "Everybody is aboard.": "人齐了。",
     "One chair each. Step up onto one, all of you.": "一人一把椅子，站上去就算入座。",

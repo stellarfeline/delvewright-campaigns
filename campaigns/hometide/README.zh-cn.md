@@ -43,7 +43,7 @@
 
 ## 开玩
 
-一条命令，镇子就开门了。然后打开 Minecraft Java 版（版本见上面那一行）：多人游戏 → 直接连接 → `localhost:25565`。
+一条命令，镇子就开门了。然后打开 Minecraft Java 版（版本见页首）：多人游戏 → 直接连接 → `localhost:25565`。
 
 ```sh
 docker run -d --name delve -p 25565:25565 -v delve-data:/data \
