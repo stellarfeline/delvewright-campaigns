@@ -115,9 +115,9 @@ def inspects(lengths):
     row = lambda n, cx, cy, cz, look: shot(SECOND[n], [(cx, cy, cz)], look)
     # from where the dish will go: the dish, the cat behind it, and behind her those who are watching
     dish = lambda n: row(n, x[n] - 2, 86, 242, (x[n], 85, 240))
-    shots = [dish("chicken"), dish("stew"), dish("cakes"), row("rows", 133, 87, 240, (122, 84, 240)), row("head", 127, 85, 241, (137, 90, 240)),
-             row("cat", 132, 85, 241, (131, 85, 240)), shot(SECOND["guest"], [(123, 92, 240), (124, 93, 240)], (137, 95, 240)),
-             row("again", 127, 85, 241, (137, 90, 240)), row("maren", 130, 86, 240, (129, 85, 238)), row("answer", 130, 85, 240, (134, 86, 240)),
+    shots = [dish("chicken"), dish("stew"), dish("cakes"), row("rows", 133, 87, 240, (122, 84, 240)), row("head", 125, 85, 241, (137, 88, 240)),
+             row("cat", 133, 86, 241, (131, 85, 240)), shot(SECOND["guest"], [(123, 92, 240), (124, 93, 240)], (137, 95, 240)),
+             row("again", 125, 85, 241, (137, 88, 240)), row("maren", 130, 86, 240, (129, 85, 238)), row("answer", 130, 86, 238, (131, 85, 240)),
              row("paw", 121, 91, 256, (137, 91, 240)), black(SECOND["dark"])]
     rows = []
     for n in x:
@@ -154,7 +154,7 @@ def served():
     a, end = starts((1, 5, 4))
     steam = [(a[1] + k, [smoke("campfire_cosy_smoke", 118, 89, 240, 3, (2.2, 0.4, 1.0), 0.01), smoke("cloud", 118, 88, 240, 4, (2.4, 0.4, 1.0), 0.01)])
              for k in range(0, 180, 8)]
-    return [cut([black(1), shot(5, [(129, 88, 245), (128, 87, 245)], (119, 87, 240)), shot(4, [(126, 85, 242)], (121, 86, 240))], [f("phase_5")]), f("third"), steps(
+    return [cut([black(1), shot(5, [(129, 88, 245), (128, 87, 245)], (119, 87, 240)), shot(4, [(127, 86, 242)], (120, 86, 241))], [f("phase_5")]), f("third"), steps(
         (a[1], [f("lamps_up"), from_table("block.note_block.bell", 118, 88, 240, 2.0, 1.4), from_table("block.fire.extinguish", 118, 87, 240, 0.7, 1.2)]),
         *steam, *said(a[2] + 10, lines.FIRST, 66))]
 
@@ -162,7 +162,7 @@ def served():
 def breakfast():
     a, end = starts((2, 6, 5))
     gulls = [(a[1] + k, [from_table("entity.parrot.ambient", x, 94, 232, 1.0, p, "neutral")]) for k, x, p in ((8, 112, 1.6), (52, 130, 1.9), (96, 104, 1.7))]
-    return [cut([black(2), shot(6, [(108, 104, 230), (110, 103, 231)], (126, 84, 246)), shot(5, [(112, 86, 242)], (114, 85, 239))],
+    return [cut([black(2), shot(6, [(108, 104, 230), (110, 103, 231)], (126, 84, 246)), shot(5, [(113, 86, 241)], (114, 85, 238))],
                 [f("last_click")], "present"), steps(
         (4, [HUSH, clip("cat-platter", "gone"), clip("cat-bones", "lie"), clip("cat-last-piece", "rest"), f("morning"),
              {"type": "set-time", "time": {"daytime": 1200}},
@@ -223,8 +223,13 @@ def on(condition, effects):
 def part():
     lengths = stage.save()
     return {
+        # The real Maren stands by this table all night. The one in the scene is the scene's own, and by morning there is nobody. Only
+        # a quest may send a body away; this one is the last there is, and says nothing.
+        "quests": [quest("the-cats-breakfast", 3, "The cat comes to dinner.", [
+            task("when", "she-is-here", "square", condition="condition/she-is-here", look={"announcement": "hidden"})],
+            "the-cats-place", optional=True, done=[leave("maren-at-table")])],
         "state": [{"id": "state/breakfast", "scope": "party", "initial": 0, "note": "1 from the moment she comes."}],
-        "conditions": [counted("she-comes", ("kelda-phase", 1)),
+        "conditions": [{"id": "condition/she-is-here", "subject": "party", "test": ["if score {{score:state/breakfast}} matches 1"]}, counted("she-comes", ("kelda-phase", 1)),
                        *(counted("touched-%d" % n, ("kelda-clicks", n)) for n in (1, 2, 3)), counted("she-inspects", ("kelda-phase", 3)),
                        counted("the-main-course", ("kelda-phase", 4)), counted("the-morning", ("kelda-phase", 5)), counted("her-last-word", ("kelda-clicks", 101)),
                        counted("breakfast-over", ("kelda-over", 1))],

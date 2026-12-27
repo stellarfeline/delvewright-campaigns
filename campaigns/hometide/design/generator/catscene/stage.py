@@ -125,7 +125,7 @@ class Cat:
 
 LIGHTS = [(x, 87, MID) for x in (115, 123, 130)] + [(137, 88, MID)]
 # what stands where she walks, where a dish goes over, or before the camera
-IN_THE_WAY = [(120, 239), (124, 239), (130, 239), (131, 239), (129, 240), (130, 240), (121, 241), (123, 241), (126, 241), (128, 241), (131, 241)]
+IN_THE_WAY = [(114, 240), (120, 239), (124, 239), (130, 239), (131, 239), (129, 240), (130, 240), (121, 241), (123, 241), (126, 241), (128, 241), (131, 241)]
 CANDLES = {(115, 241): 2, (127, 240): 3, (129, 241): 2, (115, 239): 4, (114, 239): 1}
 
 
@@ -210,13 +210,23 @@ def box(x, y, z, wide, k=0):
     return [lines[0].replace('Tags:["%s",' % S, 'Tags:["%s","%s_kelda-box",' % (S, S)), lines[1]]
 
 
+def x_y_z(x, up, z):
+    return x, TOP + up, z
+
+
 def smell():
     """She leans over and sniffs you."""
     t = Timeline(f("smell"), 70)
     t.on(0, call("deaf"))
     near = yaw_to(BESIDE[0], BESIDE[2], HELD[0], HELD[2])
     c = Cat(t, BESIDE[0], BESIDE[2], near).sit(False).wait(2)
-    c.walk(HELD[0] + 0.85, MID + 0.62, 0.05).sniff(3, 10)
+    c.walk(HELD[0] + 0.85, MID + 0.62, 0.05)
+    # the party looks up at her as she bends to them, and back when she is done
+    low, high = (x_y_z(BESIDE[0], 0.45, BESIDE[2]), x_y_z(HELD[0] + 0.85, 0.72, MID + 0.62))
+    look = lambda a, b, t0, n=6: [t.on(t0 + i, turn_party(*(p + (q - p) * i / n for p, q in zip(a, b)))) for i in range(1, n + 1)]
+    look(low, high, 3)
+    c.sniff(3, 10)
+    look(high, low, c.t)
     c.walk(BESIDE[0] - 0.15, BESIDE[2], 0.07).turn(near - 28).sit()
     t.save()
 
@@ -267,15 +277,15 @@ def second(lengths):
     c.until(AT["head"] + 14).nod(-38, 8).wait(8)
     for _ in range(2):
         c.sound("entity.fox.sniff", 1.0, 1.2).nod(-46, 2).nod(-38, 3).wait(6)
-    # three quarters to the camera, whose eye is at her own height: she speaks to the great thing over her
-    c.until(AT["cat"]).to(*HEAD, -96, -8)
+    # to the great thing over her, and so nearly to the camera, whose eye is just above hers
+    c.until(AT["cat"]).to(*HEAD, -94, -6)
     c.until(AT["guest"]).to(HEAD[0] - 0.5, HEAD[1], -90, -38)
     # Maren, and the answer over the shoulder
     c.until(AT["maren"]).nod(0, 3)
     t.on(AT["maren"], "rotate %s 0 22" % MAREN)
     for i in range(0, 76, 2):  # she shakes
         t.on(AT["maren"] + i, placed("tp %s %s -20 10" % (MAREN, at(SHAKES[0] + (0.02 if i % 4 else -0.02), WALK, SHAKES[1]))))
-    to_maren = yaw_to(HEAD[0], HEAD[1], *SHAKES)
+    to_maren = yaw_to(HEAD[0], HEAD[1], *SHAKES) - 12  # Maren, by whose shoulder the camera stands
     c.until(AT["answer"]).to(HEAD[0] + 0.1, 240.62, -90, -20).wait(8).turn(to_maren, 6, -3)
     c.until(AT["answer"] + 146).turn(-90, 7, -14)
     t.on(AT["paw"] + 14, *sc.all_look(138, 110, 240.5), "rotate %s -90 -50" % MAREN)
@@ -289,8 +299,8 @@ def third():
     """Lamps up: the main course, and the cat beside it."""
     t = Timeline(f("third"), 190)
     c = Cat(t, 125.62, 241.5, 72)
-    c.until(106).turn(12, 6, -4)
-    c.until(172).turn(110, 6, 4)
+    c.until(108).turn(-36, 7, -4)  # over her shoulder, to the party
+    c.until(176).turn(110, 6, 4)
     t.save()
     write(f("off_the_table"), ["# Nobody who sat there stayed for the main course.", "function " + own("strike")] + summoned(125.62, TOP, 241.5, 72, 1))
 

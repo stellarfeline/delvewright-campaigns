@@ -69,6 +69,16 @@ def shell(rig, group, block, c, r, v, grow=0.05, keep=lambda p: True):
                     rig.add(group, block(p) if callable(block) else block, p, v + grow)
 
 
+STEPS = [(0.97, 0.34, 0.34), (0.82, 0.52, 0.52), (0.45, 0.70, 0.70)]  # half sizes, each turned three ways
+
+
+def ball(rig, group, block, c, r):
+    """Something round, in steps, out of few boxes."""
+    for a, b, d in STEPS:
+        for size in ((a, b, d), (b, a, d), (b, d, a)):
+            rig.add(group, block, c, [2 * r * v for v in size])
+
+
 # --- the Guest, at the head of the table ---------------------------------------------------
 
 LIFT = angler.LIFT
@@ -121,14 +131,15 @@ def paw():
         for t in range(16):
             a = 2 * math.pi * t / 16
             r.add("arm", STRIPE if j % 4 == 2 else FUR, (rad * 1.12 * math.sin(a), y, z + rad * math.cos(a)), (2.3 + 0.08 * j, 4.4, 1.5), mul(qx(-0.3), qy(a)))
-    shell(r, "paw", lambda p: SOCK if p[2] > 1.0 else FUR, (0, 4.6, -1.4), (9.2, 5.0, 7.0), 2.4)
-    for x, z, y in ((-7.3, 4.6, 2.9), (-2.6, 7.8, 3.5), (2.6, 7.8, 3.5), (7.3, 4.6, 2.9)):
-        shell(r, "toe", SOCK, (x, y, z), (2.5, 3.6, 4.2), 1.1, 0.03)
+    for x, y, z, rad in ((-4.4, 4.4, -0.6, 5.0), (4.4, 4.4, -0.6, 5.0), (0, 5.6, -1.6, 6.2)):
+        ball(r, "paw", SOCK, (x, y, z), rad)
+    for x, z, y in ((-7.7, 5.2, 2.9), (-2.65, 8.2, 3.2), (2.65, 8.2, 3.2), (7.7, 5.2, 2.9)):
+        ball(r, "toe", SOCK, (x, y, z), 3.0)
         r.add("bean", BEAN, (x, -0.1, z + 0.8), (2.7, 0.9, 3.0), qy(x * 0.05))
         r.add("bean", BEAN, (x, -0.1, z + 0.8), (1.9, 0.9, 3.8), qy(x * 0.05))
-        r.add("claw", CLAW, (x, 1.3, z + 4.2), (0.6, 0.8, 1.5), qx(0.5))
-    for x, z in ((-5.0, 5.4), (0.0, 7.0), (5.0, 5.4)):  # the dark line where two toes meet
-        r.add("toe", STRIPE, (x, 3.1, z), (0.9, 6.2, 5.4))
+        r.add("claw", CLAW, (x, 1.0, z + 3.1), (0.6, 0.8, 1.5), qx(0.5))
+    for x, z in ((-5.2, 6.0), (0.0, 7.6), (5.2, 6.0)):  # the dark line where two toes meet
+        r.add("toe", STRIPE, (x, 3.0, z), (0.7, 5.4, 5.2))
     for w, d, z in ((8.8, 3.2, -1.8), (6.4, 3.0, 0.0), (3.6, 2.6, 1.6)):  # the big pad
         r.add("bean", BEAN, (0, -0.5, z), (w, 1.6, d))
 
