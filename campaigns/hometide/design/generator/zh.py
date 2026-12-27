@@ -28,7 +28,7 @@ says({
     "Maren": "玛伦",
     "Perfect timing, we're short of hands! Let me count you... good, all here. I'm Maren, I run the harbour. There's a lamp to go "
     "up over the long table. Straight up the main street, all the way to the square. After that, do as much as you like, or as little.":
-        "来得正好，正缺人手！我数数……好，一个不少。我是玛伦，管码头的。长桌上头还差一盏灯没挂，顺着大街一直往上走，到头就是广场。"
+        "来得正好，正缺人手！我数数……好，一个不少。我是玛伦，管码头的。广场的长桌上头还差一盏灯没挂，顺着大街一直往上走，到头就是。"
         "挂完随你们，想多干就多干，想歇着就歇着。",
     "Happy to help.": "没问题。",
     "You'll hang the lamp first.": "先去挂灯。",
@@ -237,7 +237,7 @@ says({
     "We're ready for supper.": "开席吧。",
     "Once supper begins, the errands are over.": "一开席，就不能再干活儿了。",
     "A guest of honour?": "贵客？",
-    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎哟，瞧你们，还脸红了！年年都有人问，年年都脸红。",
+    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎哟，看把你们美的！年年都有人这么问，年年都脸红。",
 })
 
 # --- 晚宴，片尾，黑屏 ----------------------------------------------------------------------
@@ -285,14 +285,14 @@ says({
     "Cold ashes. It is not lit.": "一堆冷灰，火还没生起来。",
     "The Weapon Rack": "兵器架",
     "The lamplighter's spear": "挂灯人的长矛",
-    "Long reach. If you sharpened it by day, it also lunges.": "够得远。白天磨过的话，还能挺着矛往前冲一段。",
+    "Long reach. If you sharpened it by day, it also lunges.": "够得远。白天磨过，还能挺着矛往前冲一段。",
     "The ferryman's great axe": "船夫的大斧",
-    "Slow and heavy. If you sharpened it by day, it also knocks them flying.": "又慢又重。白天磨过的话，还能把人劈飞出去。",
+    "Slow and heavy. If you sharpened it by day, it also knocks them flying.": "又慢又重。白天磨过，还能把人劈飞出去。",
     "The cook's cleaver": "帮厨的剁刀",
-    "Comes with a pot lid for a shield. If you sharpened it by day, it also cuts a whole row.": "配个锅盖当盾牌。白天磨过的话，还能一刀扫倒一排。",
+    "Comes with a pot lid for a shield. If you sharpened it by day, it also cuts a whole row.": "配个锅盖当盾牌。白天磨过，还能一刀扫倒一排。",
     "The cook's pot lid": "帮厨的锅盖",
     "The piper's crossbow": "吹笛人的弩",
-    "Reaches an upstairs window. If you sharpened it by day, it also shoots three at a time.": "够得着楼上的窗户。白天磨过的话，还能一回射三支。",
+    "Reaches an upstairs window. If you sharpened it by day, it also shoots three at a time.": "楼上窗户里的也射得着。白天磨过，还能一回射三支。",
     "Maren's Guest List": "玛伦的宾客名单",
     "Don't mind me, dear.": "别管我，忙你们的。",
 })
@@ -395,7 +395,7 @@ says({
     "The water comes back.": "水回来了。",
     "Maren, at the quay's edge: Well, that was something.": "码头边上，玛伦：真了不起。",
     "Maren: It doesn't die, though. There's your boat.": "玛伦：可它死不了。船在那儿。",
-    "Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands.": "玛伦：要不，留下？椅子都摆好了。你看，镇上正缺人手。",
+    "Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands.": "玛伦：要不，留下？椅子都摆好了。你们看，镇上正缺人手。",
     "The water round it is moving.": "它身边的水在动。",
     "It is getting its breath back.": "它快缓过来了。",
     "The Guest of Honour gets up.": "贵客站起来了。",
