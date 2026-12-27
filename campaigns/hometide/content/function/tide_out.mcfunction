@@ -29,9 +29,9 @@ execute positioned {{pos:anchor/quay-board}} run fill ~-1 ~-9 ~34 ~8 ~-9 ~34 min
 execute positioned {{pos:anchor/quay-board}} run setblock ~5 ~-9 ~35 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~4 ~-8 ~20 ~6 ~-8 ~20 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~2 ~-8 ~21 ~9 ~-8 ~21 minecraft:air
-execute positioned {{pos:anchor/quay-board}} run fill ~1 ~-8 ~22 ~15 ~-8 ~22 minecraft:air
+execute positioned {{pos:anchor/quay-board}} run fill ~1 ~-8 ~22 ~13 ~-8 ~22 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~-1 ~-8 ~23 ~2 ~-8 ~23 minecraft:air
-execute positioned {{pos:anchor/quay-board}} run fill ~8 ~-8 ~23 ~15 ~-8 ~23 minecraft:air
+execute positioned {{pos:anchor/quay-board}} run fill ~8 ~-8 ~23 ~14 ~-8 ~23 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~-2 ~-8 ~24 ~2 ~-8 ~24 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~8 ~-8 ~24 ~15 ~-8 ~24 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~-3 ~-8 ~25 ~2 ~-8 ~25 minecraft:air
@@ -63,12 +63,14 @@ execute positioned {{pos:anchor/quay-board}} run fill ~1 ~-8 ~35 ~4 ~-8 ~35 mine
 execute positioned {{pos:anchor/quay-board}} run fill ~6 ~-8 ~35 ~7 ~-8 ~35 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~4 ~-7 ~17 ~5 ~-7 ~17 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~2 ~-7 ~18 ~9 ~-7 ~18 minecraft:air
-execute positioned {{pos:anchor/quay-board}} run fill ~1 ~-7 ~19 ~15 ~-7 ~19 minecraft:air
-execute positioned {{pos:anchor/quay-board}} run fill ~ ~-7 ~20 ~17 ~-7 ~20 minecraft:air
-execute positioned {{pos:anchor/quay-board}} run fill ~-1 ~-7 ~21 ~18 ~-7 ~21 minecraft:air
-execute positioned {{pos:anchor/quay-board}} run fill ~-3 ~-7 ~22 ~19 ~-7 ~22 minecraft:air
+execute positioned {{pos:anchor/quay-board}} run fill ~1 ~-7 ~19 ~13 ~-7 ~19 minecraft:air
+execute positioned {{pos:anchor/quay-board}} run fill ~ ~-7 ~20 ~13 ~-7 ~20 minecraft:air
+execute positioned {{pos:anchor/quay-board}} run fill ~-1 ~-7 ~21 ~13 ~-7 ~21 minecraft:air
+execute positioned {{pos:anchor/quay-board}} run fill ~-3 ~-7 ~22 ~13 ~-7 ~22 minecraft:air
+execute positioned {{pos:anchor/quay-board}} run setblock ~19 ~-7 ~22 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~-3 ~-7 ~23 ~2 ~-7 ~23 minecraft:air
-execute positioned {{pos:anchor/quay-board}} run fill ~8 ~-7 ~23 ~18 ~-7 ~23 minecraft:air
+execute positioned {{pos:anchor/quay-board}} run fill ~8 ~-7 ~23 ~14 ~-7 ~23 minecraft:air
+execute positioned {{pos:anchor/quay-board}} run setblock ~18 ~-7 ~23 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~-4 ~-7 ~24 ~2 ~-7 ~24 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run fill ~8 ~-7 ~24 ~16 ~-7 ~24 minecraft:air
 execute positioned {{pos:anchor/quay-board}} run setblock ~20 ~-7 ~24 minecraft:air

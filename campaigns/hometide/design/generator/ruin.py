@@ -10,7 +10,7 @@ from cells import AIR, h, smooth, split, pick
 from dress import TOWER, floor
 from dsl import PREFABS
 from collapse import CASTLE, CATHEDRAL, FESTIVAL, HOUSES as FALLEN, Collapse
-from marks import MARKS, MEANWHILE, walk
+from marks import LAMPS, MARKS, MEANWHILE, walk
 from pieces import NEW, OLD, ORIGIN
 
 SIDES = {"east": (1, 0), "west": (-1, 0), "south": (0, 1), "north": (0, -1)}
@@ -71,7 +71,9 @@ SPOTS.update({"bakery": (94, 81, 262), "apothecary": (127, 81, 262), "smithy": (
               "street-9": (117, 65, 437)})
 # the day's own work that is not the sea's to touch: the party's end of the long table, the lamp's beam and all under it,
 # the rack's rail, the box under the square, the party's boat
-HANDS_OFF = (((115, 83, 239), (120, 87, 241)), ((113, 84, 237), (120, 84, 238)), ((120, 85, 235), (120, 92, 245)), ((125, 84, 250), (130, 85, 250)),
+# and the arches over the street with the lamps they carry
+ARCHES = tuple(((x0, walk(z), z), (x1, walk(z) + 8, z)) for n, ((_, z), _) in LAMPS.items() if n >= 3 for x0, x1 in ((118, 118), (126, 126)))
+HANDS_OFF = ARCHES + (((115, 83, 239), (120, 87, 241)), ((113, 84, 237), (120, 84, 238)), ((120, 85, 235), (120, 92, 245)), ((125, 84, 250), (130, 85, 250)),
              ((108, 60, 231), (136, 82, 253)), ((115, 50, 482), (121, 80, 496)))
 # whole houses that keep a light: the low corner and the size of each
 HOUSES = {"bakery": (94, 81, 262, 24, 14), "apothecary": (127, 81, 262, 20, 14), "cottages": (96, 79, 284, 22, 14),
@@ -194,7 +196,7 @@ class Ruin:
         if n.endswith("_leaves"):
             if smooth(18, x + y, z - y, 2.6) > 0.42:
                 return AIR
-            return pick(r, (3, state), (4, "mangrove_roots[waterlogged=false]")) if "azalea" not in n else "mangrove_roots[waterlogged=false]" if r < 0.35 else AIR
+            return pick(r, (3, "pale_oak_leaves" + p), (4, "mangrove_roots[waterlogged=false]")) if "azalea" not in n else "mangrove_roots[waterlogged=false]" if r < 0.35 else AIR
         if n in ("hay_block", "melon", "pumpkin", "jack_o_lantern"):
             return pick(r, (3, "dried_kelp_block"), (2, "dead_horn_coral_block"), (1, "pale_moss_block"))
         if n.endswith(("carpet", "banner", "torch")) or n in ("water_cauldron", "cake") or n.endswith("_bed"):
@@ -413,7 +415,10 @@ def smack(t, i, x, z, long):
     y, lean = sorted(floor(t, x, z + k) for k in range(long))[long // 2] + 1, 1 if i % 2 else -1
     for k in range(long):
         wide = 2 if 0 < k < long - 1 else 1
-        t.put(x, y, z + k, "dark_oak_planks" if h(48, i, k) < 0.85 else "mud")
+        for a in range(-wide, wide + 1):  # silt under her wherever the floor falls away
+            for b in range(floor(t, x + a, z + k) + 1, y):
+                t.put(x + a, b, z + k, "packed_mud" if h(51, a, b, k) < 0.5 else "tuff")
+        t.put(x, y, z + k, "dark_oak_planks" if h(48, i, k) < 0.85 else "packed_mud")
         for j in range(1, wide + 1):
             for side, gone in ((lean, 0.1), (-lean, 0.45)):
                 if h(49, i, k, j * side) >= gone:
