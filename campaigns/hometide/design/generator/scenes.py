@@ -179,8 +179,9 @@ def functions():
 
 
 def actors():
-    """Bodies nobody sees stand: a face ships only with a declaration that names it."""
-    return [{"id": "actor/newcomer-" + w, "entity": "minecraft:mannequin", "anchor": "anchor/later-guest", "skin": {"model": MODELS[w], "texture_id": w}}
+    """Bodies nobody sees stand: a face ships only with a declaration that names it. They are declared away from the
+    later quay, where one would stand in front of what the party presses."""
+    return [{"id": "actor/newcomer-" + w, "entity": "minecraft:mannequin", "anchor": "anchor/later-yard", "skin": {"model": MODELS[w], "texture_id": w}}
             for w in NEWCOMERS]
 
 
