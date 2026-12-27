@@ -172,6 +172,11 @@ def reach(id, node, anchor, title, hint, told, radius=5, **own):
     return task("reach-anchor", id, node, title, hint, anchor="anchor/" + anchor, radius=radius, told=told, **own)
 
 
+def gone(waves):
+    """A fight that is over leaves nobody: whatever ends the story's step ends the fight too, whether or not it was fought."""
+    return [{"type": "despawn-wave", "wave": "wave/" + w} for w in waves]
+
+
 def down(id, node, w, title, hint, told, after, look=SHOWN):
     return task("kill", id, node, title, hint, wave="wave/" + w, after=["obj/" + after], told=told, look=look)
 
@@ -193,7 +198,7 @@ def street():
         down("the-doors", "street-9", "doors", "Defeat the ones with the doors", on, beat("survives", "The way to the quay is open."), "half-way-down"),
         reach("down-to-the-quay", "quay", "node-quay", "Go to the quay", "At the bottom of the main street.",
               beat("learns", "The boat is chained, and its sail and its key are elsewhere."), 4, after=["obj/the-doors"])],
-        "the-turn", opens=beat("opens", "The street is full of them."), done=[flag("street-won")], after_each={
+        "the-turn", opens=beat("opens", "The street is full of them."), done=[flag("street-won"), *gone(STREET)], after_each={
             "the-top-of-the-street": [*comes("low"), *comes("upstairs"), sound("entity.zombie.ambient", "low", 2.0, 0.6),
                                       say("They're coming up the steps!"),
                                       devices.if_up(say("The barrels! Pull the wedges!"), "casks-high")],
@@ -284,7 +289,7 @@ def rush():
                         condition="condition/all-down",
                         told=beat("survives", "The last of the townsfolk is down."))],
         "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
-        done=[flag("quay-fire-lit"), run("night/rush_ends"), *fire("fire-quay", last=True), steps((40, [say(BURNS)])), *guest.arrives()])
+        done=[flag("quay-fire-lit"), run("night/rush_ends"), *fire("fire-quay", last=True), steps((40, [say(BURNS)])), *guest.arrives(), put("last-stand", 2), *gone(["mud", *LAST])])
 
 
 # --- the counts --------------------------------------------------------------------------------

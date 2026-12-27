@@ -2118,6 +2118,13 @@
           "requires_flags": [
             "flag/guest-felled",
             "flag/tide-is-in"
+          ],
+          "requires_state": [
+            {
+              "op": "equals",
+              "state": "state/guest",
+              "value": 4
+            }
           ]
         },
         "id": "play/aboard",
@@ -2137,6 +2144,13 @@
           "requires_flags": [
             "flag/guest-felled",
             "flag/tide-is-in"
+          ],
+          "requires_state": [
+            {
+              "op": "equals",
+              "state": "state/guest",
+              "value": 4
+            }
           ]
         },
         "id": "play/in-the-chairs",
@@ -2156,6 +2170,13 @@
           "requires_flags": [
             "flag/guest-felled",
             "flag/tide-is-in"
+          ],
+          "requires_state": [
+            {
+              "op": "equals",
+              "state": "state/guest",
+              "value": 4
+            }
           ]
         },
         "id": "play/the-guest-stands-again",
@@ -10304,6 +10325,22 @@
           {
             "flag": "flag/street-won",
             "type": "set-flag"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/low"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/mid"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/hanne"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/doors"
           }
         ],
         "on_objective_complete": {
@@ -14167,6 +14204,79 @@
               }
             ],
             "type": "sequence"
+          },
+          {
+            "state": "state/last-stand",
+            "type": "set-state",
+            "value": 2
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/mud"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/rush-west"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/rush-east"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/rush-town"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-upstairs"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-cooper"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-netloft"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-eaves"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-road"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-road-high"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-nave"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-stair"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-gate"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-tower"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-yard"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-home"
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/late-mud"
           }
         ],
         "trigger": {
@@ -14361,6 +14471,10 @@
                   {
                     "flag": "flag/tide-is-in",
                     "type": "set-flag"
+                  },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/guest"
                   }
                 ]
               },
@@ -14423,6 +14537,11 @@
               }
             ],
             "type": "sequence"
+          },
+          {
+            "state": "state/guest",
+            "type": "set-state",
+            "value": 4
           }
         ],
         "trigger": {
@@ -16257,22 +16376,6 @@
                   "daytime": 13300
                 },
                 "type": "set-time",
-                "when": {
-                  "requires_flags": [
-                    "flag/took-a-chair"
-                  ],
-                  "requires_state": [
-                    {
-                      "op": "equals",
-                      "state": "state/year-later",
-                      "value": 1
-                    }
-                  ]
-                }
-              },
-              {
-                "flag": "flag/seen-a-chair-at-the-table",
-                "type": "set-flag",
                 "when": {
                   "requires_flags": [
                     "flag/took-a-chair"
@@ -41856,6 +41959,10 @@
                 "style": "actionbar",
                 "text": "Go and say hello.",
                 "type": "narrate"
+              },
+              {
+                "flag": "flag/seen-a-chair-at-the-table",
+                "type": "set-flag"
               }
             ],
             "type": "cutscene"

@@ -144,7 +144,7 @@ def slipping_away():
 def a_chair():
     """A year later the party stands on the quay itself. The only thing to do there is to greet the first of the new guests,
     and there is one thing to say. After the first time it is said in a shot."""
-    lands = [carry("later-stand"), say("Go and say hello.", "actionbar")]
+    lands = [carry("later-stand"), say("Go and say hello.", "actionbar"), flag(sees(3))]
     return shown(3, chosen("in-the-chairs"), [*town.later_year(), flag("took-a-chair"), put("year-later", 1), *scenes.the_quay("whole", lands)],
                  [*town.later_year(), *scenes.the_quay("short", after(3))])
 
@@ -161,7 +161,7 @@ def newcomer():
             "prop": prop("decorated_pot[cracked=false,facing=north,waterlogged=false]"),
             "offers": [{"label": "Perfect timing, we're short of hands!", **gate(["took-a-chair"], state=[eq("year-later", 1)]),
                         "tooltip": "The words are out before you know it.", "effects": [now(e) for e in (
-                            run("day/end/gone"), say(" ", "title"), say("A Chair at the Table", "subtitle"), *after(3), put("year-later", 0))]}]}
+                            run("day/end/gone"), say(" ", "title"), say("A Chair at the Table", "subtitle"), *(e for e in after(3) if e != flag(sees(3))), put("year-later", 0))]}]}
 
 
 def part():
@@ -186,9 +186,9 @@ def part():
                            "unless entity @s[x=%d,y=%d,z=%d,dx=24,dy=8,dz=24]" % (x - 12, y - 1, z - 12)]},
                        *({"id": "condition/" + c, "subject": "party", "test": ["if score lying %s matches 1" % S, "if score %s %s matches %d.." % (c, S, SURE)],
                           "note": "content/function/night/guest/breathes counts it, a second at a time."} for c in CHOICE)],
-        "plays": [{"id": "play/" + c, "given": gate(["guest-felled", "tide-is-in"]), "steps": [{"do": "go", "to": "anchor/" + a}],
+        "plays": [{"id": "play/" + c, "given": gate(["guest-felled", "tide-is-in"], state=[eq("guest", 4)]), "steps": [{"do": "go", "to": "anchor/" + a}],
                    "then": {"condition": "condition/" + c}, "within": 120} for c, (_, a, *_) in CHOICE.items()]
-        + [{"id": "play/the-guest-stands-again", "given": gate(["guest-felled", "tide-is-in"]),
+        + [{"id": "play/the-guest-stands-again", "given": gate(["guest-felled", "tide-is-in"], state=[eq("guest", 4)]),
             "steps": [{"do": "go", "to": "anchor/fire-quay"}, {"do": "wait", "ticks": 2500}], "then": {"condition": "condition/guest-rises"}, "within": 200,
             "note": "Nobody chooses anything for two minutes."}],
         "triggers": [
