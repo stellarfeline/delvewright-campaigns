@@ -99,7 +99,7 @@ def functions():
               "data merge entity @s {start_interpolation:0,interpolation_duration:%d}" % ticks)
     guest("gone", "kill @e[type=minecraft:block_display,tag=ht_guest]")
     guest("fresh", "# Whole again: every coat on, and nothing of the last fight kept.", "scoreboard objectives add %s dummy" % S,
-          score("ashore", 0), score("coats", 3), score("owed", 0), score("down", 0), score("met", 0))
+          score("ashore", 0), score("coats", 3), score("owed", 0), score("down", 0), score("met", 0), score("beaten", 0))
     guest("comes", "# It is ashore: what it looks like, and the clock of the fight.", "scoreboard objectives add %s dummy" % S,
           *(score(n, 0) for n in ("hold", "held", "lost", "jaws", "gait", "settled", "far", "beam", "still", "at-x", "at-z")), score("mild", 1),
           "execute store result score guests %s if entity @a[gamemode=!spectator]" % S,
