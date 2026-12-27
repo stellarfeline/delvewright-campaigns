@@ -43,12 +43,14 @@
 
 ## 开玩
 
-一条命令，镇子就开门了。然后打开 Minecraft Java 版（版本见页首）：多人游戏 → 直接连接 → `localhost:25565`。
+一条命令，镇子就开门了：
 
 ```sh
 docker run -d --name delve -p 25565:25565 -v delve-data:/data \
   -e EULA=TRUE ghcr.io/stellarfeline/delve-hometide:latest
 ```
+
+然后打开 Minecraft Java 版（版本见页首）：多人游戏 → 直接连接 → `localhost:25565`。
 
 想固定在某个版本，就用发布页上的 `:vX.Y.Z` 标签。进服时客户端会问要不要装资源包，请选“是”：镇上人的长相和中文都在里头。想从头再来，先运行 `docker rm -f delve && docker volume rm delve-data`，再运行一次上面那条命令。
 

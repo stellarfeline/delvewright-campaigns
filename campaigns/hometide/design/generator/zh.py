@@ -28,7 +28,7 @@ says({
     "Maren": "玛伦",
     "Perfect timing, we're short of hands! Let me count you... good, all here. I'm Maren, I run the harbour. There's a lamp to go "
     "up over the long table. Straight up the main street, all the way to the square. After that, do as much as you like, or as little.":
-        "来得正好，正缺人手！我数数……好，一个不少。我是玛伦，管码头的。广场的长桌上头还差一盏灯没挂，顺着大街一直往上走，到头就是。"
+        "来得正好，正缺人手！我数数……好，一个不少。我是玛伦，管码头的。广场长桌上头还有一盏灯没挂，顺着大街一直往上走，到头就是。"
         "挂完随你们，想多干就多干，想歇着就歇着。",
     "Happy to help.": "没问题。",
     "You'll hang the lamp first.": "先去挂灯。",
@@ -61,7 +61,7 @@ says({
     "Maren: There! One tug and down it comes. That's a lamp hung properly.": "玛伦：瞧，一拉就掉！这才叫挂好了。",
     "Maren: And up it goes again. That's all I need! But half the town could use a hand: a lamplighter called Tove, Hanne with her "
     "barrels, Torvald the smith, Brann the bell-ringer, Sigurd the cook. Help whoever you like. Supper is when you say so.":
-        "玛伦：好，我再把它升上去。我这儿没事了！别处可都缺人：点灯的托韦，搬酒的汉娜，铁匠托瓦尔德，敲钟的布兰，厨子西格德，"
+        "玛伦：好，我再把它升上去。我这儿没活儿了！别处可都缺人：点灯的托韦，搬酒的汉娜，铁匠托瓦尔德，敲钟的布兰，厨子西格德，"
         "爱帮谁帮谁。几时开席，你们说了算。",
 })
 
@@ -189,7 +189,7 @@ says({
     "This dish is done.": "这道做好了。",
     "Use the roasting pot": "把鸡烤上",
     "On the counter, in the bakery.": "鸡在面包房柜台上的陶罐里。",
-    "Sigurd: Golden! That one is for the table. ...Oh, go on. Have a leg!": "西格德：金黄金黄的！这只是上桌的。……行吧行吧，先撕条腿！",
+    "Sigurd: Golden! That one is for the table. ...Oh, go on. Have a leg!": "西格德：金黄金黄的！这只可是要上桌的。……行吧行吧，先撕条腿！",
     "Use the stew pot": "把萝卜炖上",
     "In the bakery, by the window.": "炖锅在面包房里，靠窗。",
     "Sigurd: Turnips! They'll put some flesh on you.": "西格德：萝卜好，萝卜养人！",
@@ -237,7 +237,7 @@ says({
     "We're ready for supper.": "开席吧。",
     "Once supper begins, the errands are over.": "一开席，就不能再干活儿了。",
     "A guest of honour?": "贵客？",
-    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎哟，看把你们美的！年年都有人这么问，问完自己先脸红。",
+    "Oh, look at you, blushing! Every year they ask, and every year they blush.": "哎呀，看把你们美的！年年都有人这么问，问完自己先脸红。",
 })
 
 # --- 晚宴，片尾，黑屏 ----------------------------------------------------------------------
@@ -279,9 +279,9 @@ says({
     "A Fire": "火堆",
     "Rest": "歇一歇",
     "Heals you, and makes lamps, barrels, bell and dish ready again. Every fight you have not won starts over.":
-        "伤全好，灯、酒桶、钟和菜都回到原样。没打完的仗，得从头打。",
+        "伤全好，灯、酒桶、钟和菜都变回原样。没打完的仗，得从头打。",
     "Don't rest, just save": "不歇，只存一下",
-    "If you fall, you come back to this fire. Nothing else changes.": "倒下了，从这堆火边再起来。别的都不变。",
+    "If you fall, you come back to this fire. Nothing else changes.": "往后倒下了，就从这堆火边起来。别的都不变。",
     "Cold ashes. It is not lit.": "一堆冷灰，火还没生起来。",
     "The Weapon Rack": "兵器架",
     "The lamplighter's spear": "挂灯人的长矛",
