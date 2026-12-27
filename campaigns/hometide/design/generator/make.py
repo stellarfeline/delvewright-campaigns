@@ -53,7 +53,7 @@ def write():
     wardrobe({p["npc"]["skin"]["texture_id"] for p in joined["people"] if "skin" in p["npc"]})
     save("dialogue.json", "dialogue", {"dialogues": joined["dialogues"]})
     save("classes.json", "classes", story.CLASSES)
-    save("world.json", "world", dict(story.WORLD, atmospheres=town.SKIES, textures=night.TEXTURES))
+    save("world.json", "world", dict(story.WORLD, atmospheres=town.SKIES, textures=[*night.TEXTURES, guest.TEXTURE]))
     site_plan.write(beats, ["quests.json", "npcs.json"])
 
 

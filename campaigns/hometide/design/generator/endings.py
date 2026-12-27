@@ -8,18 +8,19 @@ Two rules of the engine this shape rests on:
 - the main line pays for its last objective with the FIRST bad ending declared, so that one must be reachable by a party
   that did nothing optional and did not lose (`BAD[0]`);
 - a guest list's offer repeats its gate on its effects, because the producer table reads the offer's own gate as open."""
+import devices
+import scenes
 import town
+from acts import *
 from dsl import *
 
+S = "ht_night"  # the night's own objective (devices.py)
+
 ENDINGS = {1: "slipping-away", 2: "dinner-is-served", 3: "a-chair-at-the-table", 4: "the-cats-breakfast"}
+TITLES = {1: "Slipping Away", 2: "Dinner Is Served", 3: "A Chair at the Table"}
 BAD = (1, 3, 2)
 FINALE = "the-evening"
 WAYS = ("she-found-them-fallen", "she-found-them-waiting")  # The two ways into the cat's scene.
-
-# Stands in for a `wipe` trigger (spec-0153 part A), which the engine does not have yet: a sign one player uses. Search
-# for WIPE_STAND_IN to find every one: each becomes `{"on": "wipe"}` with no `at`, `prop` or `answers`.
-WIPE_STAND_IN = {"on": "use"}
-
 
 def sees(n):
     return "seen-" + ENDINGS[n]
@@ -35,9 +36,16 @@ def use_sign(id, anchor, on, needs, forbids, effects, once):
             **gate(needs, forbids), "effects": effects}
 
 
-def bad_ending(n, anchor, on, needs, forbids=(), text="", shows=()):
-    return use_sign(ENDINGS[n], anchor, on, needs, forbids,
-                    [*shows, scene("endings/" + ENDINGS[n], text), *(town.night_again() if shows else ()), flag(sees(n)), put("last-seen", n), *back_to_the_fire()], False)
+def shown(n, fires, whole, short):
+    """The whole of it the first time, and after that the short of it: two triggers on one act. Either ends with `after(n)`."""
+    needs, forbids = fires.pop("needs"), fires.pop("forbids")
+    return [{"id": "trigger/" + ENDINGS[n] + tag, "once": False, **fires, **gate([*needs, *seen], [*forbids, *unseen]), "effects": e}
+            for tag, seen, unseen, e in (("", [], [sees(n)], whole), ("-again", [sees(n)], [], short))]
+
+
+def after(n):
+    """What the end of a showing leaves: it is seen, and the party stands at its last fire in the same night."""
+    return [*town.night_again(), flag(sees(n)), put("last-seen", n), run("night/guest/lies"), *back_to_the_fire()]
 
 
 def back_to_the_fire():
@@ -45,53 +53,156 @@ def back_to_the_fire():
     return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"])]
 
 
-def cats_breakfast(id, anchor, on, way):
+WIPE = {"on": "wipe"}
+
+
+def on_a_fall(id, needs, forbids, effects, once=False):
+    """The whole party has fallen, and stands at its last fire again."""
+    return {"id": "trigger/" + id, "on": WIPE, "once": once, **gate(needs, forbids), "effects": effects}
+
+
+def breakfast(way):
     """Her scene. It ends the evening itself. Two ways in: the whole party falls, or waits for the Guest to stand."""
-    return use_sign(id, anchor, on, ["cat-hair"], (), [
-        scene("cat/she-comes", "The long table again, the ropes again. Next comes the black screen. It doesn't come."),
-        scene("cat/breakfast", "The sun is on the ruins, and there is a plate in front of everyone. Prrrrrr…"),
-        flag(closes(4)), flag(way), flag("evening-over")], True)
+    return [scene("cat/she-comes", "The long table again, the ropes again. Next comes the black screen. It doesn't come."),
+            scene("cat/breakfast", "The sun is on the ruins, and there is a plate in front of everyone. Prrrrrr…"),
+            flag(closes(4)), flag(way), flag("evening-over")]
+
+
+def call_it(n, needs):
+    """What `Call it a night` does. Dinner Is Served was short of its last scene since the first time: it plays here."""
+    ends = [flag(closes(n)), flag("evening-over")]
+    return [when(e, [*needs, sees(n)]) for e in (scenes.the_stone("last", [*town.night_again(), *ends]) if n == 2 else ends)]
 
 
 def guest_list(id, anchor, needs):
-    """The prop beside a night fire. It shows one line, for the ending the party saw last."""
+    """The prop beside a night fire. It shows one line, for the ending the party saw last; before any, whose list it is."""
     return {"id": "shop/" + id, "anchor": "anchor/" + anchor, "title": "Maren's Guest List",
             "prop": prop("oak_sign[rotation=0,waterlogged=false]"),
-            "offers": [{"label": "Call it a night", **gate([*needs, sees(n)], state=[eq("last-seen", n)]),
-                        "tooltip": "End the evening here.",
-                        "effects": [when(flag(f), [*needs, sees(n)]) for f in (closes(n), "evening-over")]} for n in BAD]}
+            "offers": [{"label": "Call it a night: " + TITLES[n], **gate([*needs, sees(n)], state=[eq("last-seen", n)]),
+                        "tooltip": "Your evening ends on %s. Or put the list down: the night isn't over, and there are other ways it can end." % TITLES[n],
+                        "effects": call_it(n, needs)} for n in BAD]}
 
 
 def branch(*seen, way=None):
     """The run that sees these endings in turn, going back to the fire each time, and closes on the last."""
+    flags = [sees(n) for n in seen if n != 4] + [closes(seen[-1])] + ([way] if way else [])
     return {"id": "branch/" + (way or "-then-".join(ENDINGS[n] for n in seen)), "leads_to": "ending/" + ENDINGS[seen[-1]],
-            "flags": ["flag/" + sees(n) for n in seen if n != 4] + ["flag/" + closes(seen[-1])] + (["flag/" + way] if way else [])}
+            "flags": ["flag/" + f for f in flags]}
 
 
 def branch_points():
     return [{"id": "branch-point/how-the-evening-ends", "opens_at": "quest/" + FINALE,
-             "forks_on": ["flag/" + sees(n) for n in BAD] + ["flag/" + closes(n) for n in ENDINGS]
-             + ["flag/" + w for w in WAYS],
+             "forks_on": ["flag/" + f for f in (*(sees(n) for n in BAD), *(closes(n) for n in ENDINGS), *WAYS)],
              "branches": [branch(1), branch(1, 3), branch(1, 2), *(branch(1, 4, way=w) for w in WAYS)]}]
 
 
+# --- who is where ---------------------------------------------------------------------------------
+
+FAR = 4000
+
+
+def everyone_in(lo, hi):
+    """The whole party stands in the box, given by its low and high corner: somebody is in it, and nobody anywhere else."""
+    def slab(k, a, b):
+        c = [(-FAR, FAR), (-60, 320), (-FAR, FAR)]
+        c[k] = (a, b)
+        return "unless entity @a[gamemode=!spectator,%s]" % ",".join(
+            "%s=%g,d%s=%g" % (n, a, n, round(b - a - 1, 3)) for n, (a, b) in zip("xyz", c))
+    mine = ",".join("%s=%g,d%s=%g" % (n, a, n, round(b - a - 1, 3)) for n, a, b in zip("xyz", lo, hi))
+    return ["if entity @a[gamemode=!spectator,%s]" % mine] + [
+        slab(k, *side) for k in range(3) for side in (((-FAR, -60, -FAR)[k], lo[k]), (hi[k], (FAR, 320, FAR)[k]))]
+
+
+# A box holds the whole body, not its middle: it reaches as far as a body at the very edge of the last chair; the height
+# keeps out who only stands beside them.
+CHOICE = {  # condition: (where, the anchor the play goes to, what it says when they are all there; who is close by, and what they are told)
+    "aboard": (everyone_in((115.6, 62.8, 483.0), (121.4, 68, 496.6)), "boat", "Everybody is aboard.",
+               "x=114,y=62,z=481,dx=9,dy=5,dz=17", "The boat leaves when everybody is aboard."),
+    "in-the-chairs": (everyone_in((104.3, 64.3, 459.4), (109.7, 68, 461.8)), "chair-1", "Everybody has a chair.",
+                      "x=103,y=63,z=457,dx=8,dy=4,dz=7", "A chair each. Step up onto one, all of you.")}
+SURE = 3  # seconds the whole party stays there before it counts
+
+
+def counted():
+    """Once a second while the Guest lies in the harbour: for how long the whole party has been aboard, or in the chairs."""
+    out = []
+    for c, (test, _, words, near, how) in CHOICE.items():
+        here = "execute %s run " % " ".join(test)
+        out += ["scoreboard players set there %s 0" % S, here + "scoreboard players set there %s 1" % S,
+                "execute if score there %s matches 1 run scoreboard players add %s %s 1" % (S, c, S),
+                "execute unless score there %s matches 1 run scoreboard players set %s %s 0" % (S, c, S),
+                'execute unless score there %s matches 1 run title @a[gamemode=adventure,%s] actionbar "%s"' % (S, near, how),
+                'execute if score %s %s matches 1 run title @a actionbar "%s"' % (c, S, words)]
+    return out
+
+
+def chosen(where):
+    """The whole party has gone and stood there, and nobody has changed their mind."""
+    return {"on": {"on": "when", "condition": "condition/" + where}, "needs": ["guest-felled", "tide-is-in"], "forbids": []}
+
+
+def slipping_away():
+    return shown(1, chosen("aboard"), scenes.slipping_away("whole", after(1)), scenes.slipping_away("short", after(1)))
+
+
+def a_chair():
+    """A year later the party stands on the quay itself. The only thing to do there is to greet the first of the new guests,
+    and there is one thing to say. After the first time it is said in a shot."""
+    lands = [carry("later-stand"), say("Somebody has just come ashore. Go and say hello.", "actionbar")]
+    return shown(3, chosen("in-the-chairs"), [*town.later_year(), flag("took-a-chair"), put("year-later", 1), *scenes.the_quay("whole", lands)],
+                 [*town.later_year(), *scenes.the_quay("short", after(3))])
+
+
+def newcomer():
+    """The one box that opens on next year's quay, and the one thing to say in it. A list with one line, and not a talk with a
+    body of the story's: a talk can only set a flag, and a flag only a later body can set closes two of the branches."""
+    def now(e):  # and whatever it already waits on
+        g = e.get("when", {})
+        return dict(e, when={**g, "requires_flags": ["flag/took-a-chair", *g.get("requires_flags", [])],
+                             "requires_state": [eq("year-later", 1), *g.get("requires_state", [])]})
+
+    return {"id": "shop/newcomer", "anchor": "anchor/later-guest", "title": "\"Hello! Is this Kelderby?\"",
+            "prop": prop("decorated_pot[cracked=false,facing=north,waterlogged=false]"),
+            "offers": [{"label": "Perfect timing, we're short of hands!", **gate(["took-a-chair"], state=[eq("year-later", 1)]),
+                        "tooltip": "It is out of your mouth before you know it.", "effects": [now(e) for e in (
+                            run("day/end/gone"), say(" ", "title"), say("A Chair at the Table", "subtitle"), *after(3), put("year-later", 0))]}]}
+
+
 def part():
+    scenes.functions()
+    x, y, z = scenes.SPOT["later-stand"]
     return {
         "quests": [quest(FINALE, 3, "End the evening, on whichever ending the party stops at.", [
-            task("when", "call-it-a-night", "quay", "Call it a night", "At a fire.", condition="condition/evening-over",
-                 look={"announcement": "hidden"}, told=beat("survives", "The evening is over."))],
+            task("when", "call-it-a-night", "quay", "Decide how the evening ends", "The boat. The chairs on the quay. Or wait. Whatever comes of it, Maren's guest list is by the fire.",
+                 condition="condition/evening-over", told=beat("survives", "The evening is over."))],
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
             done=[when({"type": "campaign-complete", "ending": "ending/" + slug,
                         "happening": beat("survives", "The evening ended on: " + slug.replace("-", " ") + ".")}, [closes(n)])
                   for n, slug in ENDINGS.items()])],
-        "state": [{"id": "state/last-seen", "scope": "party", "initial": 0, "note": "The bad ending seen last."}],
-        "conditions": [{"id": "condition/evening-over", "subject": "party", "test": [flag_set("evening-over")]}],
+        "shops": [newcomer()],
+        "actors": scenes.actors(),
+        "assemblies": scenes.assemblies(),
+        "state": [{"id": "state/last-seen", "scope": "party", "initial": 0, "note": "The bad ending seen last."},
+                  {"id": "state/year-later", "scope": "party", "initial": 0, "note": "1 while the party stands on next year's quay."}],
+        "conditions": [{"id": "condition/evening-over", "subject": "party", "test": [flag_set("evening-over")]},
+                       {"id": "condition/off-the-later-quay", "subject": "player", "test": [
+                           "if score {{score:state/year-later}} matches 1", "if entity @s[gamemode=adventure]",
+                           "unless entity @s[x=%d,y=%d,z=%d,dx=24,dy=8,dz=24]" % (x - 12, y - 1, z - 12)]},
+                       *({"id": "condition/" + c, "subject": "party", "test": ["if score lying %s matches 1" % S, "if score %s %s matches %d.." % (c, S, SURE)],
+                          "note": "content/function/night/guest/breathes counts it, a second at a time."} for c in CHOICE)],
+        "plays": [{"id": "play/" + c, "given": gate(["guest-felled", "tide-is-in"]), "steps": [{"do": "go", "to": "anchor/" + a}],
+                   "then": {"condition": "condition/" + c}, "within": 120} for c, (_, a, *_) in CHOICE.items()]
+        + [{"id": "play/the-guest-stands-again", "given": gate(["guest-felled", "tide-is-in"]),
+            "steps": [{"do": "go", "to": "anchor/fire-quay"}, {"do": "wait", "ticks": 2500}], "then": {"condition": "condition/guest-rises"}, "within": 200,
+            "note": "Nobody chooses anything for two minutes."}],
         "triggers": [
-            bad_ending(1, "boat", {"on": "use"}, ["guest-felled"],
-                       text="At dawn a boat comes the other way, full of people singing.", shows=town.dawn()),
-            bad_ending(3, "chair-1", {"on": "use"}, ["guest-felled"],
-                       text="A year later, the quay, a fine day. \"Perfect timing, we're short of hands!\"", shows=town.later_year()),
-            bad_ending(2, "chair-2", WIPE_STAND_IN, ["first-fire-lit"], ["cat-hair"],
-                       "The long table again. Maren straightens your collar, and the mouth opens."),
-            cats_breakfast("she-comes-to-the-fallen", "chair-3", WIPE_STAND_IN, WAYS[0]),
-            cats_breakfast("she-comes-to-the-waiting", "chair-4", {"on": "use"}, WAYS[1])]}
+            *slipping_away(), *a_chair(),
+            {"id": "trigger/off-the-later-quay", "on": {"on": "when", "condition": "condition/off-the-later-quay"}, "once": False, "effects": [carry("later-stand")]},
+            *shown(2, {"on": WIPE, "needs": ["first-fire-lit"], "forbids": ["cat-hair"]},
+                   scenes.the_table("whole", scenes.the_stone("first", after(2))), scenes.the_table("short", after(2))),
+            # A party that never rested comes back to a fire that only remembers where it stands: what a rest sets up is set up here.
+            on_a_fall("ready-again", ["first-fire-lit"], (), devices.restored()),
+            on_a_fall("she-comes-to-the-fallen", ["cat-hair"], (), breakfast(WAYS[0]), True),
+            # A sign stands in for her scene's own start. A `when` over `guest-stood-again` (guest.py) closes every other branch: the
+            # act that sets it is in every run the proofs walk.
+            use_sign("she-comes-to-the-waiting", "shore-west", {"on": "use"}, ["cat-hair", "guest-stood-again"], (), breakfast(WAYS[1]), True)]}

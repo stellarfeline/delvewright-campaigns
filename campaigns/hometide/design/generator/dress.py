@@ -105,9 +105,9 @@ def quay(t):
     for x in (99, 142):  # poles for the bunting
         t.fill(x, 64, 458, x, 70, 458, "stripped_spruce_log[axis=y]")
         t.put(x, 71, 458, lantern(False))
-    for x in (109, SLIP[1] + 1):  # and two at the water, the second on the slip's own kerb: the ledge east of it stays clear
-        t.fill(x, 64, 470, x, 68, 470, "stripped_spruce_log[axis=y]")
-        t.put(x, 69, 470, lantern(False))
+    for x, z in ((109, 470), (SLIP[1] + 1, 469)):  # and two at the water; the second a row back, or it shuts the ledge the dead and the Guest come up by
+        t.fill(x, 64, z, x, 68, z, "stripped_spruce_log[axis=y]")
+        t.put(x, 69, z, lantern(False))
     stall(t, *STALLS["fish"], y=64)
     for x, z, s in ((110, 459, "potted_red_tulip"), (116, 459, "barrel[facing=up,open=false]"), (129, 459, "barrel[facing=up,open=false]"),
                     (130, 459, "hay_block[axis=x]"), (131, 459, "potted_oxeye_daisy"), (143, 459, "barrel[facing=up,open=false]"),
