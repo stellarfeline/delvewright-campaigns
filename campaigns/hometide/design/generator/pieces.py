@@ -21,7 +21,8 @@ HATCHES = {"castle": ("castle-vault", (24, 3, 74), (26, 3, 76)), "apothecary": (
 
 # What stands loose on a block this campaign takes away: the load writes a clearing from the bottom up, and a lantern whose
 # table goes first falls to the ground as an item. These are left out of the piece. `(low corner, high corner)`, in the world.
-LOOSE = {"square": ((109, 85, 231), (135, 95, 252)), "merchant": ((145, 80, 287), (146, 80, 294))}
+LOOSE = {"square": ((109, 85, 231), (135, 95, 252)), "merchant": ((145, 80, 287), (146, 80, 294)),
+         "cathedral": ((155, 105, 240), (155, 105, 240))}
 
 
 def template(place):
