@@ -88,6 +88,15 @@ def quay(t):
     t.put(113, 64, 459, "spruce_planks")
     t.fill(113, 65, 459, 113, 66, 459, "spruce_planks")
     t.fill(112, 67, 459, 114, 67, 459, "spruce_slab[type=bottom" + DRY)
+    for x in (99, 142):  # poles for the bunting
+        t.fill(x, 64, 458, x, 70, 458, "stripped_spruce_log[axis=y]")
+        t.put(x, 71, 458, lantern(False))
+    stall(t, *STALLS["fish"], y=64)
+    for x, z, s in ((110, 459, "potted_red_tulip"), (116, 459, "barrel[facing=up,open=false]"), (129, 459, "barrel[facing=up,open=false]"),
+                    (130, 459, "hay_block[axis=x]"), (131, 459, "potted_oxeye_daisy"), (143, 459, "barrel[facing=up,open=false]"),
+                    (111, 459, "potted_azure_bluet"), (134, 459, "potted_pink_tulip")):
+        if t.get(x, 64, z) == AIR:
+            t.put(x, 64, z, s)
 
 
 # --- the square --------------------------------------------------------------------------------------------------------
@@ -99,6 +108,8 @@ STALLS = {  # low corner, high corner of each roof, the way it sells, its two co
                 ("potted_red_tulip", "potted_azure_bluet", "flowering_azalea", "potted_pink_tulip", "potted_cornflower")),
     "pies": ((109, 229), (113, 231), "south", ("red_wool", "white_wool"),
              ("cake[bites=0]", "white_candle[candles=3,lit=true,waterlogged=false]", "melon", "cake[bites=3]", "pumpkin")),
+    "fish": ((136, 458), (140, 460), "south", ("blue_wool", "white_wool"),
+             ("dried_kelp_block", "barrel[facing=up,open=false]", "potted_cornflower", "lantern[hanging=false,waterlogged=false]", "sea_pickle[pickles=1,waterlogged=false]")),
     "lanterns": ((132, 252), (136, 254), "north", ("light_blue_wool", "yellow_wool"),
                  ("lantern[hanging=false,waterlogged=false]", "decorated_pot[cracked=false,facing=north,waterlogged=false]",
                   "lantern[hanging=false,waterlogged=false]", "potted_oxeye_daisy", "lantern[hanging=false,waterlogged=false]"))}
@@ -133,8 +144,8 @@ def pergola(t):
             t.put(x, top - k, z, "cave_vines[age=25,berries=true]")
 
 
-def stall(t, lo, hi, sells, wools, goods):
-    (x0, z0), (x1, z1), y = lo, hi, table.WALK
+def stall(t, lo, hi, sells, wools, goods, y=table.WALK):
+    (x0, z0), (x1, z1) = lo, hi
     front, back = (z0, z1) if sells == "north" else (z1, z0)
     for x in (x0, x1):
         for z in (z0, z1):
@@ -183,7 +194,8 @@ def square(t):
         t.put(135, y + 6, z, banner(COLOURS[i], "west"))
     garland(t, [(136, y + 7, z) for z in range(230, 234)], 12, 1.0)
     for name, row in STALLS.items():
-        stall(t, *row)
+        if name != "fish":  # hers is on the quay
+            stall(t, *row)
     for x, z in BOARDS:
         for i in range(3):
             t.put(x + i, y, z, "oak_slab[type=top" + DRY)

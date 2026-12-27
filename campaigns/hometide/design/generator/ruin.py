@@ -139,9 +139,11 @@ class Ruin:
         ground = open_top and up <= 0 and up >= -9
         wall = smooth(12, x + z, y * 1.4, 4.2) + 0.08 * (r - 0.5)
         if n in EARTH or n in ("dirt_path", "packed_mud"):
-            return self.silt(x, y, z, r) if open_top else state
+            if not open_top and (abs(x - 122) > 24 or z < 225 or y < 60):  # the banks beside the street are as wet as its ground
+                return state
+            return self.silt(x, y, z, r) if open_top else "rooted_dirt" if r < 0.12 else "mud" if smooth(35, x + z, y * 2, 3.0) + 0.3 * (r - 0.5) > 0.5 else "tuff"
         if n in ("sand", "sandstone"):
-            return self.silt(x, y, z, r) if ground and smooth(13, x, z, 5.5) > 0.4 else state
+            return self.silt(x, y, z, r) if ground and smooth(13, x, z, 5.5) + 0.3 * (r - 0.5) > 0.3 else state
         if n in STONE:
             if ground:  # the paving, under drifts of silt, with weed in the joints beside them
                 drift = smooth(13, x, z, 6.0) + 0.1 * (r - 0.5)
@@ -177,6 +179,8 @@ class Ruin:
             return AIR if h(37, x, z) < 0.45 else ("brown" if h(38, x, z) < 0.5 else "gray") + "_wall_banner" + p
         if n.startswith("cave_vines"):
             return "pale_hanging_moss[tip=%s]" % ("false" if n.endswith("plant") else "true")
+        if n in ("oak_fence", "spruce_fence"):
+            return "dark_oak_fence" + p
         if n == "lantern":
             return "soul_lantern" + p
         if n in FLOWERS:
@@ -192,7 +196,7 @@ class Ruin:
                 return AIR
             return pick(r, (3, state), (4, "mangrove_roots[waterlogged=false]")) if "azalea" not in n else "mangrove_roots[waterlogged=false]" if r < 0.35 else AIR
         if n in ("hay_block", "melon", "pumpkin", "jack_o_lantern"):
-            return pick(r, (3, "dried_kelp_block"), (2, "dead_horn_coral_block"), (1, "moss_block"))
+            return pick(r, (3, "dried_kelp_block"), (2, "dead_horn_coral_block"), (1, "pale_moss_block"))
         if n.endswith(("carpet", "banner", "torch")) or n in ("water_cauldron", "cake") or n.endswith("_bed"):
             return "cauldron" if n == "water_cauldron" else AIR
         if n.endswith("_door"):
@@ -207,12 +211,12 @@ class Ruin:
 
     def silt(self, x, y, z, r):
         """What the sea laid down: grey, and never deep enough to hold a foot."""
-        m = smooth(34, x, z, 4.5) + 0.3 * (r - 0.5)  # one drift into the next, a cell at a time
+        m = smooth(34, x, z, 4.5) + 0.55 * (r - 0.5)  # one drift into the next, a cell at a time
         if m < 0.36:
             return "tuff"
         if m < 0.56:
             return "gravel" if full(self.w.get(x, y - 1, z)) else "tuff"
-        return "mud" if m < 0.8 else "moss_block"
+        return "mud" if m < 0.8 else "pale_moss_block"
 
     def floor(self, x, y, z):
         return thin(self.w.get(x, y + 1, z)) and thin(self.w.get(x, y - 1, z))
@@ -274,7 +278,7 @@ class Ruin:
                 pools.append((x, y, z))
                 continue
             if at_wall and not clear and smooth(30, x, z, 4.0) > 0.56:
-                w.put(*c, pick(r, (4, "mud"), (2, "packed_mud"), (1, "dead_brain_coral_block"), (2, "moss_block")))
+                w.put(*c, pick(r, (4, "mud"), (2, "packed_mud"), (1, "dead_brain_coral_block"), (2, "pale_moss_block")))
                 if r > 0.5 and w.get(x, y + 2, z) == AIR:
                     w.put(x, y + 2, z, self.coral(x, y + 2, z))
                 continue
@@ -317,11 +321,14 @@ class Ruin:
 
     def heap(self, i, x, y, z):
         w = self.w
-        w.put(x, y, z, "dead_brain_coral_block")
-        w.put(x, y + 1, z, ("verdant_froglight[axis=y]", "sea_lantern", "verdant_froglight[axis=y]")[i % 3])
-        for a, b in SIDES.values():
-            if w.get(x + a, y, z + b) == AIR and full(w.get(x + a, y - 1, z + b)):
-                w.put(x + a, y, z + b, "dead_%s_coral_fan%s" % (CORAL[i % 5], DRY))
+        w.put(x, y, z, "sea_lantern" if i % 3 else "verdant_froglight[axis=y]")
+        w.put(x, y + 1, z, "dead_%s_coral_fan%s" % (CORAL[i % 5], DRY))
+        for k, (a, b) in enumerate(SIDES.values()):  # coral grown up round it on two sides or three
+            c = (x + a, y, z + b)
+            if w.holds(*c) and w.get(*c) == AIR and full(w.get(x + a, y - 1, z + b)) and c not in self.keep:
+                shut = (i + k) % 4 < 2 and (x + a, z + b) not in self.near and not lane(x + a, z + b) and all(
+                    thin(w.get(x + 2 * a + j * b, y, z + 2 * b + j * a)) for j in (-1, 0, 1))
+                w.put(*c, "dead_%s_coral_%s" % (CORAL[i % 5], "block" if shut else "fan" + DRY))
 
     def settle(self):
         """Whatever has lost what it hung on or stood on is gone too."""
@@ -398,6 +405,24 @@ def night(town, castle):
 WRECK = (106, 56, 485, 501)  # her keel's column and height, and the rows she lies along
 
 
+SMACKS = ((129, 476, 8),)  # a small boat on the harbour's floor, the way she settled
+
+
+def smack(t, i, x, z, long):
+    """A fishing boat lying over on one side: that side's planks in the silt, the other's half gone, the mast across her."""
+    y, lean = sorted(floor(t, x, z + k) for k in range(long))[long // 2] + 1, 1 if i % 2 else -1
+    for k in range(long):
+        wide = 2 if 0 < k < long - 1 else 1
+        t.put(x, y, z + k, "dark_oak_planks" if h(48, i, k) < 0.85 else "mud")
+        for j in range(1, wide + 1):
+            for side, gone in ((lean, 0.1), (-lean, 0.45)):
+                if h(49, i, k, j * side) >= gone:
+                    t.put(x + side * j, y + j - (side == lean), z + k, "spruce_planks" if h(50, i, k, j) < 0.5 else "stripped_spruce_wood[axis=z]")
+    for j in range(5):
+        if t.get(x + lean * (j - 1), y + 2, z + 2).startswith(("water", AIR)):
+            t.put(x + lean * (j - 1), y + 2, z + 2, "stripped_spruce_log[axis=x]")
+
+
 def seabed(t):
     """Silt, coral in heaps with a light in some, and the ribs of a ship that never left."""
     for x in range(92, 142):
@@ -406,8 +431,8 @@ def seabed(t):
             if y > 60 or split(t.get(x, y, z))[0] not in ("sand", "sandstone", "gravel", "stone", "dirt", "clay"):
                 continue
             n, r = smooth(41, x, z, 5.0), h(42, x, z)
-            n += 0.14 * (r - 0.5)
-            t.put(x, y, z, "dead_brain_coral_block" if n < 0.22 else "gravel" if n < 0.5 else "clay" if n < 0.76 else "packed_mud")
+            n += 0.4 * (r - 0.5)
+            t.put(x, y, z, "dead_brain_coral_block" if n < 0.22 else "gravel" if n < 0.45 else "tuff" if n < 0.6 else "mud")
             if any(abs(x - a) < 3 and abs(z - b) < 3 for a, b in ((123, 487), (128, 493), (122, 480))) or 115 <= x <= 121 and z > 481:
                 continue
             q = h(43, x, z)
@@ -425,6 +450,8 @@ def seabed(t):
         t.put(x, y + 2, z, "verdant_froglight[axis=y]")
     t.put(112, 55, 489, "dead_brain_coral_block")  # and one in the dark under the jetty
     t.put(112, 56, 489, "sea_lantern")
+    for i, (x, z, long) in enumerate(SMACKS):
+        smack(t, i, x, z, long)
     x0, y0, z0, z1 = WRECK
     # ribs all of one shape, a pair every second row, narrowing to the stem; the keel under them; two strakes left a side
     curve = ((1, 0), (2, 0), (3, 1), (4, 2), (4, 3), (4, 4), (3, 5))
