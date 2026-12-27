@@ -113,10 +113,12 @@ def everyone_in(lo, hi):
         slab(k, *side) for k in range(3) for side in (((-FAR, -60, -FAR)[k], lo[k]), (hi[k], (FAR, 320, FAR)[k]))]
 
 
+# A box holds the whole body, not its middle: it reaches as far as a body at the very edge of the last chair; the height
+# keeps out who only stands beside them.
 CHOICE = {  # condition: (where, the anchor the play goes to, what it says when they are all there; who is close by, and what they are told)
     "aboard": (everyone_in((115.6, 62.8, 483.0), (121.4, 68, 496.6)), "boat", "Everybody is aboard.",
                "x=114,y=62,z=481,dx=9,dy=5,dz=17", "The boat leaves when everybody is aboard."),
-    "in-the-chairs": (everyone_in((104.8, 64.3, 459.4), (109.2, 68, 461.8)), "chair-1", "Everybody has a chair.",
+    "in-the-chairs": (everyone_in((104.3, 64.3, 459.4), (109.7, 68, 461.8)), "chair-1", "Everybody has a chair.",
                       "x=103,y=63,z=457,dx=8,dy=4,dz=7", "A chair each. Step up onto one, all of you.")}
 SURE = 3  # seconds the whole party stays there before it counts
 
