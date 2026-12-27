@@ -351,6 +351,6 @@ execute if score breakfast/second_t ht_day matches 1024 run rotate @e[type=minec
 execute if score breakfast/second_t ht_day matches 1024 run rotate @e[type=minecraft:mannequin,tag=ht_day_inga,limit=1] -113.2 -74.0
 execute if score breakfast/second_t ht_day matches 1024 run rotate @e[type=minecraft:mannequin,tag=ht_day_hedda,limit=1] -90 -50
 execute if score breakfast/second_t ht_day matches 1082 run function {{own:day/faces/smiling}}
-execute if score breakfast/second_t ht_day matches 1131 run function {{own:day/breakfast/off_the_table}}
-execute if score breakfast/second_t ht_day matches 1136 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:cat,tag=ht_day_kelda,limit=1] ~7.55 ~ ~0.78 72.0 -14.0
-execute if score breakfast/second_t ht_day matches ..1197 run schedule function {{own:day/breakfast/second_tick}} 1t
+execute if score breakfast/second_t ht_day matches 1151 run function {{own:day/breakfast/off_the_table}}
+execute if score breakfast/second_t ht_day matches 1156 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:cat,tag=ht_day_kelda,limit=1] ~7.55 ~ ~0.78 72.0 -14.0
+execute if score breakfast/second_t ht_day matches ..1217 run schedule function {{own:day/breakfast/second_tick}} 1t

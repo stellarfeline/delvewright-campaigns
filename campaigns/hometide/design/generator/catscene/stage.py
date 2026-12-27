@@ -231,7 +231,7 @@ def smell():
     t.save()
 
 
-SECOND = {"chicken": 8, "stew": 5, "cakes": 4, "rows": 2, "head": 4, "cat": 4, "guest": 5, "again": 6, "maren": 4, "answer": 8, "paw": 6, "dark": 3}
+SECOND = {"chicken": 8, "stew": 5, "cakes": 4, "rows": 2, "head": 4, "cat": 4, "guest": 5, "again": 6, "maren": 4, "answer": 8, "paw": 7, "dark": 3}
 AT, SECOND_ENDS = starts(SECOND.values())
 AT = dict(zip(SECOND, AT))
 PUSH, CRASH = {}, {}  # dish: the tick she starts on it, the tick its plate breaks

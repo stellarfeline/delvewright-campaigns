@@ -118,7 +118,7 @@ def inspects(lengths):
     shots = [dish("chicken"), dish("stew"), dish("cakes"), row("rows", 133, 87, 240, (122, 84, 240)), row("head", 125, 85, 241, (137, 88, 240)),
              row("cat", 132, 85, 241, (131, 85, 240)), shot(SECOND["guest"], [(123, 92, 240), (124, 93, 240)], (137, 95, 240)),
              row("again", 125, 85, 241, (137, 88, 240)), row("maren", 130, 86, 240, (129, 85, 238)), row("answer", 130, 85, 239, (131, 85, 240)),
-             row("paw", 121, 91, 256, (137, 91, 240)), black(SECOND["dark"])]
+             row("paw", 117, 96, 262, (137, 90, 240)), black(SECOND["dark"])]
     rows = []
     for n in x:
         hit = CRASH[n]
@@ -142,7 +142,7 @@ def inspects(lengths):
         (BLOW, [clip("cat-paw", "fall")]), (hit - 2, [clip("cat-guest", "flat")]),
         (hit, [HUSH, from_table("entity.generic.explode", 138, 86, 240, 3.0, 0.5), from_table("block.wool.fall", 138, 86, 240, 3.0, 0.5),
                smoke("explosion", 138, 85, 240, 8, (6, 0.6, 6)), smoke("campfire_cosy_smoke", 138, 85, 240, 60, (8, 0.4, 8), 0.05)]),
-        (hit + 24, [f("lamps_out"), from_table("block.candle.extinguish", 120, 90, 240, 3.0, 0.7)]),
+        (hit + 46, [f("lamps_out"), from_table("block.candle.extinguish", 120, 90, 240, 3.0, 0.7)]),
         # nothing; and then one sizzle
         (AT["dark"], [HUSH, clip("cat-paw", "gone"), clip("cat-guest", "gone")]), (AT["dark"] + 12, [blind(3)]),
         (AT["dark"] + 22, [sound("block.lava.extinguish", volume=1.0, pitch=0.8), sound("block.fire.extinguish", volume=1.0, pitch=0.6)]),
@@ -162,7 +162,7 @@ def served():
 def breakfast():
     a, end = starts((2, 6, 5))
     gulls = [(a[1] + k, [from_table("entity.parrot.ambient", x, 94, 232, 1.0, p, "neutral")]) for k, x, p in ((8, 112, 1.6), (52, 130, 1.9), (96, 104, 1.7))]
-    return [cut([black(2), shot(6, [(108, 104, 230), (110, 103, 231)], (126, 84, 246)), shot(5, [(113, 86, 241)], (115, 85, 238))],
+    return [cut([black(2), shot(6, [(108, 104, 230), (110, 103, 231)], (126, 84, 246)), shot(5, [(112, 87, 243)], (115, 84, 239))],
                 [f("last_click")], "present"), steps(
         (4, [HUSH, clip("cat-platter", "gone"), clip("cat-bones", "lie"), clip("cat-last-piece", "rest"), f("morning"),
              {"type": "set-time", "time": {"daytime": 1200}},
