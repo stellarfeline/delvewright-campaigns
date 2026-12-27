@@ -189,7 +189,7 @@ says({
     "This dish is done.": "这道做好了。",
     "Use the roasting pot": "把鸡烤上",
     "On the counter, in the bakery.": "鸡在面包房柜台上的陶罐里。",
-    "Sigurd: Golden! No nibbling on the way. ...Oh, go on. Have some more!": "西格德：金黄金黄的！路上不许偷吃。……行吧行吧，多吃点！",
+    "Sigurd: Golden! No nibbling on the way. ...Oh, go on. Just the one.": "西格德：金黄金黄的！路上不许偷吃。……行吧行吧，就一口。",
     "Use the stew pot": "把萝卜炖上",
     "In the bakery, by the window.": "炖锅在面包房里，靠窗。",
     "Sigurd: Turnips! They'll put some flesh on you.": "西格德：萝卜好，萝卜养人！",
@@ -245,9 +245,9 @@ says({
     "\"Eat, eat!\"": "“吃呀，吃呀！”",
     "Nobody else takes a bite.": "镇上的人，自己一口没动。",
     "\"Guests first. We can wait.\"": "“先紧着客人，我们不急。”",
-    "Your chair. \"This is the cat's.\"": "你的椅子。“这是猫的。”",
-    "Your chair, at the foot of the table.": "你的椅子，在长桌最末。",
-    "You eat standing up.": "你站着吃完的。",
+    "Your chair. \"This is the cat's.\"": "猫占了你的椅子。“这是猫的。”",
+    "Your chair, at the foot of the table.": "你的椅子在长桌最末。",
+    "You eat standing up.": "这顿饭，你站着吃完的。",
     "Starring the whole town": "领衔主演：全体镇民",
     "Lighting: our guests": "灯光：各位客人",
     "Drinks: our guests": "酒水：各位客人",
@@ -270,7 +270,7 @@ says({
     "Pull the cord, and get off the table.": "拉灯绳，从桌上下来。",
     "It hangs down right over your head.": "灯绳就垂在头顶，拉一把。",
     "The lamp cord is overhead.": "灯绳就垂在头顶。",
-    "The ropes burn through.": "灯砸下来，火把你身上的绳子烧断了。",
+    "The ropes burn through.": "灯砸下来，火烧断了你身上的绳子。",
 })
 
 # --- 第一堆火，兵器架 ----------------------------------------------------------------------
@@ -414,9 +414,9 @@ says({
     "One chair each. Step up onto one, all of you.": "一人一把椅子，站上去就算入座。",
     "Everybody has a chair.": "都入座了。",
     "Call it a night": "就这么收场",
-    "The evening ends here, on \"Slipping Away\". To play on, put the list down.": "今晚停在这个结局：“趁乱逃走”。还想接着玩，合上名单就行。",
-    "The evening ends here, on \"Dinner Is Served\". To play on, put the list down.": "今晚停在这个结局：“开席了”。还想接着玩，合上名单就行。",
-    "The evening ends here, on \"A Chair at the Table\". To play on, put the list down.": "今晚停在这个结局：“坐下入伙”。还想接着玩，合上名单就行。",
+    "The evening ends here, on \"Slipping Away\". To play on, put the list down.": "今晚就以“趁乱逃走”收场。还想接着玩，合上名单就行。",
+    "The evening ends here, on \"Dinner Is Served\". To play on, put the list down.": "今晚就以“开席了”收场。还想接着玩，合上名单就行。",
+    "The evening ends here, on \"A Chair at the Table\". To play on, put the list down.": "今晚就以“坐下入伙”收场。还想接着玩，合上名单就行。",
 })
 
 says({  # 趁乱逃走
