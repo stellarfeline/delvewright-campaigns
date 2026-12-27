@@ -251,7 +251,7 @@ def lock():
         after_each={"onto-the-mud": [*comes("mud"), say("Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!"),
                                      devices.if_up(steps((40, lay(["mud"], "glowing", 30, 0))), "oil")]},
         done=[flag("lock-off"), put("last-stand", 1), run("night/rush_begins"),  # who is owed is read before they are sent away
-              *({"type": "despawn-wave", "wave": "wave/" + w, "when": {"requires_state": [{"op": "at-least", "state": "state/up-" + w, "value": 1}]}} for w in LEFT), sound("block.bell.use", "bell-rope", 8.0, 0.5),
+              *(dict(run("night/ran_past_" + w), when={"requires_state": [{"op": "at-least", "state": "state/up-" + w, "value": 1}]}) for w in LEFT), *gone(LEFT), sound("block.bell.use", "bell-rope", 8.0, 0.5),
               say("The lock is off. The whole town heard it."), say("Get up out of the harbour, onto the quay!"), devices.if_up(say("Two lamps hang over the quay. Pull their cords."), "lamp-1")])
 
 
@@ -322,11 +322,12 @@ def functions():
     words = json.dumps({"translate": "delve.%s.obj.the-rush.the-last-of-them.title" % NAME, "fallback": LEFT_STANDING})
     n = lambda name, v, how="set": "scoreboard players %s %s %s %d" % (how, name, S, v)
     owe = lambda w: "owe-" + w
-    write("rush_begins", "# Who is owed: the rush, and whoever the party ran past. How many are left, over everybody's screen, until none is.",
+    write("rush_begins", "# Who is owed: the rush; whoever the party ran past is added after it (ran_past_*). How many are left, over everybody's screen, until none is.",
           *(n(owe(w), 1) for w in devices.RUSH), *(n(owe("late-" + w), 0) for w in LEFT),
-          *("execute if score {{score:state/up-%s}} matches 1.. run %s" % (w, n(owe("late-" + w), 1)) for w in LEFT),
           'bossbar add %s ""' % bar, "bossbar set %s color red" % bar, "bossbar set %s max 40" % bar, n("rush", 1), n("age", PATIENCE), n("next", 0), n("came", 0),
           "schedule function {{own:night/rush_count}} 10t")
+    for w in LEFT:
+        write("ran_past_" + w, "# Some of these still stand where the party ran past them: they are owed at the quay.", n(owe("late-" + w), 1))
     write("rush_again", "# Whoever still stands is owed again; they are sent away after this.",
           *("execute if score {{score:state/up-%s}} matches 1.. run %s" % (w, n(owe(w), 1)) for w in LAST), *("execute if score %s %s matches 2 run %s" % (owe(w), S, n(owe(w), 1)) for w in LAST),
           n("age", PATIENCE), n("next", 0), n("came", 0))
