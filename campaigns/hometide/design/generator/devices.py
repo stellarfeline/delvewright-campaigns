@@ -17,11 +17,13 @@ FUNCTIONS = os.path.join(CAMPAIGN, "content", "function", "night")
 
 RUSH = ["rush-west", "rush-east", "rush-town"]
 # which bodies can be standing under which lamp, and below which casks
-IN_LAMP = {1: ["mud", *RUSH], 2: ["mud", *RUSH], 3: ["doors", "hanne"], 4: ["hanne", "mid", "doors"],
-           5: ["mid", "eaves", "hanne"]}
+IN_LAMP = {1: ["mud", *RUSH, "guest"], 2: ["mud", *RUSH, "guest"], 3: ["doors", "hanne", "guest"],
+           4: ["hanne", "mid", "doors", "guest"], 5: ["mid", "eaves", "hanne", "guest"]}
 UNDER = {"high": ["low"], "low": ["mid", "eaves"]}
+DISH_MATS = (1, 2, 3)  # the lamps with a mat for a dish beside them (guest.py)
 HALF = (4, 3, 4)  # a lamp's light: half the box
 BURN, SMOULDER, CASK = 28, 6, 26
+GUEST_LAMP, GUEST_CASK = 60, 45  # what they do to the Guest, before its coats take their part
 
 NEEDS = {**{"lamp-%d" % n: "lamp-%d" % n for n in LAMPS}, **{"cask-%d" % n: "casks-%s" % rigs.run_of(n) for n in CASKS},
          "bell": "bell", "dish": "dish"}
@@ -65,7 +67,10 @@ def restored():
     for n in CASKS:
         a = "cask-%d" % n
         out += [if_up(e, NEEDS[a]) for e in (put(spent(a), 0), clip(a, "rest"))]
-    return out + [if_up(put(spent(k), 0), k) for k in ("bell", "dish")]
+    out += [if_up(put(spent(k), 0), k) for k in ("bell", "dish")]
+    out += [if_up(e, "dish") for n in DISH_MATS for e in (put(spent("dish-%d" % n), 0), clip("dish-%d" % n, "gone"))]
+    import guest  # which is built out of this module
+    return out + guest.stands_again()
 
 
 def device(id, anchor, block, not_yet, key, effects, first=None):
@@ -85,7 +90,8 @@ def lamp(n):
     return device("pull-lamp-%d" % n, "cord-%d" % n, "iron_chain[axis=y,waterlogged=false]", "The cord of a street lamp.", a, [steps(
         (0, [clip(a, "fall"), sound("block.chain.break", a, 2.0, 0.7)]),
         (rigs.FALL, [sound("block.glass.break", a, 2.0, 0.6), sound("entity.generic.explode", a, 1.2, 1.3),
-                     puff("explosion", a, 4, (1.5, 0.5, 1.5)), *fire, *strike(IN_LAMP[n], BURN, "fire", where)]),
+                     puff("explosion", a, 4, (1.5, 0.5, 1.5)), *fire, *strike(IN_LAMP[n], BURN, "fire", where),
+                     *strike(["guest"], GUEST_LAMP, "generic", where), *lay(["guest"], "slowness", 3, 6, where), run("night/guest/lamp_%d" % n)]),
         *burning, (100, [run("night/lamps/out_%d" % n)]))])
 
 
@@ -93,11 +99,14 @@ def cask(n):
     a, side = "cask-%d" % n, rigs.run_of(n)
     rows = [(0, [clip(a, "roll"), sound("block.wood.break", a, 2.0, 0.7)])]
     for tick, mark in rigs.blows(n):
+        high = box(mark, 2, 2, 1)
+        thing = [*strike(["guest"], GUEST_CASK, "generic", high), *lay(["guest"], "slowness", 4, 6, high), *lay(["guest"], "weakness", 4, 5, high),
+                 run("night/guest/cask_" + mark[len("roll-"):].replace("-", "_"))]
         where = box(mark, 2, 1, 1)
         # Nothing the game deals throws a body back: what lives is tossed off its feet instead, and lands slow.
         rows.append((tick, [sound("block.barrel.close", mark, 2.0, 0.55), puff("dust_plume", mark, 8, (1.0, 0.1, 0.3)),
                             *strike(UNDER[side], CASK, "generic", where), *lay(UNDER[side], "levitation", 1, 3, where),
-                            *lay(UNDER[side], "slowness", 4, 6, where)]))
+                            *lay(UNDER[side], "slowness", 4, 6, where), *thing]))
     foot = "roll-%s-%d" % (side, len(ROLLS[side]) - 1)
     rows.append((rigs.TICKS[n]["roll"], [sound("entity.zombie.break_wooden_door", foot, 1.5, 0.9), run("night/staves_" + side),
                                          puff("splash", foot, 60, (1.5, 0.3, 1.0))]))
@@ -114,6 +123,7 @@ def bell():
     return device("ring-the-bell", "bell-top", "iron_chain[axis=y,waterlogged=false]", "The bell's rope.", "bell", [
         sound("block.bell.use", "bell-top", 4.0, 0.6), sound("block.bell.resonate", "bell-top", 4.0, 0.7),
         *lay(DAZED, "slowness", 15, 6), *lay(DAZED, "weakness", 15, 4), *lay(DAZED, "glowing", 15, 0),
+        *lay(["guest"], "slowness", 10, 6), *lay(["guest"], "weakness", 10, 5), run("night/guest/dazed"),
         say("The bell rings. All of them in the cathedral stop, and look up.")])
 
 
@@ -149,7 +159,7 @@ def functions():
 def part():
     functions()
     slow = [if_up(e, "lamp-%d" % n, [eq(spent("lamp-%d" % n), 0)])
-            for n in LAMPS for e in lay(IN_LAMP[n], "slowness", 2, 3, box("lamp-%d" % n, *HALF))]
+            for n in LAMPS for e in lay([w for w in IN_LAMP[n] if w != "guest"], "slowness", 2, 3, box("lamp-%d" % n, *HALF))]
     return {
         "state": [{"id": "state/" + spent(k), "scope": "party", "initial": 0, "note": "1 once it has been used, until the party rests."}
                   for k in NEEDS],

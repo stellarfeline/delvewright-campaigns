@@ -401,6 +401,10 @@ def night(town, castle):
         for i, cell in enumerate(HEAPS):
             if box.holds(*cell) and full(box.get(cell[0], cell[1] - 1, cell[2])) and thin(box.get(*cell)):
                 r.heap(i, *cell)
+        if box is town:  # the weather took what some of the awnings still held by
+            for name, (row, y0, _) in sorted(FESTIVAL.items()):
+                if name.startswith("stall-"):
+                    down.loosen(row, y0, y0 + 8, {})
         r.settle()
         box.flatten()
 

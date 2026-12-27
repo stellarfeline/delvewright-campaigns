@@ -1,0 +1,21 @@
+# It is ashore: what it looks like, and the clock of the fight.
+scoreboard objectives add ht_night dummy
+scoreboard players set hold ht_night 0
+scoreboard players set held ht_night 0
+scoreboard players set lost ht_night 0
+scoreboard players set jaws ht_night 0
+scoreboard players set gait ht_night 0
+scoreboard players set settled ht_night 0
+scoreboard players set far ht_night 0
+scoreboard players set beam ht_night 0
+scoreboard players set still ht_night 0
+scoreboard players set at-x ht_night 0
+scoreboard players set at-z ht_night 0
+scoreboard players set mild ht_night 1
+execute store result score guests ht_night if entity @a[gamemode=!spectator]
+execute if score met ht_night matches 1 run scoreboard players set guests ht_night 0
+scoreboard players set met ht_night 1
+scoreboard players set ashore ht_night 1
+function {{own:night/guest/made}}
+execute at {{body:wave/guest}} run playsound minecraft:entity.elder_guardian.curse hostile @a ~ ~ ~ 2 0.6
+schedule function {{own:night/guest/step}} 2t
