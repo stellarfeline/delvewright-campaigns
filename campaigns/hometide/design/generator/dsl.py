@@ -53,6 +53,11 @@ def say(text, style="chat"):
     return {"type": "narrate", "style": style, "text": text}
 
 
+def card(title, under=" "):
+    """A title card. A subtitle is said with a blank title over it, so the title comes after it."""
+    return [say(under, "subtitle"), say(title, "title")]
+
+
 def carry(to, *offset):
     mark = {"anchor": "anchor/" + to}
     if offset:
@@ -109,12 +114,7 @@ def quest(id, act, goal, tasks, armed=None, needs=(), optional=False, opens=None
 
 def bonfire(anchor):
     return {"type": "bonfire", "anchor": "anchor/" + anchor, "prop": prop("campfire"),
-            "answers": {"not_yet": "Cold ashes."}}
-
-
-def scene(name, text):
-    """A scene nobody has staged yet: one line on the screen in its place. Find them all by `SCENE`."""
-    return say("[SCENE %s] %s" % (name, text))
+            "answers": {"not_yet": "Cold ashes. It is not lit."}}
 
 
 def at(anchor, *offset):

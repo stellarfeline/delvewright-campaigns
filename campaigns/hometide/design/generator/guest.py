@@ -14,6 +14,7 @@ import angler
 import devices
 import endings
 import hides
+import tells
 from acts import *
 from devices import S, box, lay, write
 from dsl import *
@@ -180,9 +181,9 @@ def functions():
           "scoreboard players remove coats %s 1" % S,
           "particle minecraft:splash ~ ~4 ~ 2.6 2.4 2.6 0.2 300 force", "particle minecraft:cloud ~ ~4 ~ 2.2 2 2.2 0.08 60 force",
           here("entity.generic.extinguish_fire", 2, 0.6), here("entity.elder_guardian.hurt", 2, 0.6),
-          *('execute if %s run title @a[distance=..48] actionbar "%s"' % (on("coats", str(n)), t) for n, t in (
-              (2, "The harbour runs off it. There is weed underneath."), (1, "The weed is gone. There is stone underneath."),
-              (0, "Nothing is left between you and it."))))
+          *("execute if %s run %s" % (on("coats", str(n)), tells.cue("coat-%d" % n, t)) for n, t in (
+              (2, "The sea water runs off it. There is weed underneath."), (1, "The weed is gone. There is stone underneath."),
+              (0, "The stone is gone. Now it is only the Guest."))))
     held = lambda what, ticks: [score("held", what), score("hold", ticks), score("lost", 0)]
     guest("burnt", *held(STAGGER, 56), "function " + fn("sheds"))
     guest("floored", "execute if %s run return 0" % on("held", str(FLOORED)), *held(FLOORED, 84), here("entity.warden.attack_impact", 2, 0.5),
@@ -191,7 +192,7 @@ def functions():
           score("glare", 1), "schedule function %s 10t" % fn("glare_ends"))
     guest("glare_ends", score("glare", 0))
     guest("dazed", "execute as %s at @s run function %s" % (BODY, fn("listens")))
-    guest("listens", *held(DAZED, 200), 'title @a[distance=..64] actionbar "It thinks dinner is over."')
+    guest("listens", *held(DAZED, 200), tells.cue("dazed", "It thinks dinner is over."))
     inside = lambda mark, x, y, z: "execute positioned {{pos:anchor/%s}} positioned ~%d ~%d ~%d as %s if entity @s[dx=%d,dy=%d,dz=%d] at @s run " % (
         mark, -x, -y, -z, BODY, 2 * x, 2 * y, 2 * z)
     for n in devices.LAMPS:
@@ -206,7 +207,7 @@ def functions():
               "execute unless %s run return 0" % on("dish-%d" % n, "1.."),
               inside("dish-%d" % n, 4, 4, 4) + "return run function " + fn("eats_%d" % n), "schedule function %s 5t" % fn("smells_%d" % n))
         guest("eats_%d" % n, score("dish-%d" % n, 0), score("eaten-%d" % n, 1), *held(FED, 180), here("entity.strider.eat", 2, 0.5),
-              'title @a[distance=..48] actionbar "It bends down to the plate."', "schedule function %s 180t" % fn("licks_%d" % n))
+              tells.cue("eats", "It bends down to the dish."), "schedule function %s 180t" % fn("licks_%d" % n))
         guest("licks_%d" % n, score("eaten-%d" % n, 0))
     # it goes under, and what it had lost is owed when it comes up
     guest("under", "execute as %s store result score hp %s run data get entity @s Health" % (BODY, S),
@@ -293,10 +294,10 @@ def stands_again():
 def dish_mat(n):
     a = "dish-%d" % n
     return {"id": "trigger/dish-under-lamp-%d" % n, "at": "anchor/" + a, "on": {"on": "use"}, "once": False, "audience": "presser",
-            "prop": prop("white_carpet"), "answers": {"not_yet": "A mat. Room for a dish."}, "highlight": {"within": 6},
+            "prop": prop("white_carpet"), "answers": {"not_yet": "A mat, for a dish."}, "highlight": {"within": 6},
             **gate(["quay-fire-lit"], state=[eq("guest", 3), eq("spent-" + a, 0)]), "requires_conditions": ["condition/up-dish"],
             "effects": [put("spent-" + a, 1), clip(a, "rest"), run("night/guest/dish_%d" % n), sound("block.decorated_pot.place", a, 1.4, 1.1),
-                        say("A dish on the mat, under the lamp.", "actionbar")]}
+                        say("The dish is on the mat, under the lamp.", "actionbar")]}
 
 
 def part():
@@ -317,13 +318,13 @@ def part():
                  *struck(angler.TICKS["rise"] + 30))]
     under = [put("guest", 2), run("night/guest/under"), {"type": "despawn-wave", "wave": "wave/guest"}, steps(
         (6, [only(clip("guest", "wait"), "guest-far"), only(put("guest", 1), "guest-far"),
-             only(say("It has gone back to the harbour. It waits.", "actionbar"), "guest-far")]),
+             only(say("It has gone back into the harbour. It is waiting.", "actionbar"), "guest-far")]),
         *((t, [only(e, "guest-close") for e in es]) for t, es in ashore(40)))]
     return {
         "quests": [quest("the-guest", 3, "Bring the Guest of Honour down.", [
             task("when", "wake-it", "bay", "Strike the Guest of Honour", "It stands in the harbour, and waits until you do.",
                  condition="condition/guest-struck", told=beat("opens", "The party strikes the Guest of Honour, and it comes ashore.")),
-            task("when", "bring-it-down", "quay", "Bring the Guest of Honour down", "It is slow. What you made ready by day works on it too.",
+            task("when", "bring-it-down", "quay", "Bring the Guest of Honour down", "It is slow. Everything you set up by day works on it too.",
                  condition="condition/guest-is-down", after=["obj/wake-it"],
                  told=beat("loses", "For the first time in three hundred years, the Guest of Honour falls.", "wave/guest"))],
             "the-rush", opens=beat("arrives", "The Guest of Honour has come.", "wave/guest"),
@@ -333,7 +334,7 @@ def part():
                 (132, [flag("tide-is-in")]),
                 (150, [when(say("Maren, at the quay's edge: Well, that was something."), state=[eq("breakfast", 0)])]),
                 (200, [when(say("Maren: It doesn't die, though. There's your boat."), state=[eq("breakfast", 0)])]),
-                (260, [when(say("Maren: Or will you stay? There are four good chairs, and as you can see, we're short of hands."), state=[eq("breakfast", 0)])]))])],
+                (260, [when(say("Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands."), state=[eq("breakfast", 0)])]))])],
         "waves": [GUEST],
         "state": [{"id": "state/guest", "scope": "party", "initial": 0, "note": "0 not yet, 1 waits, 2 coming ashore, 3 fighting, 4 down, 5 getting up."},
                   {"id": "state/up-guest", "scope": "party", "note": "Whether its body still stands.",

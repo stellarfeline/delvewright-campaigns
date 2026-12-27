@@ -10,6 +10,7 @@ Two rules of the engine this shape rests on:
 - a guest list's offer repeats its gate on its effects, because the producer table reads the offer's own gate as open."""
 import devices
 import scenes
+import tells
 import town
 from acts import *
 from dsl import *
@@ -50,7 +51,8 @@ def after(n):
 
 def back_to_the_fire():
     """A bad ending ends where the party's last fire burns."""
-    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"])]
+    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"]),
+            say("The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.")]
 
 
 WIPE = {"on": "wipe"}
@@ -71,8 +73,8 @@ def guest_list(id, anchor, needs):
     """The prop beside a night fire. It shows one line, for the ending the party saw last; before any, whose list it is."""
     return {"id": "shop/" + id, "anchor": "anchor/" + anchor, "title": "Maren's Guest List",
             "prop": prop("oak_sign[rotation=0,waterlogged=false]"),
-            "offers": [{"label": "Call it a night: " + TITLES[n], **gate([*needs, sees(n)], state=[eq("last-seen", n)]),
-                        "tooltip": "Your evening ends on %s. Or put the list down: the night isn't over, and there are other ways it can end." % TITLES[n],
+            "offers": [{"label": "Call it a night", **gate([*needs, sees(n)], state=[eq("last-seen", n)]),
+                        "tooltip": "The evening ends here, on \"%s\". To play on, put the list down." % TITLES[n],
                         "effects": call_it(n, needs)} for n in BAD]}
 
 
@@ -112,7 +114,7 @@ CHOICE = {  # condition: (where, the anchor the play goes to, what it says when 
     "aboard": (everyone_in((115.6, 62.8, 483.0), (121.4, 68, 496.6)), "boat", "Everybody is aboard.",
                "x=114,y=62,z=481,dx=9,dy=5,dz=17", "The boat leaves when everybody is aboard."),
     "in-the-chairs": (everyone_in((104.3, 64.3, 459.4), (109.7, 68, 461.8)), "chair-1", "Everybody has a chair.",
-                      "x=103,y=63,z=457,dx=8,dy=4,dz=7", "A chair each. Step up onto one, all of you.")}
+                      "x=103,y=63,z=457,dx=8,dy=4,dz=7", "One chair each. Step up onto one, all of you.")}
 SURE = 3  # seconds the whole party stays there before it counts
 
 
@@ -124,8 +126,8 @@ def counted():
         out += ["scoreboard players set there %s 0" % S, here + "scoreboard players set there %s 1" % S,
                 "execute if score there %s matches 1 run scoreboard players add %s %s 1" % (S, c, S),
                 "execute unless score there %s matches 1 run scoreboard players set %s %s 0" % (S, c, S),
-                'execute unless score there %s matches 1 run title @a[gamemode=adventure,%s] actionbar "%s"' % (S, near, how),
-                'execute if score %s %s matches 1 run title @a actionbar "%s"' % (c, S, words)]
+                "execute unless score there %s matches 1 if entity @a[gamemode=adventure,%s] run %s" % (S, near, tells.cue(c + "-waits", how)),
+                "execute if score %s %s matches 1 run %s" % (c, S, tells.cue(c, words))]
     return out
 
 
@@ -141,7 +143,7 @@ def slipping_away():
 def a_chair():
     """A year later the party stands on the quay itself. The only thing to do there is to greet the first of the new guests,
     and there is one thing to say. After the first time it is said in a shot."""
-    lands = [carry("later-stand"), say("Somebody has just come ashore. Go and say hello.", "actionbar")]
+    lands = [carry("later-stand"), say("Go and say hello.", "actionbar")]
     return shown(3, chosen("in-the-chairs"), [*town.later_year(), flag("took-a-chair"), put("year-later", 1), *scenes.the_quay("whole", lands)],
                  [*town.later_year(), *scenes.the_quay("short", after(3))])
 
@@ -157,7 +159,7 @@ def newcomer():
     return {"id": "shop/newcomer", "anchor": "anchor/later-guest", "title": "\"Hello! Is this Kelderby?\"",
             "prop": prop("decorated_pot[cracked=false,facing=north,waterlogged=false]"),
             "offers": [{"label": "Perfect timing, we're short of hands!", **gate(["took-a-chair"], state=[eq("year-later", 1)]),
-                        "tooltip": "It is out of your mouth before you know it.", "effects": [now(e) for e in (
+                        "tooltip": "The words are out before you know it.", "effects": [now(e) for e in (
                             run("day/end/gone"), say(" ", "title"), say("A Chair at the Table", "subtitle"), *after(3), put("year-later", 0))]}]}
 
 
@@ -165,8 +167,8 @@ def part():
     scenes.functions()
     x, y, z = scenes.SPOT["later-stand"]
     return {
-        "quests": [quest(FINALE, 3, "End the evening, on whichever ending the party stops at.", [
-            task("when", "call-it-a-night", "quay", "Decide how the evening ends", "The boat. The chairs on the quay. Or wait. Whatever comes of it, Maren's guest list is by the fire.",
+        "quests": [quest(FINALE, 3, "End the evening.", [
+            task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.",
                  condition="condition/evening-over", told=beat("survives", "The evening is over."))],
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
             done=[when({"type": "campaign-complete", "ending": "ending/" + slug,

@@ -1,8 +1,10 @@
-"""Write the campaign's documents: `python3 make.py`.
+"""Write the campaign's documents: `python3 make.py`; with `--zh <file>`, also the Chinese for `delvec l10n-apply` (`zh.py`).
 
 One module per package, each answering `part()`; the order here is the order the story is walked in."""
+import json
 import os
 import shutil
+import sys
 
 import cat
 import day
@@ -12,11 +14,13 @@ import guest
 import night
 import site_plan
 import story
+import tells
 import town
+import zh
 from catscene import scene as breakfast
 from dsl import CAMPAIGN, GONE, HERE, as_it_was, save
 
-PARTS = [story, day, cat, night, devices, guest, endings, breakfast, town]
+PARTS = [story, day, cat, night, devices, guest, endings, breakfast, town, tells]
 DEVICES = ("triggers", "shops", "waves", "actors", "modes", "state", "conditions", "signs", "loot", "assemblies", "plays")
 
 
@@ -46,7 +50,7 @@ def write():
         beats += [(o["_node"], q["id"], o["id"]) for o in r["quest"]["objectives"]]
         r["plan"]["npcs"] = sorted({o["npc"] for o in q["objectives"] if "npc" in o})
         quests.append(q)
-    save("quests.json", "quests", {"quests": quests, "containers": story.CONTAINERS,
+    save("quests.json", "quests", {"quests": quests, "containers": story.CONTAINERS, "guidance": story.GUIDANCE,
                                    **{k: joined[k] for k in DEVICES if joined[k]}})
     save("quest-plan.json", "quest-plan", {"finale": "quest/" + endings.FINALE, "branch_points": endings.branch_points(),
                                            "quests": [r["plan"] for r in rows]})
@@ -60,3 +64,6 @@ def write():
 
 if __name__ == "__main__":
     write()
+    if sys.argv[1:2] == ["--zh"]:
+        with open(sys.argv[2], "w") as f:
+            json.dump(zh.table(), f, ensure_ascii=False, indent=1)

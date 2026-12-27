@@ -595,7 +595,6 @@ execute if score supper_t ht_day matches 356 run execute positioned {{pos:anchor
 execute if score supper_t ht_day matches 356 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_oskar,limit=1] ~7.028 ~-0.86 ~-8.134 -80 0
 execute if score supper_t ht_day matches 356 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_inga,limit=1] ~8.303 ~-0.86 ~-9.675 -20 0
 execute if score supper_t ht_day matches 356 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_torvald,limit=1] ~10.275 ~-0.86 ~-9.341 40 0
-execute if score supper_t ht_day matches 357 run execute if score {{score:flag/lamps-hung}} matches 1 run title @a subtitle "Lamps hung by our guests"
 execute if score supper_t ht_day matches 358 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_elin,limit=1] ~10.937 ~-1 ~-7.303 104 0
 execute if score supper_t ht_day matches 358 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_vidar,limit=1] ~9.538 ~-1 ~-5.874 164 0
 execute if score supper_t ht_day matches 358 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_sanna,limit=1] ~7.601 ~-1 ~-6.371 -136 0
@@ -631,7 +630,6 @@ execute if score supper_t ht_day matches 366 run execute positioned {{pos:anchor
 execute if score supper_t ht_day matches 366 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_inga,limit=1] ~9.126 ~-0.758 ~-9.796 4 0
 execute if score supper_t ht_day matches 366 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_torvald,limit=1] ~10.791 ~-0.758 ~-8.689 64 0
 execute if score supper_t ht_day matches 366 run execute as @a at @s run playsound minecraft:block.note_block.flute record @s ~ ~ ~ 0.9 1.189
-execute if score supper_t ht_day matches 367 run execute if score {{score:flag/barrels-up}} matches 1 run title @a subtitle "Barrels rolled by our guests"
 execute if score supper_t ht_day matches 368 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_elin,limit=1] ~10.567 ~-0.86 ~-6.558 128 0
 execute if score supper_t ht_day matches 368 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_vidar,limit=1] ~8.708 ~-0.86 ~-5.821 -172 0
 execute if score supper_t ht_day matches 368 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_sanna,limit=1] ~7.14 ~-0.86 ~-7.064 -112 0
@@ -666,7 +664,6 @@ execute if score supper_t ht_day matches 376 run execute positioned {{pos:anchor
 execute if score supper_t ht_day matches 376 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_oskar,limit=1] ~7.928 ~-0.72 ~-9.489 -32 0
 execute if score supper_t ht_day matches 376 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_inga,limit=1] ~9.927 ~-0.72 ~-9.572 28 0
 execute if score supper_t ht_day matches 376 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_torvald,limit=1] ~10.998 ~-0.72 ~-7.884 88 0
-execute if score supper_t ht_day matches 377 run execute if score {{score:flag/weapons-sharp}} matches 1 run title @a subtitle "Knives sharpened by our guests"
 execute if score supper_t ht_day matches 378 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_elin,limit=1] ~9.927 ~-0.758 ~-6.028 152 0
 execute if score supper_t ht_day matches 378 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_vidar,limit=1] ~7.928 ~-0.758 ~-6.111 -148 0
 execute if score supper_t ht_day matches 378 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_sanna,limit=1] ~7.002 ~-0.758 ~-7.884 -88 0
@@ -689,17 +686,14 @@ execute if score supper_t ht_day matches 382 run execute positioned {{pos:anchor
 execute if score supper_t ht_day matches 382 run execute as @a at @s run playsound minecraft:block.note_block.flute record @s ~ ~ ~ 0.9 0.794
 execute if score supper_t ht_day matches 382 run execute as @a at @s run playsound minecraft:block.note_block.bass record @s ~ ~ ~ 0.8 0.5
 execute if score supper_t ht_day matches 382 run execute as @a at @s run playsound minecraft:block.note_block.snare record @s ~ ~ ~ 0.25 1.0
-execute if score supper_t ht_day matches 387 run execute if score {{score:flag/bell-mended}} matches 1 run title @a subtitle "Bell mended by our guests"
 execute if score supper_t ht_day matches 394 run execute as @a at @s run playsound minecraft:block.note_block.flute record @s ~ ~ ~ 0.9 0.794
 execute if score supper_t ht_day matches 394 run execute as @a at @s run playsound minecraft:block.note_block.bass record @s ~ ~ ~ 0.8 0.5
 execute if score supper_t ht_day matches 394 run execute as @a at @s run playsound minecraft:block.note_block.snare record @s ~ ~ ~ 0.25 1.0
-execute if score supper_t ht_day matches 397 run execute if score {{score:flag/dishes-cooked}} matches 1 run title @a subtitle "Dinner cooked by our guests"
 execute if score supper_t ht_day matches 398 run execute as @a at @s run playsound minecraft:block.note_block.flute record @s ~ ~ ~ 0.9 1.0
 execute if score supper_t ht_day matches 402 run execute as @a at @s run playsound minecraft:block.note_block.flute record @s ~ ~ ~ 0.9 1.189
 execute if score supper_t ht_day matches 406 run execute as @a at @s run playsound minecraft:block.note_block.flute record @s ~ ~ ~ 0.9 1.0
 execute if score supper_t ht_day matches 406 run execute as @a at @s run playsound minecraft:block.note_block.bass record @s ~ ~ ~ 0.8 0.63
 execute if score supper_t ht_day matches 406 run execute as @a at @s run playsound minecraft:block.note_block.snare record @s ~ ~ ~ 0.25 1.0
-execute if score supper_t ht_day matches 407 run execute if score {{score:flag/oil-carried}} matches 1 run title @a subtitle "Lighthouse lit by our guests"
 execute if score supper_t ht_day matches 424 run function {{own:day/strike}}
 execute if score supper_t ht_day matches 446 run execute as @a at @s run playsound minecraft:block.grindstone.use record @s ~ ~ ~ 0.9 0.8
 execute if score supper_t ht_day matches 464 run execute as @a at @s run playsound minecraft:item.trident.hit_ground record @s ~ ~ ~ 0.6 1.7

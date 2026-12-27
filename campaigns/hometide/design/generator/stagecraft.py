@@ -4,7 +4,9 @@
 Every body is made here and carries the tag `ht_day`; `strike` takes them all away. Placed from the table's mark."""
 import math, os, shutil
 import faces
+import tells
 from dsl import CAMPAIGN, NAME
+from marks import MARKS
 from table import *
 
 S = "ht_day"  # the day's own objective, and the tag of every body it makes
@@ -133,11 +135,6 @@ RING = (127.5, 232.7, 2.0)  # the dancers' ring, on the open paving north of the
 DANCERS = ["elin", "vidar", "sanna", "oskar", "inga", "torvald"]
 
 
-THANKS = [("lamps-hung", "Lamps hung by our guests"), ("barrels-up", "Barrels rolled by our guests"),
-          ("weapons-sharp", "Knives sharpened by our guests"), ("bell-mended", "Bell mended by our guests"),
-          ("dishes-cooked", "Dinner cooked by our guests"), ("oil-carried", "Lighthouse lit by our guests")]
-
-
 def supper(a, end):
     """`a`: the tick each of its shots starts on: the table, the chair, the dance, the street, the black."""
     t = Timeline("supper", end)
@@ -165,9 +162,6 @@ def supper(a, end):
                     t.on(start + at_, note("bass", (n_ - 8) % 12, 0.8), note("snare", 12, 0.25))
     write("dancers", ["# Six of them, in a ring."] + first)
     t.rows[a[2]].insert(0, "function " + own("dancers"))
-    # the credits thank the party for what it did today, and for nothing else
-    for k, (f, words) in enumerate(THANKS):
-        t.on(a[3] + 34 + 10 * k, 'execute if score {{score:flag/%s}} matches 1 run title @a subtitle "%s"' % (f, words))
     # black. The town goes on, close by, with nobody left to be nice to
     b = a[4]
     t.on(b, "function " + own("strike"))
@@ -226,20 +220,20 @@ def whet():
     """The grindstone: press to lay a blade on it, press again while it sings. Four good edges."""
     stone = "forge-anvil"
     around = "execute positioned {{pos:anchor/%s}} run " % stone
-    say = lambda text: 'title @a[distance=..12] actionbar "%s"' % text
+    say = lambda id, text: tells.cue("whet-" + id, text, MARKS["smithy"]["treadle"][0], 12)
     write("whet/press", ["# A press on the grindstone: a blade goes on, or comes off.", "scoreboard objectives add %s dummy" % S,
                          "scoreboard players add blades %s 0" % S, "scoreboard players add on %s 0" % S,
                          "execute if score on %s matches 1 run return run function %s" % (S, own("whet/off")),
                          "function " + own("whet/on")])
     write("whet/on", ["scoreboard players set on %s 1" % S, "scoreboard players set heat %s 0" % S,
-                      around + "playsound minecraft:item.trident.hit_ground block @a ~ ~ ~ 1 1.2", around + say("Wait for it to sing..."),
+                      around + "playsound minecraft:item.trident.hit_ground block @a ~ ~ ~ 1 1.2", around + say("on", "Wait for it to sing..."),
                       "function " + own("whet/tick")])
     t = ["execute unless score on %s matches 1 run return 0" % S, "scoreboard players add heat %s 1" % S]
     for k in range(1, SPOILT, 8):
         t.append("execute if score heat %s matches %d positioned {{pos:anchor/%s}} run playsound minecraft:block.grindstone.use block @a ~ ~ ~ 0.8 %.2f"
                  % (S, k, stone, 0.6 + 0.9 * min(k, SINGS) / SINGS))
     t += [around + "particle minecraft:crit ~ ~1.1 ~ 0.15 0.1 0.15 0.3 3",
-          "execute if score heat %s matches %d positioned {{pos:anchor/%s}} run %s" % (S, SINGS, stone, say("Now!")),
+          "execute if score heat %s matches %d positioned {{pos:anchor/%s}} run %s" % (S, SINGS, stone, say("now", "Now!")),
           "execute if score heat %s matches %d.. positioned {{pos:anchor/%s}} run particle minecraft:electric_spark ~ ~1.1 ~ 0.2 0.2 0.2 0.4 6" % (S, SINGS, stone)]
     for k in range(SINGS, SPOILT, 6):
         t.append("execute if score heat %s matches %d positioned {{pos:anchor/%s}} run playsound minecraft:block.amethyst_block.chime block @a ~ ~ ~ 1.6 1.8"
@@ -248,14 +242,14 @@ def whet():
           "schedule function %s 1t" % own("whet/tick")]
     write("whet/tick", ["# A blade on the stone, one tick of it."] + t)
     write("whet/spoilt", ["scoreboard players set on %s 0" % S, around + "playsound minecraft:entity.item.break block @a ~ ~ ~ 1 0.8",
-                          around + say("Too long. Lay it on again.")])
+                          around + say("long", "Too late. Lay it on again.")])
     write("whet/off", ["scoreboard players set on %s 0" % S,
-                       "execute if score heat %s matches 1..%d positioned {{pos:anchor/%s}} run %s" % (S, SINGS - 1, stone, say("Too soon. Lay it on again.")),
+                       "execute if score heat %s matches 1..%d positioned {{pos:anchor/%s}} run %s" % (S, SINGS - 1, stone, say("soon", "Too soon. Lay it on again.")),
                        "execute if score heat %s matches 1..%d run return 0" % (S, SINGS - 1),
                        "scoreboard players add blades %s 1" % S,
                        around + "playsound minecraft:block.anvil.use block @a ~ ~ ~ 0.5 1.8"]
           + ["execute if score blades %s matches %d positioned {{pos:anchor/%s}} run %s" % (S, n, stone, say(
-              "That's an edge. %d to go." % (WANTED - n) if n < WANTED else "That's the last of them.")) for n in range(1, WANTED + 1)])
+              "edge-%d" % n, "That's an edge. %d to go." % (WANTED - n) if n < WANTED else "That's an edge. All four are done.")) for n in range(1, WANTED + 1)])
     write("whet/racked", ["# The four of them, bright, on the rack in the square."] + [
         placed('summon minecraft:item_display ~ ~1 ~ {Tags:["ht_blade"],item:{id:"minecraft:%s",components:{"minecraft:enchantment_glint_override":true}},'
                'transformation:{translation:[0f,0.05f,0.32f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[1f,1f,1f]},item_display:"fixed",brightness:{block:12,sky:15}}' % b, "rack-%d" % (n + 1)) for n, b in enumerate(BLADES)])

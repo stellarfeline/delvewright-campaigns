@@ -25,20 +25,20 @@ LINES = [t("Prrrrrr…", "呼噜噜……"),
          t("Have you nothing to do, or only nothing in your hands?", "你是没事干，还是手闲着？")]
 NINTH = t("Kelda. That's the cat's name. Remember it or don't. That bedsheet is in the cat's sun. Take it down. Don't come back after.",
           "凯尔达。猫的名字，爱记不记。那条床单挡着猫的太阳，去收了。收完别回来。")
-FISH = t("(There is a fish painted in the bottom of an empty dish. She looks at the fish, and then at you.)", "（空碟子底上画着一条鱼。她看看鱼，再看看你。）")
+FISH = t("(There is a fish painted in the bottom of an empty dish. She looks at the fish, and then at you.)", "（一只空碟子，碟底画着条鱼。她看看鱼，又看看你。）")
 FELL = breakfast.lines.FELL
 WAITS = t("Never mind. The cat will wait.", "算了。猫等着。")
-DOOR = t("(She looks at the door, and then at you.)", "（她看看门，再看看你。）")
+DOOR = t("(She looks at the door, and then at you.)", "（她看看门，又看看你。）")
 LOOKING = t("The cat was only looking.", "猫就看看。")
-FOLDED = t("(She looks at the folded red blanket, and then at you.)", "（她看看叠好的红毯子，再看看你。）")
+FOLDED = t("(A red blanket, folded. She looks at it, and then at you.)", "（一条红毯子，叠得好好的。她看看毯子，又看看你。）")
 HUNGRY = t("Hungry.", "饿了。")
 NOT_THAT = t("Not that. The cat is waiting for the main course.", "不是这个。猫等主菜。")
 NOBODY = t("So you know. The cat helps nobody.", "先说好，猫谁也不帮。")
 HAIR = t("Cat Hair", "猫毛")
 AWAY = t("Walk away", "走开")
-SHEET = [t("A bedsheet, drying.", "一条床单，晾着。"), t("An empty line.", "空晾绳。")]
+SHEET = [t("A bedsheet, drying.", "晾着一条床单。"), t("An empty line.", "晾衣绳空了。")]
 BENCH = t("A bench.", "一条长凳。")
-BLANKET = [t("A red blanket, folded.", "一条红毯子，叠着。"), t("It is quite flat.", "铺平了。")]
+BLANKET = [t("A red blanket, folded.", "一条叠好的红毯子。"), t("It is quite flat.", "铺平了。")]
 
 BY_DAY = dict(forbids=["feast-begun"])  # her line starts by day or not at all
 PERSONA = ("a large grey cat", "a warm place and no conversation", "short, in the third person")
