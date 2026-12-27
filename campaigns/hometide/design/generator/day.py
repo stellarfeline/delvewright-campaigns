@@ -87,10 +87,12 @@ def first_lamp():
                  told=beat("learns", "One pull of its cord brings the lamp down."))],
             "ashore", done=[flag("lamp-hung"), spawn("maren-at-table")], opens=beat("opens", "There is a lamp to hang."),
             after_each={"hang-the-first-lamp": [up]}),
-        "trigger": {"id": "trigger/cord", "at": "anchor/table-cord", "on": {"on": "use"}, "once": False,
-                    "prop": prop("iron_chain[axis=y,waterlogged=false]"), **gate(["cord-hangs"], endings.WAYS),
-                    "answers": {"not_yet": "The cord of the lamp over the long table."}, "highlight": {"within": 6},
-                    "effects": [when(drops, forbids=["cord-tugged"]), when(turn.pulled(), ["tied"], ["cord-struck"])]}}
+        # one cord, two pulls: the party's joke by day, and what frees it by night; two triggers, so that each is a step of its own
+        "triggers": [{"id": "trigger/" + id, "at": "anchor/table-cord", "on": {"on": "use"}, "once": False,
+                      "prop": prop("iron_chain[axis=y,waterlogged=false]"), **gate(needs, forbids),
+                      "answers": {"not_yet": "The cord of the lamp over the long table."}, "highlight": {"within": 6}, "effects": [when(e, forbids=[pulled])]}
+                     for id, needs, forbids, e, pulled in (
+                         ("cord", ["cord-hangs"], ["tied"], drops, "cord-tugged"), ("cord-at-night", ["tied"], endings.WAYS, turn.pulled(), "cord-struck"))]}
 
 
 # --- the street lamps: a winch at every lamp, and the tune they make going up -------------
@@ -327,7 +329,7 @@ def part():
                  node("sigurd-fish", "Fish? ...Have some more!"))],
         "conditions": [{"id": "condition/" + f, "subject": "party", "test": [flag_set(f)]} for f in ("cord-tried", "cord-pulled")]
         + [blades["condition"], *evening["conditions"]],
-        "triggers": [lamp["trigger"], *blades["triggers"]],
+        "triggers": [*lamp["triggers"], *blades["triggers"]],
         "plays": [blades["play"]],
         "actors": faces.actors("table"),
         "assemblies": [{"id": "assembly/" + n, "rig": "rig/%s-%s" % (NAME, rig), "at": where, "facing": "south", "initial": first,
