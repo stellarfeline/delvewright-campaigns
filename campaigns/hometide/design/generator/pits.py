@@ -3,8 +3,9 @@ gets a step, a block at a time, until it can."""
 import ruin
 from cells import split
 
-JUMP, LARGE = 1.25, 6  # the rise a jump clears; a pocket of more cells than this has room to be judged by the proof alone
+JUMP, STEP, LARGE = 1.25, 0.6, 6  # the rise a jump clears, and a walk; a pocket of more cells than this has room to be judged by the proof alone
 CLIMBS = {"ladder", "vine", "scaffolding", "cave_vines", "cave_vines_plant"}
+LIDS = {"lantern", "soul_lantern", "iron_chain"}  # what hangs over a head and stops it: no jump under one
 SIDES = ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1))
 EARTH = {"mud", "packed_mud", "dirt", "coarse_dirt", "rooted_dirt", "grass_block", "muddy_mangrove_roots", "clay"}
 
@@ -30,6 +31,10 @@ class Pits:
     def top(self, x, y, z):
         return top(self.b.get(x, y, z)) if self.b.holds(x, y, z) else 1
 
+    def lid(self, x, y, z):
+        """Nobody jumps with this over their head."""
+        return self.top(x, y, z) > 0 or self.b.holds(x, y, z) and split(self.b.get(x, y, z))[0] in LIDS
+
     def feet(self, x, y, z):
         """The height a body stands at in this cell, or None."""
         k = (x, y, z)
@@ -50,7 +55,7 @@ class Pits:
             if a and c and (self.top(u, y + 1, z) or self.top(x, y + 1, v)):
                 continue
             g = self.feet(u, y + 1, v)
-            if g is not None and g - f <= JUMP and self.top(x, y + 2, z) == 0:
+            if g is not None and g - f <= (STEP if self.lid(x, y + 2, z) else JUMP):
                 yield u, y + 1, v
                 continue
             if self.top(u, y + 1, v):
