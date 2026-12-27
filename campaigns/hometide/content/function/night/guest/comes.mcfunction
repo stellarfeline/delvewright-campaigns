@@ -8,6 +8,9 @@ scoreboard players set gait ht_night 0
 scoreboard players set settled ht_night 0
 scoreboard players set far ht_night 0
 scoreboard players set beam ht_night 0
+scoreboard players set still ht_night 0
+scoreboard players set at-x ht_night 0
+scoreboard players set at-z ht_night 0
 scoreboard players set mild ht_night 1
 execute store result score guests ht_night if entity @a[gamemode=!spectator]
 execute if score met ht_night matches 1 run scoreboard players set guests ht_night 0

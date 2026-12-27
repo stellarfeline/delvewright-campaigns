@@ -18,7 +18,8 @@ from acts import *
 from devices import S, box, lay, write
 from dsl import *
 
-HEALTH, COAT = 300, 50  # of its health; and how much of it a coat is worth when no lamp burns it off
+HEALTH = 300
+WORN = {3: 210, 2: 130, 1: 60}  # a coat no lamp burns off comes off by itself at this much of its health
 STIRS, HEAVES, RISES = 45, 90, 120  # seconds down, with somebody near
 STAGGER, FLOORED, FED, DAZED, LIT = 1, 2, 3, 4, 5  # `held`
 BODY = "{{body:wave/guest}}"
@@ -98,7 +99,7 @@ def functions():
     guest("fresh", "# Whole again: every coat on, and nothing of the last fight kept.", "scoreboard objectives add %s dummy" % S,
           score("coats", 3), score("owed", 0), score("down", 0), score("met", 0))
     guest("comes", "# It is ashore: what it looks like, and the clock of the fight.", "scoreboard objectives add %s dummy" % S,
-          *(score(n, 0) for n in ("hold", "held", "lost", "jaws", "gait", "settled", "far", "beam")), score("mild", 1),
+          *(score(n, 0) for n in ("hold", "held", "lost", "jaws", "gait", "settled", "far", "beam", "still", "at-x", "at-z")), score("mild", 1),
           "execute store result score guests %s if entity @a[gamemode=!spectator]" % S,
           "execute if %s run %s" % (on("met", "1"), score("guests", 0)), score("met", 1),
           "function " + fn("made"),
@@ -129,7 +130,7 @@ def functions():
           for k in (10, 9, 8)),  # this runs every second tick, before or after the hurt body's own
         "execute if %s run function %s" % (on("jaws", "80.."), fn("bites"))]
     guest("jaws", *jaws)
-    guest("bites", score("jaws", -44), "function " + fn("mouth_shut"), here("entity.evoker_fangs.attack", 1.6, 0.5))
+    guest("bites", score("jaws", -44), score("still", 0), "function " + fn("mouth_shut"), here("entity.evoker_fangs.attack", 1.6, 0.5))
     guest("walks", "# As the body, where it stands.",
           "function " + fn("jaws"),
           "execute if %s run %s" % (on("jaws", "14.."), score("mild", 0)), "execute unless %s run scoreboard players add mild %s 1" % (on("jaws", "14.."), S), "execute if %s run %s" % (on("mild", "3.."), score("mild", 1)),
@@ -146,10 +147,14 @@ def functions():
     guest("heeds", "# Once a second, as the body: has it anybody to go for, and where has it got to?", score("gait", 0),
           "scoreboard players add settled %s 1" % S,
           "execute store result score hp %s run data get entity @s Health" % S,
-          *("execute if %s if %s if %s run function %s" % (on("settled", "8.."), on("hp", "..%d" % (HEALTH - COAT * (4 - n))), on("coats", str(n)), fn("sheds")) for n in (3, 2, 1)),
+          *("execute if %s if %s if %s run function %s" % (on("settled", "8.."), on("hp", "..%d" % WORN[n]), on("coats", str(n)), fn("sheds")) for n in (3, 2, 1)),
           "execute if entity @a[distance=..16,gamemode=adventure] run %s" % here("entity.warden.step", 1.6, 0.6),
           "# `near`: how far off the nearest of the party is, squared. Nobody nearer than a second ago, and not in reach: it has lost them.",
           *("execute store result score g%s %s run data get entity @s Pos[%d]" % (a, S, i) for a, i in (("x", 0), ("y", 1), ("z", 2))),
+          *("scoreboard players operation at-%s %s -= g%s %s" % (a, S, a, S) for a in "xz"),
+          "scoreboard players add still %s 1" % S,
+          *("execute unless score at-%s %s matches 0 run %s" % (a, S, score("still", 0)) for a in "xz"),
+          *("scoreboard players operation at-%s %s = g%s %s" % (a, S, a, S) for a in "xz"),
           "scoreboard players operation was %s = near %s" % (S, S), score("near", 999999),
           "execute as @p[gamemode=adventure] store result score px %s run data get entity @s Pos[0]" % S,
           "execute as @p[gamemode=adventure] store result score pz %s run data get entity @s Pos[2]" % S,
@@ -160,7 +165,9 @@ def functions():
           "scoreboard players add lost %s 1" % S,
           "execute if score near %s < was %s run %s" % (S, S, score("lost", 0)),
           "execute if entity @a[distance=..8,gamemode=adventure] run %s" % score("lost", 0),
-          "execute if %s run %s" % (on("hold", "1.."), score("lost", 0)),
+          "execute if %s run %s" % (on("hold", "1.."), score("lost", 0)), "execute if %s run %s" % (on("hold", "1.."), score("still", 0)),
+          "# Twelve seconds on one spot without a bite: it is after somebody it cannot get to.",
+          "execute if %s run %s" % (on("still", "12.."), score("lost", 60)),
           "# Past the harbour's mouth or down off the quay's outer side is the open sea, and it is not fought there.",
           *("execute if %s run %s" % (c, score("lost", 60)) for c in (on("gz", "506.."), "%s if %s" % (on("gz", "464.."), on("gx", "156..")),
                                                                     "%s if %s" % (on("gz", "464.."), on("gx", "..96")), on("gy", "..52"))),
