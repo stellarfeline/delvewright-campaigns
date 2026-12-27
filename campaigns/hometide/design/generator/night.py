@@ -14,7 +14,7 @@ def rack():
         return {"label": name, **gate(["first-fire-lit"]),
                 "effects": [when(plain, forbids=["weapons-sharp"]),
                             when(dict(plain, enchantments={"minecraft:" + move: 1}), ["weapons-sharp"])]}
-    return {"id": "shop/rack", "anchor": "anchor/stable-counter", "title": "The Weapon Rack", "prop": prop("barrel"),
+    return {"id": "shop/rack", "anchor": "anchor/rack-1", "title": "The Weapon Rack", "prop": prop("barrel"),
             "offers": [offer(*w) for w in WEAPONS]}
 
 
@@ -43,17 +43,17 @@ def part():
                     scene("night/the-board", "Sail lent to the castle for bunting. Brann has the key."), *town.tide_out()]}),
             quest("the-key", 2, "Find the key in the cathedral.", [
                 task("collect", "find-the-key", "cathedral", "Take the key", "In the cathedral.", item="minecraft:trial_key",
-                     item_name="The Harbour Key", count=1, anchor="anchor/node-cathedral",
+                     item_name="The Harbour Key", count=1, anchor="anchor/tower-key",
                      told=beat("gains", "The party has the harbour key.", "item/harbour-key"))],
                 "the-street", done=[flag("have-the-key")], opens=beat("opens", "A light burns in the bell tower.")),
             quest("the-sail", 2, "Fetch the sail from the top of the castle.", [
                 task("collect", "fetch-the-sail", "castle", "Take the sail", "At the top of the castle.",
-                     item="minecraft:white_banner", item_name="The Sail", count=1, anchor="anchor/steward-note",
+                     item="minecraft:white_banner", item_name="The Sail", count=1, anchor="anchor/sail",
                      told=beat("gains", "The party has the sail.", "item/the-sail"))],
                 "the-street", done=[flag("have-the-sail")], opens=beat("opens", "The whole town can see the white sail.")),
             quest("the-lock", 2, "Undo the lock on the harbour floor.", [
-                task("interact", "undo-the-lock", "harbour", "Use the lock", "On the harbour floor, with the key and the sail.",
-                     anchor="anchor/node-harbour", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"],
+                task("interact", "undo-the-lock", "bay", "Use the lock", "On the harbour floor, with the key and the sail.",
+                     anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"],
                      answers={"not_yet": "The lock wants its key, and the boat wants its sail.", "done": "The lock is off."},
                      told=beat("opens", "The lock is off the boat."))],
                 "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
@@ -62,8 +62,8 @@ def part():
                 task("kill", "the-last-of-them", "quay", "Defeat every one of them", "They are coming to the quay.",
                      wave="wave/rush", told=beat("survives", "The last of the townsfolk is down."))],
                 "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
-                done=[flag("quay-fire-lit"), bonfire("finish-1"),
+                done=[flag("quay-fire-lit"), bonfire("fire-quay"),
                       {"type": "spawn-wave", "wave": "wave/guest"},
                       scene("guest/stands", "The Guest of Honour stands up in the harbour, and waits.")])],
         "waves": [wave("street", "node-street-5", 4, 2), wave("rush", "node-quay", 6, 3)],
-        "shops": [rack(), endings.guest_list("quay-fire", "finish-2", ["quay-fire-lit"])]}
+        "shops": [rack(), endings.guest_list("quay-fire", "list-quay", ["quay-fire-lit"])]}

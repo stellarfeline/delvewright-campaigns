@@ -38,9 +38,18 @@
                 ],
                 "label": "We're ready for supper.",
                 "tooltip": "Supper begins, and the day's errands are over."
+              },
+              {
+                "label": "Who is the guest of honour?",
+                "next": "dlg/maren-guest"
               }
             ],
-            "text": "There you are. Sit, sit. Unless there's something you'd still like to finish? The guest of honour isn't here yet."
+            "text": "Sit, sit, whenever you're ready. Unless there's something you'd still like to finish? There are lamps, and barrels, and the guest of honour isn't here yet."
+          },
+          {
+            "id": "dlg/maren-guest",
+            "options": [],
+            "text": "Oh, you'll see! Comes in every year, on the tide. Never misses. Have you met everyone?"
           }
         ],
         "npc": "npc/maren-at-table",
@@ -61,7 +70,7 @@
                 "label": "We'll hang them."
               }
             ],
-            "text": "Lamps, all the way down to the water. So nobody loses the way home."
+            "text": "Lamps, all the way down to the water! There's a winch at every one. Wind, and up it goes."
           }
         ],
         "npc": "npc/tove",
@@ -79,14 +88,44 @@
                     "type": "complete-objective"
                   }
                 ],
-                "label": "We'll shift them."
+                "label": "We'll roll them."
               }
             ],
-            "text": "Barrels! Ha! They go up, and later on we go down."
+            "text": "Barrels! Ha! I heave, you wedge. No, you heave, and you wedge, and I laugh."
           }
         ],
         "npc": "npc/hanne",
         "root": "dlg/hanne-day"
+      },
+      {
+        "nodes": [
+          {
+            "id": "dlg/torvald-day",
+            "options": [
+              {
+                "effects": [
+                  {
+                    "objective": "obj/ask-torvald",
+                    "type": "complete-objective"
+                  }
+                ],
+                "label": "We'll sharpen them."
+              },
+              {
+                "label": "Whose are they?",
+                "next": "dlg/torvald-whose"
+              }
+            ],
+            "text": "Four old things for the rack in the square. Lay one on the stone, wait till it sings, and have it off before it stops."
+          },
+          {
+            "id": "dlg/torvald-whose",
+            "options": [],
+            "text": "Some earlier guests left them. Lovely people."
+          }
+        ],
+        "npc": "npc/torvald",
+        "root": "dlg/torvald-day"
       },
       {
         "nodes": [
@@ -100,14 +139,41 @@
                     "type": "complete-objective"
                   }
                 ],
-                "label": "We'll mend it."
+                "label": "We'll fetch it."
               }
             ],
-            "text": "The rope's gone. One ring for dinner, one when it's over. Up the stair, on the left. No, the right."
+            "text": "The bell's lost its rope. It's at the chandler's, down the hill on the left. No, the right."
           }
         ],
         "npc": "npc/brann",
         "root": "dlg/brann-day"
+      },
+      {
+        "nodes": [
+          {
+            "id": "dlg/brann-belt",
+            "options": [
+              {
+                "effects": [
+                  {
+                    "objective": "obj/ask-for-the-rope",
+                    "type": "complete-objective"
+                  }
+                ],
+                "label": "Brann. Your belt.",
+                "next": "dlg/brann-oh"
+              }
+            ],
+            "text": "Any luck? Did you try on the right? Funny thing, a rope. You never know what you've got till it's holding your trousers up."
+          },
+          {
+            "id": "dlg/brann-oh",
+            "options": [],
+            "text": "...Ah. That rope. Turn round a moment. There. Don't tell Maren."
+          }
+        ],
+        "npc": "npc/brann-belted",
+        "root": "dlg/brann-belt"
       },
       {
         "nodes": [
@@ -121,10 +187,19 @@
                     "type": "complete-objective"
                   }
                 ],
-                "label": "We'll cook them."
+                "label": "We'll do it."
+              },
+              {
+                "label": "Is there any fish?",
+                "next": "dlg/sigurd-fish"
               }
             ],
-            "text": "Chicken, turnips, pumpkin cakes. Fish? ...Have some more!"
+            "text": "Chicken, turnips, pumpkin cakes! Cook them here, carry them up to the long table. Have some more!"
+          },
+          {
+            "id": "dlg/sigurd-fish",
+            "options": [],
+            "text": "Fish? ...Have some more!"
           }
         ],
         "npc": "npc/sigurd",

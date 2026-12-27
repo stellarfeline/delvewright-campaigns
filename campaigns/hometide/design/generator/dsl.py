@@ -174,5 +174,10 @@ def option(label, completes=None, tooltip=None, next=None):
     return o
 
 
+def gated(row, needs=(), forbids=(), state=()):
+    """A row of a list the player chooses from, offered only while these stand so."""
+    return dict(row, **gate(needs, forbids, state))
+
+
 def talk(npc, *nodes):
     return {"npc": "npc/" + npc, "root": nodes[0]["id"], "nodes": list(nodes)}

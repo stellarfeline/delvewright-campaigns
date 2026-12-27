@@ -8,6 +8,7 @@ Two rules of the engine this shape rests on:
 - the main line pays for its last objective with the FIRST bad ending declared, so that one must be reachable by a party
   that did nothing optional and did not lose (`BAD[0]`);
 - a guest list's offer repeats its gate on its effects, because the producer table reads the offer's own gate as open."""
+import town
 from dsl import *
 
 ENDINGS = {1: "slipping-away", 2: "dinner-is-served", 3: "a-chair-at-the-table", 4: "the-cats-breakfast"}
@@ -34,14 +35,14 @@ def use_sign(id, anchor, on, needs, forbids, effects, once):
             **gate(needs, forbids), "effects": effects}
 
 
-def bad_ending(n, anchor, on, needs, forbids=(), text=""):
+def bad_ending(n, anchor, on, needs, forbids=(), text="", shows=()):
     return use_sign(ENDINGS[n], anchor, on, needs, forbids,
-                    [scene("endings/" + ENDINGS[n], text), flag(sees(n)), put("last-seen", n), *back_to_the_fire()], False)
+                    [*shows, scene("endings/" + ENDINGS[n], text), *(town.night_again() if shows else ()), flag(sees(n)), put("last-seen", n), *back_to_the_fire()], False)
 
 
 def back_to_the_fire():
     """A bad ending ends where the party's last fire burns."""
-    return [when(carry("node-quay"), ["quay-fire-lit"]), when(carry("node-square"), forbids=["quay-fire-lit"])]
+    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"])]
 
 
 def cats_breakfast(id, anchor, on, way):
@@ -86,11 +87,11 @@ def part():
         "state": [{"id": "state/last-seen", "scope": "party", "initial": 0, "note": "The bad ending seen last."}],
         "conditions": [{"id": "condition/evening-over", "subject": "party", "test": [flag_set("evening-over")]}],
         "triggers": [
-            bad_ending(1, "finish-3", {"on": "use"}, ["guest-felled"],
-                       text="At dawn a boat comes the other way, full of people singing."),
-            bad_ending(3, "finish-4", {"on": "use"}, ["guest-felled"],
-                       text="A year later, the quay, a fine day. \"Perfect timing, we're short of hands!\""),
-            bad_ending(2, "finish-5", WIPE_STAND_IN, ["first-fire-lit"], ["cat-hair"],
+            bad_ending(1, "boat", {"on": "use"}, ["guest-felled"],
+                       text="At dawn a boat comes the other way, full of people singing.", shows=town.dawn()),
+            bad_ending(3, "chair-1", {"on": "use"}, ["guest-felled"],
+                       text="A year later, the quay, a fine day. \"Perfect timing, we're short of hands!\"", shows=town.later_year()),
+            bad_ending(2, "chair-2", WIPE_STAND_IN, ["first-fire-lit"], ["cat-hair"],
                        "The long table again. Maren straightens your collar, and the mouth opens."),
-            cats_breakfast("she-comes-to-the-fallen", "finish-6", WIPE_STAND_IN, WAYS[0]),
-            cats_breakfast("she-comes-to-the-waiting", "finish-7", {"on": "use"}, WAYS[1])]}
+            cats_breakfast("she-comes-to-the-fallen", "chair-3", WIPE_STAND_IN, WAYS[0]),
+            cats_breakfast("she-comes-to-the-waiting", "chair-4", {"on": "use"}, WAYS[1])]}

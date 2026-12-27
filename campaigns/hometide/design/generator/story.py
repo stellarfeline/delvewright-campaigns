@@ -1,4 +1,5 @@
 """What the whole campaign shares: the world, the one class, and the first beat on the quay."""
+import day
 from dsl import *
 
 # The seed is the festival's: the site is its site, down to the ground a seed lays.
@@ -26,10 +27,12 @@ def part():
         "quests": [quest("ashore", 1, "Land on the quay and be put to work.", [
             task("talk-to", "meet-maren", "quay", "Talk to Maren", "On the quay.", npc="npc/maren",
                  told=beat("arrives", "The party comes ashore, and Maren is short of hands.", "npc/maren"))],
-            opens=beat("arrives", "A boat comes in for the Hometide festival."))],
+            opens=beat("arrives", "A boat comes in for the Hometide festival."),
+            # what the day will move is set out, up in the square and down the street
+            done=[*day.STANDS, leave("maren")])],
         "people": [person("maren", "Maren", at("node-quay", 2, 0, 0), MAREN, {
             "ashore": [stands(at("node-quay", 2, 0, 0), "meeting the boats with her guest list", "maren-quay")],
-            "the-lamps": GONE}, "hedda", "slim")],
+            "first-lamp": GONE}, "hedda", "slim")],
         "dialogues": [talk("maren", node(
             "maren-quay", "Perfect timing, we're short of hands! There's a lamp wants hanging over the long table, up "
             "on the square, and after that as much or as little as you like.",

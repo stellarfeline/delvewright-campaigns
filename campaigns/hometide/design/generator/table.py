@@ -1,0 +1,86 @@
+"""The long table in the square, under its lamp: laid once, and there by day and by night.
+
+It runs west to east down the middle of the square, its head under the cathedral's front. Four places are left open in
+its middle row, under a runner by day (`assembly/cloth`): a party can only be set down where the shipped world has floor (DW1141).
+The turn sinks them, and holds whoever is in them. Cells are the world's."""
+from marks import MARKS
+
+SQUARE = MARKS["square"]
+BASE = SQUARE["table"][0]              # the mark everything loose on the table is placed from
+WALK, TOP, MID = 84, 85, 240
+TABLE = (114, 131, 239, 241)           # x0, x1, z0, z1
+PLACES = (116, 119)                    # the party's four, in the middle row
+LAMP_X = SQUARE["table-lamp"][0][0]
+BEAM = SQUARE["table-lamp"][0][1] + 1  # the row the lamp and its cord hang from
+POSTS = (235, 245)
+NORTH, SOUTH = 237, 243
+SEATS = [(x, NORTH) for x in (117, 122, 125, 128, 131)] + [(x, SOUTH) for x in (114, 117, 131)]
+CHAIR = (114, NORTH)                   # the party's own chair, at the foot of the table
+CANDLES = "white_candle[candles=%d,lit=true,waterlogged=false]"
+SETTINGS = {(115, 241): CANDLES % 2, (121, 241): "potted_poppy", (123, 241): CANDLES % 3, (126, 241): "potted_cornflower",
+            (129, 241): CANDLES % 2, (131, 239): "potted_azure_bluet", (130, 239): CANDLES % 1, (124, 239): CANDLES % 1,
+            (115, 239): CANDLES % 4, (120, 239): CANDLES % 4}  # either side of the party, so that who leans over them has a face
+# The harvest, heaped on both sides of the four places, so that the row itself is the only floor near its mark: a party is
+# set down on the nearest floor there is, which else is the table's top (a candle or a pot is no wall to that rule).
+# Cleared when the party is laid there.
+CROWDED = {(117, 239): "pumpkin", (118, 239): "melon", (119, 239): "jack_o_lantern[facing=north]",
+           (117, 241): "jack_o_lantern[facing=south]", (118, 241): "pumpkin", (119, 241): "melon"}
+SETTINGS.update(CROWDED)
+CLOTH, RUNNER, WOOD = "white_wool", "red_wool", "stripped_dark_oak_log[axis=y]"
+DARK = (112, 75, 236)                  # the middle of a sealed black box under the paving: a shot in it is a black screen
+
+
+def chair(z):
+    return "dark_oak_stairs[facing=%s,half=bottom,shape=straight,waterlogged=false]" % ("north" if z < MID else "south")
+
+
+def fills():
+    """`(low corner, high corner, block)` in order; `None` clears."""
+    x0, x1, z0, z1 = TABLE
+    out = [((109, WALK, 231), (135, 95, 252), None),
+           ((x0, WALK, z0), (x1, WALK, z1), CLOTH), ((x0, WALK, MID), (x1, WALK, MID), RUNNER),
+            ((PLACES[0], WALK, MID), (PLACES[1], WALK, MID), None)]
+    out += [((x, WALK, z), (x, WALK, z), chair(z)) for x, z in SEATS + [CHAIR]]
+    out += [((x, TOP, z), (x, TOP, z), block) for (x, z), block in SETTINGS.items()]
+    out += [((LAMP_X, WALK, z), (LAMP_X, BEAM, z), WOOD) for z in POSTS]
+    out += [((LAMP_X, BEAM, POSTS[0] + 1), (LAMP_X, BEAM, POSTS[1] - 1), "stripped_dark_oak_log[axis=z]"),
+            ((LAMP_X, TOP + 2, MID), (LAMP_X, BEAM - 1, MID), "iron_chain[axis=y,waterlogged=false]")]
+    # the weapon rack: two rails between two posts, behind the four stations `rack-1..4`
+    (x0, y, z), x1 = SQUARE["rack-1"][0], SQUARE["rack-4"][0][0]
+    rail = "dark_oak_fence[east=%s,north=false,south=false,waterlogged=false,west=%s]"
+    out += [((x, y + h, z + 1), (x, y + h, z + 1), rail % (str(x <= x1).lower(), str(x >= x0).lower())) for h in (0, 1) for x in range(x0 - 1, x1 + 2)]
+    x, y, z = DARK
+    out += [((x - 3, y - 3, z - 3), (x + 3, y + 3, z + 3), "black_concrete"), ((x - 2, y - 2, z - 2), (x + 2, y + 2, z + 2), None)]
+    return out
+
+
+def batch():
+    frame, edits = {"kind": "anchor-relative", "anchor": "anchor/table"}, []
+    for n, (lo, hi, block) in enumerate(fills()):
+        name = "region/part-%d" % n
+        edits.append({"verb": "select", "name": name, "shape": {
+            "kind": "box", "frame": frame, "min": [a - b for a, b in zip(lo, BASE)], "max": [a - b for a, b in zip(hi, BASE)]}})
+        edits.append({"verb": "fill", "region": name, "recipe": {"blocks": [{"block": "minecraft:" + block, "weight": 1.0}]}}
+                     if block else {"verb": "carve", "region": name})
+    return {"id": "batch/the-long-table", "area": "area/site", "edits": edits,
+            "note": "The long table in the square, its chairs, the beam its lamp hangs from, and the black box under the paving."}
+
+
+def mark(x, y, z):
+    """A cell of the square, from the table's mark."""
+    return {"anchor": "anchor/table", "offset": [x - BASE[0], y - BASE[1], z - BASE[2]]}
+
+
+def at(x, y, z):
+    """A point of the world as a function writes it, from the middle of the table mark's cell."""
+    d = (x - BASE[0] - 0.5, y - BASE[1], z - BASE[2] - 0.5)
+    return " ".join("~" + ("%g" % round(v, 3) if round(v, 3) else "") for v in d)
+
+
+def shot(seconds, path, look, subject="landscape"):
+    return {"seconds": seconds, "path": [mark(*p) for p in path], "look_at": mark(*look), "subject": subject}
+
+
+def black(seconds):
+    x, y, z = DARK
+    return shot(seconds, [(x - 1, y, z)], (x + 1, y, z))
