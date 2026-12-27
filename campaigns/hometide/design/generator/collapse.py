@@ -9,9 +9,9 @@ from cells import AIR, h, pick, smooth, split
 # name: ((x0, x1, z0, z1), floor row, (north-west, north-east, south-west, south-east) heights over the floor)
 # The main street runs between x 118 and x 126: a house west of it shows its east side, a house east of it its west side.
 HOUSES = {
-    "bakery": ((105, 116, 263, 274), 81, (13, 7, 9, 3)),
+    "bakery": ((105, 116, 263, 274), 81, (13, 4, 9, 2)),
     "bakery-shed": ((99, 104, 264, 272), 81, (2, 5, 3, 5)),
-    "apothecary": ((127, 137, 263, 274), 81, (14, 9, 6, 2)),
+    "apothecary": ((127, 137, 263, 274), 81, (6, 13, 3, 5)),
     "cottage-north": ((105, 114, 283, 290), 79, (5, 8, 3, 6)),
     "cottage-south": ((104, 113, 291, 297), 79, (2, 3, 5, 3)),
     "merchant-front": ((127, 141, 285, 291), 79, (9, 4, 7, 5)),
@@ -62,6 +62,8 @@ CATHEDRAL = {
 CASTLE = {
     "hall": ((199, 234, 71, 88), 172, (17, 8, 5, 13), 6),
     "keep": ((235, 259, 71, 90), 172, (15, 32, 24, 9), 0),
+    "west-wall-north": ((181, 183, 97, 105), 163, (18, 18, 7, 6), 0),
+    "west-wall-south": ((181, 183, 106, 114), 163, (7, 6, 18, 18), 0),
     "west-tower": ((184, 198, 71, 91), 172, (26, 12, 21, 28), 0),
 }
 ROOF = ("deepslate_tile", "cracked_deepslate_tiles", "spruce_stairs", "spruce_slab", "dark_oak_stairs", "dark_oak_slab", "oak_stairs", "oak_slab")

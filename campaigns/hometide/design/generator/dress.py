@@ -32,6 +32,20 @@ def banner(colour, facing):
     return "%s_wall_banner[facing=%s]" % (colour, facing)
 
 
+def hang(t, x, y, z, facing, i):
+    """A banner on a wall, where there is a wall and room for it."""
+    dx, dz = {"north": (0, 1), "south": (0, -1), "east": (-1, 0), "west": (1, 0)}[facing]
+    if t.holds(x, y, z) and t.get(x, y, z) == AIR and t.get(x, y - 1, z) == AIR and "brick" in t.get(x + dx, y, z + dz) + "brick" * t.get(x + dx, y, z + dz).startswith(("polished", "tuff", "cobble", "andesite")):
+        t.put(x, y, z, banner(COLOURS[i % 4], facing))
+
+
+def nave(t):
+    """The church dressed for the day: a banner on every pillar, and flowers at the ends of the benches."""
+    for i, x in enumerate(range(158, 195)):
+        hang(t, x, 89, 226, "south", i // 4)
+        hang(t, x, 89, 232, "north", i // 4 + 1)
+
+
 def garland(t, cells, tag, most=0.72):
     """Green and blossom tied along timber: most of `cells`, where nothing stands."""
     for c in cells:
@@ -91,6 +105,9 @@ def quay(t):
     for x in (99, 142):  # poles for the bunting
         t.fill(x, 64, 458, x, 70, 458, "stripped_spruce_log[axis=y]")
         t.put(x, 71, 458, lantern(False))
+    for x in (109, 130):  # and two at the water, one on each side of the slip
+        t.fill(x, 64, 470, x, 68, 470, "stripped_spruce_log[axis=y]")
+        t.put(x, 69, 470, lantern(False))
     stall(t, *STALLS["fish"], y=64)
     for x, z, s in ((110, 459, "potted_red_tulip"), (116, 459, "barrel[facing=up,open=false]"), (129, 459, "barrel[facing=up,open=false]"),
                     (130, 459, "hay_block[axis=x]"), (131, 459, "potted_oxeye_daisy"), (143, 459, "barrel[facing=up,open=false]"),
@@ -346,6 +363,12 @@ def castle(c):
         for i in range(x0, x1 + 1):
             c.put(i, y, zs, "white_wool")
     c.fill(x, 202, z, x, 203, z, "red_wool")
+    for i, bx in enumerate(range(194, 244, 8)):  # banners along the inside of the south wall and of the west
+        hang(c, bx, 171, 129, "north", i)
+    for i, bz in enumerate(range(94, 128, 8)):
+        hang(c, 184, 171, bz, "east", i + 1)
+    for bx in (201, 207, 213, 219, 225, 231):
+        hang(c, bx, 171, next((z for z in range(96, 84, -1) if c.get(bx, 171, z) != AIR), 0) + 1, "south", bx)
 
 
 # --- the bell tower ---------------------------------------------------------------------------------------------------
@@ -414,6 +437,7 @@ def day(town, castle_box):
     tower(town)
     streets(town)
     square(town)
+    nave(town)
     quay(town)
     harbour(town)
     castle(castle_box)
