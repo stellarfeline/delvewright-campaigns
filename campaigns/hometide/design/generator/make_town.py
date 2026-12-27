@@ -38,6 +38,25 @@ def glow(state):
     return "light[level=%d,waterlogged=false]" % level if level else AIR
 
 
+def district(box, c):
+    return next(n for n, inside in DISTRICTS.items() if inside(c[0], c[2])) if box.name == "town" else box.name
+
+
+def leaning(box):
+    """Coral that would have nothing to hold by between two steps of the fall: what it grows on hung there in the day, or is
+    another district's. It is left out."""
+    gone, laid = hangs(box), box.changed()
+    for (x, y, z), s in sorted(laid.items()):
+        n, p = split(s)
+        if not n.endswith(("_coral", "_coral_fan", "_coral_wall_fan")):
+            continue
+        dx, dz = ruin.SIDES[ruin.BACK[p.partition("facing=")[2].partition(",")[0]]] if n.endswith("wall_fan") else (0, 0)
+        by = (x + dx, y - (not n.endswith("wall_fan")), z + dz)
+        if by in gone or by in laid and district(box, by) != district(box, (x, y, z)):
+            box.put(x, y, z, AIR)
+            yield x, y, z
+
+
 def main():
     pieces.write()  # the ruin keeps clear of every station in them
     for kind in ("dress", "ruin", "set"):
@@ -53,6 +72,7 @@ def main():
     stamps["sets"] = {"later": write_pieces("set-later", sets.later(town), "the quay and the smithy's yard a year later."),
                       "dawn": write_pieces("set-dawn", sets.dawn(), "two boats on the open sea.")}
     ruin.night(town, castle)
+    print("coral left out", [c for b in (town, castle) for c in leaning(b)])
     stamps["ruin"].update({"before-" + b.name: write_pieces("ruin-before-" + b.name, hangs(b), "what hung in the day.") for b in (town, castle)})
     parts = {**split_up(town.changed()), "castle": castle.changed()}
     for name, cells in parts.items():

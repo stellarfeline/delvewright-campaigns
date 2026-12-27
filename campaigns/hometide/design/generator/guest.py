@@ -22,15 +22,18 @@ from dsl import *
 HEALTH = 300
 WORN = {3: 210, 2: 130, 1: 60}  # a coat no lamp burns off comes off by itself at this much of its health
 STIRS, HEAVES, RISES = 45, 90, 120  # seconds down, with somebody near
+BITE = 10  # of the 20 a player has
+SNAP, MOUTH = 20, (2.3, 2.7)  # ticks from its mouth's opening to the bite; how far before its middle the bite is, and how wide
+LATELY = 60  # seconds a death still counts towards the whole party having lost to it
 STAGGER, FLOORED, FED, DAZED, LIT = 1, 2, 3, 4, 5  # `held`
 BODY = "{{body:wave/guest}}"
-PARTS = "@e[type=minecraft:block_display,tag=ht_guest]"
+PARTS = "@e[type=minecraft:block_display,tag=ht_guest,limit=250]"
 TEXTURE = {"id": "guest-body", "replaces": "minecraft:entity/illager/vindicator", "license": {
     "source": "original", "spdx": "original", "note": "An empty 64x64 picture: the body under the Guest's own parts."}}
 
 GUEST = {"id": "wave/guest", "anchor": "anchor/guest-shore", "health_bar": {"range": 64, "title": "The Guest of Honour", "color": "blue", "style": "notched_6"},
          "mobs": [{"entity": "minecraft:vindicator", "name": "The Guest of Honour", "count": 1,
-                   "attributes": {"attack_damage": 10, "follow_range": 64, "max_health": HEALTH, "movement_speed": 0.2,
+                   "attributes": {"attack_damage": 1, "follow_range": 64, "max_health": HEALTH, "movement_speed": 0.2,
                                   "scale": 3.5, "knockback_resistance": 1}}]}
 DISHES = {1: "chicken", 2: "stew", 3: "cakes"}  # the lamp each is set down under
 
@@ -92,33 +95,47 @@ def here(*a):
 
 def functions():
     made()
-    mouth = "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth] run data modify entity @s transformation set from entity @s data.%s"
+    mouth = "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth,limit=100] run data modify entity @s transformation set from entity @s data.%s"
     for name, ticks in (("open", 8), ("shut", 3)):
-        guest("mouth_" + name, mouth % name, "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth] run "
+        guest("mouth_" + name, mouth % name, "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth,limit=100] run "
               "data merge entity @s {start_interpolation:0,interpolation_duration:%d}" % ticks)
     guest("gone", "kill @e[type=minecraft:block_display,tag=ht_guest]")
     guest("fresh", "# Whole again: every coat on, and nothing of the last fight kept.", "scoreboard objectives add %s dummy" % S,
-          score("ashore", 0), score("coats", 3), score("owed", 0), score("down", 0), score("met", 0))
+          score("ashore", 0), score("coats", 3), score("owed", 0), score("down", 0), score("met", 0), score("beaten", 0))
     guest("comes", "# It is ashore: what it looks like, and the clock of the fight.", "scoreboard objectives add %s dummy" % S,
           *(score(n, 0) for n in ("hold", "held", "lost", "jaws", "gait", "settled", "far", "beam", "still", "at-x", "at-z")), score("mild", 1),
           "execute store result score guests %s if entity @a[gamemode=!spectator]" % S,
+          "execute unless %s run function %s" % (on("met", "1"), fn("nobody_lost")),
           "execute if %s run %s" % (on("met", "1"), score("guests", 0)), score("met", 1), score("ashore", 1),
           "function " + fn("made"),
           "execute at %s run %s" % (BODY, heard("entity.elder_guardian.curse", 2, 0.6)),
           "schedule function %s 2t" % fn("step"))
     guest("step", "# Two ticks of the fight.", "execute unless %s run return run function %s" % (STATE % "2..3", fn("topples")),
-          "schedule function %s 2t" % fn("step"), "execute unless entity %s run return 0" % BODY,
+          "schedule function %s 2t" % fn("step"), "scoreboard players set @a ht_bitten 0", "function " + fn("tallies"), "execute unless entity %s run return 0" % BODY,
           "scoreboard players add gait %s 1" % S, "scoreboard players add beam %s 2" % S,
           "execute if %s run %s" % (on("beam", "160.."), score("beam", 0)),
           "execute if %s run scoreboard players remove hold %s 2" % (on("hold", "1.."), S),
           "execute unless %s run %s" % (on("hold", "1.."), score("held", 0)),
           "execute as %s at @s run function %s" % (BODY, fn("walks")),
           "execute if %s as %s at @s run function %s" % (on("gait", "10.."), BODY, fn("heeds")))
+    # who has lost to it: everybody present has died in this fight within the last LATELY, however soon each came back
+    guest("nobody_lost", "# A new fight: nobody has died in it.", "scoreboard objectives add ht_died deathCount", "scoreboard objectives add ht_lost dummy", "scoreboard objectives add ht_bitten dummy",
+          "scoreboard players set @a ht_died 0", "scoreboard players reset * ht_lost", score("beaten", 0), score("all-back", 0))
+    guest("tallies", "# `ht_lost`: for how long yet a death of this player's in this fight still counts, in steps of the fight.",
+          "scoreboard players remove @a[scores={ht_lost=1..}] ht_lost 1", "scoreboard players add @a ht_lost 0",
+          "scoreboard players set @a[scores={ht_died=1..}] ht_lost %d" % (LATELY * 10), "scoreboard players set @a ht_died 0",
+          "# Whoever still lies there has lost, and the party is not asked before everybody is up: that moment is the wipe's own, if they all lay there at once.",
+          "scoreboard players add all-back %s 1" % S,
+          'execute as @a[gamemode=!spectator] if data entity @s {Health:0.0f} run scoreboard players set all-back %s 0' % S,
+          'execute as @a[gamemode=!spectator] if data entity @s {Health:0.0f} run scoreboard players set @s ht_lost %d' % (LATELY * 10),
+          score("beaten", 0),
+          "execute if %s if entity %s if entity @a[gamemode=!spectator] run %s" % (on("all-back", "3.."), BODY, score("beaten", 1)),
+          "execute as @a[gamemode=!spectator] unless score @s ht_lost matches 1.. run " + score("beaten", 0))
     # how it goes: a waddle on its fins, and what each thing that holds it does to it, by the turn and height of the whole
     put_on = lambda yaw, pitch, up: "rotated ~%s %g positioned ~ ~%g ~ run tp %s ~ ~ ~ ~ ~" % ("%g" % yaw if yaw else "", pitch, up, PARTS)
     sway = [(0, -2, 0), (4, -1, 0.25), (6, 1, 0.45), (4, 2, 0.25), (0, 2, 0), (-4, 1, 0.25), (-6, -1, 0.45), (-4, -2, 0.25), (-2, -2, 0.1), (0, -2, 0)]
     jaws = [
-        "# Its mouth opens before every bite, and shuts on it. `mild` is 0 only while it may bite: with its mouth shut its touch does no harm.",
+        "# Its mouth opens, and SNAP ticks later it shuts on whoever is still before it. Nothing else it does takes any health: `mild`.",
         "execute if %s if %s run function %s" % (on("hold", "1.."), on("jaws", "1.."), fn("mouth_shut")),
         "execute if %s run return run %s" % (on("hold", "1.."), score("jaws", 0)),
         "execute if %s run return run scoreboard players add jaws %s 2" % (on("jaws", "..-1"), S),
@@ -127,15 +144,15 @@ def functions():
         "scoreboard players add jaws %s 2" % S,
         "execute if %s run function %s" % (on("jaws", "2"), fn("mouth_open")),
         "execute if %s run %s" % (on("jaws", "2"), here("entity.ravager.roar", 1.6, 0.5)),
-        *("execute if %s if entity @a[distance=..9,nbt={HurtTime:%ds}] run return run function %s" % (on("jaws", "14.."), k, fn("bitten"))
-          for k in (10, 9, 8)),  # this runs every second tick, before or after the hurt body's own
-        "execute if %s run function %s" % (on("jaws", "80.."), fn("bites"))]
+        "execute if %s run function %s" % (on("jaws", "%d.." % SNAP), fn("bites"))]
     guest("jaws", *jaws)
-    guest("bitten", "# Somebody was in the way of it.", score("still", 0), "function " + fn("bites"))
-    guest("bites", score("jaws", -44), "function " + fn("mouth_shut"), here("entity.evoker_fangs.attack", 1.6, 0.5))
-    guest("walks", "# As the body, where it stands.",
+    guest("bites", "# As far before it as its mouth reaches, and not behind it.",
+          "execute rotated ~ 0 positioned ^ ^1 ^%g as @a[distance=..%g,gamemode=adventure] at @s run function %s" % (*MOUTH, fn("bitten")),
+          score("jaws", -44), "function " + fn("mouth_shut"), here("entity.evoker_fangs.attack", 1.6, 0.5))
+    guest("bitten", "# As somebody it has caught: trigger/guest-bites takes half of what a player has.", score("still", 0), "scoreboard players set @s ht_bitten 1")
+    guest("walks", "# As the body, where it stands.", *("scoreboard players add %s %s 0" % (n, S) for n in ("gait", "held")),
           "function " + fn("jaws"),
-          "execute if %s run %s" % (on("jaws", "14.."), score("mild", 0)), "execute unless %s run scoreboard players add mild %s 1" % (on("jaws", "14.."), S), "execute if %s run %s" % (on("mild", "3.."), score("mild", 1)),
+          "scoreboard players add mild %s 1" % S, "execute if %s run %s" % (on("mild", "3.."), score("mild", 1)),
           "execute if %s run particle minecraft:falling_water ~ ~5 ~ 2.4 2 2.4 0 8" % on("coats", "3"),
           "execute if %s %s" % (on("held", str(STAGGER)), put_on(0, -24, 0.2)),
           "execute if %s if %s %s" % (on("held", str(FLOORED)), on("hold", "14.."), put_on(0, -76, 2.6)),
@@ -173,10 +190,10 @@ def functions():
           "# Past the harbour's mouth or down off the quay's outer side is the open sea, and it is not fought there.",
           *("execute if %s run %s" % (c, score("lost", 60)) for c in (on("gz", "506.."), "%s if %s" % (on("gz", "464.."), on("gx", "156..")),
                                                                     "%s if %s" % (on("gz", "464.."), on("gx", "..96")), on("gy", "..52"))),
-          "execute if %s if %s if score up-oil %s matches 1 if %s unless %s run function %s" % (
-              on("gz", "456.."), on("beam", "96..124"), S, on("coats", "0.."), on("hold", "1.."), fn("lit")))
+          "execute if %s if %s if score up-oil %s matches 1 unless %s run function %s" % (
+              on("gz", "456.."), on("beam", "96..124"), S, on("hold", "1.."), fn("lit")))
     guest("sheds", "# A coat comes off: burnt, or beaten through.",
-          "execute if %s run return 0" % on("coats", "..0"),
+          "execute unless %s run return 0" % on("coats", "1.."),
           *("execute if %s run kill @e[type=minecraft:block_display,tag=ht_guest_coat-%d]" % (on("coats", str(n)), n) for n in (1, 2, 3)),
           "scoreboard players remove coats %s 1" % S,
           "particle minecraft:splash ~ ~4 ~ 2.6 2.4 2.6 0.2 300 force", "particle minecraft:cloud ~ ~4 ~ 2.2 2 2.2 0.08 60 force",
@@ -331,7 +348,7 @@ def part():
             done=[flag("guest-felled"), steps(
                 *((60 + 8 * n, [run("tide_in_%d" % n)]) for n in range(1, 9)),
                 (60, [sound("entity.generic.splash", "harbour-floor", 4.0, 0.6), when(say("The water comes back.", "actionbar"), state=[eq("breakfast", 0)])]),
-                (132, [flag("tide-is-in")]),
+                (132, [run("boat_afloat"), flag("tide-is-in")]),
                 (150, [when(say("Maren, at the quay's edge: Well, that was something."), state=[eq("breakfast", 0)])]),
                 (200, [when(say("Maren: It doesn't die, though. There's your boat."), state=[eq("breakfast", 0)])]),
                 (260, [when(say("Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands."), state=[eq("breakfast", 0)])]))])],
@@ -344,9 +361,11 @@ def part():
             {"id": "condition/guest-struck", "subject": "party", "test": [flag_set("guest-struck")]},
             {"id": "condition/guest-is-down", "subject": "party", "test": ["if " + STATE % "4.."]},
             {"id": "condition/guest-lies", "subject": "party", "test": LIES}, cond("guest-ashore", STATE % "2", "score {{score:state/up-guest}} matches 1..", on("ashore", "1")),
+            cond("lost-to-the-guest", STATE % "2..3", on("beaten", "1"), note="Everybody present has died in this fight within a minute: guest/tallies."),
             cond("guest-falls", STATE % "3", "score {{score:state/up-guest}} matches 0"),
             *(cond("guest-coat-%d" % n, STATE % "3", on("beat", "1"), on("coats", str(n)), on("settled", "4..")) for n in (3, 2, 1)),
-            cond("guest-mild", STATE % "2..3", on("mild", "1"), note="Its mouth is shut: guest/jaws. The score goes 1, 2, 1, so that this comes true again every four ticks."),
+            cond("guest-bites", STATE % "2..3", "score @s ht_bitten matches 1", subject="player", note="Its mouth has shut on this player: guest/bites."),
+            cond("guest-mild", STATE % "2..3", on("mild", "1"), note="Its body's own blows take nothing: the bite is guest/bites. The score goes 1, 2, 1, so that this comes true again every four ticks."),
             cond("guest-dines", *["score {{score:state/guest}} matches 3"], on("held", str(FED)), on("beat", "1")),
             cond("guest-glares", STATE % "3", on("glare", "1")),
             cond("guest-forgets", STATE % "3", on("lost", "6..8"), "entity @s[gamemode=adventure]", subject="player", note="Nobody nearer for six seconds: guest/heeds."),
@@ -366,6 +385,7 @@ def part():
             always("guest-ashore", [put("guest", 3)]), always("guest-falls", falls),
             *coats, always("guest-mild", lay(["guest"], "weakness", 1, 5)), always("guest-dines", slow(2)),
             always("guest-glares", lay(["guest"], "slowness", 3, 4)),
+            dict(always("guest-bites", [{"type": "damage", "amount": BITE, "damage_type": "generic"}]), audience="presser"),
             dict(always("guest-forgets", [{"type": "damage", "amount": 1, "damage_type": "generic", "by": "actor", "audience": {"wave": "wave/guest"}}]), audience="presser"),
             always("guest-lost", under), *(always("guest-meets-%d" % n, lay(["guest"], "absorption", 3600, a)) for n, a in helpers.items()),
             always("guest-lies", [run("night/guest/lies")]), always("guest-stirs", [clip("guest", "stir"), say("The water round it is moving.", "actionbar")]),
@@ -375,9 +395,9 @@ def part():
 
 
 def arrives():
-    """The last of the townsfolk is down: it stands up in the harbour."""
+    """The last of the townsfolk is down: it stands up in the harbour. The quay's fire is the party's own once it rests there,
+    and not before: a checkpoint's reset runs for whoever comes back, and would end the fight at the first death in it."""
     return [built("guest"), *(built("dish-%d" % n) for n in DISHES), run("night/guest/fresh"), clip("guest", "rise"), put("guest", 1),
-            {"type": "set-checkpoint", "anchor": "anchor/fire-quay"},
             sound("entity.warden.emerge", "guest-stand", 8.0, 0.5), steps(
                 (angler.TICKS["rise"], [clip("guest", "wait"), say("Something stands up in the harbour. It smells of fish.")]),
                 (angler.TICKS["rise"] + 60, [say("Maren, down on the quay: There. The guest of honour. Always so punctual.")]))]

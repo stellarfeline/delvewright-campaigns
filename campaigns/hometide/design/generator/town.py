@@ -39,13 +39,7 @@ def falls_down():
 
 
 def tide_out():
-    return [run("tide_out"), flag("tide-is-out"), say("The harbour is empty. The boat lies on the mud, chained up, with no sail.")]
-
-
-def tide_in():
-    """All of it at once, and the boat afloat. For water that creeps, run `tide_in_1` to `tide_in_8` over time and set
-    `tide-is-in` after the last."""
-    return [*(run("tide_in_%d" % n) for n in range(1, 9)), flag("tide-is-in")]
+    return [run("tide_out"), run("boat_aground"), say("The harbour is empty. The boat lies on the mud, chained up, with no sail.")]
 
 
 def sky(name, anchor, extent):
@@ -77,8 +71,7 @@ def part():
                 {"type": "set-atmosphere", "atmosphere": "atmosphere/drowned", "region": EVERYWHERE},
                 {"type": "sequence", "steps": [{"at_ticks": n * APART, "effects": [{"type": "apply-edits", "batch": "batch/ruin-" + b} for b in d]}
                                                for n, d in enumerate([("before-town", "before-castle"), *zip(DISTRICTS)])]},
-                *(clip("bunting-" + n, "torn") for n in bunting.CORDS)]),
-            "the-boat-grounds": ("tide-is-out", [run("boat_aground")]), "the-boat-lifts": ("tide-is-in", [run("boat_afloat")])}
+                *(clip("bunting-" + n, "torn") for n in bunting.CORDS)])}
     return {"assemblies": bunting.assemblies(), "conditions": [{"id": "condition/" + n, "subject": "party", "test": [flag_set(f)]} for n, (f, _) in acts.items()],
             # the cords go up in the moment the party is set down on the square, before anybody has looked
             "triggers": [{"id": "trigger/the-cords-hang", "at": "anchor/node-square", "on": {"on": "approach", "range": 12}, "once": True,

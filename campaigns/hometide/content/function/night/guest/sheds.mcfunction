@@ -1,5 +1,5 @@
 # A coat comes off: burnt, or beaten through.
-execute if score coats ht_night matches ..0 run return 0
+execute unless score coats ht_night matches 1.. run return 0
 execute if score coats ht_night matches 1 run kill @e[type=minecraft:block_display,tag=ht_guest_coat-1]
 execute if score coats ht_night matches 2 run kill @e[type=minecraft:block_display,tag=ht_guest_coat-2]
 execute if score coats ht_night matches 3 run kill @e[type=minecraft:block_display,tag=ht_guest_coat-3]

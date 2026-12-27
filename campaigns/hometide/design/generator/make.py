@@ -1,8 +1,10 @@
 """Write the campaign's documents: `python3 make.py`; with `--zh <file>`, also the Chinese for `delvec l10n-apply` (`zh.py`).
 
 One module per package, each answering `part()`; the order here is the order the story is walked in."""
+import glob
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -29,6 +31,16 @@ def wardrobe(skins):
     os.makedirs(os.path.join(CAMPAIGN, "skins"), exist_ok=True)
     for s in sorted(skins):
         shutil.copyfile(os.path.join(site_plan.FESTIVAL, "skins", s + ".png"), os.path.join(CAMPAIGN, "skins", s + ".png"))
+
+
+def bounded():
+    """Every set of bodies a function runs a line for says how many it can be: the game stops a function that costs too much
+    part of the way through, and what states no number counts as every body there could be."""
+    for path in glob.glob(os.path.join(CAMPAIGN, "content", "function", "**", "*.mcfunction"), recursive=True):
+        with open(path) as f:
+            for n, line in enumerate(f, 1):
+                for sel in re.findall(r"\b(?:as|at) (@e(?:\[[^]]*\])?)", line):
+                    assert "limit=" in sel, "%s:%d: %s has no limit" % (path, n, sel)
 
 
 def write():
@@ -60,6 +72,7 @@ def write():
     save("classes.json", "classes", story.CLASSES)
     save("world.json", "world", dict(story.WORLD, atmospheres=[*town.SKIES, *cat.SKIES], textures=[*night.TEXTURES, guest.TEXTURE, cat.TEXTURE]))
     site_plan.write(beats, ["quests.json", "npcs.json"])
+    bounded()
 
 
 if __name__ == "__main__":

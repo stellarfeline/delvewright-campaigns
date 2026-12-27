@@ -39,4 +39,4 @@ execute if score gz ht_night matches 506.. run scoreboard players set lost ht_ni
 execute if score gz ht_night matches 464.. if score gx ht_night matches 156.. run scoreboard players set lost ht_night 60
 execute if score gz ht_night matches 464.. if score gx ht_night matches ..96 run scoreboard players set lost ht_night 60
 execute if score gy ht_night matches ..52 run scoreboard players set lost ht_night 60
-execute if score gz ht_night matches 456.. if score beam ht_night matches 96..124 if score up-oil ht_night matches 1 if score coats ht_night matches 0.. unless score hold ht_night matches 1.. run function {{own:night/guest/lit}}
+execute if score gz ht_night matches 456.. if score beam ht_night matches 96..124 if score up-oil ht_night matches 1 unless score hold ht_night matches 1.. run function {{own:night/guest/lit}}

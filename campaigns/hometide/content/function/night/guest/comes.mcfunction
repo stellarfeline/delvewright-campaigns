@@ -13,6 +13,7 @@ scoreboard players set at-x ht_night 0
 scoreboard players set at-z ht_night 0
 scoreboard players set mild ht_night 1
 execute store result score guests ht_night if entity @a[gamemode=!spectator]
+execute unless score met ht_night matches 1 run function {{own:night/guest/nobody_lost}}
 execute if score met ht_night matches 1 run scoreboard players set guests ht_night 0
 scoreboard players set met ht_night 1
 scoreboard players set ashore ht_night 1
