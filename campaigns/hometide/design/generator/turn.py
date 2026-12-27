@@ -23,7 +23,7 @@ def said(text):
 
 # what the day set up (`devices.up`), and who the credits say did it
 CREDITS = [("lamp-1", "Lighting: our guests"), ("casks-high", "Drinks: our guests"), (None, "Knives: our guests"),
-           ("bell", "Sound: our guests"), ("dish", "Catering: our guests"), ("oil", "Lighthouse: our guests")]
+           ("bell", "Sound: our guests"), ("dish", "Catering: our guests"), ("oil", "Navigation: our guests")]
 
 
 def credits():
