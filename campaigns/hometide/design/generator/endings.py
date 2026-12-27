@@ -45,8 +45,9 @@ def shown(n, fires, whole, short, way=""):
 
 
 def after(n):
-    """What the end of a showing leaves: it is seen, and the party stands at its last fire in the same night."""
-    return [*town.night_again(), flag(sees(n)), put("last-seen", n), run("night/guest/lies"), *back_to_the_fire()]
+    """What the end of a showing leaves: it is seen, and the party stands at its last fire in the same night, with what the
+    day set up ready again. A party that was lost has had that already, from its fall (`ready-again`)."""
+    return [*town.night_again(), flag(sees(n)), put("last-seen", n), *(devices.restored() if n != 2 else []), run("night/guest/lies"), *back_to_the_fire()]
 
 
 def back_to_the_fire():
