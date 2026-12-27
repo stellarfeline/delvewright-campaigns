@@ -112,6 +112,9 @@ SIDEWAYS = 1.45
 SHORE = (-7.0, 6.0, 21.0)  # from where it stands in the harbour to where it comes ashore, along its own axes
 
 
+LIFT = 9  # the rig hangs from a point over its own floor: the parts are lit as that point is, and its feet are in the mud
+
+
 def standing():
     """The rig, in the harbour and at the head of the table. `wait`: it stands; `burst`: what it wears comes down as a wave
     and runs ashore; `crash`: it topples; `lie`, `stir`, `heave`: the sea comes back to it; `rise`: it stands up again;
@@ -144,6 +147,8 @@ def standing():
         "rise": (3, False, [f(gape=0.4 + 0.05 * t, lid=-0.4, whole=rolled(SIDEWAYS * (1 - t / 14) ** 1.5)) for t in range(15)]),
         "lean": (20, True, [f(gape=0.12, lean=0.12), f(gape=0.18, lean=0.14, breath=0.2)]),
         "swallow": (2, False, [f(gape=0.12 + 0.088 * t, lid=0.0, lean=0.12 + 0.012 * t, whole=(Move(shift=(0, -0.2 * t, 0.55 * t)),)) for t in range(12)])}
+    clips = {n: (t, loop, [[dict(p, translation=[p["translation"][0], round(p["translation"][1] - LIFT, 4), p["translation"][2]]) for p in fr] for fr in frames])
+             for n, (t, loop, frames) in clips.items()}
     d = os.path.join(PREFABS, "rigs", NAME + "-angler")
     os.makedirs(d, exist_ok=True)
     doc = {"rig_version": 1, "parts": [{"id": "%s-%d" % (p[0], i), "kind": "block", "block": "minecraft:" + p[1]} for i, p in enumerate(parts)],

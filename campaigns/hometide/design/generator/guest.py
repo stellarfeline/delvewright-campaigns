@@ -72,8 +72,8 @@ def made():
     for g, block, shut, wide in angler.walker():
         moves = shut != wide
         out.append("execute positioned {{pos:anchor/guest-shore}} run summon minecraft:block_display ~ ~ ~ {Tags:[\"ht_guest\",\"ht_guest_%s\"%s],teleport_duration:3,"
-                   "view_range:4f,block_state:%s,transformation:%s%s}" % (
-                       g, ',"ht_guest_mouth"' if moves else "", state(block), nbt(shut),
+                   "view_range:4f,%sblock_state:%s,transformation:%s%s}" % (
+                       g, ',"ht_guest_mouth"' if moves else "", "brightness:{sky:15,block:15}," if g == "lure" else "", state(block), nbt(shut),
                        ",data:{shut:%s,open:%s}" % (nbt(shut), nbt(wide)) if moves else ""))
     for n in (1, 2, 3):
         out.append("execute unless %s run kill @e[type=minecraft:block_display,tag=ht_guest_coat-%d]" % (on("coats", "%d.." % n), n))
@@ -342,8 +342,8 @@ def part():
             *(cond("owes-%d" % v, on("pays-%d" % v, "1")) for v in OWES),
             *(cond("guest-" + n, on("lying", "1"), on("down", "%d.." % s)) for n, s in (("stirs", STIRS), ("heaves", HEAVES), ("rises", RISES)))],
         "assemblies": [
-            {"id": "assembly/guest", "rig": "rig/%s-angler" % NAME, "at": {"anchor": "anchor/guest-stand"}, "facing": "north", "initial": "gone",
-             "seen_from": 192, "hitbox": {"width": 6, "height": 12, "offset": [0, 0, -2]}},
+            {"id": "assembly/guest", "rig": "rig/%s-angler" % NAME, "at": {"anchor": "anchor/guest-stand", "offset": [0, angler.LIFT, 0]}, "facing": "north", "initial": "gone",
+             "seen_from": 192, "hitbox": {"width": 6, "height": 12, "offset": [0, -angler.LIFT, -2]}},
             *({"id": "assembly/dish-%d" % n, "rig": "rig/%s-dish-%s" % (NAME, d), "at": {"anchor": "anchor/dish-%d" % n}, "facing": "south",
                "initial": "gone", "seen_from": 96} for n, d in DISHES.items())],
         "triggers": [

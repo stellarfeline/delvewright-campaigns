@@ -158,7 +158,7 @@ def functions():
 def part():
     functions()
     slow = [if_up(e, "lamp-%d" % n, [eq(spent("lamp-%d" % n), 0)])
-            for n in LAMPS for e in lay(IN_LAMP[n], "slowness", 2, 3, box("lamp-%d" % n, *HALF))]
+            for n in LAMPS for e in lay([w for w in IN_LAMP[n] if w != "guest"], "slowness", 2, 3, box("lamp-%d" % n, *HALF))]
     return {
         "state": [{"id": "state/" + spent(k), "scope": "party", "initial": 0, "note": "1 once it has been used, until the party rests."}
                   for k in NEEDS],
