@@ -218,7 +218,7 @@ def loose():
 
 # --- the blades ---------------------------------------------------------------------------
 
-BLADES = ("trident", "iron_axe", "iron_sword", "crossbow")
+BLADES = ("iron_spear", "iron_axe", "iron_sword", "crossbow")
 SINGS, SPOILT, WANTED = 40, 80, 4  # ticks on the stone: it sings, and it is ground away
 
 

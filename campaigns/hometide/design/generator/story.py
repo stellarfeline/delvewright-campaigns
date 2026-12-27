@@ -13,7 +13,9 @@ WORLD = {
 
 # One class: by day nobody is armed, and by night the weapons are on the rack.
 CLASSES = {"classes": [{"id": "class/guest", "name": "A Guest", "blurb": "You came for the festival.",
-                        "kit": [{"item": "minecraft:bread", "count": 6, "flask": True}]}]}
+                        "kit": [{"item": "minecraft:bread", "count": 16},
+                                {"item": "minecraft:potion", "count": 4, "flask": True, "name": "Hometide Cordial",
+                                 "contents": {"potion": "minecraft:strong_healing"}}]}]}
 
 CONTAINERS = {"decoration_notice": {
     "style": "chat", "text": "The town's barrels, crates and cupboards are full of other people's things."}}

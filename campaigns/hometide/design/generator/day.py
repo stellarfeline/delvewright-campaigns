@@ -2,8 +2,10 @@
 
 Every errand is a thing the hands do, and leaves what it did standing in the town, and a flag for the night. The lamps and
 the casks are assemblies the night can use: `assembly/lamp-1..5` (`hang`, `fall`), `assembly/cask-1..6` (`rest`)."""
+import devices
 import endings
 import faces
+import night
 import rigs
 import turn
 from acts import *
@@ -107,7 +109,7 @@ def street_lamps():
                          "Five of them, down the main street to the quay.", "This one is up.", "A street lamp goes up.",
                          "The winch of a street lamp.", look=SHOWN if not k else QUIET))
         at = "lamp-%d" % n
-        each["raise-lamp-%d" % n] = [steps(
+        each["raise-lamp-%d" % n] = [devices.up("lamp-%d" % n), steps(
             *rise("lamp-%d" % n, at, 0.05 * k), (rigs.RISE, [run("day/lamps/lit_%d" % n), sound("block.note_block.bell", at, 2.0, TUNE[n] * 1.2),
                                                              puff("end_rod", ("lamp-%d" % n, 0, 4, 0), 20, (0.6, 0.6, 0.6), 0.05)]))]
     q = errand("the-lamps", "Hang the street lamps with Tove.", tasks, "lamps-hung", each)
@@ -125,13 +127,13 @@ def barrels():
     rocks = second["up"] + 24
     each = {
         "heave-1": [steps(*roll(2, 0), (first, [clip("cask-2", "teeter"), flag("cask-rocks"), say("Hanne: It won't stay! Get the wedge in, up at the top!")]))],
-        "wedge-1": [steps(in_place(2, 0), *roll(1, 16), in_place(1, 16 + rigs.TICKS[1]["up"]), *roll(3, 44), in_place(3, 44 + rigs.TICKS[3]["up"]),
+        "wedge-1": [devices.up("casks-low"), steps(in_place(2, 0), *roll(1, 16), in_place(1, 16 + rigs.TICKS[1]["up"]), *roll(3, 44), in_place(3, 44 + rigs.TICKS[3]["up"]),
                           (20, [say("Hanne: Ha! See that? The others follow, like geese.")]))],
         "heave-2": [steps(*roll(5, 0), (second["up"], [clip("cask-5", "teeter")]), (second["up"] + 12, [say("Hanne: Wedge! Wedge! ...Too late. Mind your toes!")]),
                           (rocks, [clip("cask-5", "slip")]), (rocks + second["slip"], [clip("cask-5", "foot"), sound("block.barrel.close", "heave-2", 2.0, 0.5),
                                                                                        flag("cask-slipped"), say("Hanne: Hahaha! Again. Shoulder under it this time.")]))],
         "shoulder-2": [steps(*roll(5, 0), (second["up"], [clip("cask-5", "teeter"), flag("cask-rocks-again")]))],
-        "wedge-2": [steps(in_place(5, 0), *roll(4, 16), in_place(4, 16 + rigs.TICKS[4]["up"]), *roll(6, 44), in_place(6, 44 + rigs.TICKS[6]["up"]),
+        "wedge-2": [devices.up("casks-high"), steps(in_place(5, 0), *roll(4, 16), in_place(4, 16 + rigs.TICKS[4]["up"]), *roll(6, 44), in_place(6, 44 + rigs.TICKS[6]["up"]),
                           (20, [say("Hanne: And there they stay, till somebody lets them go. Don't stand under them when somebody does.")]))]}
     wedge = "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
     q = errand("the-barrels", "Roll the barrels up the hill with Hanne.", [
@@ -179,7 +181,7 @@ def weapons():
 # --- the bell: a rope that is not where Brann says ---------------------------------------------
 
 def bell():
-    mended = [run("day/bell/rope"), steps(
+    mended = [run("day/bell/rope"), devices.up("bell"), steps(
         (0, [sound("item.lead.tied", "bell-rope", 1.5, 0.8)]),
         (20, [say("Brann: Stand back. No, forward. There. Now... LISTEN.")]),
         (50, [sound("block.bell.use", "bell-rope", 4.0, 0.6)]), (53, [sound("block.bell.resonate", "bell-rope", 4.0, 0.7)]),
@@ -231,7 +233,7 @@ def dishes():
             "cook-stew": [hands("bowl", "Turnip Stew", "beetroot_soup"), *smell("cook-stew"), say("Sigurd: Turnips. They give a body flavour.")],
             "lay-stew": down("stew"),
             "cook-cakes": [hands("paper", "Pumpkin Cakes", "pumpkin_pie"), *smell("cook-cakes"), say("Sigurd: And the cakes! Is that all you're having? You're skin and bone!")],
-            "lay-cakes": down("cakes") + [say("Sigurd, from the bakery door: Beautiful! I couldn't touch a thing myself. Saving room.")]})
+            "lay-cakes": down("cakes") + [devices.up("dish"), say("Sigurd, from the bakery door: Beautiful! I couldn't touch a thing myself. Saving room.")]})
 
 
 # --- the oil: up three hundred steps with a can ------------------------------------------------------
@@ -248,7 +250,7 @@ def oil():
             "Round and round it goes.", "The lighthouse shines out to sea.", "The crank that turns the lens.")],
         "oil-carried", {"take-the-oil": [hands("bucket", "The Oil Can", "lava_bucket"), sound("item.bucket.fill", "oil-can", 1.0, 0.8)],
                         "fill-the-lighthouse": [sound("item.bucket.empty_lava", "lamp-room", 1.2, 1.0), puff("flame", ("lamp-room", 0, 1, 0), 30, (0.3, 0.3, 0.3), 0.02)],
-                        "turn-the-lens": lit})
+                        "turn-the-lens": [devices.up("oil"), *lit]})
 
 
 def part():
@@ -269,8 +271,7 @@ def part():
                      condition="condition/cord-pulled", needs=["tied"],
                      told=beat("survives", "The lamp comes down, the ropes burn through, and the party is loose."))],
                 "the-feast", opens=beat("learns", "The whole town means to serve the party for dinner."),
-                done=[run("day/free"), spawn("maren-at-table"), flag("first-fire-lit"), bonfire("fire-square"),
-                      {"type": "spawn-wave", "wave": "wave/street"}])],
+                done=[run("day/free"), spawn("maren-at-table"), *night.begins()])],
         "people": [
             person("maren-at-table", "Maren", at("maren-seat"),
                    ("the harbour mistress, who keeps the guest list", "seat every guest for supper",
@@ -331,7 +332,7 @@ def part():
         # From the first bite until the ropes burn, nothing else in the town can be done. To the proofs this also says
         # that whatever closes with the day is done before supper: a quest that enters a mode is walked last of its peers.
         "modes": [{"id": "mode/at-the-table", "keeps": ["quest/the-turn"]}],
-        "shops": [endings.guest_list("first-fire", "list-square", ["first-fire-lit"])]}
+        "shops": [night.guest_list("first-fire", "list-square", ["first-fire-lit"])]}
 
 
 STANDS = [built(n) for n in STATIONS]  # what the first beat sets standing in the town

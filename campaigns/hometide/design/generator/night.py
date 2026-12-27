@@ -1,69 +1,326 @@
-"""The night: the rack, the street, the key and the sail, the harbour floor, the lock and the rush."""
+"""The night: the rack, the street downhill, the key and the sail, the harbour floor, the lock and the rush.
+
+Every fight is a wave of ordinary bodies billed `elite`: a rest, or a party that has all fallen, sets a fight that still
+stands back as it was, and a fight already won stays won. The street's fights are the way down it; those of the road, the
+cathedral, the castle and the mud may be run past, and whoever is left of them comes to the quay when the lock is off
+(`LEFT`). `devices.py` holds what the day prepared."""
+import devices
 import endings
+import hides
 import town
+from acts import *
+from devices import S, box, lay, write
 from dsl import *
 
-WEAPONS = [("The lamplighter's spear", "trident", "impaling"), ("The ferryman's great axe", "iron_axe", "sharpness"),
-           ("The cook's cleaver", "iron_sword", "sweeping_edge"), ("The piper's crossbow", "crossbow", "quick_charge")]
+TEXTURES = hides.TEXTURES
+
+# --- the rack ----------------------------------------------------------------------
+
+WEAPONS = [("The lamplighter's spear", "iron_spear", {"lunge": 3, "knockback": 1}, "Long. Sharpened, it carries you forward.", []),
+           ("The ferryman's great axe", "iron_axe", {"knockback": 2, "sharpness": 2}, "Slow and heavy. Sharpened, it sends them back.", []),
+           ("The cook's cleaver", "iron_sword", {"sweeping_edge": 3, "sharpness": 1}, "With a pot lid for a shield. Sharpened, it cuts a whole row.",
+            [("shield", "The cook's pot lid", 1)]),
+           ("The piper's crossbow", "crossbow", {"multishot": 1, "quick_charge": 2}, "Reaches an upstairs window. Sharpened, three at a time.",
+            [("arrow", None, 64), ("arrow", None, 64)])]
 
 
 def rack():
-    """All four weapons, always there. A day's sharpening adds each one's move."""
-    def offer(name, item, move):
-        plain = {"type": "give-item", "item": "minecraft:" + item, "name": name}
-        return {"label": name, **gate(["first-fire-lit"]),
+    """All four weapons, always there, as often as anyone likes. A day's sharpening adds each one's move."""
+    def offer(name, item, moves, tip, more):
+        plain = {"type": "give-item", "item": "minecraft:" + item, "name": name, "carrier": "one"}
+        rest = [{"type": "give-item", "item": "minecraft:" + i, "count": n, "carrier": "one", **({"name": w} if w else {})} for i, w, n in more]
+        return {"label": name, "tooltip": tip, **gate(["first-fire-lit"]),
                 "effects": [when(plain, forbids=["weapons-sharp"]),
-                            when(dict(plain, enchantments={"minecraft:" + move: 1}), ["weapons-sharp"])]}
+                            when(dict(plain, enchantments={"minecraft:" + k: v for k, v in moves.items()}), ["weapons-sharp"]), *rest]}
     return {"id": "shop/rack", "anchor": "anchor/rack-1", "title": "The Weapon Rack", "prop": prop("barrel"),
             "offers": [offer(*w) for w in WEAPONS]}
 
 
-def wave(id, anchor, base, more, health=20, tier="ordinary"):
-    return {"id": "wave/" + id, "anchor": "anchor/" + anchor, "tier": tier, "mobs": [
-        {"entity": "minecraft:zombie", "count": {"base": base, "per_player": more},
-         "attributes": {"attack_damage": 4, "follow_range": 32, "max_health": health, "movement_speed": 0.25}}]}
+# --- the bodies ----------------------------------------------------------------------
+
+def blank(base, per, hp=20, dmg=5, speed=0.27, see=32):
+    return {"entity": "minecraft:zombie", "count": {"base": base, "per_player": per},
+            "attributes": {"max_health": hp, "attack_damage": dmg, "movement_speed": speed, "follow_range": see}}
 
 
-# Where the sail and the lock stand is borrowed: no anchor of the festival's site is both where the story wants them and
-# somewhere a body can walk. The sail waits in the castle yard, not at the top (`stop-wall-walk`: DW0546); the lock is on
-# the quayside of the harbour, not on its floor. The package that builds the town twice gives both their own anchors.
+def door(base, per, see=32):
+    """It has taken a house's door off, and carries it before it."""
+    return dict(blank(base, per, 34, 7, 0.23, see), equipment={
+        "main_hand": "minecraft:shield", "off_hand": "minecraft:shield", "chest": "minecraft:iron_chestplate"})
+
+
+def thrower(base=1, per=0):
+    return dict(blank(base, per, 12, 3, 0.0, 18), entity="minecraft:drowned", equipment={"main_hand": "minecraft:trident"})
+
+
+# the ones the party met by day: the same trade, the same tool, a little harder to put down
+NAMED = {"Hanne": ("fisherman", "barrel", 0.29), "Torvald": ("weaponsmith", "iron_axe", 0.26), "Brann": ("cleric", "lead", 0.27),
+         "Sigurd": ("butcher", "cooked_chicken", 0.25), "Tove": ("cartographer", "lantern", 0.29)}
+
+
+def named(who, see=32):
+    trade, tool, speed = NAMED[who]
+    return {"entity": "minecraft:zombie_villager", "name": who, "count": 1, "variant": {"profession": "minecraft:" + trade},
+            "attributes": {"max_health": 40, "attack_damage": 6, "movement_speed": speed, "follow_range": see},
+            "equipment": {"main_hand": "minecraft:" + tool}}
+
+
+# wave: (where it gets up, who)
+WAVES = {
+    "low": ("low", [blank(6, 3, see=52)]),
+    "upstairs": ("weaver-window", [thrower()]),
+    "mid": ("mid", [blank(4, 2, see=52), door(2, 1, see=52), named("Torvald", 52)]),
+    "eaves": ("eaves", [blank(2, 0, see=20)]),
+    "hanne": ("hanne-comes", [blank(4, 2, see=44), named("Hanne", 44)]),
+    "cooper": ("cooper-window", [thrower()]),
+    "netloft": ("netloft-window", [thrower()]),
+    "doors": ("doors", [door(3, 1, see=40), blank(3, 1, see=40)]),
+    "road": ("node-road-16", [blank(2, 1, see=24)]),
+    "road-high": ("node-road-35", [blank(2, 1, see=24)]),
+    "nave": ("nave", [blank(4, 2, see=24)]),
+    "stair": ("tower-foot", [blank(3, 1, see=40), named("Brann", 40)]),
+    "gate": ("castle-gate", [blank(3, 2, see=32), named("Sigurd", 32)]),
+    "tower": ("tower-top", [blank(2, 1, see=20)]),
+    "yard": ("yard-back", [blank(3, 1, see=36)]),
+    "home": ("low", [blank(4, 2, see=44), door(1, 1, see=44)]),  # on the street again, when the sail comes down it
+    "mud": ("guest-shore", [blank(3, 2, see=32), named("Tove", 32)]),
+    "rush-west": ("shore-west", [blank(4, 2, see=60)]),
+    "rush-east": ("guest-shore", [blank(4, 2, see=60)]),
+    "rush-town": ("doors", [blank(3, 2, see=60), door(1, 1, see=60)]),
+}
+# those a party may run past, and what comes down to the quay for each when the lock is off: (from where, who)
+LEFT = {
+    "upstairs": ("doors", [blank(1, 0, see=60)]), "cooper": ("doors", [blank(1, 0, see=60)]),
+    "netloft": ("doors", [blank(1, 0, see=60)]), "eaves": ("doors", [blank(2, 0, see=60)]),
+    "road": ("doors", [blank(2, 0, see=60)]), "road-high": ("doors", [blank(2, 0, see=60)]),
+    "nave": ("shore-west", [blank(3, 1, see=60)]), "stair": ("shore-west", [blank(2, 0, see=60), named("Brann", 60)]),
+    "gate": ("doors", [blank(2, 1, see=60), named("Sigurd", 60)]), "tower": ("doors", [blank(2, 0, see=60)]),
+    "yard": ("doors", [blank(2, 0, see=60)]), "home": ("doors", [blank(2, 1, see=60)]), "mud": ("shore-west", [blank(2, 1, see=60), named("Tove", 60)])}
+STREET = ["low", "mid", "hanne", "doors"]  # each has to be won before the party goes on
+LATE = {"late-" + w: x for w, x in LEFT.items()}
+LAST = [*devices.RUSH, *LATE]  # everyone who has to be down before the night goes on
+for _n in (1, 2):
+    devices.IN_LAMP[_n] = devices.IN_LAMP[_n] + list(LATE)
+
+
+def wave(id, anchor, mobs):
+    return {"id": "wave/" + id, "anchor": "anchor/" + anchor, "tier": "elite", "mobs": mobs}
+
+
+def comes(w, *lines):
+    return [{"type": "spawn-wave", "wave": "wave/" + w}, *lines]
+
+
+def waits(name, anchor, near, waves, needs, lines=()):
+    """Whoever is lying in wait there gets up when the party comes near, once, and not after the lock is off."""
+    return {"id": "trigger/" + name, "at": "anchor/" + anchor, "on": {"on": "approach", "range": near}, "once": True,
+            **gate(["first-fire-lit", *needs], ["lock-off"]), "effects": [e for w in waves for e in comes(w)] + list(lines)}
+
+
+# --- the fires -------------------------------------------------------------------------
+
+SAIL = "minecraft:white_banner"
+HANDED = {"type": "give-item", "item": SAIL, "name": "The Sail", "carrier": "one"}
+
+
+def guest_list(id, anchor, needs):
+    """Beside each fire. Maren keeps everything left lying about: a sail nobody has any more is had back here."""
+    s = endings.guest_list(id, anchor, needs)
+    gone = {"requires_flags": ["flag/have-the-sail"], "forbids_flags": ["flag/lock-off"], "requires_conditions": ["condition/no-sail"]}
+    s["offers"] = [{"label": "Take the sail back", "tooltip": "It was found lying about.", **gone, "effects": [dict(HANDED, when=gone)]}, *s["offers"]]
+    return s
+
+
+def fire(anchor):
+    return dict(bonfire(anchor), prompt="A Fire", rest_label="Rest", rest_tooltip="You are whole again. Lamps and casks stand ready, and "
+                "so does every monster still on its feet.", save_label="Only remember it", on_rest=devices.restored())
+
+
+def begins():
+    """The first fire: what the turn ends on."""
+    return [flag("first-fire-lit"), fire("fire-square"), {"type": "set-checkpoint", "anchor": "anchor/fire-square"},
+            run("night/clock"), *devices.restored(), built("dish-gate"),
+            say("The weapons are on the rack. The way out is down the street, to the harbour.")]
+
+
+# --- the quests ---------------------------------------------------------------------------
+
+def reach(id, node, anchor, title, hint, told, radius=5, **own):
+    return task("reach-anchor", id, node, title, hint, anchor="anchor/" + anchor, radius=radius, told=told, **own)
+
+
+def down(id, node, w, title, hint, told, after, look=SHOWN):
+    return task("kill", id, node, title, hint, wave="wave/" + w, after=["obj/" + after], told=told, look=look)
+
+
+QUIET = {"announcement": "hidden"}
+
+
+def street():
+    on = "On the main street."
+    return quest("the-street", 2, "Fight down the main street to the quay.", [
+        reach("the-top-of-the-street", "street-1", "walk-1", "Go down the main street", "It leaves the square on the harbour side.",
+              beat("arrives", "The party leaves the square.")),
+        down("the-first-of-them", "street-3", "low", "Defeat the first of them", on, beat("survives", "The first of the townsfolk go down."), "the-top-of-the-street"),
+        reach("past-the-steps", "street-4", "walk-2", "Go on down the street", on, beat("arrives", "The party goes on down."), after=["obj/the-first-of-them"]),
+        down("torvald-and-his", "street-6", "mid", "Defeat Torvald and the rest", on, beat("survives", "Torvald goes down."), "past-the-steps"),
+        reach("past-the-smithy", "street-6", "walk-3", "Go on down the street", on, beat("arrives", "The party passes the smithy."), after=["obj/torvald-and-his"]),
+        down("hanne-and-hers", "street-5", "hanne", "Defeat Hanne and the rest", "Behind you.", beat("survives", "Hanne goes down laughing."), "past-the-smithy"),
+        reach("half-way-down", "street-7", "walk-4", "Go on down the street", on, beat("arrives", "The party is half way down."), 4, after=["obj/hanne-and-hers"]),
+        down("the-doors", "street-9", "doors", "Defeat the ones with the doors", on, beat("survives", "The way to the quay is open."), "half-way-down"),
+        reach("down-to-the-quay", "quay", "node-quay", "Go to the quay", "At the bottom of the main street.",
+              beat("learns", "The boat is chained, and its sail and its key are elsewhere."), 4, after=["obj/the-doors"])],
+        "the-turn", opens=beat("opens", "The street is full of them."), done=[flag("street-won")], after_each={
+            "the-top-of-the-street": [*comes("low"), *comes("upstairs"), sound("entity.zombie.ambient", "low", 2.0, 0.6),
+                                      say("They're coming up the steps!"),
+                                      devices.if_up(say("The casks! Use the wedges!"), "casks-high")],
+            "past-the-steps": [*comes("mid"), say("Torvald, from below: Those are my blades you have."),
+                               devices.if_up(say("There are three more casks, here behind you."), "casks-low")],
+            "past-the-smithy": [*comes("hanne"), *comes("cooper"), sound("entity.witch.celebrate", "hanne-comes", 2.0, 0.8),
+                                say("Hanne, behind you: Hahaha! Wait for me!"),
+                                devices.if_up(say("She has to come under the lamp to reach you, and here is its cord."), "lamp-4")],
+            "hanne-and-hers": [fire("fire-street"), say("There are cold ashes by the wall. They will burn now.")],
+            "half-way-down": [*comes("doors"), *comes("netloft"), say("They have taken the doors off the houses.")],
+            "down-to-the-quay": [fire("fire-road"), fire("fire-castle"), *town.tide_out(),
+                                 say("The boat is chained up, down on the mud, and has no sail."),
+                                 say(NOTE)]})
+
+
+NOTE = "On the board: \"Sail lent to the castle for bunting. Brann has the key.\""
+
+
+def key():
+    return quest("the-key", 2, "Find the key in the cathedral.", [
+        task("collect", "find-the-key", "cathedral", "Take the harbour key", "At the top of the cathedral's bell tower. A light burns there.",
+             item="minecraft:trial_key", item_name="The Harbour Key", count=1, anchor="anchor/tower-key",
+             told=beat("gains", "The party has the harbour key.", "item/harbour-key"))],
+        "the-street", opens=beat("opens", "A light burns in the bell tower."),
+        done=[flag("have-the-key"), *comes("stair"), say("Brann, on the stairs below: Up there! Left! No, right! ...It only goes one way, doesn't it."),
+              devices.if_up(say("The bell's rope hangs beside you."), "bell")])
+
+
+def sail():
+    return quest("the-sail", 2, "Fetch the sail from the top of the castle.", [
+        task("collect", "fetch-the-sail", "castle", "Take the sail", "On the castle's highest tower. The whole town can see it.",
+             item=SAIL, item_name="The Sail", count=1, anchor="anchor/sail",
+             told=beat("gains", "The party has the sail.", "item/the-sail"))],
+        "the-street", opens=beat("opens", "The whole town can see the white sail."),
+        done=[flag("have-the-sail"), *comes("yard"),
+              say("The sail is heavy. Whoever carries it strikes weakly. Drop it to fight; if it is ever lost, it turns up at Maren's list, by a fire.")])
+
+
+def lock():
+    return quest("the-lock", 2, "Undo the lock on the harbour floor.", [
+        reach("onto-the-mud", "bay", "harbour-floor", "Go down to the harbour floor", "Down the slip, with the key and the sail. Rest at the fire on the main street first.",
+              beat("arrives", "The party walks where the sea was."), 4, needs=["have-the-key", "have-the-sail"]),
+        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain by the boat. Hold the sail.",
+             anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/onto-the-mud"],
+             requires_item=SAIL, takes_item=True,
+             answers={"not_yet": "The lock wants its key, and the boat wants its sail.", "done": "The lock is off.",
+                      "missing_item": "Hold the sail. Lost? See Maren's list, by a fire."},
+             told=beat("opens", "The lock is off the boat."))],
+        "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
+        after_each={"onto-the-mud": [*comes("mud"), say("Tove, far off with a lantern: Is somebody down there? Stay where you are! I'll light you."),
+                                     devices.if_up(steps((40, lay(["mud"], "glowing", 30, 0))), "oil")]},
+        done=[flag("lock-off"), put("last-stand", 1), *(e for w in LEFT for e in (
+                  dict(comes("late-" + w)[0], when={"requires_state": [{"op": "at-least", "state": "state/up-" + w, "value": 1}]}),
+                  {"type": "despawn-wave", "wave": "wave/" + w})),
+              *(e for w in devices.RUSH for e in comes(w)), run("night/rush_begins"),
+              sound("block.bell.use", "bell-rope", 8.0, 0.5), devices.if_up(steps((40, lay(LAST, "glowing", 30, 0))), "oil"),
+              say("The lock is off. The whole town heard it."), say("Up on the quay there are lamps. Get up out of the harbour!")])
+
+
+def rush():
+    return quest("the-rush", 2, "Stand until the last of the townsfolk is down.", [
+        task("when", "the-last-of-them", "quay", "Defeat every one of them", "They are all coming to the quay.",
+                        condition="condition/all-down",
+                        told=beat("survives", "The last of the townsfolk is down."))],
+        "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
+        done=[flag("quay-fire-lit"), run("night/rush_ends"), fire("fire-quay"), {"type": "spawn-wave", "wave": "wave/guest"},
+              scene("guest/stands", "The Guest of Honour stands up in the harbour, and waits.")])
+
+
+# --- the counts --------------------------------------------------------------------------------
+
+EVERYWHERE = box("node-square", *town.EVERYWHERE["extent"])
+
+
+def counted():
+    """How many of each fight still stand, wherever they are."""
+    return [{"id": "state/up-" + w, "scope": "party", "note": "Bodies of wave/%s still standing." % w,
+             "counts": {"of": {"wave": "wave/" + w}, "region": EVERYWHERE}} for w in [*STREET, *LEFT, *LAST]]
+
+
+NORTH = 400  # rows the box of the town above the street's fire is long
+
+
+def seen(waves, condition):
+    """The last few of a fight show through walls, so that nobody has to look for them."""
+    return {"id": "trigger/" + condition, "on": {"on": "when", "condition": "condition/" + condition}, "once": False,
+            "effects": lay(waves, "glowing", 2, 0)}
+
+
+def functions():
+    write("clock", "# The night's clock, every ten ticks: `beat` turns over, for what is done again and again.",
+          "scoreboard objectives add %s dummy" % S,
+          "execute store success score beat %s unless score beat %s matches 1" % (S, S), "schedule function {{own:night/clock}} 10t")
+    bar = NAME + ":left"
+    write("rush_begins", "# How many are left, over everybody's screen, until none is.", 'bossbar add %s ""' % bar,
+          "bossbar set %s color red" % bar, "bossbar set %s max 40" % bar, "scoreboard players set rush %s 1" % S,
+          "schedule function {{own:night/rush_count}} 10t")
+    write("rush_count", "execute unless score rush %s matches 1 run return 0" % S, "scoreboard players set left %s 0" % S,
+          *(x for w in LAST for x in ("execute store result score some %s run scoreboard players get {{score:state/up-%s}}" % (S, w),
+                                     "scoreboard players operation left %s += some %s" % (S, S))),
+          "execute store result bossbar %s value run scoreboard players get left %s" % (bar, S),
+          'bossbar set %s name ["Townsfolk still standing: ",{"score":{"name":"left","objective":"%s"}}]' % (bar, S),
+          "bossbar set %s players @a" % bar,
+          "# `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.",
+          "execute if score left %s matches 1..4 run scoreboard players add south %s 1" % (S, S),
+          "execute unless score left %s matches 1..4 run scoreboard players set south %s 0" % (S, S),
+          "execute positioned {{pos:anchor/rack-1}} positioned ~-200 ~-100 ~-250 if entity @a[dx=400,dy=250,dz=%d] run scoreboard players set south %s 0" % (NORTH - 1, S), "schedule function {{own:night/rush_count}} 10t")
+    write("rush_ends", "scoreboard players set rush %s 0" % S, "bossbar remove %s" % bar)
 
 
 def part():
+    functions()
+    hides.write()
+    BEAT = "if score beat %s matches 1" % S
+    score = lambda s, m: "score {{score:state/%s}} matches %s" % (s, m)
+    carries = {"id": "trigger/sail-weighs", "on": {"on": "when", "condition": "condition/carries-the-sail"}, "once": False,
+               "effects": [{"type": "give-effect", "effect": "minecraft:" + e, "seconds": 3, "amplifier": 0, "hide_particles": True}
+                           for e in ("weakness", "slowness")]}
     return {
-        "quests": [
-            quest("the-street", 2, "Fight down the main street to the quay.", [
-                task("kill", "clear-the-street", "street-5", "Defeat the townsfolk", "Down the main street.",
-                     wave="wave/street", told=beat("survives", "The party fights down the main street.")),
-                task("reach-anchor", "down-to-the-quay", "quay", "Go to the quay", "At the bottom of the main street.",
-                     anchor="anchor/node-quay", radius=4,
-                     told=beat("learns", "The boat is chained, and its sail and its key are elsewhere."))],
-                "the-turn", opens=beat("opens", "The street is full of them."),
-                after_each={"down-to-the-quay": [
-                    scene("night/the-board", "Sail lent to the castle for bunting. Brann has the key."), *town.tide_out()]}),
-            quest("the-key", 2, "Find the key in the cathedral.", [
-                task("collect", "find-the-key", "cathedral", "Take the key", "In the cathedral.", item="minecraft:trial_key",
-                     item_name="The Harbour Key", count=1, anchor="anchor/tower-key",
-                     told=beat("gains", "The party has the harbour key.", "item/harbour-key"))],
-                "the-street", done=[flag("have-the-key")], opens=beat("opens", "A light burns in the bell tower.")),
-            quest("the-sail", 2, "Fetch the sail from the top of the castle.", [
-                task("collect", "fetch-the-sail", "castle", "Take the sail", "At the top of the castle.",
-                     item="minecraft:white_banner", item_name="The Sail", count=1, anchor="anchor/sail",
-                     told=beat("gains", "The party has the sail.", "item/the-sail"))],
-                "the-street", done=[flag("have-the-sail")], opens=beat("opens", "The whole town can see the white sail.")),
-            quest("the-lock", 2, "Undo the lock on the harbour floor.", [
-                task("interact", "undo-the-lock", "bay", "Use the lock", "On the harbour floor, with the key and the sail.",
-                     anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"],
-                     answers={"not_yet": "The lock wants its key, and the boat wants its sail.", "done": "The lock is off."},
-                     told=beat("opens", "The lock is off the boat."))],
-                "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
-                done=[{"type": "spawn-wave", "wave": "wave/rush"}]),
-            quest("the-rush", 2, "Stand until the last of the townsfolk is down.", [
-                task("kill", "the-last-of-them", "quay", "Defeat every one of them", "They are coming to the quay.",
-                     wave="wave/rush", told=beat("survives", "The last of the townsfolk is down."))],
-                "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
-                done=[flag("quay-fire-lit"), bonfire("fire-quay"),
-                      {"type": "spawn-wave", "wave": "wave/guest"},
-                      scene("guest/stands", "The Guest of Honour stands up in the harbour, and waits.")])],
-        "waves": [wave("street", "node-street-5", 4, 2), wave("rush", "node-quay", 6, 3)],
-        "shops": [rack(), endings.guest_list("quay-fire", "list-quay", ["quay-fire-lit"])]}
+        "quests": [street(), key(), sail(), lock(), rush()],
+        "waves": [wave(w, *x) for w, x in {**WAVES, **LATE}.items()],
+        "state": [*counted(), {"id": "state/last-stand", "scope": "party", "initial": 0, "note": "0 not yet, 1 called, 2 they stand."}],
+        "conditions": [
+            {"id": "condition/night-beat", "subject": "party", "test": [BEAT],
+             "note": "content/function/night/clock turns it over once a second."},
+            {"id": "condition/carries-the-sail", "subject": "player", "test": [
+                BEAT, flag_set("have-the-sail"), "if items entity @s container.* " + SAIL]},
+            {"id": "condition/no-sail", "subject": "party", "test": ["unless items entity @a container.* " + SAIL]},
+            *({"id": "condition/few-" + w, "subject": "party", "test": [BEAT, "if " + score("up-" + w, "1..2")]} for w in STREET),
+            {"id": "condition/few-at-last", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score left %s matches 1..4" % S]},
+            {"id": "condition/strays", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score south %s matches 40.." % S]},
+            {"id": "condition/they-stand", "subject": "party", "test": ["if " + score("last-stand", "1"), "if " + score("up-rush-west", "1..")]},
+            {"id": "condition/all-down", "subject": "party", "test": ["if " + score("last-stand", "2"), *("if " + score("up-" + w, "0") for w in LAST)]}],
+        "triggers": [
+            *(seen([w], "few-" + w) for w in STREET), seen(LAST, "few-at-last"),
+            # the last few, left alone up in the town for twenty seconds, would never find the quay again: the silt takes them back
+            {"id": "trigger/strays", "on": {"on": "when", "condition": "condition/strays"}, "once": False, "effects": [
+                {"type": "damage", "amount": 1000, "damage_type": "generic", "audience": {"wave": "wave/" + w}, "in": box("rack-1", 200, 100, 130)}
+                for w in LAST]},
+            carries, {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
+            {"id": "trigger/the-board", "at": "anchor/board-note", "on": {"on": "use"}, "once": False, "audience": "presser",
+             "prop": prop("birch_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"), "highlight": {"within": 6}, "effects": [say(NOTE)]},
+            waits("under-the-eaves", "cord-5", 5, ["eaves"], []),
+            waits("on-the-road", "node-road-14", 6, ["road"], ["street-won"]),
+            waits("high-on-the-road", "node-road-33", 6, ["road-high"], ["street-won"]),
+            waits("in-the-nave", "node-cathedral", 6, ["nave"], ["street-won"], [say("Something gets up from between the pews.")]),
+            waits("at-the-gate", "bridge", 6, ["gate"], ["street-won"], [
+                say("Sigurd, in the gate: You've hardly touched it! Have some more!"),
+                devices.if_up(say("There is a mat before the gate, and you know what he likes to see on it."), "dish")]),
+            waits("the-way-home", "walk-1", 7, ["home"], ["have-the-sail"], [say("More of them are coming up the street. They have seen the sail.")]),
+            waits("on-the-tower", "wall-walk", 5, ["tower"], ["street-won"])],
+        "shops": [rack(), *(guest_list(f, "list-" + f, ["street-won"]) for f in ("street", "road", "castle")),
+                  endings.guest_list("quay-fire", "list-quay", ["quay-fire-lit"])]}

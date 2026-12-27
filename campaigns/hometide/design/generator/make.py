@@ -6,6 +6,7 @@ import shutil
 
 import cat
 import day
+import devices
 import endings
 import guest
 import night
@@ -14,7 +15,7 @@ import story
 import town
 from dsl import CAMPAIGN, GONE, HERE, as_it_was, save
 
-PARTS = [story, day, cat, night, guest, endings, town]
+PARTS = [story, day, cat, night, devices, guest, endings, town]
 DEVICES = ("triggers", "shops", "waves", "actors", "modes", "state", "conditions", "signs", "loot", "assemblies", "plays")
 
 
@@ -52,7 +53,7 @@ def write():
     wardrobe({p["npc"]["skin"]["texture_id"] for p in joined["people"] if "skin" in p["npc"]})
     save("dialogue.json", "dialogue", {"dialogues": joined["dialogues"]})
     save("classes.json", "classes", story.CLASSES)
-    save("world.json", "world", dict(story.WORLD, atmospheres=town.SKIES))
+    save("world.json", "world", dict(story.WORLD, atmospheres=town.SKIES, textures=night.TEXTURES))
     site_plan.write(beats, ["quests.json", "npcs.json"])
 
 
