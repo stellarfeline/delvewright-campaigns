@@ -41,7 +41,7 @@ says({  # 客人须知
         "欢迎来窖湾过归潮节！\n\n想找点事做，去码头问玛伦。先挂广场上那盏灯，挂完爱帮谁帮谁，不帮也行。",
     "Winches, ropes, wedges, grindstones, mats: look at the thing and press [[key|use]].\n\nIf you were given something to bring, hold it in your "
     "hand first.\n\nWhat you have taken on is written in this book.":
-        "绞盘、绳子、楔子、磨石、餐垫，对准了按[[key|use]]。\n\n有人托你们送东西，先拿在手上再按。\n\n接了哪些活儿，这本册子里都记着。",
+        "绞盘、绳子、楔子、磨石、餐垫，对准了按[[key|use]]。\n\n要送、要接、要摆的东西，先拿在手上，再对准地方按。\n\n接了哪些活儿，这本册子里都记着。",
     "Bread when you are hungry. Hometide Cordial when you have taken a tumble.\n\nWhen you have done enough, talk to Maren at the long "
     "table, and supper begins.":
         "饿了吃面包，磕着碰着了喝口归潮甜酒。\n\n忙够了，去长桌找玛伦，跟她说一声就开席。",
@@ -92,7 +92,7 @@ says({
         "哈哈，可算来了几条胳膊！这几桶酒得弄到坡上去。楔子一抽，桶就能推。我推，你们塞。不行不行，你们推，你们塞，我在边上笑！",
     "We'll get them up there.": "包在我们身上。",
     "Use the wedge by Hanne": "抽掉汉娜旁边的楔子",
-    "Pull it out, and the first barrel starts up the steps.": "楔子就在汉娜脚边。抽了它，头一桶就往台阶上走。",
+    "Pull it out, and the first barrel starts up the steps.": "楔子就在汉娜脚边。抽了它，头一桶才上得了台阶。",
     "The wedge under Hanne's barrels.": "塞在汉娜酒桶底下的楔子。",
     "These barrels have gone up.": "这几桶已经上去了。",
     "Hanne: It won't stay! Up you go, get the wedge in!": "汉娜：哎哟，它要往回滚！快上去，把楔子塞上！",
@@ -135,7 +135,7 @@ says({
     "That's an edge. 1 to go.": "又好一件，还差一件。",
     "That's an edge. All four are done.": "四件都磨好了。",
     "Torvald: Look at that. You could shave a cloud. I'll set them out on the rack in the square.":
-        "托瓦尔德：看看这刃，蚊子落上去都得成两半。回头我摆到广场架子上，多精神。",
+        "托瓦尔德：看看这刃，蚊子落上去都得成两半。回头摆出去，多精神。",
 })
 
 # --- 修钟：布兰，指的路没一条是对的 ------------------------------------------------------------
@@ -341,10 +341,10 @@ says({
     "Sigurd, in the gate: You've hardly touched it! Have some more!": "西格德堵着门：怎么才吃这么点？多吃点！",
     "There is a mat before the gate. A dish on it would keep them busy.": "门前有块餐垫。摆盘菜上去，他们就顾不上你们了。",
     "A mat before the castle gate.": "古堡门前的餐垫。",
-    "A roast chicken, on the mat. Everyone at the gate stops to look at it.": "烤鸡一摆上，堵门的全都停下来看。",
+    "A roast chicken, on the mat. Everyone at the gate stops to look at it.": "烤鸡一摆上，堵门的全都扭过头去，不动了。",
     "The sail is heavy: whoever carries it hits weakly. Cover them, or drop it to fight.":
         "船帆很沉，扛着它打人没劲儿。让同伴护着，或者先扔地上再打。",
-    "If the sail gets lost, take it back at Maren's guest list, beside any fire.": "帆丢了不要紧，到哪堆火边翻翻玛伦的宾客名单，都能领回来。",
+    "If the sail gets lost, take it back at Maren's guest list, beside any fire.": "帆丢了不要紧，随便哪堆火边，翻翻玛伦的宾客名单就能领回来。",
     "More of them are coming up the street. They have seen the sail.": "大街上又上来一拨，他们看见船帆了。",
     "Take the sail back": "领回船帆",
     "Somebody found it lying about.": "有人捡到了。",
@@ -363,7 +363,7 @@ says({
     "Hold the sail in your hand. If it is lost, take it back at Maren's guest list, beside a fire.": "把船帆拿在手上。丢了就去火堆边，翻玛伦的宾客名单领回来。",
     "The lock is off.": "锁开了。",
     "The lock is off. The whole town heard it.": "锁开了。这一声，全镇都听见了。",
-    "Get up out of the harbour, onto the quay!": "快离开港底，上码头！",
+    "Get up out of the harbour, onto the quay!": "快上去！回码头！",
     "Two lamps hang over the quay. Pull their cords.": "码头上挂着两盏灯，拉灯绳！",
     "Stand until the last of the townsfolk is down.": "撑到最后一个镇民倒下。",
     "Defeat the townsfolk still standing": "打倒剩下的镇民",
@@ -378,7 +378,7 @@ says({
     "Bring the Guest of Honour down.": "打倒贵客。",
     "The Guest of Honour": "贵客",
     "Something stands up in the harbour. It smells of fish.": "港里有什么东西站起来了。风里全是鱼腥味。",
-    "Maren, down on the quay: There. The guest of honour. Always so punctual.": "码头上，玛伦：瞧，贵客到了。年年都这么准时。",
+    "Maren, down on the quay: There. The guest of honour. Always so punctual.": "码头上，玛伦：瞧，贵客。年年都这么准时。",
     "Strike the Guest of Honour": "对贵客动手",
     "It stands in the harbour, and waits until you do.": "它站在港里。你们不动手，它就等着。",
     "Like hitting the sea.": "像打在海水上。",
@@ -406,7 +406,7 @@ says({
     "End the evening.": "今晚收场。",
     "Decide how the evening ends": "决定今晚怎么收场",
     "Board the boat, take the chairs, or do nothing until it gets up. To end on what you saw, take Maren's guest list by the fire.":
-        "三条路：上船；坐上码头的椅子；什么也不干，等它起来。哪条走完了想收场，就去火堆边翻玛伦的宾客名单。",
+        "三条路：上船；坐上码头的椅子；什么也不干，等它起来。走完一条，去火堆边翻玛伦的宾客名单，在那儿收场。",
     "The boat leaves when everybody is aboard.": "人齐了才开船。",
     "Everybody is aboard.": "人齐了。",
     "One chair each. Step up onto one, all of you.": "一人一把椅子，站上去就算入座。",
