@@ -8,4 +8,5 @@ scoreboard players add all-back ht_night 1
 execute as @a[gamemode=!spectator] if data entity @s {Health:0.0f} run scoreboard players set all-back ht_night 0
 execute as @a[gamemode=!spectator] if data entity @s {Health:0.0f} run scoreboard players set @s ht_lost 600
 scoreboard players set beaten ht_night 0
-execute if score all-back ht_night matches 3.. if entity {{body:wave/guest}} if entity @a[gamemode=!spectator] unless entity @a[gamemode=!spectator,scores={ht_lost=..0}] run scoreboard players set beaten ht_night 1
+execute if score all-back ht_night matches 3.. if entity {{body:wave/guest}} if entity @a[gamemode=!spectator] run scoreboard players set beaten ht_night 1
+execute as @a[gamemode=!spectator] unless score @s ht_lost matches 1.. run scoreboard players set beaten ht_night 0

@@ -1,4 +1,6 @@
 # As the body, where it stands.
+scoreboard players add gait ht_night 0
+scoreboard players add held ht_night 0
 function {{own:night/guest/jaws}}
 scoreboard players add mild ht_night 1
 execute if score mild ht_night matches 3.. run scoreboard players set mild ht_night 1

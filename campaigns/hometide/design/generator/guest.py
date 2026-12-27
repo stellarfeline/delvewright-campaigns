@@ -129,8 +129,8 @@ def functions():
           'execute as @a[gamemode=!spectator] if data entity @s {Health:0.0f} run scoreboard players set all-back %s 0' % S,
           'execute as @a[gamemode=!spectator] if data entity @s {Health:0.0f} run scoreboard players set @s ht_lost %d' % (LATELY * 10),
           score("beaten", 0),
-          "execute if %s if entity %s if entity @a[gamemode=!spectator] unless entity @a[gamemode=!spectator,scores={ht_lost=..0}] run %s" % (
-              on("all-back", "3.."), BODY, score("beaten", 1)))
+          "execute if %s if entity %s if entity @a[gamemode=!spectator] run %s" % (on("all-back", "3.."), BODY, score("beaten", 1)),
+          "execute as @a[gamemode=!spectator] unless score @s ht_lost matches 1.. run " + score("beaten", 0))
     # how it goes: a waddle on its fins, and what each thing that holds it does to it, by the turn and height of the whole
     put_on = lambda yaw, pitch, up: "rotated ~%s %g positioned ~ ~%g ~ run tp %s ~ ~ ~ ~ ~" % ("%g" % yaw if yaw else "", pitch, up, PARTS)
     sway = [(0, -2, 0), (4, -1, 0.25), (6, 1, 0.45), (4, 2, 0.25), (0, 2, 0), (-4, 1, 0.25), (-6, -1, 0.45), (-4, -2, 0.25), (-2, -2, 0.1), (0, -2, 0)]
@@ -150,7 +150,7 @@ def functions():
           "execute rotated ~ 0 positioned ^ ^1 ^%g as @a[distance=..%g,gamemode=adventure] at @s run function %s" % (*MOUTH, fn("bitten")),
           score("jaws", -44), "function " + fn("mouth_shut"), here("entity.evoker_fangs.attack", 1.6, 0.5))
     guest("bitten", "# As somebody it has caught: trigger/guest-bites takes half of what a player has.", score("still", 0), "scoreboard players set @s ht_bitten 1")
-    guest("walks", "# As the body, where it stands.",
+    guest("walks", "# As the body, where it stands.", *("scoreboard players add %s %s 0" % (n, S) for n in ("gait", "held")),
           "function " + fn("jaws"),
           "scoreboard players add mild %s 1" % S, "execute if %s run %s" % (on("mild", "3.."), score("mild", 1)),
           "execute if %s run particle minecraft:falling_water ~ ~5 ~ 2.4 2 2.4 0 8" % on("coats", "3"),
@@ -190,10 +190,10 @@ def functions():
           "# Past the harbour's mouth or down off the quay's outer side is the open sea, and it is not fought there.",
           *("execute if %s run %s" % (c, score("lost", 60)) for c in (on("gz", "506.."), "%s if %s" % (on("gz", "464.."), on("gx", "156..")),
                                                                     "%s if %s" % (on("gz", "464.."), on("gx", "..96")), on("gy", "..52"))),
-          "execute if %s if %s if score up-oil %s matches 1 if %s unless %s run function %s" % (
-              on("gz", "456.."), on("beam", "96..124"), S, on("coats", "0.."), on("hold", "1.."), fn("lit")))
+          "execute if %s if %s if score up-oil %s matches 1 unless %s run function %s" % (
+              on("gz", "456.."), on("beam", "96..124"), S, on("hold", "1.."), fn("lit")))
     guest("sheds", "# A coat comes off: burnt, or beaten through.",
-          "execute if %s run return 0" % on("coats", "..0"),
+          "execute unless %s run return 0" % on("coats", "1.."),
           *("execute if %s run kill @e[type=minecraft:block_display,tag=ht_guest_coat-%d]" % (on("coats", str(n)), n) for n in (1, 2, 3)),
           "scoreboard players remove coats %s 1" % S,
           "particle minecraft:splash ~ ~4 ~ 2.6 2.4 2.6 0.2 300 force", "particle minecraft:cloud ~ ~4 ~ 2.2 2 2.2 0.08 60 force",
