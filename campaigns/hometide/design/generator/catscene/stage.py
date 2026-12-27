@@ -295,7 +295,7 @@ def second(lengths):
     t.save()
 
 
-BY_IT = (126.05, 241.62)  # beside the main course
+BY_IT = (126.05, 241.28)  # beside the main course, clear of the lemon in its mouth
 
 
 def third():

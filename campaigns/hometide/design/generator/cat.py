@@ -62,6 +62,10 @@ def her(id="kelda"):
     return {"npc": "npc/" + id}
 
 
+# string's looks on an item that no recipe wants, so no recipe pops up over her line
+A_HAIR = {"type": "give-item", "item": "minecraft:phantom_membrane", "name": HAIR, "components": {"minecraft:item_model": "minecraft:string"}}
+
+
 def pose(what, id="kelda"):
     return {"type": "pose", "audience": her(id), "pose": what}
 
@@ -205,7 +209,7 @@ def part():
                 "the-cats-walk", optional=True, done=[
                     pose("standing", "kelda-hungry"), face("watch", "kelda-hungry"), voice("purreow", "fire-quay", 1.0, 0.8), steps(
                         (16, [turn(50, "kelda-hungry"), voice("purr", "fire-quay", 1.0, 0.9)]), (22, [turn(-70, "kelda-hungry")]), (28, [face("watch", "kelda-hungry")]),
-                        (34, [{"type": "give-item", "item": "minecraft:string", "name": HAIR}, sound("block.wool.hit", "fire-quay", 0.8, 1.2)]),
+                        (34, [A_HAIR, sound("block.wool.hit", "fire-quay", 0.8, 1.2)]),
                         (60, [say(NOBODY, "actionbar"), face(("fire-quay",), "kelda-hungry"), pose("sitting", "kelda-hungry")])), flag("cat-hair")])],
         "people": [
             she("cat", SPOT, {
