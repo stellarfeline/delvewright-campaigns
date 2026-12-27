@@ -7,6 +7,7 @@ import endings
 import faces
 import night
 import rigs
+import table
 import turn
 from acts import *
 from dsl import *
@@ -273,7 +274,7 @@ def part():
                      condition="condition/cord-pulled", needs=["tied"],
                      told=beat("survives", "The lamp comes down, the ropes burn through, and the party is loose."))],
                 "the-feast", opens=beat("learns", "The whole town means to serve the party for dinner."),
-                done=[run("day/free"), spawn("maren-at-table"), *night.begins()])],
+                done=[table.FREE, run("day/face-out"), spawn("maren-at-table"), *night.begins()])],
         "people": [
             person("maren-at-table", "Maren", at("maren-seat"),
                    ("the harbour mistress, who keeps the guest list", "seat every guest for supper",

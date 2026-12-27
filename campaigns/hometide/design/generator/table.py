@@ -75,19 +75,25 @@ def batch():
             "note": "The long table in the square, its chairs, the beam its lamp hangs from, and the black box under the paving."}
 
 
-def places(id, edit, note):
-    lo, hi = ((x - BASE[0], WALK - BASE[1], MID - BASE[2]) for x in PLACES)
-    return {"id": "batch/" + id, "area": "area/site", "applied": "by-effect", "note": note, "edits": [
+def places(id, edit, note, up=(WALK, WALK), out=(MID, MID), xs=PLACES):
+    """One edit over the party's places: the rows `up` and the depths `out` it reaches."""
+    lo, hi = ([x - BASE[0], y - BASE[1], z - BASE[2]] for x, y, z in zip(xs, up, out))
+    return {"id": "batch/places-" + id, "area": "area/site", "applied": "by-effect", "note": note, "edits": [
         {"verb": "select", "name": "region/places", "shape": {"kind": "box", "frame": {"kind": "anchor-relative", "anchor": "anchor/table"},
-                                                             "min": list(lo), "max": list(hi)}}, {**edit, "region": "region/places"}]}
+                                                             "min": lo, "max": hi}}, {**edit, "region": "region/places"}]}
+
+
+CARVE = {"verb": "carve"}
 
 
 def by_effect():
-    return [places("places-covered", {"verb": "fill", "recipe": {"blocks": [{"block": "minecraft:" + RUNNER, "weight": 1.0}]}}, "The runner over the party's four places."),
-            places("places-open", {"verb": "carve"}, "The party's four places, open again.")]
+    return [places("covered", {"verb": "fill", "recipe": {"blocks": [{"block": "minecraft:" + RUNNER, "weight": 1.0}]}}, "The runner over the party's four places."),
+            places("open", CARVE, "The party's four places, open again."),
+            places("cleared", CARVE, "The harvest round the places is gone: the party is laid there itself.", (TOP, TOP), (MID - 1, MID + 1), (min(CROWDED)[0], max(CROWDED)[0])),
+            places("free", CARVE, "The ropes have burnt through, and the south side of the table with them.", (WALK, WALK), (MID, MID + 1))]
 
 
-COVERED, OPEN = ({"type": "apply-edits", "batch": "batch/places-" + n} for n in ("covered", "open"))
+COVERED, OPEN, CLEARED, FREE = ({"type": "apply-edits", "batch": "batch/places-" + n} for n in ("covered", "open", "cleared", "free"))
 
 
 def mark(x, y, z):

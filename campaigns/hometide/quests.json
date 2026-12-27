@@ -7558,11 +7558,15 @@
               "type": "teleport"
             },
             {
+              "batch": "batch/places-cleared",
+              "type": "apply-edits"
+            },
+            {
               "function": "day/wake",
               "type": "run"
             },
             {
-              "function": "day/cleared",
+              "function": "day/face",
               "type": "run"
             },
             {
@@ -7708,7 +7712,11 @@
         ],
         "on_complete": [
           {
-            "function": "day/free",
+            "batch": "batch/places-free",
+            "type": "apply-edits"
+          },
+          {
+            "function": "day/face-out",
             "type": "run"
           },
           {
@@ -48636,7 +48644,11 @@
                     "type": "play-clip"
                   },
                   {
-                    "function": "day/free",
+                    "batch": "batch/places-free",
+                    "type": "apply-edits"
+                  },
+                  {
+                    "function": "day/face-out",
                     "type": "run"
                   }
                 ]
