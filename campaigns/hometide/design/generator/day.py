@@ -305,24 +305,24 @@ def part():
                       option("We're ready for supper.", "sit-down", "Once supper begins, the errands are over."),
                       option("A guest of honour?", next="maren-guest")),
                  node("maren-guest", "Oh, look at you, blushing! Every year they ask, and every year they blush.")),
-            talk("tove", node("tove-day", "Are you the helpers? Oh, good! I'm Tove, I do the lamps. Five of them, all the way down to the water! There's a "
+            talk("tove", node("tove-day", "Are you the helpers? Oh, good! Five lamps, all the way down to the water! There's a "
                               "winch at every one. You wind, up it goes, and on to the next. I've only got the two legs!",
                               option("Leave them to us.", "ask-tove"))),
-            talk("hanne", node("hanne-day", "Ha! Arms, at last! I'm Hanne. These barrels are going up the hill. I heave, you wedge. No! You heave, "
+            talk("hanne", node("hanne-day", "Ha! Arms, at last! These barrels are going up the hill. I heave, you wedge. No! You heave, "
                                "you wedge, and I'll do the laughing!",
                                option("We'll get them up there.", "ask-hanne"))),
             talk("torvald",
-                 node("torvald-day", "Come in. I'm Torvald. Four old weapons, for the rack in the square. Lay one on the stone, and then "
+                 node("torvald-day", "Come in. Four old weapons, for the rack in the square. Lay one on the stone, and then "
                       "just listen. A good edge sings when it's ready. Take it off then. Don't be greedy.", option("We'll grind them.", "ask-torvald"),
                       option("Whose are they?", next="torvald-whose")),
                  node("torvald-whose", "Some earlier guests left them. Lovely people.")),
-            talk("brann", node("brann-day", "Brann, bell-ringer. Only the bell's lost its rope! I'll have left it at the ship's chandler. Down the hill, on "
+            talk("brann", node("brann-day", "Did you hear the bell? No! Nobody did! It's lost its rope. I'll have left it at the ship's chandler. Down the hill, on "
                                "the left. No, the right.",
                                option("We'll go and look.", "ask-brann"))),
             talk("brann-belted", node("brann-belt", "Any luck? Did you look on the right? ...Why is everybody staring at my trousers?", option("Brann. Your belt.", "ask-for-the-rope", next="brann-oh")),
                  node("brann-oh", "...Ah. THAT rope. Turn round. All of you, turn round! ...There. Not a word to Maren.")),
             talk("sigurd",
-                 node("sigurd-day", "Sigurd, cook! Here, taste this. Chicken, stewed turnips, pumpkin cakes: cook them here with me, and carry "
+                 node("sigurd-day", "Here, taste this! Chicken, stewed turnips, pumpkin cakes: cook them here with me, and carry "
                       "them up to the long table. What, one bite? Have some more!",
                       option("We'll cook.", "ask-sigurd"), option("Is there any fish?", next="sigurd-fish")),
                  node("sigurd-fish", "Fish? ...Have some more!"))],

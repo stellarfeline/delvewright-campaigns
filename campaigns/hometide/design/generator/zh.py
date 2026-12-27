@@ -71,10 +71,8 @@ says({
     "Hang the street lamps with Tove.": "帮托韦挂路灯。",
     "Talk to Tove": "找托韦说话",
     "The lamplighter. On the main street, a little way down from the square.": "点灯的姑娘，从广场顺大街往下走几步就是。",
-    "Are you the helpers? Oh, good! I'm Tove, I do the lamps. Five of them, all the way down to the water! There's a winch at every "
-    "one. You wind, up it goes, and on to the next. I've only got the two legs!":
-        "是来帮忙的吧？呼……太好了！我是托韦，管点灯的。五盏路灯，一直挂到水边！每盏底下都有绞盘，摇一摇就上去了，摇完赶紧下一盏。"
-        "我就两条腿，跑不过来呀！",
+    "Are you the helpers? Oh, good! Five lamps, all the way down to the water! There's a winch at every one. You wind, up it goes, and on to the next. I've only got the two legs!":
+        "是来帮忙的吧？呼……太好了！五盏路灯，一直挂到水边！每盏底下都有绞盘，摇一摇就上去了，摇完赶紧下一盏。我就两条腿，跑不过来呀！",
     "Leave them to us.": "交给我们吧。",
     "Use the lamp winches": "摇路灯的绞盘",
     "Use the next lamp winch": "摇下一盏的绞盘",
@@ -90,12 +88,11 @@ says({
     "Roll the barrels up the hill with Hanne.": "帮汉娜把酒桶弄上坡。",
     "Talk to Hanne": "找汉娜说话",
     "She has the barrels. On the main street, by the smithy.": "搬酒的那位，在大街上，铁匠铺旁边。",
-    "Ha! Arms, at last! I'm Hanne. These barrels are going up the hill. I heave, you wedge. No! You heave, you wedge, and I'll do the "
-    "laughing!":
-        "哈哈，可算来了几条胳膊！我是汉娜。这几桶酒得弄到坡上去。楔子一抽，桶就能推。我推，你们塞。不行不行，你们推，你们塞，我在边上笑！",
+    "Ha! Arms, at last! These barrels are going up the hill. I heave, you wedge. No! You heave, you wedge, and I'll do the laughing!":
+        "哈哈，可算来了几条胳膊！这几桶酒得弄到坡上去。楔子一抽，桶就能推。我推，你们塞。不行不行，你们推，你们塞，我在边上笑！",
     "We'll get them up there.": "包在我们身上。",
     "Use the wedge by Hanne": "抽掉汉娜旁边的楔子",
-    "Pull it out, and the first barrel starts up the steps.": "楔子一抽，头一桶就滚上台阶去了。",
+    "Pull it out, and the first barrel starts up the steps.": "楔子就在汉娜脚边。抽了它，头一桶就往台阶上走。",
     "The wedge under Hanne's barrels.": "塞在汉娜酒桶底下的楔子。",
     "These barrels have gone up.": "这几桶已经上去了。",
     "Hanne: It won't stay! Up you go, get the wedge in!": "汉娜：哎哟，它要往回滚！快上去，把楔子塞上！",
@@ -121,9 +118,8 @@ says({
     "Sharpen the old weapons with Torvald.": "帮托瓦尔德磨旧兵器。",
     "Talk to Torvald": "找托瓦尔德说话",
     "The smith. In the smithy, half way down the main street.": "铁匠，在大街半道上的铁匠铺里。",
-    "Come in. I'm Torvald. Four old weapons, for the rack in the square. Lay one on the stone, and then just listen. A good edge sings "
-    "when it's ready. Take it off then. Don't be greedy.":
-        "进来吧。我是托瓦尔德。这儿有四件旧兵器，磨好了我摆到广场的架子上去。放上磨石，别急，听着。磨到火候，刃自己会唱。一唱就拿下来，别贪。",
+    "Come in. Four old weapons, for the rack in the square. Lay one on the stone, and then just listen. A good edge sings when it's ready. Take it off then. Don't be greedy.":
+        "进来吧。这儿有四件旧兵器，磨好了我摆到广场的架子上去。放上磨石，别急，听着。磨到火候，刃自己会唱。一唱就拿下来，别贪。",
     "We'll grind them.": "我们来磨。",
     "Whose are they?": "谁的？",
     "Some earlier guests left them. Lovely people.": "以前的客人留下的。人都挺好。",
@@ -148,8 +144,8 @@ says({
     "Find the bell a rope, with Brann.": "帮布兰找钟绳。",
     "Talk to Brann": "找布兰说话",
     "The bell-ringer. By the cathedral, next to the square.": "敲钟的，在大教堂门口，挨着广场。",
-    "Brann, bell-ringer. Only the bell's lost its rope! I'll have left it at the ship's chandler. Down the hill, on the left. No, the right.":
-        "我是布兰，敲钟的。可是钟绳没了！准是忘在船具铺了。下坡，左手边。不对，右手边。",
+    "Did you hear the bell? No! Nobody did! It's lost its rope. I'll have left it at the ship's chandler. Down the hill, on the left. No, the right.":
+        "听见钟响没有？没有吧！钟绳没了，谁敲得响？准是忘在船具铺了。下坡，左手边。不对，右手边。",
     "We'll go and look.": "我们去看看。",
     "Use the rope locker": "看看船具铺的绳柜",
     "At the ship's chandler, half way down the main street. Brann says you can't miss it.": "船具铺在大街半道上。布兰说一眼就能看见。",
@@ -184,9 +180,8 @@ says({
     "Cook the side dishes with Sigurd.": "帮西格德做配菜。",
     "Talk to Sigurd": "找西格德说话",
     "The cook. In the bakery, just below the square.": "厨子，在面包房里，广场往下几步就到。",
-    "Sigurd, cook! Here, taste this. Chicken, stewed turnips, pumpkin cakes: cook them here with me, and carry them up to the long table. "
-    "What, one bite? Have some more!":
-        "我是西格德，做饭的！来，先尝一口。烤鸡、炖萝卜、南瓜饼，在我这儿做好了，端到上头长桌去。怎么就吃一口？多吃点！",
+    "Here, taste this! Chicken, stewed turnips, pumpkin cakes: cook them here with me, and carry them up to the long table. What, one bite? Have some more!":
+        "来来来，先尝一口！烤鸡、炖萝卜、南瓜饼，在我这儿做好了，端到上头长桌去。怎么就吃一口？多吃点！",
     "We'll cook.": "我们来做。",
     "Is there any fish?": "有鱼吗？",
     "Fish? ...Have some more!": "鱼？……来来来，多吃点！",
@@ -280,12 +275,13 @@ says({
 
 # --- 第一堆火，兵器架 ----------------------------------------------------------------------
 says({
-    "The weapons are on the rack. The only way out is down the main street, to the harbour.": "兵器在架子上。要出去只有一条路：顺大街下坡，去码头。",
+    "The weapons are on the rack. The only way out is down the main street, to the harbour.": "兵器在架子上。想走只有一条路：顺大街下坡，去码头。",
     "A Fire": "火堆",
     "Rest": "歇一歇",
     "Heals you, and makes lamps, barrels, bell and dish ready again. Every fight you have not won starts over.":
         "伤全好，灯、酒桶、钟和菜也都重新备好。没打赢的那几仗，得从头打。",
-    "Don't rest, just save": "不歇，只记下这堆火",
+    "Don't rest, just save": "不歇，只存一下",
+    "If you fall, you come back to this fire. Nothing else changes.": "倒下了，从这堆火边再起来。别的都不变。",
     "Cold ashes. It is not lit.": "一堆冷灰，火还没生起来。",
     "The Weapon Rack": "兵器架",
     "The lamplighter's spear": "挂灯人的长矛",
@@ -311,10 +307,10 @@ says({
     "The barrels! Pull the wedges!": "酒桶！抽楔子！",
     "Defeat the first of them": "打倒第一拨",
     "Go on down the street": "接着往下走",
-    "Torvald, from below: Gently with those. A chip in the edge would break my heart.": "托瓦尔德，在坡下：轻点使。崩了刃，我可要心疼的。",
+    "Torvald, from below: Gently with those. A chip in the edge would break my heart.": "坡下，托瓦尔德：轻点使。崩了刃，我可要心疼的。",
     "There are three more barrels right behind you.": "你们身后还有三个酒桶。",
     "Defeat Torvald and the rest": "打倒托瓦尔德那一伙",
-    "Hanne, behind you: Hahaha! Wait for me!": "汉娜，在你们身后：哈哈哈哈！等等我呀！",
+    "Hanne, behind you: Hahaha! Wait for me!": "身后，汉娜：哈哈哈哈！等等我呀！",
     "She has to pass under the lamp to reach you. Its cord is right here.": "她追过来，得从灯底下过。灯绳就在这儿。",
     "Defeat Hanne and the rest": "打倒汉娜那一伙",
     "They are behind you.": "在你们身后。",
@@ -334,21 +330,21 @@ says({
     "At the top of the cathedral's bell tower. A light burns there.": "在大教堂钟楼顶上，亮着灯的地方。",
     "The Harbour Key": "船锁的钥匙",
     "Something gets up from between the pews.": "长椅中间，有人慢慢直起了身子。",
-    "Brann, on the stairs below: Up there! Left! No, right! ...It only goes one way, doesn't it.": "布兰，在楼梯下头：在上面！往左！不对，往右！……哦，就一条道啊。",
+    "Brann, on the stairs below: Up there! Left! No, right! ...It only goes one way, doesn't it.": "楼梯底下，布兰：在上面！往左！不对，往右！……哦，就一条道啊。",
     "The bell rope is right beside you.": "钟绳就在你们手边。",
     "The bell rope.": "钟绳。",
-    "The bell rings. Everything in the cathedral stops and looks up.": "钟响了。大教堂里那些，全都站住了，抬起头听。",
+    "The bell rings. Everything in the cathedral stops and looks up.": "钟响了。大教堂里那些人，全都站住了，抬起头听。",
     "Fetch the sail from the top of the castle.": "去古堡顶上取船帆。",
     "Take the sail": "取船帆",
     "On the castle's highest tower. The whole town can see it.": "在古堡最高的塔上，全镇都看得见。",
     "The Sail": "船帆",
-    "Sigurd, in the gate: You've hardly touched it! Have some more!": "西格德，堵着门：怎么才吃这么点？多吃点！",
+    "Sigurd, in the gate: You've hardly touched it! Have some more!": "西格德堵着门：怎么才吃这么点？多吃点！",
     "There is a mat before the gate. A dish on it would keep them busy.": "门前有块餐垫。摆盘菜上去，他们就顾不上你们了。",
     "A mat before the castle gate.": "古堡门前的餐垫。",
     "A roast chicken, on the mat. Everyone at the gate stops to look at it.": "烤鸡一摆上，堵门的全都停下来看。",
-    "The sail is heavy: whoever carries it is slow and hits weakly. Cover them, or drop it to fight. If it gets lost, take it back at Maren's "
-    "guest list, beside any fire.":
-        "船帆很沉，扛着走不快，打人也没劲儿。让同伴护着，或者先扔地上再打。丢了不要紧，到哪堆火边翻翻玛伦的宾客名单，都能领回来。",
+    "The sail is heavy: whoever carries it hits weakly. Cover them, or drop it to fight.":
+        "船帆很沉，扛着它打人没劲儿。让同伴护着，或者先扔地上再打。",
+    "If the sail gets lost, take it back at Maren's guest list, beside any fire.": "帆丢了不要紧，到哪堆火边翻翻玛伦的宾客名单，都能领回来。",
     "More of them are coming up the street. They have seen the sail.": "大街上又上来一拨，他们看见船帆了。",
     "Take the sail back": "领回船帆",
     "Somebody found it lying about.": "有人捡到了。",
@@ -360,7 +356,7 @@ says({
     "Go down to the harbour floor": "下到港底",
     "Down the slip from the quay, with the key and the sail. Once the lock is off, there is no rest until it is over.":
         "带上钥匙和船帆，从码头边的斜坡下去。锁一开就没工夫歇了，先准备好。",
-    "Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!": "托韦，提着灯，在远处：呼……底下有人吗？别动！我给你们送灯来！",
+    "Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!": "远处，托韦提着灯：呼……底下有人吗？别动！我给你们送灯来！",
     "Use the lock": "开锁",
     "On the chain, by the boat. Hold the sail in your hand.": "锁在船边的链子上。把船帆拿在手上。",
     "The lock needs its key, and the boat needs its sail.": "锁要钥匙，船要帆，少一样都不行。",
@@ -382,7 +378,7 @@ says({
     "Bring the Guest of Honour down.": "打倒贵客。",
     "The Guest of Honour": "贵客",
     "Something stands up in the harbour. It smells of fish.": "港里有什么东西站起来了。风里全是鱼腥味。",
-    "Maren, down on the quay: There. The guest of honour. Always so punctual.": "玛伦，在码头上：瞧，贵客到了。年年都这么准时。",
+    "Maren, down on the quay: There. The guest of honour. Always so punctual.": "码头上，玛伦：瞧，贵客到了。年年都这么准时。",
     "Strike the Guest of Honour": "对贵客动手",
     "It stands in the harbour, and waits until you do.": "它站在港里。你们不动手，它就等着。",
     "Like hitting the sea.": "像打在海水上。",
@@ -397,7 +393,7 @@ says({
     "It bends down to the dish.": "它弯下腰，去吃那盘菜。",
     "It has gone back into the harbour. It is waiting.": "它回港里去了，在那儿等着。",
     "The water comes back.": "水回来了。",
-    "Maren, at the quay's edge: Well, that was something.": "玛伦，在码头边上：真了不起。",
+    "Maren, at the quay's edge: Well, that was something.": "码头边上，玛伦：真了不起。",
     "Maren: It doesn't die, though. There's your boat.": "玛伦：可它死不了。船在那儿。",
     "Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands.": "玛伦：要不，留下？椅子都摆好了。你看，镇上正缺人手。",
     "The water round it is moving.": "它身边的水在动。",
@@ -410,7 +406,7 @@ says({
     "End the evening.": "今晚收场。",
     "Decide how the evening ends": "决定今晚怎么收场",
     "Board the boat, take the chairs, or do nothing until it gets up. To end on what you saw, take Maren's guest list by the fire.":
-        "三条路：上船；坐上码头的椅子；什么也不干，等它起来。看完了想收场，就去火堆边翻玛伦的宾客名单。",
+        "三条路：上船；坐上码头的椅子；什么也不干，等它起来。哪条走完了想收场，就去火堆边翻玛伦的宾客名单。",
     "The boat leaves when everybody is aboard.": "人齐了才开船。",
     "Everybody is aboard.": "人齐了。",
     "One chair each. Step up onto one, all of you.": "一人一把椅子，站上去就算入座。",
@@ -441,7 +437,7 @@ says({  # 开席了，又一年
 says({  # 坐下入伙
     "A year later. A fine day.": "一年后，天气真好。",
     "New guests are landing.": "有新客人上岸了。",
-    "Somebody has just come ashore. Go and say hello.": "有客人刚上岸，过去打个招呼。",
+    "Go and say hello.": "过去打个招呼。",
     "\"Hello! Is this Kelderby?\"": "“您好！这儿是窖湾吗？”",
     "Perfect timing, we're short of hands!": "来得正好，正缺人手！",
     "The words are out before you know it.": "话自己就溜出来了。",

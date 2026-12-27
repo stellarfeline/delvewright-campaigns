@@ -136,7 +136,8 @@ def guest_list(id, anchor, needs):
 
 def fire(anchor):
     return dict(bonfire(anchor), prompt="A Fire", rest_label="Rest", rest_tooltip="Heals you, and makes lamps, barrels, bell and dish "
-                "ready again. Every fight you have not won starts over.", save_label="Don't rest, just save", on_rest=devices.restored())
+                "ready again. Every fight you have not won starts over.", save_label="Don't rest, just save",
+                save_tooltip="If you fall, you come back to this fire. Nothing else changes.", on_rest=devices.restored())
 
 
 def begins():
@@ -208,7 +209,8 @@ def sail():
              told=beat("gains", "The party has the sail.", "item/the-sail"))],
         "the-street", opens=beat("opens", "The whole town can see the white sail."),
         done=[flag("have-the-sail"), *comes("yard"),
-              say("The sail is heavy: whoever carries it is slow and hits weakly. Cover them, or drop it to fight. If it gets lost, take it back at Maren's guest list, beside any fire.")])
+              say("The sail is heavy: whoever carries it hits weakly. Cover them, or drop it to fight."),
+              say("If the sail gets lost, take it back at Maren's guest list, beside any fire.")])
 
 
 def lock():

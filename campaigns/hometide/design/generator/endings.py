@@ -142,7 +142,7 @@ def slipping_away():
 def a_chair():
     """A year later the party stands on the quay itself. The only thing to do there is to greet the first of the new guests,
     and there is one thing to say. After the first time it is said in a shot."""
-    lands = [carry("later-stand"), say("Somebody has just come ashore. Go and say hello.", "actionbar")]
+    lands = [carry("later-stand"), say("Go and say hello.", "actionbar")]
     return shown(3, chosen("in-the-chairs"), [*town.later_year(), flag("took-a-chair"), put("year-later", 1), *scenes.the_quay("whole", lands)],
                  [*town.later_year(), *scenes.the_quay("short", after(3))])
 
