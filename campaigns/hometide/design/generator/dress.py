@@ -432,11 +432,19 @@ def grounds(town, c):
     c.again(167, 164, 75, 168, 169, 110)
 
 
+def stowed(town):
+    """Casks under the net loft's stair, level with the one at the wall: a body behind the net table steps off them
+    onto it, and has no hole between the stair and the table to drop into."""
+    for x in (110, 111, 112):
+        town.put(x, 68, 421, "barrel[facing=up,open=false]")
+
+
 def day(town, castle_box):
     grounds(town, castle_box)
     floors(town, castle_box)
     tower(town)
     streets(town)
+    stowed(town)
     square(town)
     nave(town)
     quay(town)
