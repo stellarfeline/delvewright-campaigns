@@ -228,7 +228,7 @@ def whet():
     around = "execute positioned {{pos:anchor/%s}} run " % stone
     say = lambda text: 'title @a[distance=..12] actionbar "%s"' % text
     write("whet/press", ["# A press on the grindstone: a blade goes on, or comes off.", "scoreboard objectives add %s dummy" % S,
-                         "scoreboard players add blades %s 0" % S, "scoreboard players add on %s 0" % S,
+                         "scoreboard players add blades %s 0" % S, "scoreboard players add on %s 0" % S, "scoreboard players add heat %s 0" % S,
                          "execute if score on %s matches 1 run return run function %s" % (S, own("whet/off")),
                          "function " + own("whet/on")])
     write("whet/on", ["scoreboard players set on %s 1" % S, "scoreboard players set heat %s 0" % S,
