@@ -22,7 +22,8 @@ IN_LAMP = {1: ["mud", *RUSH, "guest"], 2: ["mud", *RUSH, "guest"], 3: ["doors", 
 UNDER = {"high": ["low"], "low": ["mid", "eaves"]}
 DISH_MATS = (1, 2, 3)  # the lamps with a mat for a dish beside them (guest.py)
 HALF = (4, 3, 4)  # a lamp's light: half the box
-BURN, SMOULDER, CASK, GUEST_CASK = 28, 6, 26, 45
+BURN, SMOULDER, CASK = 28, 6, 26
+GUEST_LAMP, GUEST_CASK = 60, 45  # what they do to the Guest, before its coats take their part
 
 NEEDS = {**{"lamp-%d" % n: "lamp-%d" % n for n in LAMPS}, **{"cask-%d" % n: "casks-%s" % rigs.run_of(n) for n in CASKS},
          "bell": "bell", "dish": "dish"}
@@ -90,7 +91,7 @@ def lamp(n):
         (0, [clip(a, "fall"), sound("block.chain.break", a, 2.0, 0.7)]),
         (rigs.FALL, [sound("block.glass.break", a, 2.0, 0.6), sound("entity.generic.explode", a, 1.2, 1.3),
                      puff("explosion", a, 4, (1.5, 0.5, 1.5)), *fire, *strike(IN_LAMP[n], BURN, "fire", where),
-                     *lay(["guest"], "slowness", 3, 6, where), run("night/guest/lamp_%d" % n)]),
+                     *strike(["guest"], GUEST_LAMP, "generic", where), *lay(["guest"], "slowness", 3, 6, where), run("night/guest/lamp_%d" % n)]),
         *burning, (100, [run("night/lamps/out_%d" % n)]))])
 
 
