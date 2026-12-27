@@ -221,7 +221,7 @@ def lock():
              anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/onto-the-mud"],
              requires_item=SAIL, takes_item=True,
              answers={"not_yet": "The lock needs its key, and the boat needs its sail.", "done": "The lock is off.",
-                      "missing_item": "Hold the sail in your hand. If it is lost, take it back at Maren's guest list, beside a fire."},
+                      "missing_item": "Hold the sail in your hand. Lost it? Try Maren's guest list, by a fire."},
              told=beat("opens", "The lock is off the boat."))],
         "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
         after_each={"onto-the-mud": [*comes("mud"), say("Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!"),

@@ -51,7 +51,8 @@ def after(n):
 
 def back_to_the_fire():
     """A bad ending ends where the party's last fire burns."""
-    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"])]
+    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"]),
+            say("The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.")]
 
 
 WIPE = {"on": "wipe"}
@@ -167,7 +168,7 @@ def part():
     x, y, z = scenes.SPOT["later-stand"]
     return {
         "quests": [quest(FINALE, 3, "End the evening.", [
-            task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Board the boat, take the chairs, or do nothing until it gets up. To end on what you saw, take Maren's guest list by the fire.",
+            task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.",
                  condition="condition/evening-over", told=beat("survives", "The evening is over."))],
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
             done=[when({"type": "campaign-complete", "ending": "ending/" + slug,

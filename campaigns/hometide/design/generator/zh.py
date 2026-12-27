@@ -93,7 +93,7 @@ says({
     "We'll get them up there.": "包在我们身上。",
     "Use the wedge by Hanne": "抽掉汉娜旁边的楔子",
     "Pull it out, and the first barrel starts up the steps.": "楔子就在汉娜脚边。抽了它，头一桶才上得了台阶。",
-    "The wedge under Hanne's barrels.": "塞在汉娜酒桶底下的楔子。",
+    "The wedge under Hanne's barrels.": "塞在汉娜那桶酒底下的楔子。",
     "These barrels have gone up.": "这几桶已经上去了。",
     "Hanne: It won't stay! Up you go, get the wedge in!": "汉娜：哎哟，它要往回滚！快上去，把楔子塞上！",
     "Use the wedge up at the top": "到台阶顶上塞楔子",
@@ -220,7 +220,7 @@ says({
     "The great lamp. There is no oil in it.": "灯塔的大灯，里头没油了。",
     "Hold the oil can in your hand to fill it.": "把油桶拿在手上，才能添油。",
     "The lamp is full.": "油添满了。",
-    "Use the lens crank": "转动灯塔的大灯",
+    "Use the lens crank": "把灯塔的大灯转起来",
     "Beside the lamp.": "摇把就在大灯旁边。",
     "The crank that turns the lens.": "转大灯用的摇把。",
     "Round and round it goes.": "转起来了。",
@@ -270,7 +270,7 @@ says({
     "Pull the cord, and get off the table.": "拉灯绳，从桌上下来。",
     "It hangs down right over your head.": "灯绳就垂在头顶，拉一把。",
     "The lamp cord is overhead.": "灯绳就垂在头顶。",
-    "The ropes burn through.": "灯一掉，火烧断了捆你的绳子。",
+    "The ropes burn through.": "灯砸下来，火把你身上的绳子烧断了。",
 })
 
 # --- 第一堆火，兵器架 ----------------------------------------------------------------------
@@ -279,7 +279,7 @@ says({
     "A Fire": "火堆",
     "Rest": "歇一歇",
     "Heals you, and makes lamps, barrels, bell and dish ready again. Every fight you have not won starts over.":
-        "伤全好，灯、酒桶、钟和菜都回到原样。没打赢的那几仗，得从头打。",
+        "伤全好，灯、酒桶、钟和菜都回到原样。没打完的仗，得从头打。",
     "Don't rest, just save": "不歇，只存一下",
     "If you fall, you come back to this fire. Nothing else changes.": "倒下了，从这堆火边再起来。别的都不变。",
     "Cold ashes. It is not lit.": "一堆冷灰，火还没生起来。",
@@ -339,7 +339,7 @@ says({
     "On the castle's highest tower. The whole town can see it.": "在古堡最高的塔上，全镇都看得见。",
     "The Sail": "船帆",
     "Sigurd, in the gate: You've hardly touched it! Have some more!": "西格德堵着门：怎么才吃这么点？多吃点！",
-    "There is a mat before the gate. A dish on it would keep them busy.": "门前有块餐垫。摆一盘菜上去，他们就顾不上你们了。",
+    "There is a mat before the gate. A dish on it would keep them busy.": "门前有块餐垫。摆一盘烤鸡上去，他们就顾不上你们了。",
     "A mat before the castle gate.": "古堡门前的餐垫。",
     "A roast chicken, on the mat. Everyone at the gate stops to look at it.": "烤鸡一摆上，堵门的全都转过来盯着它，不动了。",
     "The sail is heavy: whoever carries it hits weakly. Cover them, or drop it to fight.":
@@ -358,9 +358,9 @@ says({
         "带上钥匙和船帆，从码头边的斜坡下去。锁一开就没工夫歇了，先准备好。",
     "Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!": "远处，托韦提着灯：呼……底下有人吗？别动！我给你们送灯来！",
     "Use the lock": "开锁",
-    "On the chain, by the boat. You have the key. Hold the sail in your hand, and open it.": "锁在船边的链子上。钥匙你们有了，把船帆拿在手上，就去开吧。",
+    "On the chain, by the boat. You have the key. Hold the sail in your hand, and open it.": "锁在船边的链子上。钥匙有了，再把船帆拿在手上，去开锁。",
     "The lock needs its key, and the boat needs its sail.": "锁要钥匙，船要帆，少一样都不行。",
-    "Hold the sail in your hand. If it is lost, take it back at Maren's guest list, beside a fire.": "得把船帆拿在手上。丢了就去火堆边，翻玛伦的宾客名单领回来。",
+    "Hold the sail in your hand. Lost it? Try Maren's guest list, by a fire.": "得把船帆拿在手上。丢了就去火堆边，翻玛伦的宾客名单领回来。",
     "The lock is off.": "锁开了。",
     "The lock is off. The whole town heard it.": "锁开了。这一声，全镇都听见了。",
     "Get up out of the harbour, onto the quay!": "快上去！回码头！",
@@ -405,8 +405,10 @@ says({
 says({
     "End the evening.": "今晚收场。",
     "Decide how the evening ends": "决定今晚怎么收场",
-    "Board the boat, take the chairs, or do nothing until it gets up. To end on what you saw, take Maren's guest list by the fire.":
-        "三条路：上船；坐上码头的椅子；就在原地，等它起来。看过结局，想就此收场，去火堆边翻玛伦的宾客名单，点“就这么收场”。",
+    "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.":
+        "三条路：上船；坐上码头的椅子；什么也不干，等它起来。",
+    "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.":
+        "今晚可以就这么收场，也可以再试试别的路。想收场，翻翻这堆火边上玛伦的宾客名单。",
     "The boat leaves when everybody is aboard.": "人齐了才开船。",
     "Everybody is aboard.": "人齐了。",
     "One chair each. Step up onto one, all of you.": "一人一把椅子，站上去就算入座。",
