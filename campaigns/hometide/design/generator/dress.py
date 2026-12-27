@@ -105,7 +105,7 @@ def quay(t):
     for x in (99, 142):  # poles for the bunting
         t.fill(x, 64, 458, x, 70, 458, "stripped_spruce_log[axis=y]")
         t.put(x, 71, 458, lantern(False))
-    for x in (109, 130):  # and two at the water, one on each side of the slip
+    for x in (109, SLIP[1] + 1):  # and two at the water, the second on the slip's own kerb: the ledge east of it stays clear
         t.fill(x, 64, 470, x, 68, 470, "stripped_spruce_log[axis=y]")
         t.put(x, 69, 470, lantern(False))
     stall(t, *STALLS["fish"], y=64)
@@ -125,7 +125,7 @@ STALLS = {  # low corner, high corner of each roof, the way it sells, its two co
                 ("potted_red_tulip", "potted_azure_bluet", "flowering_azalea_leaves[distance=1,persistent=true,waterlogged=false]", "potted_pink_tulip", "potted_cornflower")),
     "pies": ((109, 229), (113, 231), "south", ("red_wool", "white_wool"),
              ("cake[bites=0]", "white_candle[candles=3,lit=true,waterlogged=false]", "melon", "cake[bites=3]", "pumpkin")),
-    "fish": ((136, 458), (140, 460), "south", ("blue_wool", "white_wool"),
+    "fish": ((136, 459), (140, 461), "south", ("blue_wool", "white_wool"),
              ("dried_kelp_block", "barrel[facing=up,open=false]", "potted_cornflower", "lantern[hanging=false,waterlogged=false]", "sea_pickle[pickles=1,waterlogged=false]")),
     "lanterns": ((132, 252), (136, 254), "north", ("light_blue_wool", "yellow_wool"),
                  ("lantern[hanging=false,waterlogged=false]", "decorated_pot[cracked=false,facing=north,waterlogged=false]",
@@ -162,6 +162,8 @@ def pergola(t):
 
 
 def stall(t, lo, hi, sells, wools, goods, y=table.WALK):
+    """Its counter stands off a place's edge and the cask at its back is bare: where wares fill the room under the roof on an
+    edge, the first floor over them is the roof."""
     (x0, z0), (x1, z1) = lo, hi
     front, back = (z0, z1) if sells == "north" else (z1, z0)
     for x in (x0, x1):
@@ -176,7 +178,6 @@ def stall(t, lo, hi, sells, wools, goods, y=table.WALK):
     for i, x in enumerate(range(x0 + 1, x1)):
         t.put(x, y + 1, front, goods[i])
     t.put(x0 + 1, y, back, "barrel[facing=up,open=false]")
-    t.put(x0 + 1, y + 1, back, goods[-1])
     t.put((x0 + x1) // 2, y + 3, (z0 + z1) // 2, lantern(True))
 
 

@@ -48,7 +48,7 @@ FESTIVAL = {
     "stall-flowers": ((115, 119, 229, 231), 83, (2, 5, 1, 4)),
     "stall-pies": ((109, 113, 229, 231), 83, (5, 2, 6, 1)),
     "stall-lanterns": ((132, 136, 252, 254), 83, (1, 5, 3, 5)),
-    "stall-fish": ((136, 140, 458, 460), 63, (4, 1, 5, 3)),
+    "stall-fish": ((136, 140, 459, 461), 63, (4, 1, 5, 3)),
     "stage": ((136, 136, 229, 234), 85, (4, 3, 9, 9)),
 }
 # The great buildings, whose vaults leave their ribs standing: a last number, how far apart the ribs are.
