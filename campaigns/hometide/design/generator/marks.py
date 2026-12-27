@@ -47,7 +47,7 @@ MARKS = {
         "lock": ((123, 56, 487), "north", "the lock on the harbour floor, on the chain beside the boat"),
         "guest-stand": ((128, 55, 493), "north", "where the Guest of Honour stands and waits"),
         "guest-shore": ((135, 63, 472), "west", "the harbour's shore, dry in both tides: where the Guest's body is seated"),
-        "harbour-floor": ((122, 57, 480), "south", "the harbour floor at the foot of the slip"),
+        "harbour-floor": ((122, 57, 478), "south", "the harbour floor at the foot of the slip, clear of the boat's bow"),
     },
     "castle": {
         "sail": ((185, 179, 129), "north", "the foot of the mast on the south-west tower, where the sail is made fast"),
