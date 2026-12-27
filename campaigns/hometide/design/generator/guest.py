@@ -329,11 +329,11 @@ def part():
             "the-rush", opens=beat("arrives", "The Guest of Honour has come.", "wave/guest"),
             done=[flag("guest-felled"), steps(
                 *((60 + 8 * n, [run("tide_in_%d" % n)]) for n in range(1, 9)),
-                (60, [sound("entity.generic.splash", "harbour-floor", 4.0, 0.6), say("The water comes back.", "actionbar")]),
+                (60, [sound("entity.generic.splash", "harbour-floor", 4.0, 0.6), when(say("The water comes back.", "actionbar"), state=[eq("breakfast", 0)])]),
                 (132, [flag("tide-is-in")]),
-                (150, [say("Maren, at the quay's edge: Well, that was something.")]),
-                (200, [say("Maren: It doesn't die, though. There's your boat.")]),
-                (260, [say("Maren: Or will you stay? There are four good chairs, and as you can see, we're short of hands.")]))])],
+                (150, [when(say("Maren, at the quay's edge: Well, that was something."), state=[eq("breakfast", 0)])]),
+                (200, [when(say("Maren: It doesn't die, though. There's your boat."), state=[eq("breakfast", 0)])]),
+                (260, [when(say("Maren: Or will you stay? There are four good chairs, and as you can see, we're short of hands."), state=[eq("breakfast", 0)])]))])],
         "waves": [GUEST],
         "state": [{"id": "state/guest", "scope": "party", "initial": 0, "note": "0 not yet, 1 waits, 2 coming ashore, 3 fighting, 4 down, 5 getting up."},
                   {"id": "state/up-guest", "scope": "party", "note": "Whether its body still stands.",
@@ -369,7 +369,7 @@ def part():
             always("guest-lost", under), *(always("guest-meets-%d" % n, lay(["guest"], "absorption", 3600, a)) for n, a in helpers.items()),
             always("guest-lies", [run("night/guest/lies")]), always("guest-stirs", [clip("guest", "stir"), say("The water round it is moving.", "actionbar")]),
             always("guest-heaves", [clip("guest", "heave"), say("It is getting its breath back.", "actionbar")]),
-            always("guest-rises", rises),
+            always("guest-rises", rises, forbids=["cat-hair"]),
             *(dish_mat(n) for n in DISHES)]}
 
 

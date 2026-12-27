@@ -272,36 +272,85 @@
       },
       {
         "act": 1,
-        "activity": [
-          "use"
-        ],
+        "activity": [],
         "area": "area/site",
         "depends_on": [
           "quest/the-cats-sun"
         ],
-        "goal": "Three fish that are not fish, and a door three times.",
-        "id": "quest/the-cats-wants",
+        "goal": "Three things that are not fish.",
+        "id": "quest/the-cats-fish",
+        "mandatory": false,
+        "npcs": []
+      },
+      {
+        "act": 1,
+        "activity": [],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-cats-fish"
+        ],
+        "goal": "A door, three times.",
+        "id": "quest/the-cats-door",
         "mandatory": false,
         "npcs": []
       },
       {
         "act": 2,
         "activity": [
-          "use",
-          "talk",
+          "use"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-cats-door",
+          "quest/the-turn"
+        ],
+        "goal": "The red blanket, spread in the castle's highest yard.",
+        "id": "quest/the-cats-blanket",
+        "mandatory": false,
+        "npcs": []
+      },
+      {
+        "act": 2,
+        "activity": [
+          "talk"
+        ],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-cats-blanket"
+        ],
+        "goal": "A dish that is not it.",
+        "id": "quest/the-cats-supper",
+        "mandatory": false,
+        "npcs": [
+          "npc/kelda-hungry"
+        ]
+      },
+      {
+        "act": 2,
+        "activity": [],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-cats-supper",
+          "quest/the-rush"
+        ],
+        "goal": "She is at the last fire before the party is.",
+        "id": "quest/the-cats-walk",
+        "mandatory": false,
+        "npcs": []
+      },
+      {
+        "act": 2,
+        "activity": [
           "reach"
         ],
         "area": "area/site",
         "depends_on": [
-          "quest/the-cats-wants",
-          "quest/the-rush"
+          "quest/the-cats-walk"
         ],
-        "goal": "The blanket, the dish that is not it, and her place at the last fire.",
-        "id": "quest/the-cats-night",
+        "goal": "Her place at the last fire.",
+        "id": "quest/the-cats-place",
         "mandatory": false,
-        "npcs": [
-          "npc/kelda"
-        ]
+        "npcs": []
       },
       {
         "act": 2,
@@ -397,6 +446,18 @@
         "goal": "End the evening, on whichever ending the party stops at.",
         "id": "quest/the-evening",
         "mandatory": true,
+        "npcs": []
+      },
+      {
+        "act": 3,
+        "activity": [],
+        "area": "area/site",
+        "depends_on": [
+          "quest/the-cats-place"
+        ],
+        "goal": "The cat comes to dinner.",
+        "id": "quest/the-cats-breakfast",
+        "mandatory": false,
         "npcs": []
       }
     ]

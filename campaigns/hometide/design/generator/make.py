@@ -13,9 +13,10 @@ import night
 import site_plan
 import story
 import town
+from catscene import scene as breakfast
 from dsl import CAMPAIGN, GONE, HERE, as_it_was, save
 
-PARTS = [story, day, cat, night, devices, guest, endings, town]
+PARTS = [story, day, cat, night, devices, guest, endings, breakfast, town]
 DEVICES = ("triggers", "shops", "waves", "actors", "modes", "state", "conditions", "signs", "loot", "assemblies", "plays")
 
 
@@ -53,7 +54,7 @@ def write():
     wardrobe({p["npc"]["skin"]["texture_id"] for p in joined["people"] if "skin" in p["npc"]})
     save("dialogue.json", "dialogue", {"dialogues": joined["dialogues"]})
     save("classes.json", "classes", story.CLASSES)
-    save("world.json", "world", dict(story.WORLD, atmospheres=town.SKIES, textures=[*night.TEXTURES, guest.TEXTURE]))
+    save("world.json", "world", dict(story.WORLD, atmospheres=[*town.SKIES, *cat.SKIES], textures=[*night.TEXTURES, guest.TEXTURE, cat.TEXTURE]))
     site_plan.write(beats, ["quests.json", "npcs.json"])
 
 

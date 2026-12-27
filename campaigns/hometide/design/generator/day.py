@@ -88,7 +88,7 @@ def first_lamp():
             "ashore", done=[flag("lamp-hung"), spawn("maren-at-table")], opens=beat("opens", "There is a lamp to hang."),
             after_each={"hang-the-first-lamp": [up]}),
         "trigger": {"id": "trigger/cord", "at": "anchor/table-cord", "on": {"on": "use"}, "once": False,
-                    "prop": prop("iron_chain[axis=y,waterlogged=false]"), **gate(["cord-hangs"]),
+                    "prop": prop("iron_chain[axis=y,waterlogged=false]"), **gate(["cord-hangs"], endings.WAYS),
                     "answers": {"not_yet": "The cord of the lamp over the table."}, "highlight": {"within": 6},
                     "effects": [when(drops, forbids=["cord-tugged"]), when(turn.pulled(), ["tied"], ["cord-struck"])]}}
 
