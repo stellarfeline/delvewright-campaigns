@@ -145,14 +145,20 @@ def guest_list(id, anchor, needs):
 
 
 def fire(anchor, last=False):
-    return dict(bonfire(anchor), prompt="A Fire", rest_label="Rest", rest_tooltip="Heals you, and makes lamps, barrels, bell and dish "
+    """A fire the party may rest at from now on: what was cold ashes takes, to be seen and heard."""
+    return [dict(bonfire(anchor), prompt="A Fire", rest_label="Rest", rest_tooltip="Heals you, and makes lamps, barrels, bell and dish "
                 "ready again. Every fight you have not won starts over.", save_label="Don't rest, just save",
-                save_tooltip="If you fall, you come back to this fire. Nothing else changes.", on_rest=cleared(devices.restored()) if last else [*devices.restored(), *starts_over()])
+                save_tooltip="If you fall, you come back to this fire. Nothing else changes.", on_rest=cleared(devices.restored()) if last else [*devices.restored(), *starts_over()]),
+            {"type": "set-block", "anchor": "anchor/" + anchor, "block": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]"},
+            sound("item.firecharge.use", anchor, 2.0, 0.8), puff("flame", (anchor, 0, 1, 0), 40, (0.3, 0.4, 0.3), 0.03)]
+
+
+BURNS = "The fire by the wall is burning. You can rest here."
 
 
 def begins():
     """The first fire: what the turn ends on."""
-    return [flag("first-fire-lit"), fire("fire-square"), {"type": "set-checkpoint", "anchor": "anchor/fire-square"},
+    return [flag("first-fire-lit"), *fire("fire-square"), {"type": "set-checkpoint", "anchor": "anchor/fire-square"},
             run("night/clock"), *devices.restored(), built("dish-gate"),
             say("The weapons are on the rack. The only way out is down the main street, to the harbour.")]
 
@@ -193,9 +199,9 @@ def street():
             "past-the-smithy": [*comes("hanne"), *comes("cooper"), sound("entity.witch.celebrate", "hanne-comes", 2.0, 0.8),
                                 say("Hanne, behind you: Hahaha! Wait for me!"),
                                 devices.if_up(say("She has to pass under the lamp to reach you. Its cord is right here."), "lamp-4")],
-            "hanne-and-hers": [fire("fire-street"), say("The fire by the wall is burning. You can rest here.")],
+            "hanne-and-hers": [*fire("fire-street"), say(BURNS)],
             "half-way-down": [*comes("doors"), *comes("netloft"), say("They have taken the doors off the houses to hide behind.")],
-            "down-to-the-quay": [fire("fire-road"), fire("fire-castle"), *town.tide_out(),
+            "down-to-the-quay": [*fire("fire-road"), *fire("fire-castle"), *town.tide_out(),
                                  say(NOTE)]})
 
 
@@ -275,7 +281,7 @@ def rush():
                         condition="condition/all-down",
                         told=beat("survives", "The last of the townsfolk is down."))],
         "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
-        done=[flag("quay-fire-lit"), run("night/rush_ends"), fire("fire-quay", last=True), *guest.arrives()])
+        done=[flag("quay-fire-lit"), run("night/rush_ends"), *fire("fire-quay", last=True), steps((40, [say(BURNS)])), *guest.arrives()])
 
 
 # --- the counts --------------------------------------------------------------------------------

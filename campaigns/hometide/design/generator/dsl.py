@@ -113,7 +113,7 @@ def quest(id, act, goal, tasks, armed=None, needs=(), optional=False, opens=None
 
 
 def bonfire(anchor):
-    return {"type": "bonfire", "anchor": "anchor/" + anchor, "prop": prop("campfire"),
+    return {"type": "bonfire", "anchor": "anchor/" + anchor, "prop": prop("campfire[facing=north,lit=false,signal_fire=false,waterlogged=false]"),
             "answers": {"not_yet": "Cold ashes. It is not lit."}}
 
 
