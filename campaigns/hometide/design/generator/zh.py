@@ -61,7 +61,7 @@ says({
     "Maren: There! One tug and down it comes. That's a lamp hung properly.": "玛伦：瞧，一拉就掉！这才叫挂好了。",
     "Maren: And up it goes again. That's all I need! But half the town could use a hand: a lamplighter called Tove, Hanne with her "
     "barrels, Torvald the smith, Brann the bell-ringer, Sigurd the cook. Help whoever you like. Supper is when you say so.":
-        "玛伦：好，我再把它升上去。我这儿没活儿了！别处可都缺人：点灯的托韦，搬酒的汉娜，铁匠托瓦尔德，敲钟的布兰，厨子西格德，"
+        "玛伦：好，我再把它升上去。我这儿没活儿了！别处可都缺人：管灯的托韦，搬酒的汉娜，铁匠托瓦尔德，敲钟的布兰，厨子西格德，"
         "爱帮谁帮谁。几时开席，你们说了算。",
 })
 
@@ -70,7 +70,7 @@ says({
     "Tove": "托韦",
     "Hang the street lamps with Tove.": "帮托韦挂路灯。",
     "Talk to Tove": "找托韦说话",
-    "The lamplighter. On the main street, a little way down from the square.": "点灯的姑娘，从广场顺大街往下走几步就是。",
+    "The lamplighter. On the main street, a little way down from the square.": "管灯的姑娘，从广场顺大街往下走几步就是。",
     "Are you the helpers? Oh, good! Five lamps, all the way down to the water! There's a winch at every one. You wind, up it goes, and on to the next. I've only got the two legs!":
         "是来帮忙的吧？呼……太好了！五盏路灯，一直挂到水边！每盏底下都有绞盘，摇一摇就上去了，摇完赶紧下一盏。我就两条腿，跑不过来呀！",
     "Leave them to us.": "交给我们吧。",
@@ -89,7 +89,7 @@ says({
     "Talk to Hanne": "找汉娜说话",
     "She has the barrels. On the main street, by the smithy.": "搬酒的那位，在大街上，铁匠铺旁边。",
     "Ha! Arms, at last! These barrels are going up the hill. I heave, you wedge. No! You heave, you wedge, and I'll do the laughing!":
-        "哈哈，可算来了几个有力气的！这几桶酒得弄到坡上去。楔子一抽，桶就能推。我推，你们塞。不行不行，你们推，你们塞，我在边上笑！",
+        "哈哈，可算来了有力气的！这几桶酒得弄到坡上去。楔子一抽，桶就能推。我推，你们塞。不行不行，你们推，你们塞，我在边上笑！",
     "We'll get them up there.": "包在我们身上。",
     "Use the wedge by Hanne": "抽掉汉娜旁边的楔子",
     "Pull it out, and the first barrel starts up the steps.": "楔子就在汉娜脚边。抽了它，头一桶才上得了台阶。",
@@ -280,8 +280,8 @@ says({
     "Rest": "歇一歇",
     "Heals you, and makes lamps, barrels, bell and dish ready again. Every fight you have not won starts over.":
         "伤全好，灯、酒桶、钟和菜都变回原样。没打完的仗，得从头打。",
-    "Don't rest, just save": "不歇，只存一下",
-    "If you fall, you come back to this fire. Nothing else changes.": "往后倒下了，就从这堆火边起来。别的都不变。",
+    "Don't rest, just save": "不歇，只认个地方",
+    "If you fall, you come back to this fire. Nothing else changes.": "以后再倒下，就从这堆火边起来。别的都不变。",
     "Cold ashes. It is not lit.": "一堆冷灰，火还没生起来。",
     "The Weapon Rack": "兵器架",
     "The lamplighter's spear": "挂灯人的长矛",
@@ -408,7 +408,7 @@ says({
     "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.":
         "三条路：上船；坐上码头的椅子；什么也不干，等它起来。",
     "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.":
-        "结局看过了。想就此收场，翻翻火堆边玛伦的宾客名单；不想，就再试别的路。",
+        "这个结局看过了。想就此收场，到火堆边翻玛伦的宾客名单；还想看别的，就换条路走。",
     "The boat leaves when everybody is aboard.": "人齐了才开船。",
     "Everybody is aboard.": "人齐了。",
     "One chair each. Step up onto one, all of you.": "一人一把椅子，站上去就算入座。",
