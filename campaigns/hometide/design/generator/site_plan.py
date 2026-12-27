@@ -3,6 +3,7 @@ this one; what its story hung on them is replaced: its beats, its stations and i
 import json, os, re, shutil
 import pieces
 import cells
+import scenes
 import table
 from marks import MARKS
 from dsl import CAMPAIGN, REPO, save
@@ -119,6 +120,6 @@ def write(beats, documents):
     # what the festival builds into its town for good; its festival-night and race batches stay behind
     save("world-edits.json", "world-edits",
          {"batches": lit([b for b in read("world-edits.json")["batches"] if b.get("applied") != "by-effect" and "node-cat-den" not in json.dumps(b)])
-          + [NOTCH, *stamped(), table.batch()]})
+          + [NOTCH, *stamped(), table.batch(), scenes.floor_at_sea()]})
     os.makedirs(os.path.join(CAMPAIGN, "terrain"), exist_ok=True)
     shutil.copyfile(os.path.join(FESTIVAL, "terrain", "island.png"), os.path.join(CAMPAIGN, "terrain", "island.png"))

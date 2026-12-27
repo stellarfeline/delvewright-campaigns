@@ -6,6 +6,7 @@ cathedral, the castle and the mud may be run past, and whoever is left of them c
 (`LEFT`). `devices.py` holds what the day prepared."""
 import devices
 import endings
+import guest
 import hides
 import town
 from acts import *
@@ -236,8 +237,7 @@ def rush():
                         condition="condition/all-down",
                         told=beat("survives", "The last of the townsfolk is down."))],
         "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
-        done=[flag("quay-fire-lit"), run("night/rush_ends"), fire("fire-quay"), {"type": "spawn-wave", "wave": "wave/guest"},
-              scene("guest/stands", "The Guest of Honour stands up in the harbour, and waits.")])
+        done=[flag("quay-fire-lit"), run("night/rush_ends"), fire("fire-quay"), *guest.arrives()])
 
 
 # --- the counts --------------------------------------------------------------------------------
