@@ -51,7 +51,7 @@ def sky(name, anchor, extent):
 # The whole town's sky is two thousand commands. It is laid in strips from west to east, a tick apart, the square's first: a mark,
 # and how far the strip reaches north and south of it.
 STRIPS = [("fire-square", 27), ("roll-high-6", 22), ("walk-2", 20), ("mid", 25), ("walk-4", 16), ("doors", 25), ("guest-stand", 49),
-          ("nave", 45), ("fire-road", 50), ("bridge", 60)]
+          ("lens", 19), ("fire-road", 50), ("bridge", 60)]
 
 
 def strip(name, k):

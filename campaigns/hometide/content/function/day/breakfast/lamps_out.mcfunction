@@ -1,9 +1,0 @@
-execute positioned {{pos:anchor/table}} run setblock ~-3 ~2 ~ minecraft:air
-execute positioned {{pos:anchor/table}} run setblock ~5 ~2 ~ minecraft:air
-execute positioned {{pos:anchor/table}} run setblock ~12 ~2 ~ minecraft:air
-execute positioned {{pos:anchor/table}} run setblock ~19 ~3 ~ minecraft:air
-execute positioned {{pos:anchor/table}} run setblock ~-3 ~ ~1 minecraft:white_candle[candles=2,lit=false,waterlogged=false]
-execute positioned {{pos:anchor/table}} run setblock ~9 ~ ~ minecraft:white_candle[candles=3,lit=false,waterlogged=false]
-execute positioned {{pos:anchor/table}} run setblock ~11 ~ ~1 minecraft:white_candle[candles=2,lit=false,waterlogged=false]
-execute positioned {{pos:anchor/table}} run setblock ~-3 ~ ~-1 minecraft:white_candle[candles=4,lit=false,waterlogged=false]
-execute positioned {{pos:anchor/table}} run setblock ~-4 ~ ~-1 minecraft:white_candle[candles=1,lit=false,waterlogged=false]

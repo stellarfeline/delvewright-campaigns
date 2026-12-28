@@ -1,2 +1,0 @@
-execute positioned {{pos:anchor/later-yard}} run summon minecraft:item_display ~ ~ ~ {Tags:["ht_end","ht_end_blade"],item:{id:"minecraft:iron_sword"},item_display:"fixed",transformation:{translation:[0f,0f,0f],left_rotation:[0.7071f,0f,0f,0.7071f],right_rotation:[0f,0f,0f,1f],scale:[1f,1f,1f]}}
-execute positioned {{pos:anchor/later-yard}} run tp @e[type=minecraft:item_display,tag=ht_end_blade,limit=1] ~ ~1.25 ~-1.9
