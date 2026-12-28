@@ -316,7 +316,7 @@ def morning():
     """The table by daylight: nobody at it but the party and the cat."""
     x, y, z = CHAIR
     t = Timeline(f("morning"), 240)
-    t.on(0, "function " + own("strike"), call("chair"), call("cat_home"), "function " + own("free"), call("lamps_out"))
+    t.on(0, "function " + own("strike"), call("chair"), call("cat_home"), call("lamps_out"))
     t.save()
     write(f("cat_home"), summoned(x, y, z, 34, 1))
     write(f("last_click"), box(x, y, z, 0.9) + [score("clicks", 100), score("rest", 0), score("purr", 0), score("left", 3 * PATIENCE // 2),

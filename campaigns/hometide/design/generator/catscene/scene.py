@@ -171,7 +171,7 @@ def inspects(lengths):
         # nothing; and then one sizzle
         (AT["dark"], [HUSH, clip("cat-paw", "gone"), clip("cat-guest", "gone")]),
         (AT["dark"] + 22, [sound("block.lava.extinguish", volume=1.0, pitch=0.8), sound("block.fire.extinguish", volume=1.0, pitch=0.6)]),
-        (AT["dark"] + 45, [clip("cat-platter", "served"), *(clip("cat-" + n, "gone") for n in x), run("day/free")]),
+        (AT["dark"] + 45, [clip("cat-platter", "served"), *(clip("cat-" + n, "gone") for n in x), table.FREE, run("day/face-out")]),
         (stage.SECOND_ENDS, [f("phase_4")]))]
 
 
@@ -206,7 +206,7 @@ def last_word():
 
 def closing():
     """The end of the evening, one for each way she came: the build pays a flag with the act that sets it, so each asks for its own."""
-    return [dict(on("breakfast-over", [flag(endings.closes(4)), flag("evening-over")]), id="trigger/breakfast-over-" + way, **gate([way])) for way in endings.WAYS]
+    return [dict(on("breakfast-over", [flag(endings.closes(4)), flag("may-end"), flag("evening-over")]), id="trigger/breakfast-over-" + way, **gate([way])) for way in endings.WAYS]
 
 
 # --- faces -------------------------------------------------------------------------------------------------

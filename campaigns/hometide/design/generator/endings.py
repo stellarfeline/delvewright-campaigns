@@ -20,7 +20,7 @@ S = "ht_night"  # the night's own objective (devices.py)
 ENDINGS = {1: "slipping-away", 2: "dinner-is-served", 3: "a-chair-at-the-table", 4: "the-cats-breakfast"}
 TITLES = {1: "Slipping Away", 2: "Dinner Is Served", 3: "A Chair at the Table"}
 BAD = (1, 3, 2)
-FINALE = "the-evening"
+FINALE = "the-evening"  # its one task is told once the choice is there (`may-end`): when Maren has offered it, or as the evening ends
 WAYS = ("she-found-them-fallen", "she-found-them-waiting")  # The two ways into the cat's scene.
 
 def sees(n):
@@ -45,8 +45,9 @@ def shown(n, fires, whole, short, way=""):
 
 
 def after(n):
-    """What the end of a showing leaves: it is seen, and the party stands at its last fire in the same night."""
-    return [*town.night_again(), flag(sees(n)), put("last-seen", n), run("night/guest/lies"), *back_to_the_fire()]
+    """What the end of a showing leaves: it is seen, and the party stands at its last fire in the same night, with what the
+    day set up ready again. A party that was lost has had that already, from its fall (`ready-again`)."""
+    return [*town.night_again(), flag(sees(n)), put("last-seen", n), *(devices.restored() if n != 2 else []), run("night/guest/lies"), *back_to_the_fire()]
 
 
 def back_to_the_fire():
@@ -66,7 +67,7 @@ def on_a_fall(id, needs, forbids, effects, once=False):
 
 def call_it(n, needs):
     """What `Call it a night` does. Dinner Is Served was short of its last scene since the first time: it plays here."""
-    ends = [flag(closes(n)), flag("evening-over")]
+    ends = [flag(closes(n)), flag("may-end"), flag("evening-over")]
     return [when(e, [*needs, sees(n)]) for e in (scenes.the_stone("last", [*town.night_again(), *ends]) if n == 2 else ends)]
 
 
@@ -114,7 +115,7 @@ def everyone_in(lo, hi):
 CHOICE = {  # condition: (where, the anchor the play goes to, what it says when they are all there; who is close by, and what they are told)
     "aboard": (everyone_in((115.6, 62.8, 483.0), (121.4, 68, 496.6)), "boat", "Everybody is aboard.",
                "x=114,y=62,z=481,dx=9,dy=5,dz=17", "The boat leaves when everybody is aboard."),
-    "in-the-chairs": (everyone_in((104.3, 64.3, 459.4), (109.7, 68, 461.8)), "chair-1", "Everybody has a chair.",
+    "in-the-chairs": (everyone_in((104.3, 64.3, 459.4), (109.7, 68, 461.8)), "chair-seat", "Everybody has a chair.",
                       "x=103,y=63,z=457,dx=8,dy=4,dz=7", "One chair each. Step up onto one, all of you.")}
 SURE = 3  # seconds the whole party stays there before it counts
 
@@ -144,7 +145,7 @@ def slipping_away():
 def a_chair():
     """A year later the party stands on the quay itself. The only thing to do there is to greet the first of the new guests,
     and there is one thing to say. After the first time it is said in a shot."""
-    lands = [carry("later-stand"), say("Go and say hello.", "actionbar")]
+    lands = [carry("later-stand"), say("Go and say hello.", "actionbar"), flag(sees(3))]
     return shown(3, chosen("in-the-chairs"), [*town.later_year(), flag("took-a-chair"), put("year-later", 1), *scenes.the_quay("whole", lands)],
                  [*town.later_year(), *scenes.the_quay("short", after(3))])
 
@@ -161,7 +162,7 @@ def newcomer():
             "prop": prop("decorated_pot[cracked=false,facing=north,waterlogged=false]"),
             "offers": [{"label": "Perfect timing, we're short of hands!", **gate(["took-a-chair"], state=[eq("year-later", 1)]),
                         "tooltip": "The words are out before you know it.", "effects": [now(e) for e in (
-                            run("day/end/gone"), say(" ", "title"), say("A Chair at the Table", "subtitle"), *after(3), put("year-later", 0))]}]}
+                            run("day/end/gone"), say(" ", "title"), say("A Chair at the Table", "subtitle"), *(e for e in after(3) if e != flag(sees(3))), put("year-later", 0))]}]}
 
 
 def part():
@@ -170,7 +171,7 @@ def part():
     return {
         "quests": [quest(FINALE, 3, "End the evening.", [
             task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.",
-                 condition="condition/evening-over", told=beat("survives", "The evening is over."))],
+                 condition="condition/evening-over", needs=["may-end"], told=beat("survives", "The evening is over."))],
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
             done=[when({"type": "campaign-complete", "ending": "ending/" + slug,
                         "happening": beat("survives", "The evening ended on: " + slug.replace("-", " ") + ".")}, [closes(n)])
@@ -186,11 +187,11 @@ def part():
                            "unless entity @s[x=%d,y=%d,z=%d,dx=24,dy=8,dz=24]" % (x - 12, y - 1, z - 12)]},
                        *({"id": "condition/" + c, "subject": "party", "test": ["if score lying %s matches 1" % S, "if score %s %s matches %d.." % (c, S, SURE)],
                           "note": "content/function/night/guest/breathes counts it, a second at a time."} for c in CHOICE)],
-        "plays": [{"id": "play/" + c, "given": gate(["guest-felled", "tide-is-in"]), "steps": [{"do": "go", "to": "anchor/" + a}],
+        "plays": [{"id": "play/" + c, "given": gate(["guest-felled", "tide-is-in"], state=[eq("guest", 4)]), "steps": [{"do": "go", "to": "anchor/" + a}],
                    "then": {"condition": "condition/" + c}, "within": 120} for c, (_, a, *_) in CHOICE.items()]
-        + [{"id": "play/the-guest-stands-again", "given": gate(["guest-felled", "tide-is-in"]),
-            "steps": [{"do": "go", "to": "anchor/fire-quay"}, {"do": "wait", "ticks": 2500}], "then": {"condition": "condition/guest-rises"}, "within": 200,
-            "note": "Nobody chooses anything for two minutes."}],
+        + [{"id": "play/the-guest-stands-again", "given": gate(["guest-felled", "tide-is-in"], state=[eq("guest", 4)]),
+            "steps": [{"do": "go", "to": "anchor/list-quay"}, {"do": "wait", "ticks": 1500}], "then": {"condition": "condition/guest-rises"}, "within": 700,
+            "note": "Nobody chooses anything for two minutes, which begin while the scene is set. The condition holds for a moment only: the Guest is up."}],
         "triggers": [
             *slipping_away(), *a_chair(),
             {"id": "trigger/off-the-later-quay", "on": {"on": "when", "condition": "condition/off-the-later-quay"}, "once": False, "effects": [carry("later-stand")]},

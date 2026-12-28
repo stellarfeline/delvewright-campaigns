@@ -7,6 +7,7 @@ import endings
 import faces
 import night
 import rigs
+import table
 import turn
 from acts import *
 from dsl import *
@@ -21,7 +22,6 @@ STATIONS = {  # an assembly's own mark, and the clip it stands in from the start
     "lamp-table": (spot("table", 2, 0, 0), "lamp", "rest"),
     **{"cask-%d" % n: (spot("cask-%d" % n), "cask-%d" % n, "foot") for n in CASKS},
     **{"dish-" + d: (spot("table", 4 + 3 * k, 0, 0), "dish-" + d, "gone") for k, d in enumerate(("chicken", "stew", "cakes"))},
-    "cloth": (spot("table"), "cloth", "laid"),
     "beam": (spot("lamp-room"), "beam", "gone")}
 
 
@@ -53,6 +53,37 @@ def use(id, node, anchor, block, title, hint, done, told, waits="Not just now.",
 def hands(item, name, looks=None):
     c = {"components": {"minecraft:item_model": "minecraft:" + looks}} if looks else {}
     return {"type": "give-item", "item": "minecraft:" + item, "name": name, **c}
+
+
+# What an errand has the party carry: (thing, name, looks). Thrown away or lost, it comes back, or its device could never be made.
+CARRIED = {"rope": ("lead", "The Bell Rope", None), "chicken": ("bone", "Roast Chicken", "cooked_chicken"), "stew": ("bowl", "Turnip Stew", "beetroot_soup"),
+           "cakes": ("paper", "Pumpkin Cakes", "pumpkin_pie"), "oil": ("bucket", "The Oil Can", "lava_bucket")}
+
+
+def takes(k):
+    return [hands(*CARRIED[k]), run("day/carry/%s_out" % k)]
+
+
+def lays(k):
+    return run("day/carry/%s_in" % k)
+
+
+def carry():
+    """Nobody has it, and it lies nowhere about: it is in somebody's hands again."""
+    conditions, triggers = [], []
+    folder = os.path.join(CAMPAIGN, "content", "function", "day", "carry")
+    os.makedirs(folder, exist_ok=True)
+    for k, (item, _, _) in CARRIED.items():
+        for name, n in (("out", 1), ("in", 0)):
+            with open(os.path.join(folder, "%s_%s.mcfunction" % (k, name)), "w") as f:
+                f.write("scoreboard objectives add ht_day dummy\nscoreboard players set carry-%s ht_day %d\n" % (k, n))
+        conditions.append({"id": "condition/lost-" + k, "subject": "party", "test": [
+            "if score carry-%s ht_day matches 1" % k, "if entity @a[gamemode=adventure]",
+            *("unless items entity @a %s minecraft:%s" % (slot, item) for slot in ("container.*", "weapon.offhand", "player.cursor")),
+            'unless entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:%s"}}]' % item]})
+        triggers.append({"id": "trigger/lost-" + k, "on": {"on": "when", "condition": "condition/lost-" + k}, "once": False,
+                         **gate(forbids=["feast-begun"]), "effects": [hands(*CARRIED[k]), say("Somebody found it lying about.", "actionbar")]})
+    return conditions, triggers
 
 
 # --- the first lamp ---------------------------------------------------------------
@@ -182,7 +213,7 @@ def weapons():
 # --- the bell: a rope that is not where Brann says ---------------------------------------------
 
 def bell():
-    mended = [run("day/bell/rope"), devices.up("bell"), steps(
+    mended = [lays("rope"), run("day/bell/rope"), devices.up("bell"), steps(
         (0, [sound("item.lead.tied", "bell-rope", 1.5, 0.8)]),
         (20, [say("Brann: Stand back. No, forward. There. Now... LISTEN.")]),
         (50, [sound("block.bell.use", "bell-rope", 4.0, 0.6)]), (53, [sound("block.bell.resonate", "bell-rope", 4.0, 0.7)]),
@@ -205,7 +236,7 @@ def bell():
             "Hold the bell rope, and tie it to the chain at the foot of the bell tower.", "The bell is mended.", "The bell is mended, and rings.", "A short end of chain. The rope that goes on it is missing.",
             "lead", "Hold the bell rope in your hand to tie it on.")],
         "bell-mended", {
-            "ask-for-the-rope": [hands("lead", "The Bell Rope")], "mend-the-bell": mended}, armed="the-bell")]
+            "ask-for-the-rope": takes("rope"), "mend-the-bell": mended}, armed="the-bell")]
 
 
 # --- the dishes: cook one, carry it up, and back for the next --------------------------------------
@@ -219,7 +250,7 @@ def dishes():
                    "It looks very good here.", "%s stands on the long table." % what, "A mat on the long table, for a dish.", item, "Hold the dish in your hand to set it down.", look=look)
 
     smell = lambda a: [sound("block.smoker.smoke", a, 1.5, 1.0), puff("campfire_cosy_smoke", a, 6, (0.2, 0.3, 0.2), 0.01)]
-    down = lambda d: [clip("dish-" + d, "rest"), sound("block.decorated_pot.place", "table", 1.4, 1.1)]
+    down = lambda d: [lays(d), clip("dish-" + d, "rest"), sound("block.decorated_pot.place", "table", 1.4, 1.1)]
     return errand("the-dishes", "Cook the side dishes with Sigurd.", [
         ask("sigurd", "Sigurd", "bakery", "The cook. In the bakery, just below the square."),
         cook("chicken", "bakery-counter", "decorated_pot[cracked=false,facing=south,waterlogged=false]", "Use the roasting pot", "On the counter, in the bakery.", "The chicken is roasted."),
@@ -229,11 +260,11 @@ def dishes():
         cook("cakes", "cook-cakes", "carved_pumpkin[facing=east]", "Use the pumpkin", "In the bakery too.", "The cakes are iced."),
         lay("cakes", "mat-3", "paper", "The heap of cakes")],
         "dishes-cooked", {
-            "cook-chicken": [hands("bone", "Roast Chicken", "cooked_chicken"), *smell("bakery-counter"), say("Sigurd: Golden! That one is for the table. ...Oh, go on. Have a leg!")],
+            "cook-chicken": [*takes("chicken"), *smell("bakery-counter"), say("Sigurd: Golden! That one is for the table. ...Oh, go on. Have a leg!")],
             "lay-chicken": down("chicken"),
-            "cook-stew": [hands("bowl", "Turnip Stew", "beetroot_soup"), *smell("cook-stew"), say("Sigurd: Turnips! They'll put some flesh on you.")],
+            "cook-stew": [*takes("stew"), *smell("cook-stew"), say("Sigurd: Turnips! They'll put some flesh on you.")],
             "lay-stew": down("stew"),
-            "cook-cakes": [hands("paper", "Pumpkin Cakes", "pumpkin_pie"), *smell("cook-cakes"), say("Sigurd: And cakes! Is that all you're having? You're skin and bone!")],
+            "cook-cakes": [*takes("cakes"), *smell("cook-cakes"), say("Sigurd: And cakes! Is that all you're having? You're skin and bone!")],
             "lay-cakes": down("cakes") + [devices.up("dish"), say("Sigurd: Beautiful! Me? No, no, I'm saving room.")]})
 
 
@@ -249,14 +280,15 @@ def oil():
             "Hold the oil can. The lamp is at the very top of the lighthouse.", "The lamp is full.", "The lighthouse lamp is filled.", "The great lamp. There is no oil in it.", "bucket", "Hold the oil can in your hand to fill it."),
         use("turn-the-lens", "lighthouse", "lens", "grindstone[face=floor,facing=east]", "Use the lens crank", "Beside the lamp.",
             "Round and round it goes.", "The lighthouse shines out to sea.", "The crank that turns the lens.")],
-        "oil-carried", {"take-the-oil": [hands("bucket", "The Oil Can", "lava_bucket"), sound("item.bucket.fill", "oil-can", 1.0, 0.8)],
-                        "fill-the-lighthouse": [sound("item.bucket.empty_lava", "lamp-room", 1.2, 1.0), puff("flame", ("lamp-room", 0, 1, 0), 30, (0.3, 0.3, 0.3), 0.02)],
+        "oil-carried", {"take-the-oil": [*takes("oil"), sound("item.bucket.fill", "oil-can", 1.0, 0.8)],
+                        "fill-the-lighthouse": [lays("oil"), sound("item.bucket.empty_lava", "lamp-room", 1.2, 1.0), puff("flame", ("lamp-room", 0, 1, 0), 30, (0.3, 0.3, 0.3), 0.02)],
                         "turn-the-lens": [devices.up("oil"), *lit]})
 
 
 def part():
     lamp, blades, evening = first_lamp(), weapons(), turn.part()
     rest, each = turn.tasks()
+    lost, back = carry()
     return {
         "quests": [
             lamp["quest"], street_lamps(), barrels(), blades["quest"], *bell(), dishes(), oil(),
@@ -272,7 +304,7 @@ def part():
                      condition="condition/cord-pulled", needs=["tied"],
                      told=beat("survives", "The lamp comes down, the ropes burn through, and the party is loose."))],
                 "the-feast", opens=beat("learns", "The whole town means to serve the party for dinner."),
-                done=[run("day/free"), spawn("maren-at-table"), *night.begins()])],
+                done=[table.FREE, run("day/face-out"), spawn("maren-at-table"), *night.begins()])],
         "people": [
             person("maren-at-table", "Maren", at("maren-seat"),
                    ("the harbour mistress, who keeps the guest list", "seat every guest for supper",
@@ -327,8 +359,8 @@ def part():
                       option("We'll cook.", "ask-sigurd"), option("Is there any fish?", next="sigurd-fish")),
                  node("sigurd-fish", "Fish? ...Have some more!"))],
         "conditions": [{"id": "condition/" + f, "subject": "party", "test": [flag_set(f)]} for f in ("cord-tried", "cord-pulled")]
-        + [blades["condition"], *evening["conditions"]],
-        "triggers": [lamp["trigger"], *blades["triggers"]],
+        + [blades["condition"], *lost, *evening["conditions"]],
+        "triggers": [lamp["trigger"], *blades["triggers"], *back],
         "plays": [blades["play"]],
         "actors": faces.actors("table"),
         "assemblies": [{"id": "assembly/" + n, "rig": "rig/%s-%s" % (NAME, rig), "at": where, "facing": "south", "initial": first,

@@ -1,8 +1,9 @@
 """The long table in the square, under its lamp: laid once, and there by day and by night.
 
 It runs west to east down the middle of the square, under a pergola (`dress.py`), its head under the cathedral's front. Four places are left open in
-its middle row, under a runner by day (`assembly/cloth`): a party can only be set down where the shipped world has floor (DW1141).
-The turn sinks them, and holds whoever is in them. Cells are the world's."""
+its middle row: a party can only be set down where the shipped world has floor (DW1141). The runner is laid over them as the first
+of the party comes onto the square (`COVERED`), so that the table carries whoever walks on it by day, and taken up as the party is
+laid there (`OPEN`). The turn sinks them, and holds whoever is in them. Cells are the world's."""
 from cells import AIR
 from marks import MARKS
 
@@ -11,7 +12,7 @@ BASE = SQUARE["table"][0]              # the mark everything loose on the table 
 WALK, TOP, MID = 84, 85, 240
 TABLE = (114, 131, 239, 241)           # x0, x1, z0, z1
 PLACES = (116, 119)                    # the party's four, in the middle row
-LAMP_X = SQUARE["table-lamp"][0][0]
+LAMP_X, CORD_X = SQUARE["table-lamp"][0][0], SQUARE["table-cord"][0][0]
 BEAM = SQUARE["table-lamp"][0][1] + 1  # the row the lamp and its cord hang from
 POSTS = (235, 245)                     # the rows of the pergola's posts
 NORTH, SOUTH = 237, 243
@@ -46,7 +47,7 @@ def fills():
     out += [((x, WALK, z), (x, WALK, z), chair(z)) for x, z in SEATS + [CHAIR]]
     out += [((x, TOP, z), (x, TOP, z), block) for (x, z), block in SETTINGS.items()]
     out += [((LAMP_X, BEAM, POSTS[0]), (LAMP_X, BEAM, POSTS[1]), "stripped_dark_oak_log[axis=z]"),
-            ((LAMP_X, TOP + 2, MID), (LAMP_X, BEAM - 1, MID), "iron_chain[axis=y,waterlogged=false]")]
+            ((CORD_X, TOP + 2, MID), (CORD_X, BEAM, MID), "iron_chain[axis=y,waterlogged=false]")]
     # the weapon rack: two rails between two posts, behind the four stations `rack-1..4`
     (x0, y, z), x1 = SQUARE["rack-1"][0], SQUARE["rack-4"][0][0]
     rail = "dark_oak_fence[east=%s,north=false,south=false,waterlogged=false,west=%s]"
@@ -72,6 +73,27 @@ def batch():
                      if block else {"verb": "carve", "region": name})
     return {"id": "batch/the-long-table", "area": "area/site", "edits": edits,
             "note": "The long table in the square, its chairs, the beam its lamp hangs from, and the black box under the paving."}
+
+
+def places(id, edit, note, up=(WALK, WALK), out=(MID, MID), xs=PLACES):
+    """One edit over the party's places: the rows `up` and the depths `out` it reaches."""
+    lo, hi = ([x - BASE[0], y - BASE[1], z - BASE[2]] for x, y, z in zip(xs, up, out))
+    return {"id": "batch/places-" + id, "area": "area/site", "applied": "by-effect", "note": note, "edits": [
+        {"verb": "select", "name": "region/places", "shape": {"kind": "box", "frame": {"kind": "anchor-relative", "anchor": "anchor/table"},
+                                                             "min": lo, "max": hi}}, {**edit, "region": "region/places"}]}
+
+
+CARVE = {"verb": "carve"}
+
+
+def by_effect():
+    return [places("covered", {"verb": "fill", "recipe": {"blocks": [{"block": "minecraft:" + RUNNER, "weight": 1.0}]}}, "The runner over the party's four places."),
+            places("open", CARVE, "The party's four places, open again."),
+            places("cleared", CARVE, "The harvest round the places is gone: the party is laid there itself.", (TOP, TOP), (MID - 1, MID + 1), (min(CROWDED)[0], max(CROWDED)[0])),
+            places("free", CARVE, "The ropes have burnt through, and the south side of the table with them.", (WALK, WALK), (MID, MID + 1))]
+
+
+COVERED, OPEN, CLEARED, FREE = ({"type": "apply-edits", "batch": "batch/places-" + n} for n in ("covered", "open", "cleared", "free"))
 
 
 def mark(x, y, z):

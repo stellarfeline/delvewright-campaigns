@@ -104,7 +104,8 @@ LEFT = {
     "yard": ("doors", [blank(2, 0, see=60)]), "home": ("doors", [blank(2, 1, see=60)]), "mud": ("shore-west", [blank(2, 1, see=60), named("Tove", 60)])}
 STREET = ["low", "mid", "hanne", "doors"]  # each has to be won before the party goes on
 LATE = {"late-" + w: x for w, x in LEFT.items()}
-LAST = [*devices.RUSH, *LATE]  # everyone who has to be down before the night goes on
+LAST = [*devices.RUSH, *LATE]  # everyone the last fight sends
+ALL = [*LEFT, *LAST]  # everyone who has to be down before the night goes on: a group somebody was near at the lock stays as it is
 # They come to the quay one group after another, each from another side: (who, from where, what is heard and seen of them first).
 WET = [("entity.generic.splash", 0.7), ("entity.drowned.ambient_water", 0.8)]
 DOORS = [("entity.zombie.attack_wooden_door", 0.7), ("block.bell.use", 0.6)]
@@ -115,8 +116,7 @@ GROUPS = [(["rush-west"], "shore-west", WET), (["rush-town"], "doors", DOORS), (
 AT_THE_QUAY = 45  # blocks from the last fire: nobody is sent while the whole party is farther away
 SOON, PATIENCE = 8, 36  # half seconds after a group is called: the next may follow once few still stand, and follows whatever stands
 FEW = 2  # few: this many more than the party counts
-for _n in (1, 2):
-    devices.IN_LAMP[_n] = devices.IN_LAMP[_n] + list(LATE)
+devices.WALKS += list(LATE)
 
 
 def wave(id, anchor, mobs):
@@ -172,6 +172,11 @@ def reach(id, node, anchor, title, hint, told, radius=5, **own):
     return task("reach-anchor", id, node, title, hint, anchor="anchor/" + anchor, radius=radius, told=told, **own)
 
 
+def gone(waves):
+    """A fight that is over leaves nobody: whatever ends the story's step ends the fight too, whether or not it was fought."""
+    return [{"type": "despawn-wave", "wave": "wave/" + w} for w in waves]
+
+
 def down(id, node, w, title, hint, told, after, look=SHOWN):
     return task("kill", id, node, title, hint, wave="wave/" + w, after=["obj/" + after], told=told, look=look)
 
@@ -193,7 +198,7 @@ def street():
         down("the-doors", "street-9", "doors", "Defeat the ones with the doors", on, beat("survives", "The way to the quay is open."), "half-way-down"),
         reach("down-to-the-quay", "quay", "node-quay", "Go to the quay", "At the bottom of the main street.",
               beat("learns", "The boat is chained, and its sail and its key are elsewhere."), 4, after=["obj/the-doors"])],
-        "the-turn", opens=beat("opens", "The street is full of them."), done=[flag("street-won")], after_each={
+        "the-turn", opens=beat("opens", "The street is full of them."), done=[flag("street-won"), *gone(STREET)], after_each={
             "the-top-of-the-street": [*comes("low"), *comes("upstairs"), sound("entity.zombie.ambient", "low", 2.0, 0.6),
                                       say("They're coming up the steps!"),
                                       devices.if_up(say("The barrels! Pull the wedges!"), "casks-high")],
@@ -245,8 +250,12 @@ def lock():
         "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
         after_each={"onto-the-mud": [*comes("mud"), say("Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!"),
                                      devices.if_up(steps((40, lay(["mud"], "glowing", 30, 0))), "oil")]},
-        done=[flag("lock-off"), put("last-stand", 1), run("night/rush_begins"),  # who is owed is read before they are sent away
-              *({"type": "despawn-wave", "wave": "wave/" + w, "when": {"requires_state": [{"op": "at-least", "state": "state/up-" + w, "value": 1}]}} for w in LEFT), sound("block.bell.use", "bell-rope", 8.0, 0.5),
+        done=[flag("lock-off"), put("last-stand", 1), run("night/rush_begins"),
+              # a group nobody is near goes, and is owed at the quay; nobody sees one go. A tick or two for the conditions to be read
+              steps((4, [x for w in LEFT for x in (
+                  dict(run("night/ran_past_" + w), when={"requires_state": [{"op": "at-least", "state": "state/up-" + w, "value": 1}], "requires_conditions": ["condition/unseen-" + w]}),
+                  dict(gone([w])[0], when={"requires_conditions": ["condition/unseen-" + w]}))])),
+              sound("block.bell.use", "bell-rope", 8.0, 0.5),
               say("The lock is off. The whole town heard it."), say("Get up out of the harbour, onto the quay!"), devices.if_up(say("Two lamps hang over the quay. Pull their cords."), "lamp-1")])
 
 
@@ -263,14 +272,14 @@ def starts_over():
     """The party rests, or all of it has fallen, before the last of them is down: those still standing go, and are owed again. A
     group of which nobody stands is beaten for good."""
     standing = {"requires_state": [{"op": "at-least", "state": "state/last-stand", "value": 1}], "forbids_flags": ["flag/quay-fire-lit"]}
-    return [dict(e, when=standing) for e in (put("last-stand", 1), run("night/rush_again"), *({"type": "despawn-wave", "wave": "wave/" + w} for w in LAST))]
+    return [dict(e, when=standing) for e in (put("last-stand", 1), run("night/rush_again"), *gone(ALL))]
 
 
 LEFT_STANDING = "Defeat the townsfolk still standing"  # and over the screen, with their number
 
 
 # The last fire is lit when all of them are down, and whoever comes back to it finds none of them, nor the Guest ashore.
-CLEAR = [{"type": "despawn-wave", "wave": "wave/" + w} for w in ["mud", "doors", *LAST, "guest"]]
+CLEAR = [{"type": "despawn-wave", "wave": "wave/" + w} for w in ["doors", *ALL, "guest"]]
 
 
 def cleared(bundle):
@@ -284,7 +293,7 @@ def rush():
                         condition="condition/all-down",
                         told=beat("survives", "The last of the townsfolk is down."))],
         "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
-        done=[flag("quay-fire-lit"), run("night/rush_ends"), *fire("fire-quay", last=True), steps((40, [say(BURNS)])), *guest.arrives()])
+        done=[flag("quay-fire-lit"), run("night/rush_ends"), *fire("fire-quay", last=True), steps((40, [say(BURNS)])), *guest.arrives(), put("last-stand", 2), *gone(ALL)])
 
 
 # --- the counts --------------------------------------------------------------------------------
@@ -295,10 +304,11 @@ EVERYWHERE = box("node-square", *town.EVERYWHERE["extent"])
 def counted():
     """How many of each fight still stand, wherever they are."""
     return [{"id": "state/up-" + w, "scope": "party", "note": "Bodies of wave/%s still standing." % w,
-             "counts": {"of": {"wave": "wave/" + w}, "region": EVERYWHERE}} for w in [*STREET, *LEFT, *LAST]]
+             "counts": {"of": {"wave": "wave/" + w}, "region": EVERYWHERE}} for w in [*STREET, *ALL]]
 
 
 STRAYS, NEAR, LOST = 12, 16, 16  # the last so many are looked after: nobody within so many blocks for so many half seconds
+IN_SIGHT = 64  # a group with somebody of the party so near stays where it is when the lock comes off
 NORTH = 400  # rows the box of the town above the street's fire is long
 
 
@@ -317,13 +327,15 @@ def functions():
     words = json.dumps({"translate": "delve.%s.obj.the-rush.the-last-of-them.title" % NAME, "fallback": LEFT_STANDING})
     n = lambda name, v, how="set": "scoreboard players %s %s %s %d" % (how, name, S, v)
     owe = lambda w: "owe-" + w
-    write("rush_begins", "# Who is owed: the rush, and whoever the party ran past. How many are left, over everybody's screen, until none is.",
-          *(n(owe(w), 1) for w in devices.RUSH), *(n(owe("late-" + w), 0) for w in LEFT),
-          *("execute if score {{score:state/up-%s}} matches 1.. run %s" % (w, n(owe("late-" + w), 1)) for w in LEFT),
+    write("rush_begins", "# Who is owed: the rush; whoever the party ran past is added after it (ran_past_*), unless somebody of the party is near enough to see them. How many are left, over everybody's screen, until none is.",
+          *(n(owe(w), 1) for w in devices.RUSH), *(n(owe("late-" + w), 0) for w in LEFT), *(n("near-" + w, 0) for w in LEFT),
+          *("execute as {{body:wave/%s}} at @s if entity @a[distance=..%d,gamemode=adventure] run %s" % (w, IN_SIGHT, n("near-" + w, 1)) for w in LEFT),
           'bossbar add %s ""' % bar, "bossbar set %s color red" % bar, "bossbar set %s max 40" % bar, n("rush", 1), n("age", PATIENCE), n("next", 0), n("came", 0),
           "schedule function {{own:night/rush_count}} 10t")
+    for w in LEFT:
+        write("ran_past_" + w, "# Some of these still stand where the party ran past them: they are owed at the quay.", n(owe("late-" + w), 1))
     write("rush_again", "# Whoever still stands is owed again; they are sent away after this.",
-          *("execute if score {{score:state/up-%s}} matches 1.. run %s" % (w, n(owe(w), 1)) for w in LAST), *("execute if score %s %s matches 2 run %s" % (owe(w), S, n(owe(w), 1)) for w in LAST),
+          *("execute if score {{score:state/up-%s}} matches 1.. run %s" % (w, n(owe(w), 1)) for w in LAST), *("execute if score {{score:state/up-%s}} matches 1.. run %s" % (w, n(owe("late-" + w), 1)) for w in LEFT), *("execute if score %s %s matches 2 run %s" % (owe(w), S, n(owe(w), 1)) for w in LAST),
           n("age", PATIENCE), n("next", 0), n("came", 0))
     write("rush_called", "# A group is on its way: the next one waits for it.", n("age", 0), n("next", 0))
     for k, (who, _, _) in enumerate(GROUPS):
@@ -335,7 +347,7 @@ def functions():
           *(x for w in LAST for x in ("execute if score %s %s matches 2 if score {{score:state/up-%s}} matches 1.. run %s" % (owe(w), S, w, n(owe(w), 0)),
                                      "execute if score %s %s matches 2 if score age %s matches %d.. run %s" % (owe(w), S, S, SOON, n(owe(w), 0)))),
           "# Those standing, and those still to come: as many as the game will send for a party of this size.",
-          *(x for w in LAST for x in ("execute store result score some %s run scoreboard players get {{score:state/up-%s}}" % (S, w),
+          *(x for w in ALL for x in ("execute store result score some %s run scoreboard players get {{score:state/up-%s}}" % (S, w),
                                      "scoreboard players operation standing %s += some %s" % (S, S))),
           "execute store result score few %s if entity @a[tag=!dw_cutscene]" % S, "scoreboard players operation more %s = few %s" % (S, S), n("more", 1, "remove"),
           "execute if score more %s matches ..-1 run %s" % (S, n("more", 0)), n("few", FEW, "add"),
@@ -353,7 +365,7 @@ def functions():
           "bossbar set %s players @a" % bar,
           "# The last few, all of them sent and nobody else to come: whoever has lost the party is set after it again.",
           "scoreboard objectives add ht_away dummy", "scoreboard objectives add ht_called dummy", "scoreboard players set @a ht_called 0",
-          *("execute if score left %s matches 1..%d if score owed %s matches 0 as {{body:wave/%s}} at @s run function {{own:night/last_looks}}" % (S, STRAYS, S, w) for w in LAST),
+          *("execute if score left %s matches 1..%d if score owed %s matches 0 as {{body:wave/%s}} at @s run function {{own:night/last_looks}}" % (S, STRAYS, S, w) for w in ALL),
           "# `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.",
           "execute if score left %s matches 1..4 run scoreboard players add south %s 1" % (S, S),
           "execute unless score left %s matches 1..4 run scoreboard players set south %s 0" % (S, S),
@@ -392,16 +404,17 @@ def part():
                "note": "content/function/night/rush_count keeps it."} for k in range(len(GROUPS))),
             {"id": "condition/they-stand", "subject": "party", "test": ["if " + score("last-stand", "1"), "if score came %s matches 1" % S, "if score owed %s matches 0" % S, "if score age %s matches %d.." % (S, SOON)],
              "note": "Nobody is owed any more: whoever stands now is the last of them."},
-            {"id": "condition/all-down", "subject": "party", "test": ["if " + score("last-stand", "2"), *("if " + score("up-" + w, "0") for w in LAST)]}],
+            {"id": "condition/all-down", "subject": "party", "test": ["if " + score("last-stand", "2"), *("if " + score("up-" + w, "0") for w in ALL)]},
+            *({"id": "condition/unseen-" + w, "subject": "party", "test": ["if score near-%s %s matches 0" % (w, S)], "note": "Nobody was near them when the lock came off: night/rush_begins."} for w in LEFT)],
         "triggers": [
-            *(seen([w], "few-" + w) for w in STREET), seen(LAST, "few-at-last"),
+            *(seen([w], "few-" + w) for w in STREET), seen(ALL, "few-at-last"),
             # a blow from somebody is what sets a body after them wherever it stands: it needs no sight of them
             {"id": "trigger/last-looks-for", "on": {"on": "when", "condition": "condition/last-looks-for"}, "once": False, "audience": "presser", "effects": [
-                {"type": "damage", "amount": 1, "damage_type": "generic", "by": "actor", "audience": {"wave": "wave/" + w}} for w in LAST]},
+                {"type": "damage", "amount": 1, "damage_type": "generic", "by": "actor", "audience": {"wave": "wave/" + w}} for w in ALL]},
             # the last few, left alone up in the town for twenty seconds, would never find the quay again: the silt takes them back
             {"id": "trigger/strays", "on": {"on": "when", "condition": "condition/strays"}, "once": False, "effects": [
                 {"type": "damage", "amount": 1000, "damage_type": "generic", "audience": {"wave": "wave/" + w}, "in": box("rack-1", 200, 100, 130)}
-                for w in LAST]},
+                for w in ALL]},
             *(group(k) for k in range(len(GROUPS))), {"id": "trigger/the-rush-starts-over", "on": endings.WIPE, "once": False, "effects": starts_over()},
             carries, {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
             {"id": "trigger/the-board", "at": "anchor/board-note", "on": {"on": "use"}, "once": False, "audience": "presser",

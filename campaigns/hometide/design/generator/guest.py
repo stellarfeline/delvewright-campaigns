@@ -348,10 +348,10 @@ def part():
             done=[flag("guest-felled"), steps(
                 *((60 + 8 * n, [run("tide_in_%d" % n)]) for n in range(1, 9)),
                 (60, [sound("entity.generic.splash", "harbour-floor", 4.0, 0.6), when(say("The water comes back.", "actionbar"), state=[eq("breakfast", 0)])]),
-                (132, [run("boat_afloat"), flag("tide-is-in")]),
+                (132, [run("boat_afloat"), flag("tide-is-in"), {"type": "despawn-wave", "wave": "wave/guest"}]),
                 (150, [when(say("Maren, at the quay's edge: Well, that was something."), state=[eq("breakfast", 0)])]),
                 (200, [when(say("Maren: It doesn't die, though. There's your boat."), state=[eq("breakfast", 0)])]),
-                (260, [when(say("Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands."), state=[eq("breakfast", 0)])]))])],
+                (260, [when(say("Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands."), state=[eq("breakfast", 0)]), flag("may-end")])), put("guest", 4)])],
         "waves": [GUEST],
         "state": [{"id": "state/guest", "scope": "party", "initial": 0, "note": "0 not yet, 1 waits, 2 coming ashore, 3 fighting, 4 down, 5 getting up."},
                   {"id": "state/up-guest", "scope": "party", "note": "Whether its body still stands.",

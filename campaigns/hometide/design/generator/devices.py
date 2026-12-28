@@ -1,7 +1,7 @@
 """The day's work, by night: the lamps let go by their cords, the casks let go by their wedges, the bell, a dish.
 
 A device works only where the day set it up (`up`) and once until the party next rests (`restored`). It strikes the
-waves `IN_LAMP` and `UNDER` name and no others: a new enemy that should burn is added there.
+waves in `WALKS` and no others: a new enemy that can walk the main street or the quay is added there.
 
 What the day set up is a score of this campaign's own (`content/function/night/up/`), read as a condition, and not a flag:
 the day's errands may be done in any order, and a flag of each that the night's effects read is an order the build has to
@@ -16,10 +16,10 @@ S = "ht_night"  # the night's own objective
 FUNCTIONS = os.path.join(CAMPAIGN, "content", "function", "night")
 
 RUSH = ["rush-west", "rush-east", "rush-town"]
-# which bodies can be standing under which lamp, and below which casks
-IN_LAMP = {1: ["mud", *RUSH, "guest"], 2: ["mud", *RUSH, "guest"], 3: ["doors", "hanne", "guest"],
-           4: ["hanne", "mid", "doors", "guest"], 5: ["mid", "eaves", "hanne", "guest"]}
-UNDER = {"high": ["low"], "low": ["mid", "eaves"]}
+# Whoever can be on the main street, and so below any cask: a party runs, and is followed. Those who stand at a window never
+# come down, and those of the road, the cathedral and the castle do not come so far.
+STREET = ["low", "mid", "eaves", "hanne", "doors", "home"]
+WALKS = [*STREET, "mud", *RUSH]  # and under any lamp, those of the quay too; night.py adds everybody the last fight sends
 DISH_MATS = (1, 2, 3)  # the lamps with a mat for a dish beside them (guest.py)
 HALF = (4, 3, 4)  # a lamp's light: half the box
 BURN, SMOULDER, CASK = 28, 6, 26
@@ -85,12 +85,12 @@ def lamp(n):
     where = box(a, *HALF)
     fire = [puff("flame", a, 90, (2.2, 0.3, 2.2), 0.03), puff("lava", a, 12, (2.0, 0.2, 2.0)),
             puff("large_smoke", a, 16, (1.8, 0.6, 1.8), 0.02)]
-    burning = [(rigs.FALL + 20 * k, fire + [sound("block.fire.ambient", a, 1.5)] + strike(IN_LAMP[n], SMOULDER, "fire", where))
+    burning = [(rigs.FALL + 20 * k, fire + [sound("block.fire.ambient", a, 1.5)] + strike([*WALKS, "guest"], SMOULDER, "fire", where))
                for k in range(1, 5)]
     return device("pull-lamp-%d" % n, "cord-%d" % n, "iron_chain[axis=y,waterlogged=false]", "The cord of a street lamp.", a, [steps(
         (0, [clip(a, "fall"), sound("block.chain.break", a, 2.0, 0.7)]),
         (rigs.FALL, [sound("block.glass.break", a, 2.0, 0.6), sound("entity.generic.explode", a, 1.2, 1.3),
-                     puff("explosion", a, 4, (1.5, 0.5, 1.5)), *fire, *strike(IN_LAMP[n], BURN, "fire", where),
+                     puff("explosion", a, 4, (1.5, 0.5, 1.5)), *fire, *strike([*WALKS, "guest"], BURN, "fire", where),
                      *strike(["guest"], GUEST_LAMP, "generic", where), *lay(["guest"], "slowness", 3, 6, where), run("night/guest/lamp_%d" % n)]),
         *burning, (100, [run("night/lamps/out_%d" % n)]))])
 
@@ -105,8 +105,8 @@ def cask(n):
         where = box(mark, 2, 1, 1)
         # Nothing the game deals throws a body back: what lives is tossed off its feet instead, and lands slow.
         rows.append((tick, [sound("block.barrel.close", mark, 2.0, 0.55), puff("dust_plume", mark, 8, (1.0, 0.1, 0.3)),
-                            *strike(UNDER[side], CASK, "generic", where), *lay(UNDER[side], "levitation", 1, 3, where),
-                            *lay(UNDER[side], "slowness", 4, 6, where), *thing]))
+                            *strike(STREET, CASK, "generic", where), *lay(STREET, "levitation", 1, 3, where),
+                            *lay(STREET, "slowness", 4, 6, where), *thing]))
     foot = "roll-%s-%d" % (side, len(ROLLS[side]) - 1)
     rows.append((rigs.TICKS[n]["roll"], [sound("entity.zombie.break_wooden_door", foot, 1.5, 0.9), run("night/staves_" + side),
                                          puff("splash", foot, 60, (1.5, 0.3, 1.0))]))
@@ -159,7 +159,7 @@ def functions():
 def part():
     functions()
     slow = [if_up(e, "lamp-%d" % n, [eq(spent("lamp-%d" % n), 0)])
-            for n in LAMPS for e in lay([w for w in IN_LAMP[n] if w != "guest"], "slowness", 2, 3, box("lamp-%d" % n, *HALF))]
+            for n in LAMPS for e in lay(WALKS, "slowness", 2, 3, box("lamp-%d" % n, *HALF))]
     return {
         "state": [{"id": "state/" + spent(k), "scope": "party", "initial": 0, "note": "1 once it has been used, until the party rests."}
                   for k in NEEDS],
