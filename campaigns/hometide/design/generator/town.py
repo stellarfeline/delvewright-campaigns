@@ -47,6 +47,23 @@ def sky(name, anchor, extent):
     return {"type": "set-atmosphere", "atmosphere": "atmosphere/" + name, "region": {"anchor": "anchor/" + anchor, "extent": extent}}
 
 
+# The whole town's sky is two thousand commands. It is laid in strips from west to east, a tick apart, the square's first: a mark
+# near the middle of the map, and how far the strip reaches north and south of it. No other strip reaches the table: the party still
+# sits at it when they are laid.
+STRIPS = [("table-lamp", 32), ("roll-high-6", 22), ("walk-2", 20), ("mid", 25), ("walk-4", 17), ("doors", 25), ("guest-stand", 49),
+          ("node-road-3", 14), ("node-road-21", 37), ("node-road-25", 33), ("node-road-45", 40)]
+
+
+def strip(name, k):
+    anchor, reach = STRIPS[k]
+    return sky(name, anchor, [223, 116, reach])  # from the lowest and the most eastern mark, still inside the world
+
+
+def far_sky(name, at=0):
+    """Rows of a sequence: every strip but the square's."""
+    return [(at + k, [strip(name, k)]) for k in range(1, len(STRIPS))]
+
+
 def later_year():
     """The quay and the smithy's yard a year later, by day, out in the open sea: fire it in the black before the shot, and
     `night_again()` after if the night goes on. The stations are `later-*`."""
@@ -69,7 +86,7 @@ def part():
     # them too; dated to its own step, every block of the ruin would ask the flood proof a pass of its own.
     acts = {"the-town-falls": (site_plan.RUINED, [
                 {"type": "set-time", "time": {"daytime": NIGHT}},
-                {"type": "set-atmosphere", "atmosphere": "atmosphere/drowned", "region": EVERYWHERE},
+                strip("drowned", 0),  # the rest of it is laid before, while the party has its eyes shut (`turn.awake`)
                 {"type": "sequence", "steps": [{"at_ticks": n * APART, "effects": [{"type": "apply-edits", "batch": "batch/ruin-" + b} for b in d]}
                                                for n, d in enumerate([("before-town", "before-castle"), *zip(DISTRICTS)])]},
                 *(clip("bunting-" + n, "torn") for n in bunting.CORDS)])}

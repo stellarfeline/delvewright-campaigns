@@ -51,8 +51,9 @@ def after(n):
 
 
 def back_to_the_fire():
-    """A bad ending ends where the party's last fire burns."""
-    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"]),
+    """A bad ending ends at the party's last fire: the quay's, once it burns. Before that only a fall leads here, and the scene lets
+    everybody go where they came back, at the fire they rested at."""
+    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]),
             say("The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.")]
 
 
@@ -63,6 +64,11 @@ LOST = {"on": "when", "condition": "condition/lost-to-the-guest"}  # Beaten one 
 def on_a_fall(id, needs, forbids, effects, once=False):
     """The whole party has fallen, and stands at its last fire again."""
     return {"id": "trigger/" + id, "on": WIPE, "once": once, **gate(needs, forbids), "effects": effects}
+
+
+def complete(n):
+    return {"type": "campaign-complete", "ending": "ending/" + ENDINGS[n],
+            "happening": beat("survives", "The evening ended on: " + ENDINGS[n].replace("-", " ") + ".")}
 
 
 def call_it(n, needs):
@@ -173,9 +179,7 @@ def part():
             task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.",
                  condition="condition/evening-over", needs=["may-end"], told=beat("survives", "The evening is over."))],
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
-            done=[when({"type": "campaign-complete", "ending": "ending/" + slug,
-                        "happening": beat("survives", "The evening ended on: " + slug.replace("-", " ") + ".")}, [closes(n)])
-                  for n, slug in ENDINGS.items()])],
+            done=[when(complete(n), [closes(n)]) for n in BAD])],
         "shops": [newcomer()],
         "actors": scenes.actors(),
         "assemblies": scenes.assemblies(),

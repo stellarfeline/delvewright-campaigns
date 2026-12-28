@@ -313,6 +313,7 @@ def part():
                 "the-feast": [stands(at("maren-seat"), "laying the long table", "maren-table")],
                 "the-turn": GONE,  # she is there at its end; the cat's quests, next in the list, open by day
                 "the-cats-nap": [stands(at("maren-seat"), "laying the long table", "maren-table")],
+                "the-cats-word": GONE,
                 "the-street": [stands(at("maren-seat"), "sitting by with her guest list; nobody can fight her",
                                     ["Don't mind me, dear."])]}, "hedda", "slim", later=True),
             helper("tove", "Tove", at("node-street-3", 2, 0, 0), "winding lamp cord",

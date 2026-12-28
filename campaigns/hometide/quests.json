@@ -1132,6 +1132,15 @@
         ]
       },
       {
+        "id": "condition/left-at-a-window",
+        "note": "Only those at an upstairs window are left, for ten seconds: night/rush_count.",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/last-stand}} matches 2",
+          "if score windows ht_night matches 20.."
+        ]
+      },
+      {
         "id": "condition/last-looks-for",
         "note": "One of the last few has had nobody near it for eight seconds: night/last_looks.",
         "subject": "player",
@@ -7695,8 +7704,71 @@
                   "at_ticks": 2,
                   "effects": [
                     {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/roll-high-6",
+                        "extent": [
+                          223,
+                          116,
+                          22
+                        ]
+                      },
+                      "type": "set-atmosphere"
+                    },
+                    {
                       "function": "day/sink",
                       "type": "run"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 3,
+                  "effects": [
+                    {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/walk-2",
+                        "extent": [
+                          223,
+                          116,
+                          20
+                        ]
+                      },
+                      "type": "set-atmosphere"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 4,
+                  "effects": [
+                    {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/mid",
+                        "extent": [
+                          223,
+                          116,
+                          25
+                        ]
+                      },
+                      "type": "set-atmosphere"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 5,
+                  "effects": [
+                    {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/walk-4",
+                        "extent": [
+                          223,
+                          116,
+                          17
+                        ]
+                      },
+                      "type": "set-atmosphere"
                     }
                   ]
                 },
@@ -7704,8 +7776,105 @@
                   "at_ticks": 6,
                   "effects": [
                     {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/doors",
+                        "extent": [
+                          223,
+                          116,
+                          25
+                        ]
+                      },
+                      "type": "set-atmosphere"
+                    },
+                    {
                       "function": "day/hold",
                       "type": "run"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 7,
+                  "effects": [
+                    {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/guest-stand",
+                        "extent": [
+                          223,
+                          116,
+                          49
+                        ]
+                      },
+                      "type": "set-atmosphere"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 8,
+                  "effects": [
+                    {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/node-road-3",
+                        "extent": [
+                          223,
+                          116,
+                          14
+                        ]
+                      },
+                      "type": "set-atmosphere"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 9,
+                  "effects": [
+                    {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/node-road-21",
+                        "extent": [
+                          223,
+                          116,
+                          37
+                        ]
+                      },
+                      "type": "set-atmosphere"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 10,
+                  "effects": [
+                    {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/node-road-25",
+                        "extent": [
+                          223,
+                          116,
+                          33
+                        ]
+                      },
+                      "type": "set-atmosphere"
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 11,
+                  "effects": [
+                    {
+                      "atmosphere": "atmosphere/drowned",
+                      "region": {
+                        "anchor": "anchor/node-road-45",
+                        "extent": [
+                          223,
+                          116,
+                          40
+                        ]
+                      },
+                      "type": "set-atmosphere"
                     }
                   ]
                 },
@@ -15839,7 +16008,16 @@
                   },
                   {
                     "flag": "flag/may-end",
-                    "type": "set-flag"
+                    "type": "set-flag",
+                    "when": {
+                      "requires_state": [
+                        {
+                          "op": "equals",
+                          "state": "state/breakfast",
+                          "value": 0
+                        }
+                      ]
+                    }
                   }
                 ]
               }
@@ -15927,19 +16105,6 @@
             }
           },
           {
-            "ending": "ending/dinner-is-served",
-            "happening": {
-              "text": "The evening ended on: dinner is served.",
-              "verb": "survives"
-            },
-            "type": "campaign-complete",
-            "when": {
-              "requires_flags": [
-                "flag/closed-on-dinner-is-served"
-              ]
-            }
-          },
-          {
             "ending": "ending/a-chair-at-the-table",
             "happening": {
               "text": "The evening ended on: a chair at the table.",
@@ -15953,15 +16118,15 @@
             }
           },
           {
-            "ending": "ending/the-cats-breakfast",
+            "ending": "ending/dinner-is-served",
             "happening": {
-              "text": "The evening ended on: the cats breakfast.",
+              "text": "The evening ended on: dinner is served.",
               "verb": "survives"
             },
             "type": "campaign-complete",
             "when": {
               "requires_flags": [
-                "flag/she-came"
+                "flag/closed-on-dinner-is-served"
               ]
             }
           }
@@ -16022,6 +16187,61 @@
         ],
         "trigger": {
           "quest": "quest/the-cats-place",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/brann-belted": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": "offstage",
+          "npc/kelda-hungry": [
+            {
+              "at": {
+                "anchor": "anchor/fire-quay",
+                "offset": [
+                  1,
+                  0,
+                  2
+                ]
+              },
+              "dialogue": "dlg/kelda-fire",
+              "doing": "in the party's place by the fire"
+            }
+          ],
+          "npc/kelda-yard": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": "offstage",
+          "npc/sigurd": "offstage",
+          "npc/torvald": "offstage",
+          "npc/tove": "offstage"
+        },
+        "id": "quest/the-cats-word",
+        "objectives": [
+          {
+            "announcement": "hidden",
+            "condition": "condition/breakfast-over",
+            "id": "obj/she-has-eaten",
+            "requires_flags": [
+              "flag/she-came"
+            ],
+            "type": "when"
+          }
+        ],
+        "on_complete": [
+          {
+            "ending": "ending/the-cats-breakfast",
+            "happening": {
+              "text": "The evening ended on: the cats breakfast.",
+              "verb": "survives"
+            },
+            "type": "campaign-complete"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-cats-breakfast",
           "type": "quest-complete"
         }
       }
@@ -18784,33 +19004,6 @@
                 }
               },
               {
-                "from": "party",
-                "to": {
-                  "anchor": "anchor/fire-square",
-                  "offset": [
-                    0,
-                    0,
-                    2
-                  ]
-                },
-                "type": "teleport",
-                "when": {
-                  "forbids_flags": [
-                    "flag/quay-fire-lit"
-                  ],
-                  "requires_flags": [
-                    "flag/took-a-chair"
-                  ],
-                  "requires_state": [
-                    {
-                      "op": "equals",
-                      "state": "state/year-later",
-                      "value": 1
-                    }
-                  ]
-                }
-              },
-              {
                 "style": "chat",
                 "text": "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.",
                 "type": "narrate",
@@ -21156,6 +21349,247 @@
         "id": "trigger/last-looks-for",
         "on": {
           "condition": "condition/last-looks-for",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "state": "state/last-stand",
+            "type": "set-state",
+            "value": 1
+          },
+          {
+            "function": "night/climb_down",
+            "type": "run"
+          },
+          {
+            "function": "night/ran_past_upstairs",
+            "type": "run",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-upstairs",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/weaver-window",
+              "at": "anchor"
+            },
+            "category": "hostile",
+            "pitch": 0.7,
+            "sound": "minecraft:entity.drowned.swim",
+            "type": "play-sound",
+            "volume": 3.0,
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-upstairs",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/weaver-window",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 60,
+            "particle": "minecraft:splash",
+            "speed": 0.1,
+            "spread": [
+              0.4,
+              0.8,
+              0.4
+            ],
+            "type": "particle",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-upstairs",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/upstairs",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-upstairs",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "function": "night/ran_past_cooper",
+            "type": "run",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-cooper",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/cooper-window",
+              "at": "anchor"
+            },
+            "category": "hostile",
+            "pitch": 0.7,
+            "sound": "minecraft:entity.drowned.swim",
+            "type": "play-sound",
+            "volume": 3.0,
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-cooper",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/cooper-window",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 60,
+            "particle": "minecraft:splash",
+            "speed": 0.1,
+            "spread": [
+              0.4,
+              0.8,
+              0.4
+            ],
+            "type": "particle",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-cooper",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/cooper",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-cooper",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "function": "night/ran_past_netloft",
+            "type": "run",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-netloft",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/netloft-window",
+              "at": "anchor"
+            },
+            "category": "hostile",
+            "pitch": 0.7,
+            "sound": "minecraft:entity.drowned.swim",
+            "type": "play-sound",
+            "volume": 3.0,
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-netloft",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/netloft-window",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 60,
+            "particle": "minecraft:splash",
+            "speed": 0.1,
+            "spread": [
+              0.4,
+              0.8,
+              0.4
+            ],
+            "type": "particle",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-netloft",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/netloft",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-netloft",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ],
+        "id": "trigger/climbs-down",
+        "on": {
+          "condition": "condition/left-at-a-window",
           "on": "when"
         },
         "once": false
@@ -69345,23 +69779,6 @@
                 }
               },
               {
-                "from": "party",
-                "to": {
-                  "anchor": "anchor/fire-square",
-                  "offset": [
-                    0,
-                    0,
-                    2
-                  ]
-                },
-                "type": "teleport",
-                "when": {
-                  "forbids_flags": [
-                    "flag/quay-fire-lit"
-                  ]
-                }
-              },
-              {
                 "style": "chat",
                 "text": "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.",
                 "type": "narrate"
@@ -70052,23 +70469,6 @@
                 "type": "teleport",
                 "when": {
                   "requires_flags": [
-                    "flag/quay-fire-lit"
-                  ]
-                }
-              },
-              {
-                "from": "party",
-                "to": {
-                  "anchor": "anchor/fire-square",
-                  "offset": [
-                    0,
-                    0,
-                    2
-                  ]
-                },
-                "type": "teleport",
-                "when": {
-                  "forbids_flags": [
                     "flag/quay-fire-lit"
                   ]
                 }
@@ -70848,23 +71248,6 @@
                 }
               },
               {
-                "from": "party",
-                "to": {
-                  "anchor": "anchor/fire-square",
-                  "offset": [
-                    0,
-                    0,
-                    2
-                  ]
-                },
-                "type": "teleport",
-                "when": {
-                  "forbids_flags": [
-                    "flag/quay-fire-lit"
-                  ]
-                }
-              },
-              {
                 "style": "chat",
                 "text": "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.",
                 "type": "narrate"
@@ -71125,23 +71508,6 @@
                     "type": "teleport",
                     "when": {
                       "requires_flags": [
-                        "flag/quay-fire-lit"
-                      ]
-                    }
-                  },
-                  {
-                    "from": "party",
-                    "to": {
-                      "anchor": "anchor/fire-square",
-                      "offset": [
-                        0,
-                        0,
-                        2
-                      ]
-                    },
-                    "type": "teleport",
-                    "when": {
-                      "forbids_flags": [
                         "flag/quay-fire-lit"
                       ]
                     }
@@ -71441,23 +71807,6 @@
                 }
               },
               {
-                "from": "party",
-                "to": {
-                  "anchor": "anchor/fire-square",
-                  "offset": [
-                    0,
-                    0,
-                    2
-                  ]
-                },
-                "type": "teleport",
-                "when": {
-                  "forbids_flags": [
-                    "flag/quay-fire-lit"
-                  ]
-                }
-              },
-              {
                 "style": "chat",
                 "text": "The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.",
                 "type": "narrate"
@@ -71737,23 +72086,6 @@
                     "type": "teleport",
                     "when": {
                       "requires_flags": [
-                        "flag/quay-fire-lit"
-                      ]
-                    }
-                  },
-                  {
-                    "from": "party",
-                    "to": {
-                      "anchor": "anchor/fire-square",
-                      "offset": [
-                        0,
-                        0,
-                        2
-                      ]
-                    },
-                    "type": "teleport",
-                    "when": {
-                      "forbids_flags": [
                         "flag/quay-fire-lit"
                       ]
                     }
@@ -72049,23 +72381,6 @@
                 "type": "teleport",
                 "when": {
                   "requires_flags": [
-                    "flag/quay-fire-lit"
-                  ]
-                }
-              },
-              {
-                "from": "party",
-                "to": {
-                  "anchor": "anchor/fire-square",
-                  "offset": [
-                    0,
-                    0,
-                    2
-                  ]
-                },
-                "type": "teleport",
-                "when": {
-                  "forbids_flags": [
                     "flag/quay-fire-lit"
                   ]
                 }
@@ -73220,21 +73535,9 @@
                     "region": {
                       "anchor": "anchor/node-square",
                       "extent": [
-                        232,
-                        128,
-                        300
-                      ]
-                    },
-                    "type": "set-atmosphere"
-                  },
-                  {
-                    "atmosphere": "atmosphere/lights-out",
-                    "region": {
-                      "anchor": "anchor/node-square",
-                      "extent": [
-                        16,
+                        32,
                         148,
-                        16
+                        32
                       ]
                     },
                     "type": "set-atmosphere"
@@ -73326,21 +73629,9 @@
                     "region": {
                       "anchor": "anchor/node-square",
                       "extent": [
-                        232,
-                        128,
-                        300
-                      ]
-                    },
-                    "type": "set-atmosphere"
-                  },
-                  {
-                    "atmosphere": "atmosphere/lights-out",
-                    "region": {
-                      "anchor": "anchor/node-square",
-                      "extent": [
-                        16,
+                        32,
                         148,
-                        16
+                        32
                       ]
                     },
                     "type": "set-atmosphere"
@@ -73511,21 +73802,9 @@
                     "region": {
                       "anchor": "anchor/node-square",
                       "extent": [
-                        232,
-                        128,
-                        300
-                      ]
-                    },
-                    "type": "set-atmosphere"
-                  },
-                  {
-                    "atmosphere": "atmosphere/lights-out",
-                    "region": {
-                      "anchor": "anchor/node-square",
-                      "extent": [
-                        16,
+                        32,
                         148,
-                        16
+                        32
                       ]
                     },
                     "type": "set-atmosphere"
@@ -73884,9 +74163,9 @@
                     "region": {
                       "anchor": "anchor/node-square",
                       "extent": [
-                        232,
-                        128,
-                        300
+                        32,
+                        148,
+                        32
                       ]
                     },
                     "type": "set-atmosphere"
@@ -76576,11 +76855,181 @@
                   {
                     "atmosphere": "atmosphere/after-the-tide",
                     "region": {
-                      "anchor": "anchor/node-square",
+                      "anchor": "anchor/table-lamp",
                       "extent": [
-                        232,
-                        128,
-                        300
+                        223,
+                        116,
+                        32
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 5,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/roll-high-6",
+                      "extent": [
+                        223,
+                        116,
+                        22
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 6,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/walk-2",
+                      "extent": [
+                        223,
+                        116,
+                        20
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 7,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/mid",
+                      "extent": [
+                        223,
+                        116,
+                        25
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 8,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/walk-4",
+                      "extent": [
+                        223,
+                        116,
+                        17
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 9,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/doors",
+                      "extent": [
+                        223,
+                        116,
+                        25
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 10,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/guest-stand",
+                      "extent": [
+                        223,
+                        116,
+                        49
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 11,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/node-road-3",
+                      "extent": [
+                        223,
+                        116,
+                        14
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 12,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/node-road-21",
+                      "extent": [
+                        223,
+                        116,
+                        37
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 13,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/node-road-25",
+                      "extent": [
+                        223,
+                        116,
+                        33
+                      ]
+                    },
+                    "type": "set-atmosphere"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 14,
+                "effects": [
+                  {
+                    "atmosphere": "atmosphere/after-the-tide",
+                    "region": {
+                      "anchor": "anchor/node-road-45",
+                      "extent": [
+                        223,
+                        116,
+                        40
                       ]
                     },
                     "type": "set-atmosphere"
@@ -76815,10 +77264,6 @@
             "type": "set-flag"
           },
           {
-            "flag": "flag/may-end",
-            "type": "set-flag"
-          },
-          {
             "flag": "flag/evening-over",
             "type": "set-flag"
           }
@@ -76837,10 +77282,6 @@
         "effects": [
           {
             "flag": "flag/she-came",
-            "type": "set-flag"
-          },
-          {
-            "flag": "flag/may-end",
             "type": "set-flag"
           },
           {
@@ -76956,11 +77397,11 @@
           {
             "atmosphere": "atmosphere/drowned",
             "region": {
-              "anchor": "anchor/node-square",
+              "anchor": "anchor/table-lamp",
               "extent": [
-                232,
-                128,
-                300
+                223,
+                116,
+                32
               ]
             },
             "type": "set-atmosphere"

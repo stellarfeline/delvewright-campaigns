@@ -309,6 +309,7 @@ def counted():
 
 STRAYS, NEAR, LOST = 12, 16, 16  # the last so many are looked after: nobody within so many blocks for so many half seconds
 IN_SIGHT = 64  # a group with somebody of the party so near stays where it is when the lock comes off
+WINDOWS, WAITS = ["upstairs", "cooper", "netloft"], 20  # no blade reaches these. The only ones left for so many half seconds, they climb down
 NORTH = 400  # rows the box of the town above the street's fire is long
 
 
@@ -339,7 +340,7 @@ def functions():
           n("age", PATIENCE), n("next", 0), n("came", 0))
     write("rush_called", "# A group is on its way: the next one waits for it.", n("age", 0), n("next", 0))
     for k, (who, _, _) in enumerate(GROUPS):
-        write("rush_came_%d" % (k + 1), "# These are sent: owed still, until they are seen to stand.", *(n(owe(w), 2) for w in who), n("came", 1))
+        write("rush_came_%d" % (k + 1), "# These are sent: owed still, until they are seen to stand.", *("execute if score %s %s matches 1 run %s" % (owe(w), S, n(owe(w), 2)) for w in who), n("came", 1))
     more = lambda w: [(m["count"]["base"], m["count"]["per_player"]) if isinstance(m["count"], dict) else (m["count"], 0) for m in {**WAVES, **LATE}[w][1]]
     size = {w: (sum(b for b, _ in more(w)), sum(p for _, p in more(w))) for w in LAST}
     write("rush_count", "execute unless score rush %s matches 1 run return 0" % S, n("left", 0), n("standing", 0), n("owed", 0), n("group", 0),
@@ -366,10 +367,18 @@ def functions():
           "# The last few, all of them sent and nobody else to come: whoever has lost the party is set after it again.",
           "scoreboard objectives add ht_away dummy", "scoreboard objectives add ht_called dummy", "scoreboard players set @a ht_called 0",
           *("execute if score left %s matches 1..%d if score owed %s matches 0 as {{body:wave/%s}} at @s run function {{own:night/last_looks}}" % (S, STRAYS, S, w) for w in ALL),
+          "# `windows`: for how many half seconds nobody is left but those at a window, where no blade reaches.",
+          "scoreboard players operation street %s = left %s" % (S, S),
+          *(x for w in WINDOWS for x in ("execute store result score some %s run scoreboard players get {{score:state/up-%s}}" % (S, w),
+                                         "scoreboard players operation street %s -= some %s" % (S, S))),
+          "execute if score left %s matches 1.. if score street %s matches 0 run scoreboard players add windows %s 1" % (S, S, S),
+          "execute unless score street %s matches 0 run scoreboard players set windows %s 0" % (S, S),
           "# `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.",
           "execute if score left %s matches 1..4 run scoreboard players add south %s 1" % (S, S),
           "execute unless score left %s matches 1..4 run scoreboard players set south %s 0" % (S, S),
           "execute positioned {{pos:anchor/rack-1}} positioned ~-200 ~-100 ~-250 if entity @a[dx=400,dy=250,dz=%d] run scoreboard players set south %s 0" % (NORTH - 1, S), "schedule function {{own:night/rush_count}} 10t")
+    write("climb_down", "# Whoever is left at a window comes to the quay instead: the next group, and nobody stands until it does.",
+          n("windows", 0), n("came", 0), n("next", 0), n("owed", 1), n("age", SOON))
     write("last_looks", "# As one of the last few. `ht_away`: for how long nobody of the party has been near it. `ht_called`: this player is the one it goes for.",
           "scoreboard players add @s ht_away 1", "execute if entity @a[distance=..%d,gamemode=adventure] run scoreboard players set @s ht_away 0" % NEAR,
           "execute unless score @s ht_away matches %d.. run return 0" % LOST, "scoreboard players set @s ht_away 0",
@@ -397,6 +406,8 @@ def part():
             *({"id": "condition/few-" + w, "subject": "party", "test": [BEAT, "if " + score("up-" + w, "1..2")]} for w in STREET),
             {"id": "condition/few-at-last", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score left %s matches 1..4" % S]},
             {"id": "condition/strays", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score south %s matches 40.." % S]},
+            {"id": "condition/left-at-a-window", "subject": "party", "test": ["if " + score("last-stand", "2"), "if score windows %s matches %d.." % (S, WAITS)],
+             "note": "Only those at an upstairs window are left, for ten seconds: night/rush_count."},
             {"id": "condition/last-looks-for", "subject": "player", "test": ["if " + score("last-stand", "2"), "if score @s ht_called matches 1"],
              "note": "One of the last few has had nobody near it for eight seconds: night/last_looks."},
             *({"id": "condition/owes-" + w, "subject": "party", "test": ["if score owe-%s %s matches 1" % (w, S)], "note": "content/function/night/rush_begins and rush_again set it."} for w in LAST),
@@ -411,6 +422,11 @@ def part():
             # a blow from somebody is what sets a body after them wherever it stands: it needs no sight of them
             {"id": "trigger/last-looks-for", "on": {"on": "when", "condition": "condition/last-looks-for"}, "once": False, "audience": "presser", "effects": [
                 {"type": "damage", "amount": 1, "damage_type": "generic", "by": "actor", "audience": {"wave": "wave/" + w}} for w in ALL]},
+            # nobody has to own the crossbow: the last at a window climb down, to be heard and seen, and come to the quay
+            {"id": "trigger/climbs-down", "on": {"on": "when", "condition": "condition/left-at-a-window"}, "once": False, "effects": [
+                put("last-stand", 1), run("night/climb_down"), *(dict(e, when={"requires_state": [{"op": "at-least", "state": "state/up-" + w, "value": 1}]}) for w in WINDOWS for e in (
+                    run("night/ran_past_" + w), sound("entity.drowned.swim", WAVES[w][0], 3.0, 0.7, "hostile"),
+                    puff("splash", (WAVES[w][0], 0, 1, 0), 60, (0.4, 0.8, 0.4), 0.1), *gone([w])))]},
             # the last few, left alone up in the town for twenty seconds, would never find the quay again: the silt takes them back
             {"id": "trigger/strays", "on": {"on": "when", "condition": "condition/strays"}, "once": False, "effects": [
                 {"type": "damage", "amount": 1000, "damage_type": "generic", "audience": {"wave": "wave/" + w}, "in": box("rack-1", 200, 100, 130)}

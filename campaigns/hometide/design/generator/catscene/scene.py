@@ -54,15 +54,18 @@ def below(seconds):
     return shot(seconds, [(x, -66, z)], (x + 40, -66, z))
 
 
+EYES = [32, 148, 32]  # around the square and down through the black under it: every place the scene looks from while the lights are out
+
+
 def lights_out():
-    """Black, for everybody, wherever they are and whatever their eyes are in: a weather nothing can be seen through. At midnight,
+    """Black, for everybody: a weather nothing can be seen through, wherever the scene puts their eyes. At midnight,
     since the glow of a sunset goes by the clock and shines through any weather."""
-    return [town.sky("lights-out", "node-square", town.EVERYWHERE["extent"]), town.sky("lights-out", "node-square", [16, 148, 16]),
+    return [town.sky("lights-out", "node-square", EYES),
             {"type": "set-time", "time": {"daytime": 18000}}]
 
 
 def lights_on():
-    return [town.sky("drowned", "node-square", town.EVERYWHERE["extent"]), {"type": "set-time", "time": {"daytime": town.NIGHT}}]
+    return [town.sky("drowned", "node-square", EYES), {"type": "set-time", "time": {"daytime": town.NIGHT}}]
 
 
 def cut(shots, then, party="absent"):
@@ -192,7 +195,7 @@ def breakfast():
                 [f("last_click")], "present"), steps(
         (4, [HUSH, clip("cat-platter", "gone"), clip("cat-bones", "lie"), clip("cat-last-piece", "rest"), f("morning"),
              {"type": "set-time", "time": {"daytime": 1200}},
-             {"type": "set-atmosphere", "atmosphere": "atmosphere/after-the-tide", "region": town.EVERYWHERE}]),
+             town.strip("after-the-tide", 0)]), *town.far_sky("after-the-tide", 4),
         *gulls, (a[2] - 1, [f("offers")]), (a[2] + 19, [clip("cat-last-piece", "offer")]),
         *((a[2] + 19 + k, [from_table("block.stone.place", 114, 85, 240, 0.7, 1.9)]) for k in (0, 12, 24)))]
 
@@ -205,8 +208,10 @@ def last_word():
 
 
 def closing():
-    """The end of the evening, one for each way she came: the build pays a flag with the act that sets it, so each asks for its own."""
-    return [dict(on("breakfast-over", [flag(endings.closes(4)), flag("may-end"), flag("evening-over")]), id="trigger/breakfast-over-" + way, **gate([way])) for way in endings.WAYS]
+    """The end of the evening, one for each way she came: the build pays a flag with the act that sets it, so each asks for its own.
+    A party that never heard Maren's offer is not told now that it had a choice: the cat has made it."""
+    return [dict(on("breakfast-over", [flag(endings.closes(4)), flag("evening-over")]),
+                 id="trigger/breakfast-over-" + way, **gate([way])) for way in endings.WAYS]
 
 
 # --- faces -------------------------------------------------------------------------------------------------
@@ -253,7 +258,10 @@ def part():
         # a quest may send a body away; this one is the last there is, and says nothing.
         "quests": [quest("the-cats-breakfast", 3, "The cat comes to dinner.", [
             task("when", "she-is-here", "square", condition="condition/she-is-here", look={"announcement": "hidden"})],
-            "the-cats-place", optional=True, done=[leave("maren-at-table")])],
+            "the-cats-place", optional=True, done=[leave("maren-at-table")]),
+            quest("the-cats-word", 3, "The cat comes to dinner.", [
+                task("when", "she-has-eaten", "square", condition="condition/breakfast-over", needs=[endings.closes(4)], look={"announcement": "hidden"})],
+                "the-cats-breakfast", optional=True, done=[endings.complete(4)])],
         "state": [{"id": "state/breakfast", "scope": "party", "initial": 0, "note": "1 from the moment she comes."}],
         "conditions": [{"id": "condition/she-is-here", "subject": "party", "test": ["if score {{score:state/breakfast}} matches 1"]}, counted("she-comes", ("kelda-phase", 1)),
                        *(counted("touched-%d" % n, ("kelda-clicks", n)) for n in (1, 2, 3)), counted("she-inspects", ("kelda-phase", 3)),

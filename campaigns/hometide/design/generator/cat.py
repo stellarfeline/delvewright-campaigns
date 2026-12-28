@@ -226,7 +226,7 @@ def part():
             she("kelda-yard", HER_STONE, {"the-cats-blanket": [stands(HER_STONE, "beside a folded blanket", "kelda-yard")], "the-cats-supper": GONE}),
             she("kelda-hungry", SPOT, {"the-cats-supper": pond, "the-cats-place": [stands(HER_PLACE, "in the party's place by the fire", "kelda-fire")],
                                        "the-street": pond, "the-guest": lies, "the-evening": lies,
-                                       "the-cats-breakfast": [stands(HER_PLACE, "in the party's place by the fire", "kelda-fire")]})],
+                                       **{q: [stands(HER_PLACE, "in the party's place by the fire", "kelda-fire")] for q in ("the-cats-breakfast", "the-cats-word")}})],
         "dialogues": [
             talk("cat", *(node("cat-%d" % (i + 1), line, option(AWAY, "purr-%d" % (i + 1))) for i, line in enumerate(LINES))),
             talk("kelda", node("kelda-name", NINTH, option(AWAY, "kelda")), node("kelda-fish", FISH, option(AWAY)), node("kelda-door", DOOR, option(AWAY))),
