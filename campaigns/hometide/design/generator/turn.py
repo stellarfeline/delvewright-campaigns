@@ -114,6 +114,8 @@ def part():
     sc.supper(AT, SUPPER_ENDS)
     sc.wake(WAKE, LINE)
     sc.fall(FALL, FALL_ENDS)
-    sc.write("watched", ["# Everybody at the table, looking at the party."] + sc.all_look(*sc.HEADS))
+    sc.write("watched", ["# Everybody at the table, looking at the party. The party, side by side, looks up past its neighbours, at the lamp cord."]
+             + sc.all_look(*sc.HEADS)
+             + ["execute as @a[gamemode=adventure] positioned {{pos:anchor/table}} anchored eyes run rotate @s facing ~1.4 ~4.5 ~"])
     return {
         "conditions": [{"id": "condition/" + f, "subject": "party", "test": [flag_set(f)]} for f in ("woken", "town-falling")]}
