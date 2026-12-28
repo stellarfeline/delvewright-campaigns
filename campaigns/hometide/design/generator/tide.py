@@ -85,7 +85,8 @@ HELD = {MARKS["bay"]["lock"][0]}  # a block the story stands on its station: the
 def states(t):
     """What each act writes, as cells: `(empty, aground, wet, afloat)`."""
     water, bank = basin(t), crest(t)
-    wet, drunk = {c: t.get(*c) for c in water if "waterlogged=true" in t.get(*c)}, {}
+    boat = hull()  # she comes down with the tide, whatever stands in her sides
+    wet, drunk = {c: t.get(*c) for c in water if "waterlogged=true" in t.get(*c) and c not in boat}, {}
     # whatever can hold water has drunk it by now, standing in the sea: all of it is laid again dry
     (x0, z0), (x1, z1) = [[f(c[i] for c in water) for i in (0, 2)] for f in (min, max)]
     for x in range(x0 - 1, x1 + 2):
@@ -94,7 +95,7 @@ def states(t):
                 if "waterlogged=false" in t.get(x, y, z):
                     drunk[(x, y, z)] = t.get(x, y, z)
     dry = {c: s.replace("waterlogged=true", "waterlogged=false") for c, s in wet.items()}
-    up, down = hull(), hull(AGROUND)
+    up, down = boat, hull(AGROUND)
     down = {c: s for c, s in down.items() if s != AIR and (c in up or c in water or c[1] > SEA)}
     empty = {c: AIR for c in {**dict.fromkeys(water), **up} if c not in dry and c not in down}
     afloat = {**{c: "water[level=0]" if c[1] <= SEA else AIR for c in {**down, **bank}}, **hull(sail=True)}

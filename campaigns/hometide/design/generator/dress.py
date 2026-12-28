@@ -262,7 +262,7 @@ def hull(dy=0, sail=False):
         for x in range(m - half, m + half + 1):
             edge = abs(x - m) == half
             if half == 2 and edge:
-                put(x, 61, z, stair("dark_oak_stairs", "west" if x > m else "east").replace("bottom", "top"))
+                put(x, 61, z, stair("dark_oak_stairs", "west" if x > m else "east", wet=not dy).replace("bottom", "top"))  # afloat, the sea stands in them
             else:
                 put(x, 61, z, "dark_oak_planks")
             put(x, 62, z, "dark_oak_planks" if edge or end == 0 else "spruce_planks")
