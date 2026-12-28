@@ -50,13 +50,13 @@ def sky(name, anchor, extent):
 # The whole town's sky is two thousand commands. It is laid in strips from west to east, a tick apart, the square's first: a mark
 # near the middle of the map, and how far the strip reaches north and south of it. No other strip reaches the table: the party still
 # sits at it when they are laid.
-STRIPS = [("fire-square", 27), ("roll-high-6", 22), ("walk-2", 20), ("mid", 25), ("walk-4", 17), ("doors", 25), ("guest-stand", 49),
-          ("node-road-3", 14), ("node-road-21", 37), ("node-road-26", 30), ("node-road-45", 40)]
+STRIPS = [("table-lamp", 32), ("roll-high-6", 22), ("walk-2", 20), ("mid", 25), ("walk-4", 17), ("doors", 25), ("guest-stand", 49),
+          ("node-road-3", 14), ("node-road-21", 37), ("node-road-25", 33), ("node-road-45", 40)]
 
 
 def strip(name, k):
     anchor, reach = STRIPS[k]
-    return sky(name, anchor, [EVERYWHERE["extent"][0] + 4, 128, reach])
+    return sky(name, anchor, [223, 116, reach])  # from the lowest and the most eastern mark, still inside the world
 
 
 def far_sky(name, at=0):
