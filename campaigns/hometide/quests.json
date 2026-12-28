@@ -1132,6 +1132,15 @@
         ]
       },
       {
+        "id": "condition/left-at-a-window",
+        "note": "Only those at an upstairs window are left, for ten seconds: night/rush_count.",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/last-stand}} matches 2",
+          "if score windows ht_night matches 20.."
+        ]
+      },
+      {
         "id": "condition/last-looks-for",
         "note": "One of the last few has had nobody near it for eight seconds: night/last_looks.",
         "subject": "player",
@@ -21331,6 +21340,247 @@
         "id": "trigger/last-looks-for",
         "on": {
           "condition": "condition/last-looks-for",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "state": "state/last-stand",
+            "type": "set-state",
+            "value": 1
+          },
+          {
+            "function": "night/climb_down",
+            "type": "run"
+          },
+          {
+            "function": "night/ran_past_upstairs",
+            "type": "run",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-upstairs",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/weaver-window",
+              "at": "anchor"
+            },
+            "category": "hostile",
+            "pitch": 0.7,
+            "sound": "minecraft:entity.drowned.swim",
+            "type": "play-sound",
+            "volume": 3.0,
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-upstairs",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/weaver-window",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 60,
+            "particle": "minecraft:splash",
+            "speed": 0.1,
+            "spread": [
+              0.4,
+              0.8,
+              0.4
+            ],
+            "type": "particle",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-upstairs",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/upstairs",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-upstairs",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "function": "night/ran_past_cooper",
+            "type": "run",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-cooper",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/cooper-window",
+              "at": "anchor"
+            },
+            "category": "hostile",
+            "pitch": 0.7,
+            "sound": "minecraft:entity.drowned.swim",
+            "type": "play-sound",
+            "volume": 3.0,
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-cooper",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/cooper-window",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 60,
+            "particle": "minecraft:splash",
+            "speed": 0.1,
+            "spread": [
+              0.4,
+              0.8,
+              0.4
+            ],
+            "type": "particle",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-cooper",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/cooper",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-cooper",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "function": "night/ran_past_netloft",
+            "type": "run",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-netloft",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/netloft-window",
+              "at": "anchor"
+            },
+            "category": "hostile",
+            "pitch": 0.7,
+            "sound": "minecraft:entity.drowned.swim",
+            "type": "play-sound",
+            "volume": 3.0,
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-netloft",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "at": {
+              "anchor": "anchor/netloft-window",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 60,
+            "particle": "minecraft:splash",
+            "speed": 0.1,
+            "spread": [
+              0.4,
+              0.8,
+              0.4
+            ],
+            "type": "particle",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-netloft",
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "type": "despawn-wave",
+            "wave": "wave/netloft",
+            "when": {
+              "requires_state": [
+                {
+                  "op": "at-least",
+                  "state": "state/up-netloft",
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ],
+        "id": "trigger/climbs-down",
+        "on": {
+          "condition": "condition/left-at-a-window",
           "on": "when"
         },
         "once": false

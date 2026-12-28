@@ -187,6 +187,16 @@ execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as
 execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-yard}} at @s run function {{own:night/last_looks}}
 execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-home}} at @s run function {{own:night/last_looks}}
 execute if score left ht_night matches 1..12 if score owed ht_night matches 0 as {{body:wave/late-mud}} at @s run function {{own:night/last_looks}}
+# `windows`: for how many half seconds nobody is left but those at a window, where no blade reaches.
+scoreboard players operation street ht_night = left ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-upstairs}}
+scoreboard players operation street ht_night -= some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-cooper}}
+scoreboard players operation street ht_night -= some ht_night
+execute store result score some ht_night run scoreboard players get {{score:state/up-netloft}}
+scoreboard players operation street ht_night -= some ht_night
+execute if score left ht_night matches 1.. if score street ht_night matches 0 run scoreboard players add windows ht_night 1
+execute unless score street ht_night matches 0 run scoreboard players set windows ht_night 0
 # `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.
 execute if score left ht_night matches 1..4 run scoreboard players add south ht_night 1
 execute unless score left ht_night matches 1..4 run scoreboard players set south ht_night 0
