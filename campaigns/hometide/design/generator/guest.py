@@ -40,14 +40,15 @@ def foam(tick, heavy, below=0):
 
 # the water is up over her deck and she strains at the mud; with its last layer she comes free, behind her own spray
 BREAKS_FREE = [
-    (92, [sound("block.chest.open", "boat", 4.0, 0.5)]), foam(94, 1, 4), foam(102, 1, 3),
-    (106, [sound("block.wooden_trapdoor.open", "boat", 4.0, 0.5)]), foam(110, 2, 2),
-    (116, [sound("block.chest.open", "boat", 4.0, 0.6)]), foam(118, 3, 1),
-    (124, [puff("splash", ("boat", 0, 1, dz), 600, (4.0, 2.0, 4.0), 0.4) for dz in (-4, 4)]
-     + [puff("cloud", ("boat", 0, 1, dz), 110, (3.5, 1.6, 4.0), 0.06) for dz in (-4, 4)]
-     + [sound("entity.generic.splash", "boat", 6.0, 0.6), sound("entity.player.splash.high_speed", "boat", 5.0, 0.6),
-        sound("block.wooden_door.open", "boat", 5.0, 0.5)]),
-    (125, [run("boat_afloat")]), foam(127, 4), foam(133, 2), (138, [sound("entity.boat.paddle_water", "boat", 4.0, 0.6)]), foam(142, 1)]
+    (92, [sound("block.wooden_door.open", "boat", 4.0, 0.5)]), foam(94, 1, 4), foam(102, 1, 3),
+    (108, [sound("block.wooden_door.close", "boat", 4.0, 0.5)]), foam(110, 2, 2),
+    (116, [sound("block.wooden_door.open", "boat", 5.0, 0.6)]), foam(118, 3, 1),
+    *((t, [puff("explosion", ("boat", 0, 0, 0), 14, (3.2, 1.2, 5.5))]) for t in (122, 124, 126, 128)),
+    (124, [puff("splash", ("boat", 0, 1, dz), 900, (4.5, 2.5, 4.0), 0.4) for dz in (-4, 4)]
+     + [puff("cloud", ("boat", 0, 0, dz), 260, (3.8, 1.2, 4.0), 0.1) for dz in (-4, 4)]
+     + [sound("entity.generic.splash", "boat", 6.0, 0.6), sound("entity.player.splash.high_speed", "boat", 6.0, 0.6),
+        sound("block.wooden_door.close", "boat", 6.0, 0.5)]),
+    (125, [run("boat_afloat")]), foam(127, 5), foam(133, 3), (138, [sound("entity.boat.paddle_water", "boat", 4.0, 0.6)]), foam(142, 1)]
 
 
 GUEST = {"id": "wave/guest", "anchor": "anchor/guest-shore", "health_bar": {"range": 64, "title": "The Guest of Honour", "color": "blue", "style": "notched_6"},
