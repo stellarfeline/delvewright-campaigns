@@ -64,7 +64,7 @@ def awake():
             {"type": "give-effect", "effect": "minecraft:blindness", "seconds": 1, "hide_particles": True,
              "in": {"anchor": "anchor/table", "extent": [2, 2, 1]}},
             {"type": "set-time", "time": {"daytime": town.NIGHT}}, steps(
-        (2, [run("day/sink")]),
+        *town.far_sky("drowned", 1), (2, [run("day/sink")]),
         (6, [run("day/hold")]),
         (20, [said("You are tied to the long table.")]),
         (LINE, [said("\"The guest of honour?\"")]),

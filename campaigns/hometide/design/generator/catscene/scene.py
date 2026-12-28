@@ -54,15 +54,18 @@ def below(seconds):
     return shot(seconds, [(x, -66, z)], (x + 40, -66, z))
 
 
+EYES = [32, 148, 32]  # around the square and down through the black under it: every place the scene looks from while the lights are out
+
+
 def lights_out():
-    """Black, for everybody, wherever they are and whatever their eyes are in: a weather nothing can be seen through. At midnight,
+    """Black, for everybody: a weather nothing can be seen through, wherever the scene puts their eyes. At midnight,
     since the glow of a sunset goes by the clock and shines through any weather."""
-    return [town.sky("lights-out", "node-square", town.EVERYWHERE["extent"]), town.sky("lights-out", "node-square", [16, 148, 16]),
+    return [town.sky("lights-out", "node-square", EYES),
             {"type": "set-time", "time": {"daytime": 18000}}]
 
 
 def lights_on():
-    return [town.sky("drowned", "node-square", town.EVERYWHERE["extent"]), {"type": "set-time", "time": {"daytime": town.NIGHT}}]
+    return [town.sky("drowned", "node-square", EYES), {"type": "set-time", "time": {"daytime": town.NIGHT}}]
 
 
 def cut(shots, then, party="absent"):
@@ -192,7 +195,7 @@ def breakfast():
                 [f("last_click")], "present"), steps(
         (4, [HUSH, clip("cat-platter", "gone"), clip("cat-bones", "lie"), clip("cat-last-piece", "rest"), f("morning"),
              {"type": "set-time", "time": {"daytime": 1200}},
-             {"type": "set-atmosphere", "atmosphere": "atmosphere/after-the-tide", "region": town.EVERYWHERE}]),
+             town.strip("after-the-tide", 0)]), *town.far_sky("after-the-tide", 4),
         *gulls, (a[2] - 1, [f("offers")]), (a[2] + 19, [clip("cat-last-piece", "offer")]),
         *((a[2] + 19 + k, [from_table("block.stone.place", 114, 85, 240, 0.7, 1.9)]) for k in (0, 12, 24)))]
 
