@@ -16008,7 +16008,16 @@
                   },
                   {
                     "flag": "flag/may-end",
-                    "type": "set-flag"
+                    "type": "set-flag",
+                    "when": {
+                      "requires_state": [
+                        {
+                          "op": "equals",
+                          "state": "state/breakfast",
+                          "value": 0
+                        }
+                      ]
+                    }
                   }
                 ]
               }
