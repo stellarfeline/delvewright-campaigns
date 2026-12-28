@@ -16087,19 +16087,6 @@
             }
           },
           {
-            "ending": "ending/dinner-is-served",
-            "happening": {
-              "text": "The evening ended on: dinner is served.",
-              "verb": "survives"
-            },
-            "type": "campaign-complete",
-            "when": {
-              "requires_flags": [
-                "flag/closed-on-dinner-is-served"
-              ]
-            }
-          },
-          {
             "ending": "ending/a-chair-at-the-table",
             "happening": {
               "text": "The evening ended on: a chair at the table.",
@@ -16113,15 +16100,15 @@
             }
           },
           {
-            "ending": "ending/the-cats-breakfast",
+            "ending": "ending/dinner-is-served",
             "happening": {
-              "text": "The evening ended on: the cats breakfast.",
+              "text": "The evening ended on: dinner is served.",
               "verb": "survives"
             },
             "type": "campaign-complete",
             "when": {
               "requires_flags": [
-                "flag/she-came"
+                "flag/closed-on-dinner-is-served"
               ]
             }
           }
@@ -16182,6 +16169,61 @@
         ],
         "trigger": {
           "quest": "quest/the-cats-place",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/brann-belted": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": "offstage",
+          "npc/kelda-hungry": [
+            {
+              "at": {
+                "anchor": "anchor/fire-quay",
+                "offset": [
+                  1,
+                  0,
+                  2
+                ]
+              },
+              "dialogue": "dlg/kelda-fire",
+              "doing": "in the party's place by the fire"
+            }
+          ],
+          "npc/kelda-yard": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": "offstage",
+          "npc/sigurd": "offstage",
+          "npc/torvald": "offstage",
+          "npc/tove": "offstage"
+        },
+        "id": "quest/the-cats-word",
+        "objectives": [
+          {
+            "announcement": "hidden",
+            "condition": "condition/breakfast-over",
+            "id": "obj/she-has-eaten",
+            "requires_flags": [
+              "flag/she-came"
+            ],
+            "type": "when"
+          }
+        ],
+        "on_complete": [
+          {
+            "ending": "ending/the-cats-breakfast",
+            "happening": {
+              "text": "The evening ended on: the cats breakfast.",
+              "verb": "survives"
+            },
+            "type": "campaign-complete"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-cats-breakfast",
           "type": "quest-complete"
         }
       }
@@ -76963,10 +77005,6 @@
             "type": "set-flag"
           },
           {
-            "flag": "flag/may-end",
-            "type": "set-flag"
-          },
-          {
             "flag": "flag/evening-over",
             "type": "set-flag"
           }
@@ -76985,10 +77023,6 @@
         "effects": [
           {
             "flag": "flag/she-came",
-            "type": "set-flag"
-          },
-          {
-            "flag": "flag/may-end",
             "type": "set-flag"
           },
           {

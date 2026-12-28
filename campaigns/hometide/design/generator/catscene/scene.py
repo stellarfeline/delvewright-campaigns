@@ -208,8 +208,10 @@ def last_word():
 
 
 def closing():
-    """The end of the evening, one for each way she came: the build pays a flag with the act that sets it, so each asks for its own."""
-    return [dict(on("breakfast-over", [flag(endings.closes(4)), flag("may-end"), flag("evening-over")]), id="trigger/breakfast-over-" + way, **gate([way])) for way in endings.WAYS]
+    """The end of the evening, one for each way she came: the build pays a flag with the act that sets it, so each asks for its own.
+    A party that never heard Maren's offer is not told now that it had a choice: the cat has made it."""
+    return [dict(on("breakfast-over", [flag(endings.closes(4)), flag("evening-over")]),
+                 id="trigger/breakfast-over-" + way, **gate([way])) for way in endings.WAYS]
 
 
 # --- faces -------------------------------------------------------------------------------------------------
@@ -256,7 +258,10 @@ def part():
         # a quest may send a body away; this one is the last there is, and says nothing.
         "quests": [quest("the-cats-breakfast", 3, "The cat comes to dinner.", [
             task("when", "she-is-here", "square", condition="condition/she-is-here", look={"announcement": "hidden"})],
-            "the-cats-place", optional=True, done=[leave("maren-at-table")])],
+            "the-cats-place", optional=True, done=[leave("maren-at-table")]),
+            quest("the-cats-word", 3, "The cat comes to dinner.", [
+                task("when", "she-has-eaten", "square", condition="condition/breakfast-over", needs=[endings.closes(4)], look={"announcement": "hidden"})],
+                "the-cats-breakfast", optional=True, done=[endings.complete(4)])],
         "state": [{"id": "state/breakfast", "scope": "party", "initial": 0, "note": "1 from the moment she comes."}],
         "conditions": [{"id": "condition/she-is-here", "subject": "party", "test": ["if score {{score:state/breakfast}} matches 1"]}, counted("she-comes", ("kelda-phase", 1)),
                        *(counted("touched-%d" % n, ("kelda-clicks", n)) for n in (1, 2, 3)), counted("she-inspects", ("kelda-phase", 3)),

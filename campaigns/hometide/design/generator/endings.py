@@ -66,6 +66,11 @@ def on_a_fall(id, needs, forbids, effects, once=False):
     return {"id": "trigger/" + id, "on": WIPE, "once": once, **gate(needs, forbids), "effects": effects}
 
 
+def complete(n):
+    return {"type": "campaign-complete", "ending": "ending/" + ENDINGS[n],
+            "happening": beat("survives", "The evening ended on: " + ENDINGS[n].replace("-", " ") + ".")}
+
+
 def call_it(n, needs):
     """What `Call it a night` does. Dinner Is Served was short of its last scene since the first time: it plays here."""
     ends = [flag(closes(n)), flag("may-end"), flag("evening-over")]
@@ -174,9 +179,7 @@ def part():
             task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.",
                  condition="condition/evening-over", needs=["may-end"], told=beat("survives", "The evening is over."))],
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
-            done=[when({"type": "campaign-complete", "ending": "ending/" + slug,
-                        "happening": beat("survives", "The evening ended on: " + slug.replace("-", " ") + ".")}, [closes(n)])
-                  for n, slug in ENDINGS.items()])],
+            done=[when(complete(n), [closes(n)]) for n in BAD])],
         "shops": [newcomer()],
         "actors": scenes.actors(),
         "assemblies": scenes.assemblies(),
