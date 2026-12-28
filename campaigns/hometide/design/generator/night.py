@@ -340,7 +340,7 @@ def functions():
           n("age", PATIENCE), n("next", 0), n("came", 0))
     write("rush_called", "# A group is on its way: the next one waits for it.", n("age", 0), n("next", 0))
     for k, (who, _, _) in enumerate(GROUPS):
-        write("rush_came_%d" % (k + 1), "# These are sent: owed still, until they are seen to stand.", *(n(owe(w), 2) for w in who), n("came", 1))
+        write("rush_came_%d" % (k + 1), "# These are sent: owed still, until they are seen to stand.", *("execute if score %s %s matches 1 run %s" % (owe(w), S, n(owe(w), 2)) for w in who), n("came", 1))
     more = lambda w: [(m["count"]["base"], m["count"]["per_player"]) if isinstance(m["count"], dict) else (m["count"], 0) for m in {**WAVES, **LATE}[w][1]]
     size = {w: (sum(b for b, _ in more(w)), sum(p for _, p in more(w))) for w in LAST}
     write("rush_count", "execute unless score rush %s matches 1 run return 0" % S, n("left", 0), n("standing", 0), n("owed", 0), n("group", 0),
