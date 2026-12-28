@@ -31,6 +31,25 @@ PARTS = "@e[type=minecraft:block_display,tag=ht_guest,limit=250]"
 TEXTURE = {"id": "guest-body", "replaces": "minecraft:entity/illager/vindicator", "license": {
     "source": "original", "spdx": "original", "note": "An empty 64x64 picture: the body under the Guest's own parts."}}
 
+
+def foam(tick, heavy, below=0):
+    """The sea working round the boat's hull, along both her sides, `below` blocks under its full height."""
+    return (tick, [puff("splash", ("boat", dx, -below, dz), 90 * heavy, (0.6, 0.5, 3.5), 0.3) for dx in (-4, 4) for dz in (-4, 4)]
+            + [puff("cloud", ("boat", dx, -below, 0), 14 * heavy, (0.7, 0.3, 6.0), 0.03) for dx in (-4, 4)])
+
+
+# the water is up over her deck and she strains at the mud; with its last layer she comes free, behind her own spray
+BREAKS_FREE = [
+    (92, [sound("block.chest.open", "boat", 4.0, 0.5)]), foam(94, 1, 4), foam(102, 1, 3),
+    (106, [sound("block.wooden_trapdoor.open", "boat", 4.0, 0.5)]), foam(110, 2, 2),
+    (116, [sound("block.chest.open", "boat", 4.0, 0.6)]), foam(118, 3, 1),
+    (124, [puff("splash", ("boat", 0, 1, dz), 600, (4.0, 2.0, 4.0), 0.4) for dz in (-4, 4)]
+     + [puff("cloud", ("boat", 0, 1, dz), 110, (3.5, 1.6, 4.0), 0.06) for dz in (-4, 4)]
+     + [sound("entity.generic.splash", "boat", 6.0, 0.6), sound("entity.player.splash.high_speed", "boat", 5.0, 0.6),
+        sound("block.wooden_door.open", "boat", 5.0, 0.5)]),
+    (125, [run("boat_afloat")]), foam(127, 4), foam(133, 2), (138, [sound("entity.boat.paddle_water", "boat", 4.0, 0.6)]), foam(142, 1)]
+
+
 GUEST = {"id": "wave/guest", "anchor": "anchor/guest-shore", "health_bar": {"range": 64, "title": "The Guest of Honour", "color": "blue", "style": "notched_6"},
          "mobs": [{"entity": "minecraft:vindicator", "name": "The Guest of Honour", "count": 1,
                    "attributes": {"attack_damage": 1, "follow_range": 64, "max_health": HEALTH, "movement_speed": 0.2,
@@ -348,7 +367,8 @@ def part():
             done=[flag("guest-felled"), steps(
                 *((60 + 8 * n, [run("tide_in_%d" % n)]) for n in range(1, 9)),
                 (60, [sound("entity.generic.splash", "harbour-floor", 4.0, 0.6), when(say("The water comes back.", "actionbar"), state=[eq("breakfast", 0)])]),
-                (132, [run("boat_afloat"), flag("tide-is-in"), {"type": "despawn-wave", "wave": "wave/guest"}]),
+                *BREAKS_FREE,
+                (132, [flag("tide-is-in"), {"type": "despawn-wave", "wave": "wave/guest"}]),
                 (150, [when(say("Maren, at the quay's edge: Well, that was something."), state=[eq("breakfast", 0)])]),
                 (200, [when(say("Maren: It doesn't die, though. There's your boat."), state=[eq("breakfast", 0)])]),
                 (260, [when(say("Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands."), state=[eq("breakfast", 0)]), when(flag("may-end"), state=[eq("breakfast", 0)])])), put("guest", 4)])],
