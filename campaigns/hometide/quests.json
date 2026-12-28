@@ -15895,7 +15895,141 @@
                   {
                     "function": "tide_in_4",
                     "type": "run"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 100,
+                "effects": [
+                  {
+                    "function": "tide_in_5",
+                    "type": "run"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 108,
+                "effects": [
+                  {
+                    "function": "tide_in_6",
+                    "type": "run"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 116,
+                "effects": [
+                  {
+                    "function": "tide_in_7",
+                    "type": "run"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 124,
+                "effects": [
+                  {
+                    "function": "tide_in_8",
+                    "type": "run"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 132,
+                "effects": [
+                  {
+                    "flag": "flag/tide-is-in",
+                    "type": "set-flag"
                   },
+                  {
+                    "type": "despawn-wave",
+                    "wave": "wave/guest"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 150,
+                "effects": [
+                  {
+                    "style": "chat",
+                    "text": "Maren, at the quay's edge: Well, that was something.",
+                    "type": "narrate",
+                    "when": {
+                      "requires_state": [
+                        {
+                          "op": "equals",
+                          "state": "state/breakfast",
+                          "value": 0
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "at_ticks": 200,
+                "effects": [
+                  {
+                    "style": "chat",
+                    "text": "Maren: It doesn't die, though. There's your boat.",
+                    "type": "narrate",
+                    "when": {
+                      "requires_state": [
+                        {
+                          "op": "equals",
+                          "state": "state/breakfast",
+                          "value": 0
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "at_ticks": 260,
+                "effects": [
+                  {
+                    "style": "chat",
+                    "text": "Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands.",
+                    "type": "narrate",
+                    "when": {
+                      "requires_state": [
+                        {
+                          "op": "equals",
+                          "state": "state/breakfast",
+                          "value": 0
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "flag": "flag/may-end",
+                    "type": "set-flag",
+                    "when": {
+                      "requires_state": [
+                        {
+                          "op": "equals",
+                          "state": "state/breakfast",
+                          "value": 0
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          },
+          {
+            "state": "state/guest",
+            "type": "set-state",
+            "value": 4
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 92,
+                "effects": [
                   {
                     "at": {
                       "anchor": "anchor/boat",
@@ -16025,15 +16159,6 @@
                       6.0
                     ],
                     "type": "particle"
-                  }
-                ]
-              },
-              {
-                "at_ticks": 100,
-                "effects": [
-                  {
-                    "function": "tide_in_5",
-                    "type": "run"
                   }
                 ]
               },
@@ -16173,15 +16298,6 @@
                 ]
               },
               {
-                "at_ticks": 108,
-                "effects": [
-                  {
-                    "function": "tide_in_6",
-                    "type": "run"
-                  }
-                ]
-              },
-              {
                 "at_ticks": 110,
                 "effects": [
                   {
@@ -16303,10 +16419,6 @@
               {
                 "at_ticks": 116,
                 "effects": [
-                  {
-                    "function": "tide_in_7",
-                    "type": "run"
-                  },
                   {
                     "at": {
                       "anchor": "anchor/boat",
@@ -16442,10 +16554,6 @@
               {
                 "at_ticks": 124,
                 "effects": [
-                  {
-                    "function": "tide_in_8",
-                    "type": "run"
-                  },
                   {
                     "at": {
                       "anchor": "anchor/boat",
@@ -16682,19 +16790,6 @@
                       6.0
                     ],
                     "type": "particle"
-                  }
-                ]
-              },
-              {
-                "at_ticks": 132,
-                "effects": [
-                  {
-                    "flag": "flag/tide-is-in",
-                    "type": "set-flag"
-                  },
-                  {
-                    "type": "despawn-wave",
-                    "wave": "wave/guest"
                   }
                 ]
               },
@@ -16951,84 +17046,9 @@
                     "type": "particle"
                   }
                 ]
-              },
-              {
-                "at_ticks": 150,
-                "effects": [
-                  {
-                    "style": "chat",
-                    "text": "Maren, at the quay's edge: Well, that was something.",
-                    "type": "narrate",
-                    "when": {
-                      "requires_state": [
-                        {
-                          "op": "equals",
-                          "state": "state/breakfast",
-                          "value": 0
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "at_ticks": 200,
-                "effects": [
-                  {
-                    "style": "chat",
-                    "text": "Maren: It doesn't die, though. There's your boat.",
-                    "type": "narrate",
-                    "when": {
-                      "requires_state": [
-                        {
-                          "op": "equals",
-                          "state": "state/breakfast",
-                          "value": 0
-                        }
-                      ]
-                    }
-                  }
-                ]
-              },
-              {
-                "at_ticks": 260,
-                "effects": [
-                  {
-                    "style": "chat",
-                    "text": "Maren: Or will you stay? There are four good chairs. As you can see, we're short of hands.",
-                    "type": "narrate",
-                    "when": {
-                      "requires_state": [
-                        {
-                          "op": "equals",
-                          "state": "state/breakfast",
-                          "value": 0
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "flag": "flag/may-end",
-                    "type": "set-flag",
-                    "when": {
-                      "requires_state": [
-                        {
-                          "op": "equals",
-                          "state": "state/breakfast",
-                          "value": 0
-                        }
-                      ]
-                    }
-                  }
-                ]
               }
             ],
             "type": "sequence"
-          },
-          {
-            "state": "state/guest",
-            "type": "set-state",
-            "value": 4
           }
         ],
         "trigger": {
