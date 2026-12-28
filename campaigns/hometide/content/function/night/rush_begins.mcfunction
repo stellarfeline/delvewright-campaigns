@@ -28,9 +28,9 @@ scoreboard players set near-tower ht_night 0
 scoreboard players set near-yard ht_night 0
 scoreboard players set near-home ht_night 0
 scoreboard players set near-mud ht_night 0
-execute as {{body:wave/upstairs}} at @s if entity @a[distance=..64,gamemode=adventure] run scoreboard players set near-upstairs ht_night 1
-execute as {{body:wave/cooper}} at @s if entity @a[distance=..64,gamemode=adventure] run scoreboard players set near-cooper ht_night 1
-execute as {{body:wave/netloft}} at @s if entity @a[distance=..64,gamemode=adventure] run scoreboard players set near-netloft ht_night 1
+execute as {{body:wave/upstairs}} at @s if entity @a[distance=..40,gamemode=adventure] run scoreboard players set near-upstairs ht_night 1
+execute as {{body:wave/cooper}} at @s if entity @a[distance=..40,gamemode=adventure] run scoreboard players set near-cooper ht_night 1
+execute as {{body:wave/netloft}} at @s if entity @a[distance=..40,gamemode=adventure] run scoreboard players set near-netloft ht_night 1
 execute as {{body:wave/eaves}} at @s if entity @a[distance=..64,gamemode=adventure] run scoreboard players set near-eaves ht_night 1
 execute as {{body:wave/road}} at @s if entity @a[distance=..64,gamemode=adventure] run scoreboard players set near-road ht_night 1
 execute as {{body:wave/road-high}} at @s if entity @a[distance=..64,gamemode=adventure] run scoreboard players set near-road-high ht_night 1

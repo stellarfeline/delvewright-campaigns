@@ -309,6 +309,7 @@ def counted():
 
 STRAYS, NEAR, LOST = 12, 16, 16  # the last so many are looked after: nobody within so many blocks for so many half seconds
 IN_SIGHT = 64  # a group with somebody of the party so near stays where it is when the lock comes off
+UPSTAIRS = {"upstairs": 40, "cooper": 40, "netloft": 40}  # those at a window: no blade reaches them, and the harbour does not see them
 NORTH = 400  # rows the box of the town above the street's fire is long
 
 
@@ -329,7 +330,7 @@ def functions():
     owe = lambda w: "owe-" + w
     write("rush_begins", "# Who is owed: the rush; whoever the party ran past is added after it (ran_past_*), unless somebody of the party is near enough to see them. How many are left, over everybody's screen, until none is.",
           *(n(owe(w), 1) for w in devices.RUSH), *(n(owe("late-" + w), 0) for w in LEFT), *(n("near-" + w, 0) for w in LEFT),
-          *("execute as {{body:wave/%s}} at @s if entity @a[distance=..%d,gamemode=adventure] run %s" % (w, IN_SIGHT, n("near-" + w, 1)) for w in LEFT),
+          *("execute as {{body:wave/%s}} at @s if entity @a[distance=..%d,gamemode=adventure] run %s" % (w, UPSTAIRS.get(w, IN_SIGHT), n("near-" + w, 1)) for w in LEFT),
           'bossbar add %s ""' % bar, "bossbar set %s color red" % bar, "bossbar set %s max 40" % bar, n("rush", 1), n("age", PATIENCE), n("next", 0), n("came", 0),
           "schedule function {{own:night/rush_count}} 10t")
     for w in LEFT:
