@@ -34,6 +34,7 @@ MARKS = {
     "quay": {
         "quay-board": ((113, 64, 460), "south", "the notice board: whose sail it is, and who has the key"),
         "chair-1": ((105, 64, 460), "south", "the first of four chairs against the quay's wall, facing the harbour"),
+        "chair-seat": ((105, 65, 460), "south", "on the seat of the first chair: where a body on it stands"),
         "chair-2": ((106, 64, 460), "south", "the second chair"),
         "chair-3": ((107, 64, 460), "south", "the third chair"),
         "chair-4": ((108, 64, 460), "south", "the fourth chair"),

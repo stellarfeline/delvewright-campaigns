@@ -115,7 +115,7 @@ def everyone_in(lo, hi):
 CHOICE = {  # condition: (where, the anchor the play goes to, what it says when they are all there; who is close by, and what they are told)
     "aboard": (everyone_in((115.6, 62.8, 483.0), (121.4, 68, 496.6)), "boat", "Everybody is aboard.",
                "x=114,y=62,z=481,dx=9,dy=5,dz=17", "The boat leaves when everybody is aboard."),
-    "in-the-chairs": (everyone_in((104.3, 64.3, 459.4), (109.7, 68, 461.8)), "chair-1", "Everybody has a chair.",
+    "in-the-chairs": (everyone_in((104.3, 64.3, 459.4), (109.7, 68, 461.8)), "chair-seat", "Everybody has a chair.",
                       "x=103,y=63,z=457,dx=8,dy=4,dz=7", "One chair each. Step up onto one, all of you.")}
 SURE = 3  # seconds the whole party stays there before it counts
 
@@ -190,8 +190,8 @@ def part():
         "plays": [{"id": "play/" + c, "given": gate(["guest-felled", "tide-is-in"], state=[eq("guest", 4)]), "steps": [{"do": "go", "to": "anchor/" + a}],
                    "then": {"condition": "condition/" + c}, "within": 120} for c, (_, a, *_) in CHOICE.items()]
         + [{"id": "play/the-guest-stands-again", "given": gate(["guest-felled", "tide-is-in"], state=[eq("guest", 4)]),
-            "steps": [{"do": "go", "to": "anchor/list-quay"}, {"do": "wait", "ticks": 2500}], "then": {"condition": "condition/guest-rises"}, "within": 200,
-            "note": "Nobody chooses anything for two minutes."}],
+            "steps": [{"do": "go", "to": "anchor/list-quay"}, {"do": "wait", "ticks": 1500}], "then": {"condition": "condition/guest-rises"}, "within": 700,
+            "note": "Nobody chooses anything for two minutes, which begin while the scene is set. The condition holds for a moment only: the Guest is up."}],
         "triggers": [
             *slipping_away(), *a_chair(),
             {"id": "trigger/off-the-later-quay", "on": {"on": "when", "condition": "condition/off-the-later-quay"}, "once": False, "effects": [carry("later-stand")]},

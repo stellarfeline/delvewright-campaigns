@@ -3,7 +3,7 @@ jetty, the party's boat and its chain, the bar at the harbour's mouth, the board
 sail over the castle; and the square's own festival round the long table, which is `table.py`'s with its lamp."""
 import table
 from cells import AIR, h, pick, smooth, split
-from marks import CASKS, LAMPS, walk
+from marks import CASKS, LAMPS, MARKS, walk
 
 POST = "stripped_dark_oak_log[axis=y]"
 BEAM_X, BEAM_Z = "stripped_dark_oak_log[axis=x]", "stripped_dark_oak_log[axis=z]"
@@ -450,4 +450,6 @@ def day(town, castle_box):
     nave(town)
     quay(town)
     harbour(town)
+    x, y, z = MARKS["pond"]["cat-bench"][0]
+    town.put(x, y - 1, z, "dirt")  # grass dies under a slab
     castle(castle_box)
