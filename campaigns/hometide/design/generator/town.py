@@ -6,7 +6,6 @@ import table
 from acts import built, clip
 from dsl import flag, flag_set, say
 from make_town import DISTRICTS as TOWN
-from marks import MARKS
 
 DISTRICTS = [*TOWN, "castle"]
 APART = 4  # ticks from one district's fall to the next: no tick carries two
@@ -48,17 +47,16 @@ def sky(name, anchor, extent):
     return {"type": "set-atmosphere", "atmosphere": "atmosphere/" + name, "region": {"anchor": "anchor/" + anchor, "extent": extent}}
 
 
-# The whole town's sky is two thousand commands. It is laid in strips from west to east, a tick apart, the square's first: a mark,
-# and how far the strip reaches north and south of it. No other strip reaches the table: the party still sits at it when they are laid.
-STRIPS = [("fire-square", 27), ("roll-high-6", 22), ("walk-2", 20), ("mid", 25), ("walk-4", 16), ("doors", 25), ("guest-stand", 49),
-          ("node-road-6", 17), ("fire-road", 51), ("bridge", 60)]
+# The whole town's sky is two thousand commands. It is laid in strips from west to east, a tick apart, the square's first: a mark
+# near the middle of the map, and how far the strip reaches north and south of it. No other strip reaches the table: the party still
+# sits at it when they are laid.
+STRIPS = [("fire-square", 27), ("roll-high-6", 22), ("walk-2", 20), ("mid", 25), ("walk-4", 17), ("doors", 25), ("guest-stand", 49),
+          ("node-road-3", 14), ("node-road-21", 37), ("node-road-26", 30), ("node-road-45", 40)]
 
 
 def strip(name, k):
     anchor, reach = STRIPS[k]
-    x = next((m[anchor][0][0] for m in MARKS.values() if anchor in m), 95)  # the town's own mark, on the road north, is at x 95
-    middle, half = MARKS["square"]["table"][0][0] + 1, EVERYWHERE["extent"][0]
-    return sky(name, anchor, [half + abs(x - middle), 128, reach])
+    return sky(name, anchor, [EVERYWHERE["extent"][0] + 4, 128, reach])
 
 
 def far_sky(name, at=0):
