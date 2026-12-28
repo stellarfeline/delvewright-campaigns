@@ -51,8 +51,9 @@ def after(n):
 
 
 def back_to_the_fire():
-    """A bad ending ends where the party's last fire burns."""
-    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]), when(carry("fire-square", 0, 0, 2), forbids=["quay-fire-lit"]),
+    """A bad ending ends at the party's last fire: the quay's, once it burns. Before that only a fall leads here, and the scene lets
+    everybody go where they came back, at the fire they rested at."""
+    return [when(carry("fire-quay", 0, 0, 2), ["quay-fire-lit"]),
             say("The evening can end on that, or another way. To stop here, take Maren's guest list by this fire.")]
 
 
