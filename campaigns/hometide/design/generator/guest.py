@@ -10,6 +10,8 @@ of `angler.walker()`, made and carried by this module's functions (`content/func
 Scores of `ht_night`, all the functions' own: `coats` left on it (3 to 0), `owed` health it had lost when it went under,
 `jaws` (below 0 shut, then open and about to bite), `hold` ticks it is held and `held` by what, `lost` seconds it has had
 nobody to go for, `down` seconds it has lain with somebody by."""
+import math
+
 import angler
 import devices
 import endings
@@ -28,7 +30,7 @@ BITE, SWEEP, SLAM, WAVE = 1, 2, 3, 4
 # Drawn, it is 11 wide and reaches from 3 before its middle to 10 behind: a blow lands where the body goes, and a little beyond.
 BLOWS = {BITE: (20, 30, "entity.ravager.roar", 0.5, ((0, 1.5, 2.6), (-2.6, 2.2, 2.4), (2.6, 2.2, 2.4), (-1.3, 4.0, 2.2), (1.3, 4.0, 2.2))),
          SWEEP: (26, 30, "entity.ender_dragon.growl", 1.4, ((-4.4, -1.0, 3.0), (4.4, -1.0, 3.0), (-4.2, -5.5, 3.3), (4.2, -5.5, 3.3), (0, -9.0, 3.3))),
-         SLAM: (30, 44, "entity.warden.sonic_charge", 0.7, ((0, 0, 4.5),)), WAVE: (26, 30, "entity.elder_guardian.ambient", 0.6, ())}
+         SLAM: (30, 44, "entity.warden.sonic_charge", 0.7, ((0, 0, 4.5),)), WAVE: (26, 46, "entity.elder_guardian.ambient", 0.6, ())}
 RING = [4.9 + 0.9 * k for k in range(12)]  # the ring the slam sends out, two ticks to each: to be jumped
 RUNS, WIDE = 22, 1.9  # the wave along a line: how many times it moves on by 1.1 blocks, and how far to its sides it catches
 LATELY = 60  # seconds a death still counts towards the whole party having lost to it
@@ -121,12 +123,27 @@ def here(*a):
     return "execute at @s run " + heard(*a)
 
 
+def edge(blow):
+    """`[(aside, ahead)]`: points round the outside of all a blow reaches, for feet on the body's own ground."""
+    if blow == WAVE:
+        return [(round(s * WIDE * 0.85, 2), 4 + k) for k in range(0, 25) for s in (-1, 1)] + [(0, 28.2)]
+    spots = [(a, z, math.sqrt(r * r - 1)) for a, z, r in BLOWS[blow][4]]  # each is a ball about a point one block up
+    out = []
+    for a, z, r in spots:
+        n = round(2 * math.pi * r / 0.6)
+        for k in range(n):
+            p = (a + r * math.sin(2 * math.pi * k / n), z + r * math.cos(2 * math.pi * k / n))
+            if all(math.hypot(p[0] - b, p[1] - c) >= q - 0.01 for b, c, q in spots):
+                out.append((round(p[0], 2), round(p[1], 2)))
+    return out
+
+
 def blows():
     """Its blows: which one, the warning, and where it lands. Its body's own blow takes nothing (`mild`)."""
     there = lambda a, z: "rotated ~ 0 positioned ^%g ^1 ^%g" % (a, z)
     who = "@a[distance=..%g,gamemode=adventure]"
     hit = lambda n: "run scoreboard players set @s ht_bitten %d" % n
-    ground = "particle minecraft:dust{color:[0.45,0.85,0.8],scale:2.0} ~ ~-0.8 ~ %g 0.05 %g 0 %d force"
+    ground = "particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force"
     guest("jaws", "# Two ticks of what it is about to do.", "scoreboard players add sea %s 2" % S,
           "execute if %s if %s run function %s" % (on("hold", "1.."), on("blow", str(BITE)), fn("mouth_shut")),
           "execute if %s run %s" % (on("hold", "1.."), score("brace", 0)), "execute if %s run %s" % (on("hold", "1.."), score("blow", 0)),
@@ -147,8 +164,7 @@ def blows():
     for b in BLOWS:
         guest("means_%d" % b, score("blow", b), score("jaws", 0), "scoreboard players add turns %s 1" % S, *([score("turns", 0)] if b == SLAM else []),
               *(["function " + fn("mouth_open")] if b == BITE else [score("brace", 1)]))
-        spots = ([(a, z, r) for a, z, r in BLOWS[b][4]] if b != WAVE else [(0, z, 1.9) for z in range(4, 27, 3)])
-        guest("shows_%d" % b, "# The ground it means.", *("execute %s run %s" % (there(a, z), ground % (r * 0.45, r * 0.45, 14)) for a, z, r in spots))
+        guest("shows_%d" % b, "# The edge of the ground it means.", *("execute %s run %s" % (there(a, z), ground) for a, z in edge(b)))
         warning, rest, *_ = BLOWS[b]
         guest("strikes_%d" % b, score("last", b), score("blow", 0), score("jaws", -rest), score("brace", 0), score("after", 7), score("still", 0) if b != WAVE else score("sea", 0),
               *("execute %s as %s %s" % (there(a, z), who % r, hit(1 if b == BITE else 2)) for a, z, r in BLOWS[b][4]),
