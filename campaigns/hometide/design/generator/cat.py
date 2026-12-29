@@ -180,6 +180,8 @@ def way_home():
         i = min(max(bisect.bisect_right(far, d) - 1, 0), len(route) - 2)
         u = min(max((d - far[i]) / ((far[i + 1] - far[i]) or 1), 0), 1)
         return [a + (b - a) * u for a, b in zip(route[i], route[i + 1])]
+    def off(d, mark):  # a mark is the middle of its cell's floor
+        return "~%.2f ~%.2f ~%.2f" % tuple(v - m - c for v, m, c in zip(spot_at(d), mark, (0.5, 0, 0.5)))
     def heading(d):
         (x0, _, z0), (x1, _, z1) = spot_at(d - 0.7), spot_at(d + 0.7)
         return math.degrees(math.atan2(-(x1 - x0), z1 - z0))
@@ -190,10 +192,12 @@ def way_home():
         ends.append(far[i])
     printed = 0
     for k, (anchor, (ax, ay, az)) in enumerate(WAY):
-        put = lambda d, yaw: sc.placed("tp %s ~%.2f ~%.2f ~%.2f %.0f 0" % (she, *(v - a for v, a in zip(spot_at(d), (ax, ay, az))), yaw), anchor)
+        put = lambda d, yaw: sc.placed("tp %s %s %.0f 0" % (she, off(d, (ax, ay, az)), yaw), anchor)
         length = ends[k + 1] - ends[k]
         ticks = math.ceil(length / LEADS)
-        path = sc.Timeline("kelda/leads_%d" % k, ticks + 2)
+        home = k == len(WAY) - 1
+        there = ticks + (26 if home else 2)
+        path = sc.Timeline("kelda/leads_%d" % k, there)
         path.on(0, count("lead", 0), count("near", 0), "data modify entity %s Sitting set value 0b" % she)
         for t in range(2, ticks + 2, 2):
             d = min(ends[k] + t * LEADS, ends[k + 1])
@@ -219,14 +223,16 @@ def way_home():
                 four, lines = four + 1, []
         if lines:
             lay()
-        path.on(ticks + 2, "data modify entity %s Sitting set value 1b" % she, count("lead", k + 1), count("near", 0), count("call", 0),
+        # At home she sits as she of the bench will be made, to the north, and has done turning when that one takes her place.
+        path.on(ticks + 2, "data modify entity %s Sitting set value 1b" % she, *(["rotate %s 180 0" % she] if home else []))
+        path.on(there, count("lead", k + 1), count("near", 0), count("call", 0),
                 *(["schedule function %s 10t" % sc.own("kelda/listens")] if k < len(WAY) - 1 else []))
         path.save()
     sc.write("kelda/goes_home", ["# In the place of her who sat by the blanket, in the same tick."] + [
-        sc.placed("summon minecraft:cat ~ ~ ~ {variant:\"minecraft:british_shorthair\",NoAI:1b,Silent:1b,Invulnerable:1b,NoGravity:1b,PersistenceRequired:1b,Sitting:0b,Tags:[\"%s_leader\"]}" % sc.S, WAY[0][0]),
-        sc.placed("tp %s ~%.2f ~%.2f ~%.2f %.0f 0" % (she, *(v - a for v, a in zip(spot_at(0), WAY[0][1])), heading(0)), WAY[0][0]),
+        sc.placed("summon minecraft:cat ~ ~ ~ {variant:\"minecraft:british_shorthair\",NoAI:1b,Silent:1b,Invulnerable:1b,NoGravity:1b,PersistenceRequired:1b,Sitting:0b,Tags:[\"%s\",\"%s_leader\"]}" % (sc.BODY, sc.S), WAY[0][0]),
+        sc.placed("tp %s %s %.0f 0" % (she, off(0, WAY[0][1]), heading(0)), WAY[0][0]),
         "function " + sc.own("kelda/leads_0")])
-    sc.write("kelda/is_home", ["# She of the bench takes the place of her who led, in the same tick.", "kill @e[type=minecraft:cat,tag=%s_leader]" % sc.S])
+    sc.write("kelda/is_home", ["# She of the bench takes the place of her who led, in the same tick."] + sc.away(she))
     waiting = range(1, len(WAY))
     sc.write("kelda/listens", ["# Twice a second while she waits at a bend: is anybody near, here or farther on? She looks round for them, and calls every four seconds.",
                                "execute unless %s run return 0" % score("lead", "1..").removeprefix("if "), count("call", 1, "add"),

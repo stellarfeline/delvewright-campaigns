@@ -1,7 +1,8 @@
 """The bodies at the long table and what each does, tick by tick, written as this campaign's own functions under
 `content/function/day/`. A `Timeline` is one function run every tick: a clock, and a line for each thing on it.
 
-Every body is made here and carries the tag `ht_day`; `strike` takes them all away. Placed from the table's mark."""
+Every body is made here and carries the tag `ht_day`; `strike` takes them all away. A body that lives, a person's or the cat's, leaves
+only by `away`: killed where it stands it falls over red and goes up in smoke before whoever looks on. Placed from the table's mark."""
 import math, os, shutil
 import faces
 import tells
@@ -38,6 +39,24 @@ def heard(name, volume=1.0, pitch=1.0):
     return "execute as @a at @s run playsound minecraft:%s record @s ~ ~ ~ %s %s" % (name, volume, round(pitch, 3))
 
 
+BODY, GONE = "ht_body", "ht_away"  # what every body of ours is born with and keeps to the end; what it is when it has left
+
+
+def away(who):
+    """The bodies `who` names are gone from the picture in this very tick, and nobody sees them die. Off what they ride, and under
+    the world, where they answer to no name of theirs: the next body of the same name can be made in the same tick. `swept`
+    ends them once every client has them down there. Every place a body of ours stands in is always loaded, so it finds them all."""
+    many = who if "limit=" in who else who[:-1] + ",limit=64]"
+    return ["execute if entity %s run schedule function %s 5t" % (who, own("swept")), "execute as %s run ride @s dismount" % many,
+            "execute as %s at @s run tp @s ~ -128 ~" % many, "execute as %s run data modify entity @s Tags set value [\"%s\",\"%s\"]" % (many, BODY, GONE)]
+
+
+_ENDS = "kill @e[type=!minecraft:player,tag=%s,tag=%s]" % (BODY, GONE)
+write("swept", ["# Whoever has left the picture, five ticks later. If the server stopped in between, not all of them are back yet when this is called: once more, then.",
+                _ENDS, "schedule function %s 200t" % own("swept_late")])
+write("swept_late", ["# Whoever the first sweep did not find.", _ENDS])
+
+
 # who sits where; Maren stands by the party
 SIT = {"elin": (117, NORTH), "oskar": (122, NORTH), "vidar": (125, NORTH), "magnhild": (128, NORTH), "bernt": (131, NORTH),
        "sanna": (114, SOUTH), "torvald": (117, SOUTH), "inga": (131, SOUTH)}
@@ -53,7 +72,7 @@ def texture(who, face):
 
 def made(tag, kind, x, y, z, yaw, data):
     """A body is made at the mark, then put exactly in place."""
-    return [placed('summon minecraft:%s ~ ~ ~ {%sTags:["%s","%s_%s"]}' % (kind, data, S, S, tag)),
+    return [placed('summon minecraft:%s ~ ~ ~ {%sTags:["%s","%s_%s","%s"]}' % (kind, data, S, S, tag, BODY)),
             placed("tp %s %s %s 0" % (one(tag, kind), at(x, y, z), yaw))]
 
 
@@ -107,7 +126,7 @@ class Timeline:
 # --- the table ---------------------------------------------------------------------
 
 def bodies():
-    write("strike", ["# Everybody at the table, gone.", "kill @e[type=!minecraft:player,tag=%s]" % S])
+    write("strike", ["# Everybody at the table, gone."] + away("@e[type=!minecraft:player,tag=%s]" % S))
     out = ["# Everybody takes a seat, in their own faces.", "scoreboard objectives add %s dummy" % S, "function " + own("strike")]
     for w, (x, z) in SIT.items():
         out += made("seat_" + w, "item_display", x + 0.5, WALK + 0.48, seat_z(z), 0, "")
@@ -144,7 +163,7 @@ def supper(a, end):
     # they dance: six of them round a ring, a hop on every beat, and the chairs they left stand empty
     cx, cz, r = RING
     for w in DANCERS:
-        t.on(a[2], "kill " + one(w))
+        t.on(a[2], *away(one(w)))
     n, first = a[3] - a[2], []
     for k, w in enumerate(DANCERS):
         for i in range(0, n + 60, 2):
@@ -207,7 +226,7 @@ def loose():
         "execute at @e[type=minecraft:mannequin,tag=%s,limit=16] run particle minecraft:%s ~ ~0.8 ~ 0.3 0.5 0.3 %s %d" % (S, p, v, n)
         for p, v, n in (("flame", 0.05, 40), ("large_smoke", 0.02, 16))] + [
         "execute at @e[type=minecraft:mannequin,tag=%s,limit=16] run playsound minecraft:entity.zombie.death hostile @a ~ ~ ~ 0.8 0.6" % S,
-        "function " + own("strike")])
+        "# And these are seen to fall.", "kill @e[type=!minecraft:player,tag=%s]" % S])
 
 
 # --- the blades ---------------------------------------------------------------------------

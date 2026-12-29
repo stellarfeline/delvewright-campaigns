@@ -48,12 +48,30 @@ execute if score supper_t ht_day matches 192 run execute as @a at @s run playsou
 execute if score supper_t ht_day matches 196 run execute as @a at @s run playsound minecraft:block.note_block.flute record @s ~ ~ ~ 0.55 1.0
 execute if score supper_t ht_day matches 200 run execute as @a at @s run playsound minecraft:block.note_block.flute record @s ~ ~ ~ 0.55 0.794
 execute if score supper_t ht_day matches 202 run function {{own:day/dancers}}
-execute if score supper_t ht_day matches 202 run kill @e[type=minecraft:mannequin,tag=ht_day_elin,limit=1]
-execute if score supper_t ht_day matches 202 run kill @e[type=minecraft:mannequin,tag=ht_day_vidar,limit=1]
-execute if score supper_t ht_day matches 202 run kill @e[type=minecraft:mannequin,tag=ht_day_sanna,limit=1]
-execute if score supper_t ht_day matches 202 run kill @e[type=minecraft:mannequin,tag=ht_day_oskar,limit=1]
-execute if score supper_t ht_day matches 202 run kill @e[type=minecraft:mannequin,tag=ht_day_inga,limit=1]
-execute if score supper_t ht_day matches 202 run kill @e[type=minecraft:mannequin,tag=ht_day_torvald,limit=1]
+execute if score supper_t ht_day matches 202 run execute if entity @e[type=minecraft:mannequin,tag=ht_day_elin,limit=1] run schedule function {{own:day/swept}} 5t
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_elin,limit=1] run ride @s dismount
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_elin,limit=1] at @s run tp @s ~ -128 ~
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_elin,limit=1] run data modify entity @s Tags set value ["ht_body","ht_away"]
+execute if score supper_t ht_day matches 202 run execute if entity @e[type=minecraft:mannequin,tag=ht_day_vidar,limit=1] run schedule function {{own:day/swept}} 5t
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_vidar,limit=1] run ride @s dismount
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_vidar,limit=1] at @s run tp @s ~ -128 ~
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_vidar,limit=1] run data modify entity @s Tags set value ["ht_body","ht_away"]
+execute if score supper_t ht_day matches 202 run execute if entity @e[type=minecraft:mannequin,tag=ht_day_sanna,limit=1] run schedule function {{own:day/swept}} 5t
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_sanna,limit=1] run ride @s dismount
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_sanna,limit=1] at @s run tp @s ~ -128 ~
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_sanna,limit=1] run data modify entity @s Tags set value ["ht_body","ht_away"]
+execute if score supper_t ht_day matches 202 run execute if entity @e[type=minecraft:mannequin,tag=ht_day_oskar,limit=1] run schedule function {{own:day/swept}} 5t
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_oskar,limit=1] run ride @s dismount
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_oskar,limit=1] at @s run tp @s ~ -128 ~
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_oskar,limit=1] run data modify entity @s Tags set value ["ht_body","ht_away"]
+execute if score supper_t ht_day matches 202 run execute if entity @e[type=minecraft:mannequin,tag=ht_day_inga,limit=1] run schedule function {{own:day/swept}} 5t
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_inga,limit=1] run ride @s dismount
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_inga,limit=1] at @s run tp @s ~ -128 ~
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_inga,limit=1] run data modify entity @s Tags set value ["ht_body","ht_away"]
+execute if score supper_t ht_day matches 202 run execute if entity @e[type=minecraft:mannequin,tag=ht_day_torvald,limit=1] run schedule function {{own:day/swept}} 5t
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_torvald,limit=1] run ride @s dismount
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_torvald,limit=1] at @s run tp @s ~ -128 ~
+execute if score supper_t ht_day matches 202 run execute as @e[type=minecraft:mannequin,tag=ht_day_torvald,limit=1] run data modify entity @s Tags set value ["ht_body","ht_away"]
 execute if score supper_t ht_day matches 202 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_elin,limit=1] ~11 ~-1 ~-7.8 90 0
 execute if score supper_t ht_day matches 202 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_vidar,limit=1] ~10 ~-1 ~-6.068 150 0
 execute if score supper_t ht_day matches 202 run execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:mannequin,tag=ht_day_dance_sanna,limit=1] ~8 ~-1 ~-6.068 -150 0

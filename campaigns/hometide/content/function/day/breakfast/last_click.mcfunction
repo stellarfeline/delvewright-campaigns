@@ -1,4 +1,4 @@
-execute positioned {{pos:anchor/table}} run summon minecraft:interaction ~ ~ ~ {width:0.9f,height:1.0f,response:1b,Tags:["ht_day","ht_day_kelda-box","ht_day_kelda-box0"]}
+execute positioned {{pos:anchor/table}} run summon minecraft:interaction ~ ~ ~ {width:0.9f,height:1.0f,response:1b,Tags:["ht_day","ht_day_kelda-box","ht_day_kelda-box0","ht_body"]}
 execute positioned {{pos:anchor/table}} run tp @e[type=minecraft:interaction,tag=ht_day_kelda-box0,limit=1] ~-4 ~ ~-2.15 0 0
 scoreboard players set kelda-clicks ht_day 100
 scoreboard players set kelda-rest ht_day 0

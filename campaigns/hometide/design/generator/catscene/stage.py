@@ -211,6 +211,7 @@ def beside():
 def box(x, y, z, wide, k=0):
     tag = "kelda-box%d" % k
     lines = sc.made(tag, "interaction", x, y, z, 0, "width:%sf,height:1.0f,response:1b," % wide)
+    assert lines[0].count('Tags:["%s",' % S) == 1, lines[0]
     return [lines[0].replace('Tags:["%s",' % S, 'Tags:["%s","%s_kelda-box",' % (S, S)), lines[1]]
 
 

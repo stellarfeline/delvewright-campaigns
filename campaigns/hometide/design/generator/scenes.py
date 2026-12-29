@@ -49,7 +49,7 @@ def cast(t, first, rows):
     at sea is loaded by the camera that comes to look at it."""
     for tag, who, anchor, x, y, z, yaw in rows:
         sc.write("end/make_" + tag, [from_mark(anchor, 'summon minecraft:mannequin ~ ~ ~ {%simmovable:1b,'
-                                     'Invulnerable:1b,Silent:1b,NoGravity:1b,hide_description:1b,Tags:["%s","%s_%s"]}' % (skin(who), OWN, OWN, tag), x, y, z),
+                                     'Invulnerable:1b,Silent:1b,NoGravity:1b,hide_description:1b,Tags:["%s","%s","%s_%s"]}' % (skin(who), sc.BODY, OWN, OWN, tag), x, y, z),
                                      from_mark(anchor, "tp %s {at} %g 0" % (WHO % ("mannequin", tag), yaw), x, y, z)])
         for k in range(first, first + 24, 3):
             t.on(k, "execute unless entity %s run function %s" % (WHO % ("mannequin", tag), sc.own("end/make_" + tag)))
@@ -137,9 +137,9 @@ def the_stone(id, then):
     t = sc.Timeline("stone_" + id, end)
     x, y, z = SPOT["later-yard"]
     cast(t, 1, [("whet", "runa", "later-yard", x + 0.5, y, z + 0.2, 180), ("smith", "torvald", "later-yard", x + 2.4, y, z - 1.2, 70)])
-    sc.write("end/make_blade", [from_mark("later-yard", 'summon minecraft:item_display ~ ~ ~ {Tags:["%s","%s_blade"],'
+    sc.write("end/make_blade", [from_mark("later-yard", 'summon minecraft:item_display ~ ~ ~ {Tags:["%s","%s","%s_blade"],'
                                 'item:{id:"minecraft:iron_sword"},item_display:"fixed",transformation:{translation:[0f,0f,0f],left_rotation:[0.7071f,0f,0f,0.7071f],'
-                                'right_rotation:[0f,0f,0f,1f],scale:[1f,1f,1f]}}' % (OWN, OWN), x, y, z), from_mark("later-yard", "tp %s {at}" % (WHO % ("item_display", "blade")), x + 0.5, y + 1.25, z - 1.4)])
+                                'right_rotation:[0f,0f,0f,1f],scale:[1f,1f,1f]}}' % (sc.BODY, OWN, OWN), x, y, z), from_mark("later-yard", "tp %s {at}" % (WHO % ("item_display", "blade")), x + 0.5, y + 1.25, z - 1.4)])
     for k in range(2, 24, 3):
         t.on(k, "execute unless entity %s run function %s" % (WHO % ("item_display", "blade"), sc.own("end/make_blade")))
     for k in range(20, 70, 8):
@@ -187,7 +187,7 @@ def functions():
                             "execute if score greets %s matches 10 run %s" % (sc.S, there + tells.cue("is-this-kelderby", ASKS)),
                             "execute if score greets %s matches 10 run %s" % (sc.S, there + "playsound minecraft:entity.villager.ambient neutral @a ~ ~ ~ 1 1.3"),
                             "schedule function %s 2t" % sc.own("end/greets")])
-    sc.write("end/gone", ["kill @e[type=minecraft:mannequin,tag=%s]" % OWN, "kill @e[type=minecraft:item_display,tag=%s]" % OWN])
+    sc.write("end/gone", sc.away("@e[type=!minecraft:player,tag=%s]" % OWN))
 
 
 def actors():
