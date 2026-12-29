@@ -37,6 +37,8 @@ LATELY = 60  # seconds a death still counts towards the whole party having lost 
 STAGGER, FLOORED, FED, DAZED, LIT = 1, 2, 3, 4, 5  # `held`
 BODY = "{{body:wave/guest}}"
 PARTS = "@e[type=minecraft:block_display,tag=ht_guest,limit=250]"
+AIM = "@e[type=minecraft:marker,tag=ht_guest_aim,limit=1]"  # which way it means the blow under way
+AIMED = "rotated as " + AIM
 TEXTURE = {"id": "guest-body", "replaces": "minecraft:entity/illager/vindicator", "license": {
     "source": "original", "spdx": "original", "note": "An empty 64x64 picture: the body under the Guest's own parts."}}
 
@@ -111,7 +113,7 @@ def made():
                        ",data:{shut:%s,open:%s}" % (nbt(shut), nbt(wide)) if moves else ""))
     for n in (1, 2, 3):
         out.append("execute unless %s run kill @e[type=minecraft:block_display,tag=ht_guest_coat-%d]" % (on("coats", "%d.." % n), n))
-    out += ["execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:[\"ht_guest_sea\",\"ht_guest_%s\"]}" % k for k in ("ring", "wave")]
+    out += ["execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:[\"ht_guest_sea\",\"ht_guest_%s\"]}" % k for k in ("ring", "wave", "aim")]
     guest("made", *out)
 
 
@@ -153,9 +155,10 @@ def blows():
           "scoreboard players add jaws %s 2" % S,
           *(row for b, (warning, rest, sound_, pitch, _) in BLOWS.items() for row in (
               "execute if %s if %s run %s" % (on("blow", str(b)), on("jaws", "2"), here(sound_, 1.8, pitch)),
-              *("execute if %s if %s run function %s" % (on("blow", str(b)), on("jaws", str(t)), fn("shows_%d" % b)) for t in range(2, warning, 6)),
-              "execute if %s if %s run return run function %s" % (on("blow", str(b)), on("jaws", "%d.." % warning), fn("strikes_%d" % b)))))
-    reached = lambda b: ["execute %s if entity %s run %s" % (there(a, z), who % r, score("in-%d" % b, 1)) for a, z, r in BLOWS[b][4]]
+              *("execute if %s if %s %s run function %s" % (on("blow", str(b)), on("jaws", str(t)), AIMED, fn("shows_%d" % b)) for t in range(2, warning, 6)),
+              "execute if %s if %s %s run return run function %s" % (on("blow", str(b)), on("jaws", "%d.." % warning), AIMED, fn("strikes_%d" % b)))))
+    # it means whoever is well within its reach: a step back is time enough
+    reached = lambda b: ["execute %s if entity %s run %s" % (there(a, z), who % r, score("in-%d" % b, 1)) for a, z, r in BLOWS[b][4][:3 if b == BITE else None]]
     pick = lambda b, *tests: "execute %s run return run function %s" % (" ".join("if " + t for t in tests), fn("means_%d" % b))
     guest("chooses", "# As the body: who is where, and what for them.", score("in-1", 0), score("in-2", 0), *reached(BITE), *reached(SWEEP),
           pick(SLAM, on("turns", "3.."), "entity " + who % 9), pick(SWEEP, on("in-2", "1"), on("in-1", "0")),
@@ -163,7 +166,8 @@ def blows():
           pick(WAVE, on("sea", "100.."), "entity @a[distance=8..26,gamemode=adventure]"))
     for b in BLOWS:
         guest("means_%d" % b, score("blow", b), score("jaws", 0), "scoreboard players add turns %s 1" % S, *([score("turns", 0)] if b == SLAM else []),
-              *(["function " + fn("mouth_open")] if b == BITE else [score("brace", 1)]))
+              score("brace", 2 if b == BITE else 1), "# From here on it neither walks nor turns.",
+              "execute %srotated ~ 0 run tp %s ~ ~ ~ ~ ~" % ("facing entity @p[distance=8..,gamemode=adventure] feet " if b == WAVE else "", AIM), *(["function " + fn("mouth_open")] if b == BITE else []))
         guest("shows_%d" % b, "# The edge of the ground it means.", *("execute %s run %s" % (there(a, z), ground) for a, z in edge(b)))
         warning, rest, *_ = BLOWS[b]
         guest("strikes_%d" % b, score("last", b), score("blow", 0), score("jaws", -rest), score("brace", 0), score("after", 7), score("still", 0) if b != WAVE else score("sea", 0),
@@ -249,8 +253,8 @@ def functions():
           "execute if %s %s" % (on("held", str(DAZED)), put_on(0, -14, 0)),
           "execute if %s %s" % (on("held", str(LIT)), put_on(16, 6, 0)),
           "execute unless %s run return 0" % on("held", "0"),
-          "execute unless %s run return run function %s" % (on("blow", "0"), fn("winds_up")),
-          "execute if %s run return run function %s" % (on("after", "1.."), fn("follows")),
+          "execute unless %s %s run return run function %s" % (on("blow", "0"), AIMED, fn("winds_up")),
+          "execute if %s %s run return run function %s" % (on("after", "1.."), AIMED, fn("follows")),
           *("execute if %s %s" % (on("gait", str(k + 1)), put_on(*w)) for k, w in enumerate(sway)))
     # the body says which blow is coming, and where it goes
     m = lambda what, a, b, *pose: "execute if %s if %s %s" % (on("blow", str(what)), on("jaws", "%s..%s" % (a, b)), put_on(*pose))
@@ -464,7 +468,7 @@ def part():
             cond("guest-falls", STATE % "3", "score {{score:state/up-guest}} matches 0"),
             *(cond("guest-coat-%d" % n, STATE % "3", on("beat", "1"), on("coats", str(n)), on("settled", "4..")) for n in (3, 2, 1)),
             *(cond("guest-hurts-%d" % n, STATE % "2..3", "score @s ht_bitten matches %d" % k, subject="player", note="A blow of its has caught this player: guest/strikes, guest/ring, guest/wave.") for k, n in HURTS.items()),
-            cond("guest-braces", STATE % "3", on("brace", "1")), cond("guest-rushes", STATE % "3", on("rush", "1")),
+            *(cond("guest-braces-%d" % k, STATE % "3", on("brace", str(k))) for k in (1, 2)), cond("guest-rushes", STATE % "3", on("rush", "1")),
             cond("guest-mild", STATE % "2..3", on("mild", "1"), note="Its body's own blows take nothing: the bite is guest/bites. The score goes 1, 2, 1, so that this comes true again every four ticks."),
             cond("guest-dines", *["score {{score:state/guest}} matches 3"], on("held", str(FED)), on("beat", "1")),
             cond("guest-glares", STATE % "3", on("glare", "1")),
@@ -486,7 +490,7 @@ def part():
             *coats, always("guest-mild", lay(["guest"], "weakness", 1, 5)), always("guest-dines", slow(2)),
             always("guest-glares", lay(["guest"], "slowness", 3, 4)),
             *(dict(always("guest-hurts-%d" % n, [{"type": "damage", "amount": n, "damage_type": "generic"}]), audience="presser") for n in HURTS.values()),
-            always("guest-braces", lay(["guest"], "slowness", 2, 6)), always("guest-rushes", lay(["guest"], "speed", 2, 0)),
+            *(always("guest-braces-%d" % k, lay(["guest"], "slowness", t, 6)) for k, t in ((1, 2), (2, 1))), always("guest-rushes", lay(["guest"], "speed", 2, 0)),
             dict(always("guest-forgets", [{"type": "damage", "amount": 1, "damage_type": "generic", "by": "actor", "audience": {"wave": "wave/guest"}}]), audience="presser"),
             always("guest-lost", under), *(always("guest-meets-%d" % n, lay(["guest"], "absorption", 3600, a)) for n, a in helpers.items()),
             always("guest-lies", [run("night/guest/lies")]), always("guest-stirs", [clip("guest", "stir"), say("The water round it is moving.", "actionbar")]),

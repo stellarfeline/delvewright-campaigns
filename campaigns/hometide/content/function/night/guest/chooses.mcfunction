@@ -4,8 +4,6 @@ scoreboard players set in-2 ht_night 0
 execute rotated ~ 0 positioned ^0 ^1 ^1.5 if entity @a[distance=..2.6,gamemode=adventure] run scoreboard players set in-1 ht_night 1
 execute rotated ~ 0 positioned ^-2.6 ^1 ^2.2 if entity @a[distance=..2.4,gamemode=adventure] run scoreboard players set in-1 ht_night 1
 execute rotated ~ 0 positioned ^2.6 ^1 ^2.2 if entity @a[distance=..2.4,gamemode=adventure] run scoreboard players set in-1 ht_night 1
-execute rotated ~ 0 positioned ^-1.3 ^1 ^4 if entity @a[distance=..2.2,gamemode=adventure] run scoreboard players set in-1 ht_night 1
-execute rotated ~ 0 positioned ^1.3 ^1 ^4 if entity @a[distance=..2.2,gamemode=adventure] run scoreboard players set in-1 ht_night 1
 execute rotated ~ 0 positioned ^-4.4 ^1 ^-1 if entity @a[distance=..3,gamemode=adventure] run scoreboard players set in-2 ht_night 1
 execute rotated ~ 0 positioned ^4.4 ^1 ^-1 if entity @a[distance=..3,gamemode=adventure] run scoreboard players set in-2 ht_night 1
 execute rotated ~ 0 positioned ^-4.2 ^1 ^-5.5 if entity @a[distance=..3.3,gamemode=adventure] run scoreboard players set in-2 ht_night 1

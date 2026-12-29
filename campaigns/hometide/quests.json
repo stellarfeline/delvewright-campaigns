@@ -1931,11 +1931,19 @@
         ]
       },
       {
-        "id": "condition/guest-braces",
+        "id": "condition/guest-braces-1",
         "subject": "party",
         "test": [
           "if score {{score:state/guest}} matches 3",
           "if score brace ht_night matches 1"
+        ]
+      },
+      {
+        "id": "condition/guest-braces-2",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/guest}} matches 3",
+          "if score brace ht_night matches 2"
         ]
       },
       {
@@ -72666,9 +72674,29 @@
             "type": "give-effect"
           }
         ],
-        "id": "trigger/guest-braces",
+        "id": "trigger/guest-braces-1",
         "on": {
-          "condition": "condition/guest-braces",
+          "condition": "condition/guest-braces-1",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "amplifier": 6,
+            "audience": {
+              "wave": "wave/guest"
+            },
+            "effect": "minecraft:slowness",
+            "hide_particles": true,
+            "seconds": 1,
+            "type": "give-effect"
+          }
+        ],
+        "id": "trigger/guest-braces-2",
+        "on": {
+          "condition": "condition/guest-braces-2",
           "on": "when"
         },
         "once": false
