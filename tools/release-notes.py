@@ -181,7 +181,7 @@ def render(facts: Facts, image: str, version: str, has_pack: bool, prerelease: b
     noun = "player" if facts.players.strip() == "1" else "players"
     out.append(f"For {facts.players} {noun}, {facts.playtime}.\n")
     if facts.gallery:
-        out.append(f"More pictures: [the gallery]({files.format(view='blob')}/GALLERY.md).\n")
+        out.append(f"[Gallery]({files.format(view='blob')}/GALLERY.md)\n")
     out.append("### Host it\n")
     out.append("```")
     out.append(f"docker run -it -p 25565:25565 -e EULA=TRUE {image}:v{version}")

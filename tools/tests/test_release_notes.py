@@ -194,7 +194,7 @@ class ReleaseNotes(unittest.TestCase):
         self.assertTrue(res.stdout.startswith(
             f"## A Camp\n\n![The camp by day](https://github.com/someone/delves/raw/{at}"
             f"/media/camp.jpg)\n\nA short walk among the trees.\n"), res.stdout)
-        self.assertIn(f"https://github.com/someone/delves/blob/{at}/GALLERY.md", res.stdout)
+        self.assertIn(f"\n[Gallery](https://github.com/someone/delves/blob/{at}/GALLERY.md)\n", res.stdout)
         self.assertNotIn("later.jpg", res.stdout)
 
     def test_a_picture_that_is_not_there_reds(self) -> None:
