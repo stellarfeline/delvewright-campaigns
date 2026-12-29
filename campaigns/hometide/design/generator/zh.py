@@ -472,7 +472,7 @@ says({
     "Kelda": "凯尔达",
     "Bother a sleeping cat until she wakes up properly.": "去烦一只睡觉的猫，烦到她彻底醒了为止。",
     "Hear the cat's name, and take down the sheet in her sun before supper.": "听猫报上名字，开席前收掉挡她太阳的床单。",
-    "Three things that are not fish.": "三样不是鱼的东西。",
+    "Three things laid on a bench.": "往长凳上放三样东西。",
     "A door, three times.": "一扇门，开三回。",
     "The red blanket, spread in the castle's highest yard.": "红毯子，铺到古堡最高的院子里。",
     "A dish that is not it.": "一盘不对的菜。",

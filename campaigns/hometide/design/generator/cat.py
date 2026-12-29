@@ -9,6 +9,7 @@ What is laid on the bench is shown there as the thing it is, and is never taken.
 `kelda-door` the times the cooper's door has been opened for her. They are scores and not flags for the reason `devices.py`
 gives: her steps may be done in any order beside the day's and the night's, and each flag more is an order to search. The few flags
 there are say how far she has got, for what she says to who asks her again."""
+import json, math, os
 import stagecraft as sc
 from acts import *
 from catscene import scene as breakfast
@@ -28,13 +29,15 @@ LINES = [t("Prrrrrr…", "呼噜噜……"),
          t("Have you nothing to do, or only nothing in your hands?", "你是没事干，还是手闲着？")]
 NINTH = t("Kelda. That's the cat's name. Remember it or don't. That bedsheet is in the cat's sun. Take it down. Don't come back after.",
           "凯尔达。猫的名字，爱记不记。那条床单挡着猫的太阳，去收了。收完别回来。")
-FISH = t("(There is a fish painted in the bottom of an empty dish. She looks at the fish, and then at you.)", "（一只空碟子，碟底画着条鱼。她看看鱼，又看看你。）")
+PUT = t("(She sits down by the empty bench, and looks at it, and then at your hands.) Put it there.", "（她蹲在空凳子旁边，看看凳子，又看看你手里。）放这儿。")
 FELL = breakfast.lines.FELL
 WAITS = t("Never mind. The cat will wait.", "算了。猫等着。")
 DOOR = t("(She looks at the door, and then at you.)", "（她看看门，又看看你。）")
 LOOKING = t("The cat was only looking.", "猫就看看。")
 FOLDED = t("(A red blanket, folded. She looks at it, and then at you.)", "（一条红毯子，叠得好好的。她看看毯子，又看看你。）")
 HUNGRY = t("Hungry.", "饿了。")
+HURRY = t("(She sits and looks round at you.) Well? The cat is cold.", "（她蹲在那儿，回头看你。）走啊。猫冷。")
+GOES = t("The cat gets up and goes, back to where she slept in the sun.", "猫起身走了，回她白天晒太阳睡觉的地方去。")
 # What she says to who asks again. She has no quest and gives no orders; but whoever listens knows what to do.
 EMPTY = t("(She pats the empty bench with one paw, and looks at your hands.) There is nothing on this. The cat does not like it empty.",
           "（她伸爪拍拍空凳子，又看看你的手。）空的。猫不爱看它空着。")
@@ -62,6 +65,13 @@ PERSONA = ("a large grey cat", "a warm place and no conversation", "short, in th
 SPOT = at("cat-spot")
 RUNS = 0.45  # blocks a tick: a player at a run does 0.28
 OPENING, FISHING, SUPPER, SPREADING = 1, 2, 3, 4
+# By night she leads: from the castle to the pond by the road, the square and the street, and at every bend she sits and waits.
+LEADS, HEARS = 0.27, 9  # blocks a tick, as fast as a player at a run; how near one is when she goes on
+WAY = [("stop-courtyard", (215, 164, 103)), ("castle-gate", (246, 164, 80)), ("bridge", (246, 164, 52)), ("node-road-top", (184, 164, 29)),
+       ("node-road-45", (123, 164, 38)), ("node-road-42", (108, 156, 59)), ("node-road-36", (54, 148, 62)), ("node-road-33", (54, 140, 102)),
+       ("node-road-28", (95, 132, 107)), ("node-road-24", (123, 124, 126)), ("node-road-20", (108, 116, 155)), ("node-road-15", (61, 108, 155)),
+       ("node-road-11", (54, 100, 198)), ("node-road-6", (95, 92, 203)), ("node-road-2", (123, 84, 222)), ("walk-1", (122, 82, 266)),
+       ("node-street-3", (122, 78, 312)), ("node-flight-5", (122, 74, 346)), ("node-lane-5", (147, 74, 357)), ("cat-spot", (183, 74, 374))]
 # beside the door, never in front of it: a hand that reaches for the door would find her instead
 BY_THE_DOOR, HER_STONE, HER_PLACE = at("cat-door", 1, 0, 1), at("cat-slab"), at("fire-quay", 1, 0, 2)
 EVERY = 11  # half seconds from one asking to the next
@@ -153,6 +163,62 @@ def functions():
     sc.write("kelda/spread", ["# Two blocks and a half each way, and not a crease in it."] + cloth)
 
 
+def way_home():
+    """What she leaves on the ground, leg by leg, as she passes: a wet print that gleams, and stays till she has had her supper."""
+    S, count = sc.S, lambda name, v, how="set": "scoreboard players %s kelda-%s %s %d" % (how, name, sc.S, v)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "way_home.json")) as f:
+        prints = json.load(f)["prints"]
+    nearest = lambda c: min(range(len(prints)), key=lambda i: math.dist(prints[i][:3], (c[0] + 0.5, c[1], c[2] + 0.5)))
+    ends = [0] + [nearest(c) for _, c in WAY]
+    for k, (anchor, (ax, ay, az)) in enumerate(WAY):
+        leg = prints[ends[k]:ends[k + 1]]
+        path = sc.Timeline("kelda/leads_%d" % k, 24 + int(3.6 * len(leg) / LEADS))
+        path.on(0, count("lead", 0), count("near", 0))
+        wet = {}
+        for i, (x, y, z, yaw) in enumerate(leg):
+            cell, a = [math.floor(v) for v in (x, y, z)], math.radians(-yaw + 180) / 2
+            half = [0.5 * (math.cos(2 * a) + math.sin(2 * a)), 0.5 * (math.cos(2 * a) - math.sin(2 * a))]
+            where = [x - cell[0] - 0.5 - half[0], y - cell[1] + 0.012, z - cell[2] - 0.5 - half[1]]
+            if i % 4 == 0:
+                four = "kelda/prints_%d_%d" % (k, i // 4)
+                wet[four] = []
+                path.on(8 + int((i + 2) * 3.3 / LEADS), "function " + sc.own(four))
+            wet[four].append(sc.placed(
+                "summon minecraft:block_display ~%d ~%d ~%d {Tags:[\"ht_print\"],block_state:{Name:\"minecraft:lime_stained_glass\"},brightness:{block:11,sky:4},"
+                "transformation:{translation:[%.3ff,%.3ff,%.3ff],left_rotation:[0f,%.4ff,0f,%.4ff],right_rotation:[0f,0f,0f,1f],scale:[1f,0.004f,1f]}}"
+                % (cell[0] - ax, cell[1] - ay, cell[2] - az, *where, math.sin(a), math.cos(a)), anchor))
+        path.save()
+        for four, lines in wet.items():
+            sc.write(four, lines)
+        sc.write("kelda/waits_%d" % (k + 1), ["# She is at this bend, and looks round for whoever comes after her.", count("lead", k + 1), count("near", 0), count("call", 0),
+                                               "schedule function %s 10t" % sc.own("kelda/listens")])
+    sc.write("kelda/listens", ["# Twice a second while she waits: is anybody near, here or farther on? Every four seconds she calls.",
+                               "execute unless %s run return 0" % score("lead", "1..").removeprefix("if "), count("call", 1, "add")]
+             + ["execute %s positioned {{pos:anchor/%s}} if entity @a[gamemode=adventure,distance=..%d] run %s" % (score("lead", "1..%d" % (k + 1)), a, HEARS, count("near", 1))
+                for k, (a, _) in enumerate(WAY)]
+             + ["execute %s %s positioned {{pos:anchor/%s}} run playsound minecraft:entity.cat.stray_ambient neutral @a ~ ~ ~ 3 0.8" % (score("lead", str(k + 1)), score("call", "8"), a)
+                for k, (a, _) in enumerate(WAY[:-1])]
+             + ["execute %s run %s" % (score("call", "8.."), count("call", 0)), "schedule function %s 10t" % sc.own("kelda/listens")])
+
+
+def leg(k):
+    """From where she sits to the next bend; the last one is where the bench is."""
+    id, (anchor, _) = "kelda-yard", WAY[k]
+    arrives = [leave(id), *comes("kelda-hungry")] if k == len(WAY) - 1 else [run("day/kelda/waits_%d" % (k + 1)), pose("sitting", id), face("watch", id), voice("stray_ambient", anchor, 2.0)]
+    return [pose("standing", id), run("day/kelda/leads_%d" % k), walks(id, SPOT if k == len(WAY) - 1 else at(anchor), *arrives, speed=LEADS)]
+
+
+def leading():
+    """Her way home is a quest nobody is told of, a step at each bend; what she does after each is the next leg."""
+    ks = range(1, len(WAY))
+    where = lambda k: {"walk-1": "street-1", "stop-courtyard": "castle", "castle-gate": "castle", "bridge": "castle"}.get(WAY[k][0], WAY[k][0].removeprefix("node-"))
+    return ([counts("she-is-followed-%d" % k, score("lead", str(k)), score("near", "1")) for k in ks],
+            quest("the-cats-way", 2, "She goes back to the pond, and waits at every bend.", [
+                hidden("when", "follow-her-%d" % k, where(k - 1), ["the-town-is-a-ruin"], condition="condition/she-is-followed-%d" % k,
+                       **({"after": ["obj/follow-her-%d" % (k - 1)]} if k > 1 else {})) for k in ks],
+                "the-cats-blanket", optional=True, after_each={"follow-her-%d" % k: leg(k) for k in ks[:-1]}, done=leg(ks[-1])))
+
+
 def asks(id, *test):
     return counts(id, score("clock", 0), *test)
 
@@ -222,6 +288,8 @@ def door():
 
 def part():
     functions()
+    way_home()
+    sc.write("kelda/dries", ["kill @e[type=minecraft:block_display,tag=ht_print]"])
     n = len(LINES)
     # what she does once you have walked away
     ways = {1: [voice("purr", "cat-spot", 1.0, 0.9)], 3: [voice("purr", "cat-spot", 1.0, 0.9)], 6: [face(("cat-spot", 0, 0, -4), "cat"), sound("block.grass.hit", "cat-spot", 1.0, 0.7)],
@@ -230,6 +298,7 @@ def part():
     lies = [{"at": HER_PLACE, "doing": "unchanged", "dialogue": "unchanged"}]  # she may still be at the pond: she answers as she did
     conditions, triggers, play = door()
     she_asks, acts = asking()
+    followed, way = leading()
     so_far = [counts(f, score(*test)) for f, test in SO_FAR.items()]
     purrs = [stands(SPOT, "only a cat, once supper is served", [LINES[0]], ["feast-begun"])]
     nap = [hidden("talk-to", "purr-%d" % (i + 1), "pond", npc="npc/cat", **BY_DAY) for i in range(n)]
@@ -245,7 +314,7 @@ def part():
                     flag("sheet-down"), clip("sheet", "bare"), {"type": "set-block", "anchor": "anchor/cat-sheet", "block": "minecraft:air"},
                     sound("block.wool.break", "cat-sheet", 1.2, 0.8), wants(FISHING), face(("cat-sheet",)), steps((40, [voice("purr", "cat-spot", 0.8, 0.9), face("watch")]))]),
             # by day or by night, in the same places
-            quest("the-cats-fish", 1, "Three things that are not fish.", [hidden("when", "three-not-fish", "pond", condition="condition/three-not-fish")],
+            quest("the-cats-fish", 1, "Three things laid on a bench.", [hidden("when", "three-not-fish", "pond", condition="condition/three-not-fish")],
                   "the-cats-sun", optional=True, done=[
                       party(say(WAITS, "actionbar")), wants(0), pose("standing"),
                       steps((50, [walks("kelda", BY_THE_DOOR, wants(OPENING), face(("cat-door",)), pose("sitting"), voice("stray_ambient", "cat-door"))]))]),
@@ -260,11 +329,12 @@ def part():
                 "the-cats-door", ["the-cats-door", "the-turn"], optional=True, done=[
                     wants(0), run("day/kelda/spread"), sound("block.wool.place", "cat-blanket", 1.4, 0.7), face(("cat-blanket",), "kelda-yard"),
                     steps((30, [face("watch", "kelda-yard"), voice("purr", "cat-slab", 1.0, 0.9)]),
-                          (500, [pose("standing", "kelda-yard"), walks("kelda-yard", SPOT, leave("kelda-yard"), *comes("kelda-hungry"), speed=RUNS)]))]),
+                          (500, [party(say(GOES)), *leg(0)]))]),
+            way,
             quest("the-cats-supper", 2, "A dish that is not it.", [
                 hidden("talk-to", "hungry", "pond", ["the-town-is-a-ruin"], npc="npc/kelda-hungry"),
                 hidden("when", "bring-a-dish", "pond", ["the-town-is-a-ruin"], condition="condition/not-the-main-course", after=["obj/hungry"])],
-                "the-cats-blanket", optional=True, after_each={"hungry": [flag("cat-hungry"), wants(SUPPER)]}, done=[wants(0)]),
+                "the-cats-way", optional=True, after_each={"hungry": [flag("cat-hungry"), wants(SUPPER)]}, done=[wants(0), run("day/kelda/dries")]),
             quest("the-cats-walk", 2, "She is at the last fire before the party is.", [hidden("when", "the-last-fire-is-lit", "quay", condition="condition/quay-is-lit")],
                   "the-cats-supper", ["the-cats-supper", "the-rush"], optional=True, done=[
                       pose("standing", "kelda-hungry"), walks("kelda-hungry", HER_PLACE, pose("sitting", "kelda-hungry"), flag("by-the-last-fire"), speed=0.3)]),
@@ -283,25 +353,25 @@ def part():
                 "the-cats-sun": GONE}, "Cat", later=False),
             she("kelda", SPOT, {
                 "the-cats-sun": [stands(SPOT, "awake, and put out about a bedsheet", "kelda-name", forbids=["feast-begun"]), *purrs],
-                "the-cats-fish": hints(SPOT, "beside an empty bench", ("kelda-fish", None), ("kelda-empty", "asked-at-the-bench"), ("kelda-another", "one-fell"), ("kelda-one-more", "two-fell")),
+                "the-cats-fish": hints(SPOT, "beside an empty bench", ("kelda-bench", None), ("kelda-empty", "asked-at-the-bench"), ("kelda-another", "one-fell"), ("kelda-one-more", "two-fell")),
                 "the-cats-door": hints(BY_THE_DOOR, "beside a shut door", ("kelda-door", None), ("kelda-hands", "asked-at-the-door"), ("kelda-draught", "opened-once"), ("kelda-again", "opened-twice")),
                 "the-cats-blanket": GONE}),
-            she("kelda-yard", HER_STONE, {"the-cats-blanket": [stands(HER_STONE, "beside a folded blanket, in the sun", "kelda-warm", forbids=["the-town-is-a-ruin"]), *hints(HER_STONE, "beside a folded blanket", ("kelda-yard", "the-town-is-a-ruin"), ("kelda-hard", "asked-at-the-blanket"))], "the-cats-supper": GONE}),
+            she("kelda-yard", HER_STONE, {"the-cats-blanket": [stands(HER_STONE, "beside a folded blanket, in the sun", "kelda-warm", forbids=["the-town-is-a-ruin"]), *hints(HER_STONE, "beside a folded blanket", ("kelda-yard", "the-town-is-a-ruin"), ("kelda-hard", "asked-at-the-blanket"))], "the-cats-way": [stands(HER_STONE, "on her way back to the pond, waiting at the bends", "kelda-hurry")], "the-cats-supper": GONE}),
             she("kelda-hungry", SPOT, {"the-cats-supper": hints(SPOT, "by the ruined pond, hungry", ("kelda-hungry", None), ("kelda-stares", "cat-hungry")),
                                        "the-cats-walk": [stands(SPOT, "by the ruined pond, waiting", "kelda-later")], "the-cats-place": [stands(HER_PLACE, "in the party's place by the fire", "kelda-fire")],
                                        "the-street": pond, "the-guest": lies, "the-evening": lies,
                                        **{q: [stands(HER_PLACE, "in the party's place by the fire", "kelda-fire")] for q in ("the-cats-breakfast", "the-cats-word")}})],
         "dialogues": [
             talk("cat", *(node("cat-%d" % (i + 1), line, option(AWAY, "purr-%d" % (i + 1))) for i, line in enumerate(LINES))),
-            talk("kelda", node("kelda-name", NINTH, option(AWAY, "kelda")), node("kelda-fish", FISH, asked("bench")), *(node(n, words, option(AWAY)) for n, words in (("kelda-empty", EMPTY), ("kelda-another", ANOTHER), ("kelda-one-more", ONE_MORE))),
+            talk("kelda", node("kelda-name", NINTH, option(AWAY, "kelda")), node("kelda-bench", PUT, asked("bench")), *(node(n, words, option(AWAY)) for n, words in (("kelda-empty", EMPTY), ("kelda-another", ANOTHER), ("kelda-one-more", ONE_MORE))),
                  node("kelda-door", DOOR, asked("door")), *(node(n, words, option(AWAY)) for n, words in (("kelda-hands", YOU_DO_IT), ("kelda-draught", DRAUGHT), ("kelda-again", AGAIN)))),
-            talk("kelda-yard", node("kelda-yard", FOLDED, asked("blanket")), node("kelda-warm", NOT_YET, option(AWAY)), node("kelda-hard", HARD, option(AWAY))),
+            talk("kelda-yard", node("kelda-yard", FOLDED, asked("blanket")), node("kelda-warm", NOT_YET, option(AWAY)), node("kelda-hard", HARD, option(AWAY)), node("kelda-hurry", HURRY, option(AWAY))),
             talk("kelda-hungry", node("kelda-hungry", HUNGRY, option(AWAY, "hungry")), node("kelda-stares", STARES, option(AWAY)), node("kelda-later", LATER, option(AWAY)), node("kelda-fire", LINES[0], option(AWAY)))],
         "conditions": [counts("three-not-fish", score("fallen", "3..")), counts("not-the-main-course", score("refused", "1")),
                        counts("bench-is-free", score("wants", "2..3"), score("bench", 0)), counts("she-wants-a-fish", score("wants", FISHING)),
                        counts("she-wants-supper", score("wants", SUPPER)),
                        {"id": "condition/quay-is-lit", "subject": "party", "test": [flag_set("quay-fire-lit")]},
-                       {"id": "condition/the-cat-is-there", "subject": "party", "test": ["if entity {{body:npc/cat}}"]}, *conditions, *she_asks, *so_far],
+                       {"id": "condition/the-cat-is-there", "subject": "party", "test": ["if entity {{body:npc/cat}}"]}, *conditions, *she_asks, *so_far, *followed],
         "triggers": [bench(), *triggers, *acts,
                      *({"id": "trigger/" + f, "on": {"on": "when", "condition": "condition/" + f}, "once": True, "effects": [flag(f)]} for f in SO_FAR),
                      {"id": "trigger/the-cat-is-there", "on": {"on": "when", "condition": "condition/the-cat-is-there"}, "once": True, "effects": [pose("sitting", "cat"), built("sheet")]}],

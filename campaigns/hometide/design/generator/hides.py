@@ -97,9 +97,19 @@ def light(x, y, n=128):
     return (255, 244, 214, round(165 * (1 - out) ** 1.1 * (0.45 + 0.55 * math.exp(-3 * out)) * math.exp(-(off / (0.06 + 0.36 * out) * 1.9) ** 2)))
 
 
+def print_(x, y):
+    """Two wet prints of a cat's foot, one before the other: a pad and four toes each. Its way is up the picture."""
+    for px, py in ((23, 45), (41, 17)):
+        u, v = x - px, y - py
+        d = min((u / 6.0) ** 2 + ((v - 3) / 4.6) ** 2, *(((u - a) / 2.3) ** 2 + ((v - b) / 3.0) ** 2 for a, b in ((-7, -3), (-2.6, -7), (2.6, -7), (7, -3))))
+        if d < 1:
+            return (150, 205, 214, 215) if d > 0.55 else (96, 150, 168, 175)
+    return CLEAR
+
+
 PICTURES = {"blank": "entity/zombie/zombie", "blank-thrower": "entity/zombie/drowned", "blank-named": "entity/zombie_villager/zombie_villager",
             "blank-weed": "entity/zombie/drowned_outer_layer", "house-door": "entity/shield_base_nopattern",
-            "light": "block/magenta_stained_glass"}  # a glass that stands nowhere in the town
+            "light": "block/magenta_stained_glass", "print": "block/lime_stained_glass"}  # two glasses that stand nowhere in the town
 TEXTURES = [{"id": k, "replaces": "minecraft:" + v, "license": {
     "source": "original", "spdx": "original", "note": "Original picture painted by design/generator/hides.py."}}
     for k, v in PICTURES.items()]
@@ -112,3 +122,4 @@ def write():
     png("blank-weed", 64, 64, weed)
     png("house-door", 64, 64, door)
     png("light", 128, 128, light)
+    png("print", 64, 64, print_)

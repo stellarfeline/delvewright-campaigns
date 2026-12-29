@@ -1,0 +1,1 @@
+execute positioned {{pos:anchor/node-road-top}} run summon minecraft:block_display ~4 ~0 ~1 {Tags:["ht_print"],block_state:{Name:"minecraft:lime_stained_glass"},brightness:{block:11,sky:4},transformation:{translation:[-0.300f,0.012f,0.500f],left_rotation:[0f,0.7071f,0f,0.7071f],right_rotation:[0f,0f,0f,1f],scale:[1f,0.004f,1f]}}

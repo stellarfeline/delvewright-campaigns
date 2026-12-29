@@ -71,7 +71,7 @@ MARKS = {
     # Sets, out past the shoals where nobody rows: laid by the endings that show them (`sets.py`).
     "shoals": {
         "later-stand": ((221, 64, 607), "south", "a year later: where the party stands on the quay"),
-        "later-guest": ((221, 64, 612), "north", "a year later: the first of the new guests, just off the boat"),
+        "later-guest": ((221, 65, 612), "north", "a year later: the first of the new guests, just off the boat; the mark is at her chest"),
         "later-boat": ((217, 63, 634), "north", "a year later: the deck of the boat they came in"),
         "later-grindstone": ((172, 64, 611), "south", "a year later: the grindstone before the smithy"),
         "later-yard": ((172, 64, 613), "north", "a year later: where the new guest stands to sharpen"),
