@@ -38,6 +38,7 @@ STAGGER, FLOORED, FED, DAZED, LIT = 1, 2, 3, 4, 5  # `held`
 BODY = "{{body:wave/guest}}"
 PARTS = "@e[type=minecraft:block_display,tag=ht_guest,limit=250]"
 AIM = "@e[type=minecraft:marker,tag=ht_guest_aim,limit=1]"  # which way it means the blow under way
+LINE = "@e[type=minecraft:marker,tag=ht_guest_line,limit=1]"  # runs ahead of the wave and marks its way
 AIMED = "rotated as " + AIM
 TEXTURE = {"id": "guest-body", "replaces": "minecraft:entity/illager/vindicator", "license": {
     "source": "original", "spdx": "original", "note": "An empty 64x64 picture: the body under the Guest's own parts."}}
@@ -113,7 +114,7 @@ def made():
                        ",data:{shut:%s,open:%s}" % (nbt(shut), nbt(wide)) if moves else ""))
     for n in (1, 2, 3):
         out.append("execute unless %s run kill @e[type=minecraft:block_display,tag=ht_guest_coat-%d]" % (on("coats", "%d.." % n), n))
-    out += ["execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:[\"ht_guest_sea\",\"ht_guest_%s\"]}" % k for k in ("ring", "wave", "aim")]
+    out += ["execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:[\"ht_guest_sea\",\"ht_guest_%s\"]}" % k for k in ("ring", "wave", "line", "aim")]
     guest("made", *out)
 
 
@@ -168,7 +169,8 @@ def blows():
         guest("means_%d" % b, score("blow", b), score("jaws", 0), "scoreboard players add turns %s 1" % S, *([score("turns", 0)] if b == SLAM else []),
               score("brace", 2 if b == BITE else 1), "# From here on it neither walks nor turns.",
               "execute %srotated ~ 0 run tp %s ~ ~ ~ ~ ~" % ("facing entity @p[distance=8..,gamemode=adventure] feet " if b == WAVE else "", AIM), *(["function " + fn("mouth_open")] if b == BITE else []))
-        guest("shows_%d" % b, *(["# The way the wave will run.", score("line", RUNS), "execute rotated ~ 0 positioned ^ ^ ^5.1 run function " + fn("line")] if b == WAVE else [
+        guest("shows_%d" % b, *(["# The way the wave will run.", score("line", 1), "execute rotated ~ 0 positioned ^ ^ ^4 run tp %s ~ ~ ~ ~ ~" % LINE,
+                                 *["execute if %s as %s at @s run function %s" % (on("line", "1"), LINE, fn("line"))] * RUNS] if b == WAVE else [
             "# The edge of the ground it means.", *("execute rotated ~ 0 positioned ^%g ^ ^%g run function %s" % (a, z, fn("mark_at")) for a, z in edge(b))]))
         warning, rest, *_ = BLOWS[b]
         guest("strikes_%d" % b, score("last", b), score("blow", 0), score("jaws", -rest), score("brace", 0), score("after", 7), score("still", 0) if b != WAVE else score("sea", 0),
@@ -180,11 +182,11 @@ def blows():
                 WAVE: [here("item.trident.riptide_3", 2, 0.6), "execute rotated ~ 0 positioned ^ ^ ^4 run tp @e[type=minecraft:marker,tag=ht_guest_wave,limit=1] ~ ~ ~ ~ ~", score("wave", 1)]}[b])
     guest("mark_at", "# Here, on whatever ground there is.", *on_ground("mark_on"))
     guest("mark_on", "# Something that shines by itself: the ground there is dark.", "particle minecraft:glow_squid_ink ~ ~0.2 ~ 0 0 0 0 1 force")
-    guest("line", "# One step of the wave's way, over the ground as the wave goes over it (`runs_on`).",
-          "execute %s %s positioned ~ ~-1 ~ run return run function %s" % (free % 0.2, free % -0.8, fn("line_on")), "execute %s %s run return 0" % (none % 0.2, none % 1.2),
-          "execute %s positioned ~ ~1 ~ run return run function %s" % (none % 0.2, fn("line_on")), "function " + fn("line_on"))
-    guest("line_on", *("execute positioned ^%g ^ ^%g run function %s" % (s * WIDE * 0.85, a, fn("mark_at")) for s in (-1, 1) for a in (0, 0.55)), "scoreboard players remove line %s 1" % S,
-          "execute if %s positioned ^ ^ ^1.1 run function %s" % (on("line", "1.."), fn("line")))
+    # one step of 1.1 blocks over the ground, up or down with it: the wave goes by it, and before it its marks, so what is marked is what it runs over
+    goes = lambda wall: ["tp @s ^ ^ ^1.1", "execute at @s %s %s run tp @s ~ ~-1 ~" % (free % 0.2, free % -0.8),
+                         "execute at @s %s %s run return run %s" % (none % 0.2, none % 1.2, wall), "execute at @s %s run tp @s ~ ~1 ~" % (none % 0.2)]
+    guest("line", "# One step of the wave's way, marked.", *goes(score("line", 0)),
+          *("execute at @s positioned ^%g ^ ^%g run function %s" % (s * WIDE * 0.85, a, fn("mark_at")) for s in (-1, 1) for a in (0, 0.55)))
     guest("ring", "# It runs out along the ground, and passes under whoever is in the air.",
           *("execute if %s at @e[type=minecraft:marker,tag=ht_guest_ring,limit=1] run function %s" % (on("ring", str(k + 1)), fn("ring_%d" % k)) for k in range(len(RING))),
           "scoreboard players add ring %s 1" % S, "execute if %s run %s" % (on("ring", "%d.." % (len(RING) + 1)), score("ring", 0)))
@@ -198,9 +200,7 @@ def blows():
     guest("wave", "execute as @e[type=minecraft:marker,tag=ht_guest_wave,limit=1] at @s run function " + fn("runs_on"), "execute if %s run scoreboard players add wave %s 1" % (on("wave", "1.."), S),
           "execute if %s run %s" % (on("wave", "%d.." % (RUNS + 1)), score("wave", 0)))
     guest("breaks_up", "# Against a wall.", score("wave", 0), "particle minecraft:splash ~ ~1 ~ 1.2 1 1.2 0.3 120 force", "execute at @s run playsound minecraft:entity.generic.splash hostile @a ~ ~ ~ 1 0.8")
-    guest("runs_on", "# As the wave: on over the ground, a step up or down with it.", "tp @s ^ ^ ^1.1",
-          "execute at @s if block ~ ~0.2 ~ #minecraft:replaceable if block ~ ~-0.8 ~ #minecraft:replaceable run tp @s ~ ~-1 ~", "execute at @s unless block ~ ~0.2 ~ #minecraft:replaceable unless block ~ ~1.2 ~ #minecraft:replaceable run return run function %s" % fn("breaks_up"),
-          "execute at @s unless block ~ ~0.2 ~ #minecraft:replaceable run tp @s ~ ~1 ~",
+    guest("runs_on", "# As the wave.", *goes("function " + fn("breaks_up")),
           "execute at @s positioned ~ ~1 ~ as @a[distance=..%g,gamemode=adventure] %s" % (WIDE, hit(2)),
           *("execute at @s positioned ^%g ^0.3 ^ run particle minecraft:%s ~ ~ ~ 0.3 %g 0.3 0.05 %d force" % (a, k, h, n) for a in (-1.4, -0.5, 0.5, 1.4) for k, h, n in (("splash", 0.5, 22), ("cloud", 0.3, 2))),
           "execute at @s run playsound minecraft:entity.player.splash hostile @a ~ ~ ~ 0.7 0.6")
