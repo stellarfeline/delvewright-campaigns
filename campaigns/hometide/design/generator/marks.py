@@ -47,7 +47,7 @@ MARKS = {
         "boat": ((118, 63, 489), "west", "the deck of the party's boat, at the end of its jetty"),
         "boat-aground": ((118, 58, 489), "west", "the same deck when the tide is out"),
         "lock": ((123, 56, 487), "north", "the lock on the harbour floor, on the chain beside the boat"),
-        "at-the-lock": ((123, 55, 485), "south", "the mud before the lock, where whoever carries the sail stands with it"),
+        "at-the-lock": ((122, 56, 483), "south", "the mud before the lock, up from the last of the water, where whoever carries the sail stands with it"),
         "guest-stand": ((128, 55, 493), "north", "where the Guest of Honour stands and waits"),
         "guest-shore": ((135, 63, 472), "west", "the harbour's shore, dry in both tides: where the Guest's body is seated"),
         "harbour-floor": ((122, 57, 478), "south", "the harbour floor at the foot of the slip, clear of the boat's bow"),

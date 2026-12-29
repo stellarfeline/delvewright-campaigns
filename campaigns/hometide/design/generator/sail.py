@@ -52,7 +52,10 @@ def functions():
              % (state(b), *(m - d / 2 for m, d in zip(mid, size)), *size) for b, size, mid in ROLL]
     at = "execute positioned {{pos:anchor/sail}} run "
     write("begins", "# It comes down off its yard, into the arms of whoever let it down.", "scoreboard objectives add %s dummy" % S,
-          "scoreboard objectives add ht_sail_says dummy", "scoreboard objectives add ht_sail_shot minecraft.used:minecraft.crossbow", "function " + own("away"), n("state", 1),
+          "scoreboard objectives add ht_sail_says dummy", "scoreboard objectives add ht_sail_shot minecraft.used:minecraft.crossbow", "function " + own("away"),
+          "# Nobody is there to take it while a scene holds everybody: it waits for the first who is back, unless the boat has it.",
+          "execute unless entity @a[gamemode=adventure] unless score {{score:flag/lock-off}} matches 1 run return run schedule function %s 5t" % own("begins"),
+          "execute if score {{score:flag/lock-off}} matches 1 run return 0", n("state", 1),
           *(at + p for p in parts), at + 'summon minecraft:interaction ~ ~ ~ {Tags:["ht_sail_box"],width:0f,height:0f,response:1b}',
           at + 'summon minecraft:marker ~ ~ ~ {Tags:["ht_sail_good"]}', at + 'summon minecraft:marker ~ ~ ~ {Tags:["ht_sail_last"]}',
           "execute positioned {{pos:anchor/sail}} as @p[gamemode=adventure] " + call + own("taken"), "function " + own("keeps"))

@@ -196,7 +196,7 @@ def part():
         "plays": [{"id": "play/" + c, "given": gate(["guest-felled", "tide-is-in"], state=[eq("guest", 4)]), "steps": [{"do": "go", "to": "anchor/" + a}],
                    "then": {"condition": "condition/" + c}, "within": 120} for c, (_, a, *_) in CHOICE.items()]
         + [{"id": "play/the-guest-stands-again", "given": gate(["guest-felled", "tide-is-in"], state=[eq("guest", 4)]),
-            "steps": [{"do": "go", "to": "anchor/list-quay"}, {"do": "wait", "ticks": 1500}], "then": {"condition": "condition/guest-rises"}, "within": 700,
+            "steps": [{"do": "go", "to": "anchor/list-quay"}, {"do": "wait", "ticks": 1000}], "then": {"condition": "condition/guest-rises"}, "within": 700,
             "note": "Nobody chooses anything for two minutes, which begin while the scene is set. The condition holds for a moment only: the Guest is up."}],
         "triggers": [
             *slipping_away(), *a_chair(),
