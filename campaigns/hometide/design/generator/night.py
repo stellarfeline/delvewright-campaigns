@@ -10,6 +10,7 @@ import devices
 import endings
 import guest
 import hides
+import marks
 import sea
 import town
 from acts import *
@@ -42,7 +43,11 @@ def rack():
     add = lambda id, *test: conditions.append({"id": "condition/rack-" + id, "subject": "player", "test": list(test)})
     for k, (name, item, moves, tip, more) in enumerate(WEAPONS, 1):
         it = "minecraft:" + item
-        add("theirs-%d" % k, *has(item, "container.*", "weapon.offhand", "player.cursor", how="unless"))
+        # one that found no room lies before the rack: it is the one they get, and they are told to make room for it
+        lies = 'entity @e[type=minecraft:item,x=%d,y=%d,z=%d,distance=..6,nbt={Item:{id:"%s"}}]' % (*marks.MARKS["square"]["rack-%d" % k][0], it)
+        none = has(item, "container.*", "weapon.offhand", "player.cursor", how="unless")
+        add("theirs-%d" % k, *none, "unless " + lies)
+        add("lies-%d" % k, *none, "if " + lies)
         add("taken-%d" % k, *has(item, "container.*"))
         add("held-%d" % k, *has(item, "weapon.offhand"))
         if item == "crossbow":
@@ -57,7 +62,8 @@ def rack():
                              only(plain, "theirs", forbids=["weapons-sharp"]),
                              only(dict(plain, enchantments={"minecraft:" + m: v for m, v in moves.items()}), "theirs", ["weapons-sharp"]),
                              *(only(e, "theirs") for e in rest), *(only(e, c) for e in rest if item == "crossbow" for c in ("short", "shortheld")),
-                             only(say(tip, "actionbar"), "theirs"), *(only(say("You have that one already.", "actionbar"), c) for c in ("taken", "held"))]})
+                             only(say(tip, "actionbar"), "theirs"), *(only(say("You have that one already.", "actionbar"), c) for c in ("taken", "held")),
+                             only(say("Your bag is full. It is lying right here.", "actionbar"), "lies")]})
     return conditions, triggers
 
 
