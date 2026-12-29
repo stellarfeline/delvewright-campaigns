@@ -22,6 +22,10 @@ The town on the day of the festival, from the boat to the table.
 
 *The main street, going up. Coming down is easier. Ask anyone coming down.*
 
+![One guest at a winch, one pushing a great barrel up the steps, one calling from the top](media/errand.jpg)
+
+*Hanne's barrels are at the bottom of the hill. The party is at the top.*
+
 ![Torvald holding a blade to the grindstone beside the forge fire, a guest looking on](media/forge.jpg)
 
 *Torvald's forge. The weapons are only for show. He wants them sharp anyway.*
@@ -51,19 +55,35 @@ The town on the day of the festival, from the boat to the table.
 
 ![Spoiler picture 1](media/spoilers/01.jpg)
 
+*Seen from inside. It's a warm welcome, if you ignore the teeth.*
+
 ![Spoiler picture 2](media/spoilers/02.jpg)
+
+*The Guest of Honour. It brought its own knife and fork.*
 
 ![Spoiler picture 3](media/spoilers/03.jpg)
 
+*One pull of the cord brings a street lamp down. The Guest of Honour was standing under this one.*
+
 ![Spoiler picture 4](media/spoilers/04.jpg)
+
+*Sigurd still wants to know if you've eaten.*
 
 ![Spoiler picture 5](media/spoilers/05.jpg)
 
+*Torvald, Hanne and the neighbours. They were all smiling this afternoon, too.*
+
 ![Spoiler picture 6](media/spoilers/06.jpg)
+
+*One ring of the bell, and everyone in the cathedral looks up. Use the time well.*
 
 ![Spoiler picture 7](media/spoilers/07.jpg)
 
+*The castle after dark. What you came for is hanging on that mast.*
+
 ![Spoiler picture 8](media/spoilers/08.jpg)
+
+*The boat goes nowhere without its sail. The whole town can see it coming.*
 
 </details>
 
