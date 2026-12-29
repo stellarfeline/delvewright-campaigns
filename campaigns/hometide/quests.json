@@ -1159,6 +1159,17 @@
         ]
       },
       {
+        "id": "condition/door-opened-too-soon",
+        "note": "Whoever ran ahead of her: it does not count before she is there, and they are told so.",
+        "subject": "party",
+        "test": [
+          "if score {{score:flag/sheet-down}} matches 1",
+          "unless score kelda-wants ht_day matches 1",
+          "unless score kelda-door ht_day matches 3..",
+          "if block {{pos:anchor/cat-door}} minecraft:oak_door[open=true]"
+        ]
+      },
+      {
         "id": "condition/door-shut-on-her",
         "subject": "party",
         "test": [
@@ -2383,6 +2394,15 @@
         "test": [
           "if score whet-edge-4 ht_tell matches 1",
           "if entity @s[x=113,y=74,z=355,distance=..12]"
+        ]
+      },
+      {
+        "id": "condition/tell-too-soon",
+        "note": "Cued by content/function/tell/too_soon.",
+        "subject": "player",
+        "test": [
+          "if score too-soon ht_tell matches 1",
+          "if entity @s[x=144,y=72,z=380,distance=..9]"
         ]
       },
       {
@@ -23743,6 +23763,20 @@
         "id": "trigger/door-opened-for-her",
         "on": {
           "condition": "condition/door-opened-for-her",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "function": "day/kelda/too_soon",
+            "type": "run"
+          }
+        ],
+        "id": "trigger/door-opened-too-soon",
+        "on": {
+          "condition": "condition/door-opened-too-soon",
           "on": "when"
         },
         "once": false
@@ -82816,6 +82850,22 @@
         "id": "trigger/tell-whet-edge-4",
         "on": {
           "condition": "condition/tell-whet-edge-4",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "style": "actionbar",
+            "text": "The cat isn't here yet. Wait for her, then open it.",
+            "type": "narrate"
+          }
+        ],
+        "id": "trigger/tell-too-soon",
+        "on": {
+          "condition": "condition/tell-too-soon",
           "on": "when"
         },
         "once": false
