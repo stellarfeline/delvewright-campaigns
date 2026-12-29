@@ -102,7 +102,9 @@ def walk(z):
 
 # The street lamps: the cell under each lamp, and its winch. A lamp hangs HOOK above the cell; its light box is
 # (4, 3, 4) either way. The dish under a lamp lies two rows uphill, so that what follows it from the sea stops in the light.
-LAMPS = {1: ((133, 467), (133, 461)), 2: ((120, 467), (114, 466)), 3: ((X, 424), (119, 429)),
+# By night most of what walks comes up from the sea, and whoever falls back does so up the street: winch and cord stand on the town's side of
+# their lamp. Lamp 4 alone has them below it: Hanne and hers get up in the street above, behind a party that has gone down past it.
+LAMPS = {1: ((133, 467), (133, 461)), 2: ((120, 467), (115, 461)), 3: ((X, 424), (119, 419)),
          4: ((X, 379), (119, 384)), 5: ((X, 357), (119, 351))}
 HOOK = 7
 # The casks: where each stands wedged at the top of its run. The wedge is two rows downhill.
@@ -186,7 +188,7 @@ for _k, _rows in ROLLS.items():
         _mark("roll-%s-%d" % (_k, _n), (X, walk(_z), _z), "south", "where a cask strikes on its way down")
 for _n, (_x, _z) in {n: (x, z + 1) for n, (x, z) in CASKS.items()}.items():
     _mark("wedge-%d" % _n, (_x, walk(_z), _z), "south", "the wedge that lets cask %d go at night" % _n)
-for _n, (_x, _z) in {1: (134, 461), 2: (115, 466), 3: (120, 429), 4: (120, 384), 5: (120, 351)}.items():
+for _n, (_x, _z) in {1: (134, 461), 2: (116, 461), 3: (120, 419), 4: (120, 384), 5: (120, 351)}.items():
     _mark("cord-%d" % _n, (_x, walk(_z), _z), "south", "the cord of street lamp %d, beside its winch" % _n,
           "quay" if _n < 3 else None)
 for _name, _z, _note in (("walk-1", 266, "the top of the street: the first fight comes up at whoever stands here"),

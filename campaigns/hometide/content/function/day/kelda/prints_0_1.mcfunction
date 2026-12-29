@@ -1,0 +1,1 @@
+execute positioned {{pos:anchor/stop-courtyard}} run summon minecraft:block_display ~-1 ~0 ~1 {Tags:["ht_print"],block_state:{Name:"minecraft:lime_stained_glass"},brightness:{block:11,sky:4},transformation:{translation:[-0.178f,0.012f,-0.745f],left_rotation:[0f,0.2329f,0f,-0.9725f],right_rotation:[0f,0f,0f,1f],scale:[1f,0.004f,1f]}}
