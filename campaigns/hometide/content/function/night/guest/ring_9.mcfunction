@@ -1,43 +1,91 @@
-execute as @a[distance=12.55..13.45,gamemode=adventure] if predicate hometide:stands run scoreboard players set @s ht_bitten 2
-execute rotated 0 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 8 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 17 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 25 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 34 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 42 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 51 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 60 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 68 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 77 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 85 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 94 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 102 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 111 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 120 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 128 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 137 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 145 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 154 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 162 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 171 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 180 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 188 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 197 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 205 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 214 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 222 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 231 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 240 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 248 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 257 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 265 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 274 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 282 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 291 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 300 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 308 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 317 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 325 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 334 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
-execute rotated 342 0 positioned ^ ^0.15 ^13.00 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
-execute rotated 351 0 positioned ^ ^0.15 ^13.00 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 0.0 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 4.0 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 7.9 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 11.9 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 15.8 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 19.8 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 23.7 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 27.7 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 31.6 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 35.6 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 39.6 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 43.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 47.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 51.4 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 55.4 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 59.3 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 63.3 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 67.3 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 71.2 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 75.2 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 79.1 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 83.1 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 87.0 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 91.0 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 94.9 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 98.9 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 102.9 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 106.8 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 110.8 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 114.7 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 118.7 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 122.6 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 126.6 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 130.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 134.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 138.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 142.4 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 146.4 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 150.3 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 154.3 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 158.2 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 162.2 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 166.2 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 170.1 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 174.1 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 178.0 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 182.0 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 185.9 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 189.9 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 193.8 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 197.8 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 201.8 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 205.7 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 209.7 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 213.6 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 217.6 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 221.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 225.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 229.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 233.4 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 237.4 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 241.3 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 245.3 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 249.2 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 253.2 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 257.1 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 261.1 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 265.1 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 269.0 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 273.0 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 276.9 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 280.9 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 284.8 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 288.8 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 292.7 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 296.7 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 300.7 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 304.6 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 308.6 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 312.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 316.5 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 320.4 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 324.4 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 328.4 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 332.3 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 336.3 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 340.2 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 344.2 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 348.1 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 352.1 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}
+execute rotated 356.0 0 positioned ^ ^ ^13.00 run function {{own:night/guest/ring_at}}

@@ -177,13 +177,18 @@ def blows():
           *("execute if %s at @e[type=minecraft:marker,tag=ht_guest_ring,limit=1] run function %s" % (on("ring", str(k + 1)), fn("ring_%d" % k)) for k in range(len(RING))),
           "scoreboard players add ring %s 1" % S, "execute if %s run %s" % (on("ring", "%d.." % (len(RING) + 1)), score("ring", 0)))
     for k, r in enumerate(RING):
-        n = round(r * 3.2)
-        guest("ring_%d" % k, "execute as @a[distance=%.2f..%.2f,gamemode=adventure] if predicate %s:stands %s" % (r - 0.45, r + 0.45, NAME, hit(2)),
-              *("execute rotated %d 0 positioned ^ ^0.15 ^%.2f run particle minecraft:%s ~ ~ ~ 0.15 0.1 0.15 0.04 %d force" % (360 * a // n, r, "cloud" if a % 2 else "splash", 1 if a % 2 else 7) for a in range(n)))
-    guest("wave", "execute as @e[type=minecraft:marker,tag=ht_guest_wave,limit=1] at @s run function " + fn("runs_on"), "scoreboard players add wave %s 1" % S,
+        n = round(r * 7)
+        guest("ring_%d" % k, *("execute rotated %.1f 0 positioned ^ ^ ^%.2f run function %s" % (360 * a / n, r, fn("ring_at")) for a in range(n)))
+    guest("ring_at", "# Here, on whatever ground there is: up steps and down them.",
+          *("execute positioned ~ ~%d ~ if block ~ ~0.1 ~ #minecraft:replaceable unless block ~ ~-0.5 ~ #minecraft:replaceable run return run function %s" % (dy, fn("ring_on")) for dy in (0, 1, -1, 2, -2, 3, -3)))
+    guest("ring_on", "execute as @a[distance=..0.65,gamemode=adventure] if predicate %s:stands %s" % (NAME, hit(2)), "particle minecraft:splash ~ ~0.2 ~ 0.2 0.1 0.2 0.05 5 force",
+          "particle minecraft:dust{color:[0.75,0.95,0.95],scale:1.6} ~ ~0.25 ~ 0.1 0.15 0.1 0 1 force")
+    guest("wave", "execute as @e[type=minecraft:marker,tag=ht_guest_wave,limit=1] at @s run function " + fn("runs_on"), "execute if %s run scoreboard players add wave %s 1" % (on("wave", "1.."), S),
           "execute if %s run %s" % (on("wave", "%d.." % (RUNS + 1)), score("wave", 0)))
+    guest("breaks_up", "# Against a wall.", score("wave", 0), "particle minecraft:splash ~ ~1 ~ 1.2 1 1.2 0.3 120 force", "playsound minecraft:entity.generic.splash hostile @a ~ ~ ~ 1 0.8")
     guest("runs_on", "# As the wave: on over the ground, a step up or down with it.", "tp @s ^ ^ ^1.1",
-          "execute at @s if block ~ ~0.2 ~ #minecraft:replaceable if block ~ ~-0.8 ~ #minecraft:replaceable run tp @s ~ ~-1 ~", "execute at @s unless block ~ ~0.2 ~ #minecraft:replaceable run tp @s ~ ~1 ~",
+          "execute at @s if block ~ ~0.2 ~ #minecraft:replaceable if block ~ ~-0.8 ~ #minecraft:replaceable run tp @s ~ ~-1 ~", "execute at @s unless block ~ ~0.2 ~ #minecraft:replaceable unless block ~ ~1.2 ~ #minecraft:replaceable run return run function %s" % fn("breaks_up"),
+          "execute at @s unless block ~ ~0.2 ~ #minecraft:replaceable run tp @s ~ ~1 ~",
           "execute at @s positioned ~ ~1 ~ as @a[distance=..%g,gamemode=adventure] %s" % (WIDE, hit(2)),
           *("execute at @s positioned ^%g ^0.3 ^ run particle minecraft:%s ~ ~ ~ 0.3 %g 0.3 0.05 %d force" % (a, k, h, n) for a in (-1.4, -0.5, 0.5, 1.4) for k, h, n in (("splash", 0.5, 22), ("cloud", 0.3, 2))),
           "execute at @s run playsound minecraft:entity.player.splash hostile @a ~ ~ ~ 0.7 0.6")
