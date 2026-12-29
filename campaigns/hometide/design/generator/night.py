@@ -99,17 +99,15 @@ def thrower(base=1, per=0):
 
 
 # the ones the party met by day: the same trade, the same tool, a little harder to put down
-# (the armour their own coat is painted on (`sea.COATS`), the health of 40 less what that armour is worth, their tool, their pace)
-NAMED = {"Hanne": ("chainmail", 37.5, "barrel", 0.29), "Torvald": ("golden", 37.5, "iron_axe", 0.26), "Brann": ("copper", 38.5, "lead", 0.27),
-         "Sigurd": (None, 40, "cooked_chicken", 0.25), "Tove": ("diamond", 31.5, "lantern", 0.29)}
+NAMED = {"Hanne": ("fisherman", "barrel", 0.29), "Torvald": ("weaponsmith", "iron_axe", 0.26), "Brann": ("cleric", "lead", 0.27),
+         "Sigurd": ("butcher", "cooked_chicken", 0.25), "Tove": ("cartographer", "lantern", 0.29)}  # their clothes are `sea.FIVE`
 
 
 def named(who, see=32):
-    coat, health, tool, speed = NAMED[who]
-    wears = {"chest": "minecraft:%s_chestplate" % coat} if coat else {}
-    return {"entity": "minecraft:zombie" if coat else "minecraft:husk", "name": who, "count": 1, "named": True,
-            "attributes": {"max_health": health, "attack_damage": 6, "movement_speed": speed, "follow_range": see},
-            "equipment": {"main_hand": "minecraft:" + tool, "head": sea.head(who.lower()), **wears}}
+    trade, tool, speed = NAMED[who]
+    return {"entity": "minecraft:zombie_villager", "name": who, "count": 1, "variant": {"profession": "minecraft:" + trade},
+            "attributes": {"max_health": 40, "attack_damage": 6, "movement_speed": speed, "follow_range": see},
+            "equipment": {"main_hand": "minecraft:" + tool}}
 
 
 # wave: (where it gets up, who)
@@ -162,7 +160,7 @@ devices.WALKS += list(LATE)
 
 def wave(id, anchor, mobs):
     return {"id": "wave/" + id, "anchor": "anchor/" + anchor, "tier": "elite", "mobs": [m for mob in mobs for m in (
-        [{k: v for k, v in mob.items() if k != "named"}] if "named" in mob else crowd(mob, "chest" not in mob.get("equipment", {})))]}
+        [mob] if "name" in mob else crowd(mob, "chest" not in mob.get("equipment", {})))]}
 
 
 def comes(w, *lines):

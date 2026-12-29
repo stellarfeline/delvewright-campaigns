@@ -365,6 +365,7 @@ says({
         "扛着船帆没法打架。让同伴护着，要不就先放下来再打。",
     "The sail is on your shoulders. Crouch to lay it down.": "船帆扛上肩了。蹲一下就能放下。",
     "You can't hit anybody with both arms full of sail.": "两只胳膊抱着帆，哪还腾得出手打人。",
+    "Not with a loaded crossbow about you. Shoot it off first.": "弩还上着弦呢，先射出去再扛帆。",
     "The sail slid off your shoulders.": "船帆从肩上滑下去了。",
     "The sail.": "船帆。",
     "Bring the sail to the boat": "把船帆扛到船边",

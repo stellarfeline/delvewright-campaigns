@@ -11,7 +11,7 @@ from dsl import CAMPAIGN, NAME
 
 N = 2  # grains to a pixel of the day's skins
 HEAD, HAT, BODY, ARM, LEG = (0, 0, 8, 8, 8), (32, 0, 8, 8, 8), (16, 16, 8, 12, 4), (40, 16, 4, 12, 4), (0, 16, 4, 12, 4)
-WEED, SHELL, LIT = [(34, 54, 34), (48, 70, 38), (70, 84, 44)], [(186, 182, 164), (136, 130, 118), (56, 52, 52)], (240, 238, 196)
+WEED, SHELL, LIT = [(34, 54, 34), (48, 70, 38), (70, 84, 44)], [(186, 182, 164), (136, 130, 118), (56, 52, 52)], (255, 252, 206)
 # who has a face by night: (whose, seed, the hair turned by this, or None)
 GUESTS = {"hanne": ("elin", 1, None), "torvald": ("torvald", 2, None), "brann": ("vidar", 3, None), "sigurd": ("oskar", 4, None), "tove": ("sanna", 5, None),
           "magnhild": ("magnhild", 6, None), "bernt": ("bernt", 7, None), "inga": ("inga", 8, None), "maren": ("hedda", 12, None),
@@ -83,50 +83,75 @@ def shell(s, x, y, seed=0):
                 s.put(x + p + i, y + q + j, SHELL[c])
 
 
-def mask(s, seed, ox, oy):
-    """A face, sixteen grains across: the eyes of a fish, too far apart, and the smile of the long table, too wide and too full.
-    No two alike: how far the eyes stand out, which way each looks, how far the jaws are open."""
+def mask(s, seed, ox, oy, kind="smile", deep=0):
+    """A face, sixteen grains across: eyes sunk in the dark of their sockets, each with a glimmer that does not match the other, and
+    a mouth a little too wide for the head. `kind`: `smile`, the festival's, on whoever has a name; `teeth`, closed and level;
+    `shut`; `gape`; `aside`, which looks at something behind you. `deep`: rows the mouth lies lower, on a longer head."""
     r_ = lambda k: h(seed + 100, k, 7)
-    dark, pit = (16, 20, 24), (54, 24, 34)
-    for e, cx in enumerate((3.0 - 0.5 * (r_(1) > 0.5), 12.0 + 0.5 * (r_(1) > 0.5))):
-        big, cy = 2.35 + 0.75 * r_(2 + e), 6.5 + (r_(4) > 0.6) * 0.5 * (1 if e else -1)
-        lx, ly = cx + (-0.5, 0.0, 0.5)[int(3 * r_(5 + e))], cy + (0.0, 0.5)[int(2 * r_(7))]
-        for j in range(2, 12):
+    bruise, dark = (74, 84, 100), (24, 27, 36)
+    def over(i, j, c, k):
+        old = s.px.get((ox + i, oy + j))
+        if old and 0 <= i < 16:
+            s.put(ox + i, oy + j, mix(old, c, k))
+    blind = int(r_(1) * 3)  # 0 the left is clouded, 1 the right, 2 neither
+    for e, cx in enumerate((3.5, 11.5)):
+        cy, big = 6.5 + (0.5 if r_(2 + e) > 0.6 else 0.0) + deep * 0.5, 1.5 + 0.45 * r_(4 + e)
+        for j in range(2, 13):
             for i in range(16):
-                r, pupil = math.hypot(i - cx, (j - cy) * 1.08), max(abs(i - lx), abs(j - ly))
-                if pupil <= 0.75:
-                    s.put(ox + i, oy + j, (10, 12, 14))
-                elif r <= big:
-                    c = mix(LIT, (142, 158, 122), max(0, r / big - 0.35))
-                    s.put(ox + i, oy + j, mix(c, (150, 70, 66), 0.45) if r > big - 0.8 and h(seed + 41, i, j) > 0.72 else c)
-                elif r <= big + 1.0:
-                    s.put(ox + i, oy + j, mix((52, 58, 74), (88, 80, 98), h(seed + 40, i, j)))
-        s.put(ox + math.ceil(lx - 1.2), oy + math.ceil(ly - 1.2), (252, 255, 240))  # where a lamp shows in it
+                r = math.hypot((i - cx) * 0.92, j - cy)
+                if r < 3.6:
+                    over(i, j, dark, min(1.0, (3.6 - r) / 1.7) * 0.94)
+                if r <= big:
+                    ball = (150, 158, 150) if blind == e else (92, 102, 88)
+                    s.put(ox + i, oy + j, tuple(v * (0.8 + 0.3 * h(seed + 41, i, j)) for v in ball))
+        look = {"aside": (1.0, -0.5)}.get(kind, ((r_(6) - 0.5) * 1.6, 0.5 * (r_(7) > 0.5)))
+        px, py = math.floor(cx + look[0] + (0.0 if e else 0.5)), math.floor(cy + look[1])
+        if blind != e:
+            s.put(ox + px, oy + py, LIT)
+            over(px + (1 if e else -1), py, LIT, 0.35)
+        else:
+            over(px, py, (214, 222, 206), 0.6)
+        for i in (-2, -1, 0, 1, 2):  # a heavy lid
+            over(math.floor(cx) + i, math.floor(cy) - 2, dark, 0.5)
     for x in (7, 8):
-        s.put(ox + x, oy + 9, (70, 86, 90))
-    ends, agape = 2 + int(2 * r_(9)), r_(10) > 0.45
+        over(x, 9 + deep // 2, dark, 0.45)
+    y0 = 12 + deep
+    if kind == "gape":
+        for j in range(-2, 5):
+            for i in range(16):
+                r = math.hypot((i - 7.5) / 3.4, (j - 1) / 3.0)
+                if r <= 1.0 and y0 + j < 16 + deep:
+                    s.put(ox + i, oy + y0 + j, (18, 14, 22) if j > -1 or i % 2 else (150, 144, 118))
+                elif r <= 1.35:
+                    over(i, y0 + j, bruise, 0.6)
+        return
+    wide = 6.5 if kind == "smile" else 6.0
     for i in range(16):
-        out = max(0, abs(i - 7.5) - 4.0) / 3.5
-        top = round(11 - ends * out ** 1.3)
-        jaw = [1, 1, 2] if out > 0.9 else [0, 1, 3, 0] if out > 0.6 else [0, 1, 3, 3, 0] if agape else [0, 1, 3, 1, 0]
-        s.put(ox + i, oy + top - 1, mix((84, 98, 104), dark, 0.75 * out))
-        for j, what in enumerate(jaw):
-            if top + j > 15:
-                break
-            tooth = mix((226, 220, 188), (150, 136, 92), h(seed + 42, i, j) * 0.8)
-            gap = h(seed + 43, i, j) > 0.86
-            shade = 0.62 if (i + j) % 2 else 1.0  # each no wider than a grain
-            c = dark if what == 3 or out > 0.95 else pit if gap else tuple(v * shade for v in tooth)
-            s.put(ox + i, oy + top + j, c)
-        under = top + len(jaw)
-        if under <= 15:
-            s.put(ox + i, oy + under, mix((84, 98, 104), (60, 70, 80), out))
+        out = abs(i - 7.5) / wide
+        if out > 1.12:
+            continue
+        y = y0 + round(-(2.6 if kind == "smile" else 1.1) * max(0.0, out - 0.35) ** 1.5 + (0.4 if (seed % 2) and i > 8 else 0))
+        if out > 0.94:
+            over(i, y, dark, 0.7), over(i, y - 1, bruise, 0.4)
+            continue
+        if kind == "shut":
+            over(i, y, dark, 0.8), over(i, y + 1, bruise, 0.45)
+            continue
+        rows_ = 3 if kind == "smile" and out < 0.7 else 2
+        over(i, y - 1, bruise, 0.55), over(i, y + rows_, bruise, 0.6)
+        for j in range(rows_):
+            tooth = mix((198, 194, 164), (128, 118, 86), h(seed + 42, i, j))
+            missing = h(seed + 43, i, j) > 0.93
+            s.put(ox + i, oy + y + j, (40, 30, 38) if missing else tuple(v * (0.74 if i % 2 else 1.0) * (0.7 if j == 1 else 1.0) for v in tooth))
 
 
 def skin_of(was):
     """Whether a grain of somebody's day is their skin."""
     skin = was(11 * N, 12 * N)
     return lambda c, far=84: sum(abs(c[i] - skin[i]) for i in range(3)) < far
+
+
+MOUTHS = {"magnhild": "shut", "bernt": "teeth", "inga": "gape", "a-cousin": "teeth", "a-brother": "aside", "a-neighbour": "shut"}
 
 
 def face(name):
@@ -138,7 +163,7 @@ def face(name):
         c = was(x, y)
         s.put(x, y, wet_skin(c, seed, turn, j) if near(c, 84 if who != "sanna" else 40) or side == "front" and j >= 4 else soaked(c, seed, turn, j, turned))
     ox = oy = 8 * N
-    mask(s, seed, ox, oy)
+    mask(s, seed, ox, oy, MOUTHS.get(name, "smile"))
     for x, y, side, i, j, a, b, turn in sides(HEAD):  # gills, low on both sides behind the smile
         if side in ("right", "left"):
             back = i if side == "left" else a - 1 - i
@@ -280,13 +305,106 @@ def whole(name):
     return s
 
 
+# --- the five with a name ---------------------------------------------------------------
+# Their own figure, on the longer body with a robe and a hat's brim, one sheet to a trade: known from across the square by outline and
+# colour. What they wear is what they wore: nothing of it is the game's own.
+
+V = {"head": (0, 0, 8, 10, 8), "hat": (32, 0, 8, 10, 8), "body": (16, 20, 8, 12, 6), "robe": (0, 38, 8, 20, 6), "arm": (44, 22, 4, 12, 4), "leg": (0, 22, 4, 12, 4)}
+RIM = (30, 47, 16, 16, 1)
+STRAW, HIDE, GOLD, RED = (196, 158, 78), (112, 76, 46), (206, 164, 62), (168, 40, 38)
+FIVE = {  # trade: (who, hair, coat, what they are known by)
+    "fisherman": ("hanne", (150, 62, 28), (44, 118, 120), "straw"), "weaponsmith": ("torvald", (46, 38, 34), HIDE, "hides"),
+    "cleric": ("brann", (40, 38, 46), (112, 48, 118), "gold"), "butcher": ("sigurd", (132, 104, 62), (206, 200, 186), "band"),
+    "cartographer": ("tove", (142, 118, 66), (150, 132, 92), "lens")}
+
+
+def five(trade):
+    name, hair, coat_, known = FIVE[trade]
+    seed, s = GUESTS[name][1], Sheet(64 * N, 64 * N)
+    beard = name in ("torvald", "brann")
+    for x, y, side, i, j, a, b, turn in sides(V["head"]):
+        front = side == "front"
+        hairy = side in ("top", "back") or not front and side != "under" and (j < 9 or (i < a * 0.55 if side == "right" else i > a * 0.45)) or front and j < 3
+        if name == "hanne" and side in ("right", "left"):
+            hairy = True
+        s.put(x, y, soaked(tuple(v * (0.8 + 0.4 * h(seed + 8, turn, j // 4)) for v in hair), seed, turn, j) if hairy else wet_skin((180, 180, 180), seed, turn, j))
+    mask(s, seed, 8 * N, 8 * N, "smile", 1)
+    for x, y, side, i, j, a, b, turn in sides(V["head"]):
+        if beard and (side == "front" and (j >= 17 or j >= 11 and (i < 2 or i > 13)) or side in ("right", "left") and j >= 12 and (i >= a * 0.55 if side == "right" else i <= a * 0.45)):
+            s.put(x, y, soaked(tuple(v * (0.75 + 0.6 * h(seed + 9, turn, j // 3)) for v in hair), seed, turn, j))
+        gill = a - 1 - i if side == "right" else i
+        if not beard and side in ("right", "left") and name != "hanne" and 10 <= j <= 17 and gill in (2, 4, 6):
+            s.put(x, y, (96, 40, 54))
+    for x, y, side, i, j, a, b, turn in sides(V["hat"]):  # what is on their heads
+        weed = smooth(seed + 50, turn, j / 7, 1.4) > 0.74 and side not in ("under", "front")
+        c = None
+        if known == "straw" and (side == "top" or side != "under" and j < 6):
+            c = tuple(v * (0.7 + 0.25 * ((i + j) % 2) + 0.1 * h(seed, x, y)) for v in STRAW)
+            c = (110, 40, 36) if side != "top" and j in (4, 5) else c
+        elif known == "hides" and side not in ("top", "under") and 2 <= j < 6 or known == "hides" and side == "top" and min(i, j, a - 1 - i, b - 1 - j) < 3:
+            c = WEED[int(3 * h(seed + 53, turn, j))] if h(seed + 5, turn // 2, j) > 0.35 else tuple(v * 0.8 for v in HIDE)
+        elif known == "band" and side not in ("top", "under") and 2 <= j < 6:
+            c = tuple(v * (0.8 + 0.3 * smooth(seed, turn, j, 2.0)) for v in RED)
+        elif known == "lens" and side not in ("top", "under") and 3 <= j < 5:
+            c = (92, 58, 36)
+        elif known == "gold" and side not in ("top", "under") and j in (3, 4):
+            c = GOLD if turn % 6 not in (2, 3) or j == 3 else (70, 160, 150)
+        if known == "lens" and side == "front":
+            r = math.hypot(i - 11.5, j - 8.0)
+            c = GOLD if 2.2 < r <= 3.5 else c
+        if c:
+            s.put(x, y, mix(c, (40, 70, 60), 0.22))
+        elif weed and j < 14:
+            s.put(x, y, WEED[int(3 * h(seed + 53, turn, j // 3))])
+    if known == "straw":
+        for x, y, side, i, j, a, b, turn in sides(RIM):
+            edge = side in ("front", "back") and min(i, j, a - 1 - i, b - 1 - j) < 1
+            if edge and h(seed + 6, i, j) > 0.7:
+                continue
+            c = tuple(v * (0.62 + 0.25 * ((i // 2 + j // 2) % 2) + 0.12 * h(seed, x, y)) for v in STRAW)
+            c = WEED[int(3 * h(seed + 54, i // 2, j))] if side in ("front", "back") and smooth(seed + 55, i, j, 2.5) > 0.72 else c
+            s.put(x, y, mix(c, (40, 70, 60), 0.18))
+    for part in ("body", "robe", "arm", "leg"):
+        for x, y, side, i, j, a, b, turn in sides(V[part]):
+            c, front = coat_, side == "front"
+            if part == "arm" and (j >= 17 or side == "under"):
+                s.put(x, y, wet_skin((178, 178, 178), seed, turn, j))
+                continue
+            if part == "leg":
+                c = (70, 62, 60) if j < 16 else (58, 42, 34)
+            if known == "straw" and part in ("body", "robe"):
+                c = (176, 132, 62) if j >= 24 else (206, 200, 180) if front and 6 <= i <= 9 and j < 18 else c
+                c = (112, 70, 40) if j in (22, 23) else c
+            if known == "hides" and part in ("body", "robe"):
+                c = tuple(v * (0.62 if smooth(seed + 3, turn / 2, j / 2, 2.2) > 0.5 else 1.1) for v in HIDE)
+                c = (44, 34, 30) if j in (20, 21) or front and i in (3, 12) and j < 20 else c
+            if known == "gold":
+                c = GOLD if part == "robe" and (j in (20, 21) or j >= b - 3 and (turn + j) % 4 < 3) or part != "leg" and front and i in (7, 8) and j < 20 or part == "arm" and j in (14, 15) else c
+            if known == "band" and part in ("body", "robe"):
+                c = RED if j in (18, 19) or part == "robe" and j in (b - 5, b - 4) else (222, 218, 204) if front and 2 <= i <= 13 else (120, 92, 74)
+                c = mix(c, (118, 48, 42), 0.6) if front and smooth(seed + 7, i, j, 2.2) > 0.72 else c
+            if known == "lens" and part in ("body", "robe") and side in ("front", "back") and abs(i * 1.25 - j) < 2 and j < 22:
+                c = (92, 50, 32)
+            s.put(x, y, mix(soaked(c, seed, turn, j), c, 0.5))
+            clothes(s, x, y, side, i, j, a, b, turn, seed, s)
+    if known in ("straw", "lens"):
+        for j in range(0, 9):  # the napkin, tucked in at the neck
+            for i in range(5 + (j > 6), 11 - (j > 6)):
+                for u, v in ((22, 26), (6, 44)):
+                    s.put(u * N + i, v * N + j, (128, 38, 40) if j == 7 and i % 2 else mix((186, 190, 170), (124, 138, 120), h(seed + 90, i, j)))
+    for box, n in (("robe", 5), ("arm", 3), ("leg", 1)):
+        shells(s, V[box], seed, n)
+    return s
+
+
 # armour pictures nobody else in the town wears: (the game's, its name here, what is on it)
-COATS = {"chainmail": "hanne", "gold": "torvald", "copper": "brann", "diamond": "tove", "iron": "bernt"}
+COATS = {"iron": "bernt"}
 DYES = [0x466EA0, 0xAA7832, 0x608250, 0x963C3C, 0xB4AA96, 0x6E5082, 0x3C6E6E, 0x8C6450]
 CROWD = [k for k in GUESTS if k not in ("hanne", "torvald", "brann", "sigurd", "tove", "maren")]
-PICTURES = {"night-body": "entity/zombie/zombie", "night-sigurd": "entity/zombie/husk", "night-swimmer": "entity/zombie/drowned",
+PICTURES = {"night-body": "entity/zombie/zombie", "night-no-badge": "entity/zombie_villager/profession_level/stone", "night-swimmer": "entity/zombie/drowned",
             "night-shirt": "entity/equipment/humanoid/leather", "night-shirt-wet": "entity/equipment/humanoid/leather_overlay",
-            **{"night-" + who: "entity/equipment/humanoid/" + sheet for sheet, who in COATS.items()}}
+            **{"night-" + who: "entity/equipment/humanoid/" + sheet for sheet, who in COATS.items()},
+            **{"night-" + who: "entity/zombie_villager/profession/" + trade for trade, (who, *_) in FIVE.items()}}
 
 
 def head(name):
@@ -301,8 +419,10 @@ def dressed(k):
 def write():
     for name in GUESTS:
         face(name).save("skins", name + "-sea")
+    Sheet(64, 64).save("textures", "night-no-badge")
     figure(40).save("textures", "night-body")
-    figure(4, "oskar").save("textures", "night-sigurd")
+    for trade, (who, *_) in FIVE.items():
+        five(trade).save("textures", "night-" + who)
     figure(41, None, (ARM, (32, 48, 4, 12, 4)), (LEG, (16, 48, 4, 12, 4))).save("textures", "night-swimmer")
     shirt_, wet = shirt()
     shirt_.save("textures", "night-shirt"), wet.save("textures", "night-shirt-wet")

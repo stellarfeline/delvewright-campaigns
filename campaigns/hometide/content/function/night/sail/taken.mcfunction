@@ -1,4 +1,6 @@
 # As whoever takes it up.
+execute if items entity @s container.* minecraft:crossbow[!minecraft:charged_projectiles=[]] run return run function {{own:night/sail/refused}}
+execute if items entity @s weapon.offhand minecraft:crossbow[!minecraft:charged_projectiles=[]] run return run function {{own:night/sail/refused}}
 scoreboard players add gen ht_sail 1
 scoreboard players operation @s ht_sail = gen ht_sail
 scoreboard players set state ht_sail 1
