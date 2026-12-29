@@ -230,18 +230,16 @@ SWEEP = 160  # ticks a turn
 
 
 def beam():
-    """Two arms of light, a long one out and a short one behind, `turn`ing for ever."""
-    height, arms = 1.6, ((34.0, 60.0), (-14.0, 22.0))
+    """One long light, `turn`ing for ever: five sheets of glass through one line, each painted with light that thins to nothing
+    (hides.light). None of them lies flat or stands upright, so no edge shows as a line from below."""
+    height, start, length, wide, sheets = 1.6, 1.2, 84.0, 28.0, 5
 
     def frame(a, on=1.0):
-        q = turn(1, a)
-        out = []
-        for c, l in arms:
-            for w in (0.9, 0.35):
-                out.append(pose([x + y for x, y in zip(rot(q, (0.0, 0.0, c)), (0.0, height, 0.0))], (w * on, w * on, l * on), q))
-        return out
+        return [pose([x + y for x, y in zip(rot(turn(1, a), (0.0, 0.0, start + length / 2)), (0.0, height, 0.0))],
+                     (wide * on, length * on, 0.01 * on),
+                     mul(mul(turn(1, a), turn(2, math.pi * (i + 0.5) / sheets + 0.12)), turn(0, math.pi / 2))) for i in range(sheets)]
 
-    save("beam", ["yellow_stained_glass", "ochre_froglight[axis=y]"] * 2, {
+    save("beam", ["magenta_stained_glass"] * sheets, {
         "gone": (1, False, [frame(0.0, 0.0)]),
         "turn": (2, True, [frame(2 * math.pi * i / (SWEEP // 2)) for i in range(SWEEP // 2)])})
 

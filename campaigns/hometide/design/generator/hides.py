@@ -1,6 +1,6 @@
 """What the townsfolk are by night, painted cell by cell: wet clay, no face; and the house doors some of them carry.
 No picture of the game's is read or copied; only the layout of its 64x64 sheets is the game's."""
-import os, struct, zlib
+import math, os, struct, zlib
 from cells import h, smooth
 from dsl import CAMPAIGN
 
@@ -89,10 +89,19 @@ def door(x, y):
     return CLEAR
 
 
+def light(x, y, n=128):
+    """A light seen from the side, its lens at the foot of the picture: it widens and thins to nothing before any edge."""
+    out, off = 1 - (y + 0.5) / n, abs((x + 0.5) / n - 0.5)
+    if off > 0.47:
+        return CLEAR
+    return (255, 244, 214, round(165 * (1 - out) ** 1.1 * (0.45 + 0.55 * math.exp(-3 * out)) * math.exp(-(off / (0.06 + 0.36 * out) * 1.9) ** 2)))
+
+
 PICTURES = {"blank": "entity/zombie/zombie", "blank-thrower": "entity/zombie/drowned", "blank-named": "entity/zombie_villager/zombie_villager",
-            "blank-weed": "entity/zombie/drowned_outer_layer", "house-door": "entity/shield_base_nopattern"}
+            "blank-weed": "entity/zombie/drowned_outer_layer", "house-door": "entity/shield_base_nopattern",
+            "light": "block/magenta_stained_glass"}  # a glass that stands nowhere in the town
 TEXTURES = [{"id": k, "replaces": "minecraft:" + v, "license": {
-    "source": "original", "spdx": "original", "note": "Original 64x64 picture painted by design/generator/hides.py."}}
+    "source": "original", "spdx": "original", "note": "Original picture painted by design/generator/hides.py."}}
     for k, v in PICTURES.items()]
 
 
@@ -102,3 +111,4 @@ def write():
     png("blank-named", 64, 64, smile)
     png("blank-weed", 64, 64, weed)
     png("house-door", 64, 64, door)
+    png("light", 128, 128, light)
