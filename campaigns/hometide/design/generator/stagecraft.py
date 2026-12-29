@@ -219,7 +219,7 @@ SLOTS = ("container.*", "weapon.offhand", "player.cursor", "player.crafting.*")
 
 
 def whet():
-    """Four old blades in the party's hands, one stone. Hold a dull one and press: it goes on the stone; press while it sings and it comes off
+    """Four old blades in the party's hands, one stone. Press it with a dull one about you, in the hand or the bag: it goes on the stone; press while it sings and it comes off
     sharp, to whoever took it. `blade-N`: 0 not given yet, 1 dull and out, 2 on the stone, 3 sharp and out, 4 handed back.
 
     Each looks like its twin on the rack and is another item, one nothing else in the story hands out: so all can be taken again, and none is lost,
@@ -257,8 +257,10 @@ def whet():
                          around + say("on", "Wait for it to sing..."), "function " + own("whet/tick")])
     write("whet/press", ["# As whoever pressed the grindstone or its treadle: a blade goes on, or comes off. One ground too long lies there, and is begun again.",
                          "execute if %s run return run function %s" % (score("on", 1), own("whet/off")), "execute if %s run return run function %s" % (score("on", 2), own("whet/start"))]
-          + ["execute if %s if items entity @s weapon.mainhand %s run return run function %s" % (score(b, 1), it, own("whet/on_%d" % n)) for n, it, b in each]
-          + [around + say("hold", "Hold one of Torvald's old blades, and lay it on the stone.")])
+          + ["# None given out yet: here they are.", "execute unless %s run function %s" % (score("blade-1", "1.."), own("whet/out"))]
+          + ["execute if %s if items entity @s %s %s run return run function %s" % (score(b, 1), slot, it, own("whet/on_%d" % n))
+             for slot in ("weapon.mainhand", "container.*", "weapon.offhand") for n, it, b in each]
+          + [around + say("none", "You have no dull one left. Ask the others.")])
     t = ["execute unless %s run return 0" % score("on", 1), "scoreboard players add heat %s 1" % S]
     for k in range(1, SPOILT, 8):
         t.append("execute if %s positioned {{pos:anchor/%s}} run playsound minecraft:block.grindstone.use block @a ~ ~ ~ 0.8 %.2f"

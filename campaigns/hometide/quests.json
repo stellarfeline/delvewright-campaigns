@@ -2226,11 +2226,11 @@
         ]
       },
       {
-        "id": "condition/tell-whet-hold",
-        "note": "Cued by content/function/tell/whet_hold.",
+        "id": "condition/tell-whet-none",
+        "note": "Cued by content/function/tell/whet_none.",
         "subject": "player",
         "test": [
-          "if score whet-hold ht_tell matches 1",
+          "if score whet-none ht_tell matches 1",
           "if entity @s[x=113,y=74,z=355,distance=..12]"
         ]
       },
@@ -2417,8 +2417,20 @@
         "note": "Four times: a blade on the stone, taken off while it sings (40 to 79 ticks after).",
         "steps": [
           {
-            "do": "hold",
-            "item": "minecraft:copper_spear"
+            "at": "anchor/treadle",
+            "do": "use-block"
+          },
+          {
+            "do": "wait",
+            "ticks": 52
+          },
+          {
+            "at": "anchor/treadle",
+            "do": "use-block"
+          },
+          {
+            "do": "wait",
+            "ticks": 14
           },
           {
             "at": "anchor/treadle",
@@ -2437,10 +2449,6 @@
             "ticks": 14
           },
           {
-            "do": "hold",
-            "item": "minecraft:copper_axe"
-          },
-          {
             "at": "anchor/treadle",
             "do": "use-block"
           },
@@ -2455,30 +2463,6 @@
           {
             "do": "wait",
             "ticks": 14
-          },
-          {
-            "do": "hold",
-            "item": "minecraft:copper_sword"
-          },
-          {
-            "at": "anchor/treadle",
-            "do": "use-block"
-          },
-          {
-            "do": "wait",
-            "ticks": 52
-          },
-          {
-            "at": "anchor/treadle",
-            "do": "use-block"
-          },
-          {
-            "do": "wait",
-            "ticks": 14
-          },
-          {
-            "do": "hold",
-            "item": "minecraft:copper_hoe"
           },
           {
             "at": "anchor/treadle",
@@ -6662,7 +6646,7 @@
               "text": "The old weapons are sharp.",
               "verb": "opens"
             },
-            "hint": "Hold one of the old blades and lay it on. Take it off while it sings. There are four.",
+            "hint": "Lay one of the old blades on. Take it off while it sings. There are four.",
             "id": "obj/sharpen-the-weapons",
             "title": "Use the grindstone",
             "type": "when"
@@ -82493,13 +82477,13 @@
         "effects": [
           {
             "style": "actionbar",
-            "text": "Hold one of Torvald's old blades, and lay it on the stone.",
+            "text": "You have no dull one left. Ask the others.",
             "type": "narrate"
           }
         ],
-        "id": "trigger/tell-whet-hold",
+        "id": "trigger/tell-whet-none",
         "on": {
-          "condition": "condition/tell-whet-hold",
+          "condition": "condition/tell-whet-none",
           "on": "when"
         },
         "once": false

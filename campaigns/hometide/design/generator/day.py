@@ -199,12 +199,12 @@ def weapons():
     # is a button, pressed as it stands, and does the same. Either answers the party; the play works the treadle.
     turning = {"on": {"on": "use"}, "once": False, "audience": "presser", "answers": {"not_yet": "Torvald's grindstone."}, "effects": [dict(run("day/whet/press"), audience="actor")],
                **gate(["stone-turning"], ["blades-sharp", "feast-begun"])}
-    presses = [s for item in ("copper_spear", "copper_axe", "copper_sword", "copper_hoe") for s in ({"do": "hold", "item": "minecraft:" + item}, {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 52},
-                                             {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 14})]
+    # No item is named: a function hands them out, and what a play names is the story's own to give.
+    presses = [s for _ in range(4) for s in ({"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 52}, {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 14})]
     return {
         "quest": errand("the-weapons", "Sharpen the old weapons with Torvald.", [
             ask("torvald", "Torvald", "smithy"),
-            task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Hold one of the old blades and lay it on. Take it off while it sings. There are four.",
+            task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Lay one of the old blades on. Take it off while it sings. There are four.",
                  condition="condition/four-edges", told=beat("opens", "The old weapons are sharp."), **BY_DAY),
             task("talk-to", "hand-them-back", "smithy", "Give the blades back to Torvald", "He is there in the smithy, waiting to see them.", npc="npc/torvald",
                  told=beat("opens", "Torvald has his weapons back."), **BY_DAY)],
