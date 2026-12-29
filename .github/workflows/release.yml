@@ -357,6 +357,22 @@ jobs:
       # `org.opencontainers.image.revision` and
       # `ca.stellarfeline.delvewright.campaign-commit` labels, both `github.sha`.
 
+      # A large campaign's build may hold more than the runner's memory for a
+      # moment, and writes its reach scratch to `$TMPDIR`, tens of GB while it
+      # runs. The swap file takes the first; both are printed before and after,
+      # so what a build needs is read off the runner it ran on.
+      - name: add swap for the build, and state the memory and the disk
+        run: |
+          set -euo pipefail
+          swap=/dw-build-swap
+          sudo fallocate -l 16G "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap"
+          swapon --show
+          free -m
+          df -h / "${TMPDIR:-/tmp}"
+
       # The prefab directory is the category's: a campaign builds with the
       # shared library `prefabs/`, a reference level with its own
       # `references/<id>/prefabs/` (`campaign_tags.py` decides it).
@@ -373,6 +389,20 @@ jobs:
             build "$GITHUB_WORKSPACE/$LEVEL_DIR" \
             -o "$GITHUB_WORKSPACE/engine/validation/delve-output" \
             --prefabs "$GITHUB_WORKSPACE/$PREFABS"
+
+      # The rig below runs in the runner's own memory: the swap goes with the
+      # build it was added for.
+      - name: state the memory and the disk, and take the swap away
+        if: always()
+        run: |
+          set -euo pipefail
+          free -m
+          df -h / "${TMPDIR:-/tmp}"
+          swap=/dw-build-swap
+          if swapon --show=NAME --noheadings | grep -qx "$swap"; then
+            sudo swapoff "$swap"
+          fi
+          sudo rm -f "$swap"
 
       # Everything the image labels and the release notes need comes from the
       # build's own manifest.json, not from re-deriving it: the manifest IS the
