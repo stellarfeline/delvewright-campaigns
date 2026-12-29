@@ -408,7 +408,7 @@ says({
     "It stands in the harbour, and waits until you do.": "它站在港里。你们不动手，它就等着。",
     "Like hitting the sea.": "像打在海水上。",
     "Bring the Guest of Honour down": "打倒贵客",
-    "It is slow. Everything you set up by day works on it too.": "它走得慢。白天备下的东西，对它也管用。",
+    "It is quicker than it looks. Everything you set up by day works on it too.": "它跑得比看上去快。你们白天布置的东西，对它照样管用。",
     "The sea water runs off it. There is weed underneath.": "它身上的海水淌尽了，底下是一层海草。",
     "The weed is gone. There is stone underneath.": "海草没了，底下是一层石头。",
     "The stone is gone. Now it is only the Guest.": "石头也没了，只剩它自己。",

@@ -1913,12 +1913,37 @@
         ]
       },
       {
-        "id": "condition/guest-bites",
-        "note": "Its mouth has shut on this player: guest/bites.",
+        "id": "condition/guest-hurts-10",
+        "note": "A blow of its has caught this player: guest/strikes, guest/ring, guest/wave.",
         "subject": "player",
         "test": [
           "if score {{score:state/guest}} matches 2..3",
           "if score @s ht_bitten matches 1"
+        ]
+      },
+      {
+        "id": "condition/guest-hurts-6",
+        "note": "A blow of its has caught this player: guest/strikes, guest/ring, guest/wave.",
+        "subject": "player",
+        "test": [
+          "if score {{score:state/guest}} matches 2..3",
+          "if score @s ht_bitten matches 2"
+        ]
+      },
+      {
+        "id": "condition/guest-braces",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/guest}} matches 3",
+          "if score brace ht_night matches 1"
+        ]
+      },
+      {
+        "id": "condition/guest-rushes",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/guest}} matches 3",
+          "if score rush ht_night matches 1"
         ]
       },
       {
@@ -17617,7 +17642,7 @@
               "text": "For the first time in three hundred years, the Guest of Honour falls.",
               "verb": "loses"
             },
-            "hint": "It is slow. Everything you set up by day works on it too.",
+            "hint": "It is quicker than it looks. Everything you set up by day works on it too.",
             "id": "obj/bring-it-down",
             "title": "Bring the Guest of Honour down",
             "type": "when"
@@ -72605,9 +72630,65 @@
             "type": "damage"
           }
         ],
-        "id": "trigger/guest-bites",
+        "id": "trigger/guest-hurts-10",
         "on": {
-          "condition": "condition/guest-bites",
+          "condition": "condition/guest-hurts-10",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "amount": 6,
+            "damage_type": "generic",
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/guest-hurts-6",
+        "on": {
+          "condition": "condition/guest-hurts-6",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "amplifier": 6,
+            "audience": {
+              "wave": "wave/guest"
+            },
+            "effect": "minecraft:slowness",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          }
+        ],
+        "id": "trigger/guest-braces",
+        "on": {
+          "condition": "condition/guest-braces",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "amplifier": 0,
+            "audience": {
+              "wave": "wave/guest"
+            },
+            "effect": "minecraft:speed",
+            "hide_particles": true,
+            "seconds": 2,
+            "type": "give-effect"
+          }
+        ],
+        "id": "trigger/guest-rushes",
+        "on": {
+          "condition": "condition/guest-rushes",
           "on": "when"
         },
         "once": false
@@ -85634,7 +85715,7 @@
               "follow_range": 64,
               "knockback_resistance": 1,
               "max_health": 300,
-              "movement_speed": 0.2,
+              "movement_speed": 0.33,
               "scale": 3.5
             },
             "count": 1,

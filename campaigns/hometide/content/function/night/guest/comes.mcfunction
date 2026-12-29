@@ -4,6 +4,16 @@ scoreboard players set hold ht_night 0
 scoreboard players set held ht_night 0
 scoreboard players set lost ht_night 0
 scoreboard players set jaws ht_night 0
+scoreboard players set blow ht_night 0
+scoreboard players set last ht_night 0
+scoreboard players set turns ht_night 0
+scoreboard players set after ht_night 0
+scoreboard players set brace ht_night 0
+scoreboard players set rush ht_night 0
+scoreboard players set rushes ht_night 0
+scoreboard players set sea ht_night 0
+scoreboard players set ring ht_night 0
+scoreboard players set wave ht_night 0
 scoreboard players set gait ht_night 0
 scoreboard players set settled ht_night 0
 scoreboard players set far ht_night 0
