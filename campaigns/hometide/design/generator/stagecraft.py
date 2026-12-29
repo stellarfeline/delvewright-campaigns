@@ -233,11 +233,11 @@ def whet():
     give = lambda n, it, shine: "give @a[scores={ht_has=2}] %s[minecraft:item_model=\"minecraft:%s\",minecraft:item_name={translate:\"item.minecraft.%s\"}%s]" % (
         it, BLADES[n - 1], BLADES[n - 1], ",minecraft:enchantment_glint_override=true" if shine else "")
     singing = score("heat", "%d.." % SINGS)
-    write("whet/out", ["# Torvald gives them out: one each round the party, and round again.", "scoreboard objectives add %s dummy" % S, "scoreboard objectives add ht_has dummy"]
-          + [set_("on", 0), set_("blades", 0), "scoreboard players set @a ht_has 0"]
+    write("whet/out", ["# Torvald gives them out: one each round the party, and round again. `ht_has`: 3 waits for one, 2 is being given one, 1 has one.", "scoreboard objectives add %s dummy" % S, "scoreboard objectives add ht_has dummy"]
+          + [set_("on", 0), set_("blades", 0), "scoreboard players set @a ht_has 3"]
           + [c for n, _, b in each for c in (
-              set_(b, 1), "execute unless entity @a[gamemode=adventure,scores={ht_has=0}] run scoreboard players set @a ht_has 0",
-              around + "execute as @a[gamemode=adventure,scores={ht_has=0},sort=nearest,limit=1] run function " + own("whet/for_%d" % n))]
+              set_(b, 1), "execute unless entity @a[gamemode=adventure,scores={ht_has=3}] run scoreboard players set @a ht_has 3",
+              around + "execute as @a[gamemode=adventure,scores={ht_has=3},sort=nearest,limit=1] run function " + own("whet/for_%d" % n))]
           + ["schedule function %s 40t" % own("whet/kept")])
     for n, it, b in each:
         write("whet/for_%d" % n, ["# As the one who is to have it.", "scoreboard players set @s ht_has 2", "execute if %s run %s" % (score(b, 1), give(n, it, False)),

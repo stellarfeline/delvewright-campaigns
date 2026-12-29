@@ -62,15 +62,16 @@ def functions():
           "execute as %s run data modify entity @s Glowing set value 0b" % PART, "scoreboard players set @s ht_sail_says 1", n("says", 100),
           "execute at @s run playsound minecraft:item.armor.equip_leather neutral @a ~ ~ ~ 1.2 0.7", "schedule function %s 10t" % own("hush"))
     write("refused", "scoreboard players set @s ht_sail_says 4", "schedule function %s 10t" % own("hush"))
-    write("keeps", "# Every tick, from the castle to the boat.", "execute %s run return 0" % if_("state", "0"), n("here", 0), n("clock", 1, "add"),
+    write("keeps", "# Every tick, from the castle to the boat.", "execute unless %s run return 0" % if_("state", "1..")[3:], n("gen", 0, "add"), n("here", 0), n("clock", 1, "add"),
           "execute %s run scoreboard players remove says %s 1" % (if_("says", "1.."), S),
+          "execute as @e[type=minecraft:player,gamemode=adventure,limit=20] run scoreboard players add @s %s 0" % S,
           "execute %s as @e[type=minecraft:player,gamemode=adventure,limit=20] if score @s %s = gen %s at @s %s" % (if_("state", "1"), S, S, call + own("carried")),
           "execute %s %s at %s %s" % (if_("state", "1"), if_("here", "0"), GOOD, call + own("down")),
           "execute %s as %s on target %s" % (if_("state", "2"), BOX, call + own("taken")), "data remove entity %s interaction" % BOX,
           "execute %s run %s" % (if_("clock", "10.."), n("clock", 0)), n("boat", 0),
           "execute positioned {{pos:anchor/lock}} if entity %s run %s" % (PART[:-1] + ",distance=..%d]" % AT_BOAT, n("boat", 1)),
           "schedule function %s 1t" % own("keeps"))
-    foes = ["execute %s if entity @e[type=minecraft:%s,distance=..%d] run %s" % (if_("says", "0"), e, NEAR, call[4:] + own("warned")) for e in ("zombie", "husk", "drowned")]
+    foes = ["execute unless %s if entity @e[type=minecraft:%s,distance=..%d] run %s" % (if_("says", "1..")[3:], e, NEAR, call[4:] + own("warned")) for e in ("zombie", "husk", "drowned")]
     write("carried", "# As the carrier, where they are: it lies over their shoulders, and they are slow and harmless.", n("here", 1),
           "execute rotated ~ 0 positioned ^ ^%s ^%s run tp %s ~ ~ ~ ~ 0" % (*CARRIED, PART),
           *("execute %s run effect give @s minecraft:%s 2 %d true" % (if_("clock", "1"), e, a) for e, a in (("weakness", 9), ("mining_fatigue", 9), ("slowness", 0))),

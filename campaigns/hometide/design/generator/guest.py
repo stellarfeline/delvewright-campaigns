@@ -151,7 +151,7 @@ def blows():
           "execute if %s run %s" % (on("hold", "1.."), score("brace", 0)), "execute if %s run %s" % (on("hold", "1.."), score("blow", 0)),
           "execute if %s run return run %s" % (on("hold", "1.."), score("jaws", 0)),
           "execute if %s run return run scoreboard players add jaws %s 2" % (on("jaws", "..-1"), S),
-          "execute if %s run function %s" % (on("blow", "0"), fn("chooses")), "execute if %s run return 0" % on("blow", "0"),
+          "execute unless %s run function %s" % (on("blow", "1.."), fn("chooses")), "execute unless %s run return 0" % on("blow", "1.."),
           "scoreboard players add jaws %s 2" % S,
           *(row for b, (warning, rest, sound_, pitch, _) in BLOWS.items() for row in (
               "execute if %s if %s run %s" % (on("blow", str(b)), on("jaws", "2"), here(sound_, 1.8, pitch)),
@@ -253,12 +253,12 @@ def functions():
           "execute if %s %s" % (on("held", str(DAZED)), put_on(0, -14, 0)),
           "execute if %s %s" % (on("held", str(LIT)), put_on(16, 6, 0)),
           "execute unless %s run return 0" % on("held", "0"),
-          "execute unless %s %s run return run function %s" % (on("blow", "0"), AIMED, fn("winds_up")),
+          "execute if %s %s run return run function %s" % (on("blow", "1.."), AIMED, fn("winds_up")),
           "execute if %s %s run return run function %s" % (on("after", "1.."), AIMED, fn("follows")),
           *("execute if %s %s" % (on("gait", str(k + 1)), put_on(*w)) for k, w in enumerate(sway)))
     # the body says which blow is coming, and where it goes
     m = lambda what, a, b, *pose: "execute if %s if %s %s" % (on("blow", str(what)), on("jaws", "%s..%s" % (a, b)), put_on(*pose))
-    guest("winds_up", m(BITE, 0, 8, 0, -8, 0.2), m(BITE, 9, "", 0, -16, 0.5), m(SWEEP, 0, 10, -14, 0, 0), m(SWEEP, 11, "", -38, 2, 0.2),
+    guest("winds_up", "scoreboard players add jaws %s 0" % S, m(BITE, 0, 8, 0, -8, 0.2), m(BITE, 9, "", 0, -16, 0.5), m(SWEEP, 0, 10, -14, 0, 0), m(SWEEP, 11, "", -38, 2, 0.2),
           m(SLAM, 0, 10, 0, -12, 0.8), m(SLAM, 11, 20, 0, -24, 1.8), m(SLAM, 21, "", 0, -32, 2.8), m(WAVE, 0, 12, 0, 12, 0), m(WAVE, 13, "", 0, 24, 0.4))
     f = lambda what, a, *pose: "execute if %s if %s %s" % (on("last", str(what)), on("after", str(a)), put_on(*pose))
     guest("follows", f(BITE, "3..", 0, 18, 0.1), f(BITE, "1..2", 0, 6, 0), f(SWEEP, "5..", 20, 0, 0.2), f(SWEEP, "3..4", 66, -2, 0.2), f(SWEEP, "2", 30, 0, 0.1), f(SWEEP, "1", 8, 0, 0),
@@ -282,7 +282,7 @@ def functions():
           "execute if entity @p[gamemode=adventure] run scoreboard players operation near %s = px %s" % (S, S),
           "execute if entity @p[gamemode=adventure] run scoreboard players operation near %s += pz %s" % (S, S),
           "# Everybody is far off: now and then it runs.", score("rush", 0), "scoreboard players add rushes %s 1" % S,
-          "execute if %s if %s if %s run function %s" % (on("rushes", "7.."), on("near", "81..2500"), on("hold", "..0"), fn("rushes")),
+          "execute if %s if %s unless %s run function %s" % (on("rushes", "7.."), on("near", "81..2500"), on("hold", "1.."), fn("rushes")),
           "scoreboard players add lost %s 1" % S,
           "execute if score near %s < was %s run %s" % (S, S, score("lost", 0)),
           "execute if entity @a[distance=..8,gamemode=adventure] run %s" % score("lost", 0),
