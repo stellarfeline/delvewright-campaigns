@@ -1,52 +1,25 @@
-# The edge of the ground it means.
-execute rotated ~ 0 positioned ^-1.61 ^1 ^4 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^4 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^5 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^5 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^6 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^6 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^7 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^7 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^8 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^8 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^9 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^9 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^10 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^10 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^11 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^11 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^12 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^12 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^13 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^13 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^14 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^14 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^15 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^15 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^16 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^16 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^17 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^17 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^18 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^18 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^19 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^19 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^20 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^20 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^21 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^21 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^22 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^22 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^23 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^23 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^24 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^24 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^25 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^25 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^26 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^26 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^27 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^27 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.61 ^1 ^28 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.61 ^1 ^28 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^0 ^1 ^28.2 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
+# The way the wave will run.
+scoreboard players set line ht_night 1
+execute rotated ~ 0 positioned ^ ^ ^4 run tp @e[type=minecraft:marker,tag=ht_guest_line,limit=1] ~ ~ ~ ~ ~
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}
+execute if score line ht_night matches 1 as @e[type=minecraft:marker,tag=ht_guest_line,limit=1] at @s run function {{own:night/guest/line}}

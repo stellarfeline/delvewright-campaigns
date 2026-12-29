@@ -322,7 +322,8 @@ def part():
     lies = [{"at": HER_PLACE, "doing": "unchanged", "dialogue": "unchanged"}]  # she may still be at the pond: she answers as she did
     conditions, triggers, play = door()
     she_asks, acts = asking()
-    followed = [counts("she-is-home", score("lead", str(len(WAY)))), {"id": "condition/she-goes-home", "subject": "party", "test": [flag_set("she-goes-home")]}]
+    followed = [counts("she-is-home", score("lead", str(len(WAY)))), {"id": "condition/she-goes-home", "subject": "party", "test": [flag_set("she-goes-home")]},
+                {"id": "condition/she-is-on-the-road", "subject": "party", "test": [flag_set("she-is-on-the-road")]}]
     so_far = [counts(f, score(*test)) for f, test in SO_FAR.items()]
     purrs = [stands(SPOT, "only a cat, once supper is served", [LINES[0]], ["feast-begun"])]
     nap = [hidden("talk-to", "purr-%d" % (i + 1), "pond", npc="npc/cat", **BY_DAY) for i in range(n)]
@@ -345,12 +346,15 @@ def part():
             quest("the-cats-door", 1, "A door, three times.", [hidden("when", "three-times", "cooper", condition="condition/door-three-times")],
                   "the-cats-fish", optional=True, done=[
                       wants(0), steps((30, [say(LOOKING, "actionbar")]), (70, [pose("standing"), face(("cat-door", 0, 0, 5))]), (90, [voice("purreow", "cat-door", 1.0)]),
-                                      # up the street, across the square and up the road to the castle: a cat runs faster than anybody can follow
-                                      (96, [walks("kelda", HER_STONE, leave("kelda"), *comes("kelda-yard"), wants(SPREADING), speed=RUNS)]))]),
+                                      # up the street, across the square and up the road to the castle: a cat runs faster than anybody can follow.
+                                      # The rest of the road is the next quest's: a step whose own run lasts two minutes is waited for by every play behind it
+                                      (96, [walks("kelda", at("node-road-6"), flag("she-is-on-the-road"), speed=RUNS)]))]),
+            quest("the-cats-road", 1, "She runs on, up to the castle.", [hidden("when", "on-the-road", "square", condition="condition/she-is-on-the-road")],
+                  "the-cats-door", optional=True, done=[walks("kelda", HER_STONE, leave("kelda"), *comes("kelda-yard"), wants(SPREADING), speed=RUNS)]),
             quest("the-cats-blanket", 2, "The red blanket, spread in the castle's highest yard.", [
                 hidden("interact", "spread-the-blanket", "castle", ["the-town-is-a-ruin"], anchor="anchor/cat-blanket", prop=prop("red_carpet"),
                        answers={"not_yet": BLANKET[0], "done": BLANKET[1]})],
-                "the-cats-door", ["the-cats-door", "the-turn"], optional=True, done=[
+                "the-cats-road", ["the-cats-road", "the-turn"], optional=True, done=[
                     wants(0), run("day/kelda/spread"), sound("block.wool.place", "cat-blanket", 1.4, 0.7), face(("cat-blanket",), "kelda-yard"),
                     steps((30, [face("watch", "kelda-yard"), voice("purr", "cat-slab", 1.0, 0.9)]),
                           (500, [party(say(GOES)), leave("kelda-yard"), flag("she-goes-home")]))]),
@@ -381,6 +385,7 @@ def part():
                 "the-cats-sun": [stands(SPOT, "awake, and put out about a bedsheet", "kelda-name", forbids=["feast-begun"]), *purrs],
                 "the-cats-fish": hints(SPOT, "beside an empty bench", ("kelda-bench", None), ("kelda-empty", "asked-at-the-bench"), ("kelda-another", "one-fell"), ("kelda-one-more", "two-fell")),
                 "the-cats-door": hints(BY_THE_DOOR, "beside a shut door", ("kelda-door", None), ("kelda-hands", "asked-at-the-door"), ("kelda-draught", "opened-once"), ("kelda-again", "opened-twice")),
+                "the-cats-road": [stands(at("node-road-6"), "on the road to the castle, and gone the next moment", "kelda-again")],
                 "the-cats-blanket": GONE}),
             she("kelda-yard", HER_STONE, {"the-cats-blanket": [stands(HER_STONE, "beside a folded blanket, in the sun", "kelda-warm", forbids=["the-town-is-a-ruin"]), *hints(HER_STONE, "beside a folded blanket", ("kelda-yard", "the-town-is-a-ruin"), ("kelda-hard", "asked-at-the-blanket"))], "the-cats-way": GONE}),
             she("kelda-hungry", SPOT, {"the-cats-supper": hints(SPOT, "by the ruined pond, hungry", ("kelda-hungry", None), ("kelda-stares", "cat-hungry")),

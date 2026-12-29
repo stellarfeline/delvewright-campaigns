@@ -5,6 +5,7 @@ scoreboard players set held ht_night 0
 scoreboard players set lost ht_night 0
 scoreboard players set jaws ht_night 0
 scoreboard players set blow ht_night 0
+scoreboard players set shows ht_night 0
 scoreboard players set last ht_night 0
 scoreboard players set turns ht_night 0
 scoreboard players set after ht_night 0
@@ -27,6 +28,8 @@ execute unless score met ht_night matches 1 run function {{own:night/guest/nobod
 execute if score met ht_night matches 1 run scoreboard players set guests ht_night 0
 scoreboard players set met ht_night 1
 scoreboard players set ashore ht_night 1
+# Whoever it comes up beside has as long as after a bite before it begins to mean anything.
+scoreboard players set jaws ht_night -44
 function {{own:night/guest/made}}
 execute at {{body:wave/guest}} run playsound minecraft:entity.elder_guardian.curse hostile @a ~ ~ ~ 2 0.6
 schedule function {{own:night/guest/step}} 2t

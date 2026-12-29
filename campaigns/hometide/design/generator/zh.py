@@ -365,8 +365,8 @@ says({
     "Nobody fights with a sail on their shoulders. Cover whoever carries it, or lay it down first.":
         "扛着船帆没法打架。让同伴护着，要不就先放下来再打。",
     "The sail is on your shoulders. Crouch to lay it down.": "船帆扛上肩了。蹲一下就能放下。",
-    "You can't hit anybody with both arms full of sail.": "两只胳膊抱着帆，哪还腾得出手打人。",
-    "Not with a loaded crossbow about you. Shoot it off first.": "弩还上着弦呢，先射出去再扛帆。",
+    "You can't hit anybody with both arms full of sail.": "肩上扛着帆，哪还腾得出手打人。",
+    "Not with a loaded crossbow about you. Shoot it off first.": "弩还上着弦呢，先把箭射出去，再扛帆。",
     "The sail slid off your shoulders.": "船帆从肩上滑下去了。",
     "The sail.": "船帆。",
     "Bring the sail to the boat": "把船帆扛到船边",
@@ -481,6 +481,7 @@ says({
     "Hear the cat's name, and take down the sheet in her sun before supper.": "听猫报上名字，开席前收掉挡她太阳的床单。",
     "Three things laid on a bench.": "往长凳上放三样东西。",
     "A door, three times.": "一扇门，开三回。",
+    "She runs on, up to the castle.": "猫一路往城堡跑去。",
     "The red blanket, spread in the castle's highest yard.": "红毯子，铺到古堡最高的院子里。",
     "A dish that is not it.": "一盘不对的菜。",
     "She goes back to the pond, and waits at every bend.": "她往池塘边走，每到一个拐弯都停下来等人。",

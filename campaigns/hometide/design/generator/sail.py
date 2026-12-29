@@ -109,5 +109,5 @@ def part():
         "triggers": [{"id": "trigger/the-sail-is-had", "on": {"on": "when", "condition": "condition/the-sail-is-had"}, "once": True, "effects": [run("night/sail/begins")]},
                      *({"id": "trigger/sail-says-%d" % k, "on": {"on": "when", "condition": "condition/sail-says-%d" % k}, "once": False, "audience": "presser",
                         "effects": [say(text, "actionbar")]} for k, text in SAYS.items())],
-        "plays": [{"id": "play/the-sail-is-by-the-boat", "given": gate(["have-the-sail", "the-town-is-a-ruin"]), "steps": [{"do": "wait", "ticks": 20}, {"do": "go", "to": "anchor/lock"}],
+        "plays": [{"id": "play/the-sail-is-by-the-boat", "given": gate(["have-the-sail", "the-town-is-a-ruin"]), "steps": [{"do": "wait", "ticks": 20}, {"do": "go", "to": "anchor/at-the-lock"}],
                    "then": {"condition": "condition/the-sail-is-by-the-boat"}, "within": 100, "note": "Whoever is nearest when it comes down has it on their shoulders."}]}
