@@ -173,7 +173,7 @@ def barrels():
         "shoulder-2": [steps(*roll(5, 0), *creak(5, 0, "heave-2"), (second["up"], [clip("cask-5", "teeter"), flag("cask-rocks-again")]))],
         "wedge-2": [{"type": "set-block", "anchor": "anchor/wedge-day-2", "block": "minecraft:air"}, devices.up("casks-high"), steps(in_place(5, 0), *roll(4, 16), in_place(4, 16 + rigs.TICKS[4]["up"]), *roll(6, 44), in_place(6, 44 + rigs.TICKS[6]["up"]),
                           (20, [say("Hanne: And there they stay! Unless somebody pulls a wedge out. Don't you dare! Hahaha!")]))]}
-    board = "spruce_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"  # the wedge as it lies ready: it is gone once it is in
+    board = "spruce_trapdoor[facing=south,half=bottom,open=false,powered=false,waterlogged=false]"  # the wedge as it lies ready: it is gone once it is in
     winch = "grindstone[face=floor,facing=east]"
     q = errand("the-barrels", "Roll the barrels up the hill with Hanne.", [
         ask("hanne", "Hanne", "street-5"),
