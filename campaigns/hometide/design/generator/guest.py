@@ -156,7 +156,7 @@ def blows():
           "scoreboard players add jaws %s 2" % S,
           *(row for b, (warning, rest, sound_, pitch, _) in BLOWS.items() for row in (
               "execute if %s if %s run %s" % (on("blow", str(b)), on("jaws", "2"), here(sound_, 1.8, pitch)),
-              *("execute if %s if %s %s run function %s" % (on("blow", str(b)), on("jaws", str(t)), AIMED, fn("shows_%d" % b)) for t in range(2, warning, 6)),
+              *("execute if %s if %s run %s" % (on("blow", str(b)), on("jaws", str(t)), score("shows", b)) for t in range(2, warning, 6)),
               "execute if %s if %s %s run return run function %s" % (on("blow", str(b)), on("jaws", "%d.." % warning), AIMED, fn("strikes_%d" % b)))))
     # it means whoever is well within its reach: a step back is time enough
     reached = lambda b: ["execute %s if entity %s run %s" % (there(a, z), who % r, score("in-%d" % b, 1)) for a, z, r in BLOWS[b][4][:3 if b == BITE else None]]
@@ -216,7 +216,7 @@ def functions():
     guest("fresh", "# Whole again: every coat on, and nothing of the last fight kept.", "scoreboard objectives add %s dummy" % S,
           score("ashore", 0), score("coats", 3), score("owed", 0), score("down", 0), score("met", 0), score("beaten", 0))
     guest("comes", "# It is ashore: what it looks like, and the clock of the fight.", "scoreboard objectives add %s dummy" % S,
-          *(score(n, 0) for n in ("hold", "held", "lost", "jaws", "blow", "last", "turns", "after", "brace", "rush", "rushes", "sea", "ring", "wave", "gait", "settled", "far", "beam", "still", "at-x", "at-z")), score("mild", 1),
+          *(score(n, 0) for n in ("hold", "held", "lost", "jaws", "blow", "shows", "last", "turns", "after", "brace", "rush", "rushes", "sea", "ring", "wave", "gait", "settled", "far", "beam", "still", "at-x", "at-z")), score("mild", 1),
           "execute store result score guests %s if entity @a[gamemode=!spectator]" % S,
           "execute unless %s run function %s" % (on("met", "1"), fn("nobody_lost")),
           "execute if %s run %s" % (on("met", "1"), score("guests", 0)), score("met", 1), score("ashore", 1),
@@ -231,7 +231,9 @@ def functions():
           "execute if %s run scoreboard players remove hold %s 2" % (on("hold", "1.."), S),
           "execute unless %s run %s" % (on("hold", "1.."), score("held", 0)),
           "execute if %s run function %s" % (on("ring", "1.."), fn("ring")), "execute if %s run function %s" % (on("wave", "1.."), fn("wave")),
-          "execute as %s at @s run function %s" % (BODY, fn("walks")),
+          score("shows", 0), "execute as %s at @s run function %s" % (BODY, fn("walks")),
+          "# Its marks, from where it stands and the way it means: `jaws` says when.", "execute if %s at %s run tp %s ~ ~ ~" % (on("shows", "1.."), BODY, AIM),
+          *("execute if %s at %s run function %s" % (on("shows", str(b)), AIM, fn("shows_%d" % b)) for b in BLOWS),
           "execute if %s as %s at @s run function %s" % (on("gait", "10.."), BODY, fn("heeds")))
     # who has lost to it: everybody present has died in this fight within the last LATELY, however soon each came back
     guest("nobody_lost", "# A new fight: nobody has died in it.", "scoreboard objectives add ht_died deathCount", "scoreboard objectives add ht_lost dummy", "scoreboard objectives add ht_bitten dummy",

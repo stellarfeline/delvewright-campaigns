@@ -5,6 +5,7 @@ scoreboard players set held ht_night 0
 scoreboard players set lost ht_night 0
 scoreboard players set jaws ht_night 0
 scoreboard players set blow ht_night 0
+scoreboard players set shows ht_night 0
 scoreboard players set last ht_night 0
 scoreboard players set turns ht_night 0
 scoreboard players set after ht_night 0
