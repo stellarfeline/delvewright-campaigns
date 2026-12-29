@@ -1,10 +1,34 @@
-# Its mouth opens, and SNAP ticks later it shuts on whoever is still before it. Nothing else it does takes any health: `mild`.
-execute if score hold ht_night matches 1.. if score jaws ht_night matches 1.. run function {{own:night/guest/mouth_shut}}
+# Two ticks of what it is about to do.
+scoreboard players add sea ht_night 2
+execute if score hold ht_night matches 1.. if score blow ht_night matches 1 run function {{own:night/guest/mouth_shut}}
+execute if score hold ht_night matches 1.. run scoreboard players set brace ht_night 0
+execute if score hold ht_night matches 1.. run scoreboard players set blow ht_night 0
 execute if score hold ht_night matches 1.. run return run scoreboard players set jaws ht_night 0
 execute if score jaws ht_night matches ..-1 run return run scoreboard players add jaws ht_night 2
-execute if score jaws ht_night matches 1.. unless entity @a[distance=..8,gamemode=adventure] run function {{own:night/guest/mouth_shut}}
-execute unless entity @a[distance=..8,gamemode=adventure] run return run scoreboard players set jaws ht_night 0
+execute if score blow ht_night matches 0 run function {{own:night/guest/chooses}}
+execute if score blow ht_night matches 0 run return 0
 scoreboard players add jaws ht_night 2
-execute if score jaws ht_night matches 2 run function {{own:night/guest/mouth_open}}
-execute if score jaws ht_night matches 2 run execute at @s run playsound minecraft:entity.ravager.roar hostile @a ~ ~ ~ 1.6 0.5
-execute if score jaws ht_night matches 20.. run function {{own:night/guest/bites}}
+execute if score blow ht_night matches 1 if score jaws ht_night matches 2 run execute at @s run playsound minecraft:entity.ravager.roar hostile @a ~ ~ ~ 1.8 0.5
+execute if score blow ht_night matches 1 if score jaws ht_night matches 2 run function {{own:night/guest/shows_1}}
+execute if score blow ht_night matches 1 if score jaws ht_night matches 8 run function {{own:night/guest/shows_1}}
+execute if score blow ht_night matches 1 if score jaws ht_night matches 14 run function {{own:night/guest/shows_1}}
+execute if score blow ht_night matches 1 if score jaws ht_night matches 20.. run return run function {{own:night/guest/strikes_1}}
+execute if score blow ht_night matches 2 if score jaws ht_night matches 2 run execute at @s run playsound minecraft:entity.ender_dragon.growl hostile @a ~ ~ ~ 1.8 1.4
+execute if score blow ht_night matches 2 if score jaws ht_night matches 2 run function {{own:night/guest/shows_2}}
+execute if score blow ht_night matches 2 if score jaws ht_night matches 8 run function {{own:night/guest/shows_2}}
+execute if score blow ht_night matches 2 if score jaws ht_night matches 14 run function {{own:night/guest/shows_2}}
+execute if score blow ht_night matches 2 if score jaws ht_night matches 20 run function {{own:night/guest/shows_2}}
+execute if score blow ht_night matches 2 if score jaws ht_night matches 26.. run return run function {{own:night/guest/strikes_2}}
+execute if score blow ht_night matches 3 if score jaws ht_night matches 2 run execute at @s run playsound minecraft:entity.warden.sonic_charge hostile @a ~ ~ ~ 1.8 0.7
+execute if score blow ht_night matches 3 if score jaws ht_night matches 2 run function {{own:night/guest/shows_3}}
+execute if score blow ht_night matches 3 if score jaws ht_night matches 8 run function {{own:night/guest/shows_3}}
+execute if score blow ht_night matches 3 if score jaws ht_night matches 14 run function {{own:night/guest/shows_3}}
+execute if score blow ht_night matches 3 if score jaws ht_night matches 20 run function {{own:night/guest/shows_3}}
+execute if score blow ht_night matches 3 if score jaws ht_night matches 26 run function {{own:night/guest/shows_3}}
+execute if score blow ht_night matches 3 if score jaws ht_night matches 30.. run return run function {{own:night/guest/strikes_3}}
+execute if score blow ht_night matches 4 if score jaws ht_night matches 2 run execute at @s run playsound minecraft:entity.elder_guardian.ambient hostile @a ~ ~ ~ 1.8 0.6
+execute if score blow ht_night matches 4 if score jaws ht_night matches 2 run function {{own:night/guest/shows_4}}
+execute if score blow ht_night matches 4 if score jaws ht_night matches 8 run function {{own:night/guest/shows_4}}
+execute if score blow ht_night matches 4 if score jaws ht_night matches 14 run function {{own:night/guest/shows_4}}
+execute if score blow ht_night matches 4 if score jaws ht_night matches 20 run function {{own:night/guest/shows_4}}
+execute if score blow ht_night matches 4 if score jaws ht_night matches 26.. run return run function {{own:night/guest/strikes_4}}

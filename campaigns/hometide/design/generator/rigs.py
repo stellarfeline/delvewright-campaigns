@@ -4,7 +4,7 @@ A rig is parts and keyframes. Its origin is the mark cell's centre at its floor 
 faces south, so its axes are the world's. No clock, no random source."""
 import json, math, os
 from dsl import NAME, PREFABS
-from marks import CASKS, HOOK, LANES, ROLLS, walk
+from marks import CASKS, HOOK, LANES, MARKS, POST_HEIGHT, POSTS, ROLLS, walk
 
 ID = (0.0, 0.0, 0.0, 1.0)
 GONE = 0.001
@@ -112,12 +112,13 @@ def run_of(n):
 
 
 def down_the_hill(n):
-    """Let go: the cask's middle, tick by tick, out into its lane and down the steps, `[(x, y, z)]`."""
+    """Let go: the cask's middle, tick by tick, out into its lane and down the steps, `[(x, y, z)]`. It is out before it comes to the one
+    that may still lie below it: any of them can go first."""
     x0, z0 = CASKS[n][0] + 0.5, CASKS[n][1] + 0.5
     x1, end = LANES[n] + 0.5, ROLLS[run_of(n)][-1] + 1.5
     out, z, v, y, vy = [], z0, 0.08, walk(int(z0)) + RADIUS, 0.0
     while z < end:
-        out.append((x0 + (x1 - x0) * min(1.0, (z - z0) / 3.0), y, z))
+        out.append((x0 + (x1 - x0) * min(1.0, (z - z0) / 2.0), y, z))
         v = min(0.72, v + 0.045)
         z += v
         floor = walk(int(z)) + RADIUS
@@ -137,28 +138,53 @@ def blows(n):
 
 def cask(n):
     """A long cask, three barrels end to end. `rest` is where it stands at the top. `up` rolls it there; `teeter` rocks it
-    there till it is wedged; `slip` takes it back to the foot; `foot` leaves it there; `roll` is the night's, down the street."""
+    there till it is wedged; both on the rope that hauls it; `slip` takes it back to the foot; `foot` leaves it there; `roll` is the night's, down the street."""
     x0, z0 = CASKS[n]
     y0 = walk(z0)
     d = 2 * RADIUS
 
-    def frame(y, z, scale=1.0, x=0.0):
+    near, far = POSTS[run_of(n)]
+    first = n in (2, 5)
+    top = lambda post: (post[0] + 0.5, walk(post[1]) + POST_HEIGHT + 0.06, post[1] + 0.5)
+    (wx, wy, wz), *_ = MARKS["street-5" if n <= 3 else "street-2"]["heave-1" if n <= 3 else "heave-2"]
+    # from post to post over everybody's heads, and down to the winch
+    over = [(top(near), (wx + 0.5, wy + 0.8, wz + 0.5)), (top(near), top(far) if not first else top(near))]
+
+    def line(a, b, on):
+        """A taut rope from `a` to `b`, in the world's own cells."""
+        a, b = ([p - o for p, o in zip(v, (x0 + 0.5, y0, z0 + 0.5))] for v in (a, b))
+        run = [q - p for p, q in zip(a, b)]
+        flat = math.hypot(run[0], run[2])
+        thick = 0.09 if on and flat > 0.01 else GONE
+        return pose([(p + q) / 2 for p, q in zip(a, b)], (thick, thick, math.hypot(flat, run[1]) if thick > GONE else GONE),
+                    mul(turn(1, math.atan2(run[0], run[2])), turn(0, -math.atan2(run[1], flat))))
+
+    def frame(y, z, scale=1.0, x=0.0, roped=False):
         q = turn(0, (z - z0 - 0.5) / RADIUS)
-        return [pose((x + i - 1.0, y - y0, z - z0 - 0.5), (scale, d * scale, d * scale), q) for i in range(3)]
+        hub = (x0 + 0.5 + (1.56 if first else -1.56), y, z)  # the pin at its end, on the post's side
+        return ([pose((x + i - 1.0, y - y0, z - z0 - 0.5), (scale, d * scale, d * scale), q) for i in range(3)]
+                + [line(a, b, roped) for a, b in [(top(near if first else far), hub), *over]])
 
     path = up_the_hill(n)
     end = path[-1]
-    teeter = [frame(end[0], end[1] + 0.35 * (1 - math.cos(2 * math.pi * i / 20)) / 2 * 2) for i in range(20)]
+    teeter = [frame(end[0], end[1] - 0.12 * (1 - math.cos(2 * math.pi * i / 20)), roped=True) for i in range(20)]
     back = path[::-1]
-    slip = [frame(*back[min(len(back) - 1, int(0.02 * t * t))]) for t in range(int(math.sqrt(len(back) / 0.02)) + 2)]
+    slip = [frame(*back[min(len(back) - 1, int(0.02 * t * t))], roped=True) for t in range(int(math.sqrt(len(back) / 0.02)) + 2)]
     roll = [frame(y, z, 1.0, x - x0 - 0.5) for x, y, z in down_the_hill(n)]
     x, y, z = down_the_hill(n)[-1]
     roll.append(frame(y, z, GONE, x - x0 - 0.5))
-    save("cask-%d" % n, ["barrel[facing=west,open=false]", "barrel[facing=west,open=false]", "barrel[facing=east,open=false]"], {
-        "rest": (20, False, [frame(*end)]), "up": (1, False, [frame(*p) for p in path]), "teeter": (2, True, teeter),
-        "slip": (1, False, slip), "foot": (20, False, [frame(*path[0])]), "roll": (1, False, roll),
+    save("cask-%d" % n, ["barrel[facing=west,open=false]", "barrel[facing=west,open=false]", "barrel[facing=east,open=false]"] + ["brown_wool"] * 3, {
+        "rest": (20, False, [frame(*end)]), "up": (1, False, [frame(*p, roped=True) for p in path]), "teeter": (2, True, teeter),
+        "slip": (1, False, slip), "foot": (20, False, [frame(*path[0], roped=first)]), "roll": (1, False, roll),
         "gone": (1, False, [frame(*end, scale=GONE)])})
     return {"up": len(path), "slip": len(slip), "roll": len(roll)}
+
+
+def lever():
+    """A heaving pole as long as a man, one end under the barrel. `rest`: it leans there; `heave`: a shoulder goes down on it, and it comes up again."""
+    at = lambda a: [pose((0, 0.42, 0.05), (0.15, 0.15, 1.7), turn(0, -a)), pose((0, 0.42 + 0.78 * math.sin(a), 0.05 + 0.78 * math.cos(a)), (0.19, 0.19, 0.12), turn(0, -a))]
+    push = [0.5 - 0.62 * math.sin(math.pi * min(1.0, t / 24)) ** 0.7 for t in range(25)]
+    save("lever", ["stripped_spruce_log[axis=z]", "iron_block"], {"rest": (20, False, [at(0.5)]), "heave": (1, False, [at(a) for a in push])})
 
 
 # --- the dishes ------------------------------------------------------------------
@@ -211,18 +237,16 @@ SWEEP = 160  # ticks a turn
 
 
 def beam():
-    """Two arms of light, a long one out and a short one behind, `turn`ing for ever."""
-    height, arms = 1.6, ((34.0, 60.0), (-14.0, 22.0))
+    """One long light, `turn`ing for ever: five sheets of glass through one line, each painted with light that thins to nothing
+    (hides.light). None of them lies flat or stands upright, so no edge shows as a line from below."""
+    height, start, length, wide, sheets = 1.6, 1.2, 84.0, 28.0, 5
 
     def frame(a, on=1.0):
-        q = turn(1, a)
-        out = []
-        for c, l in arms:
-            for w in (0.9, 0.35):
-                out.append(pose([x + y for x, y in zip(rot(q, (0.0, 0.0, c)), (0.0, height, 0.0))], (w * on, w * on, l * on), q))
-        return out
+        return [pose([x + y for x, y in zip(rot(turn(1, a), (0.0, 0.0, start + length / 2)), (0.0, height, 0.0))],
+                     (wide * on, length * on, 0.01 * on),
+                     mul(mul(turn(1, a), turn(2, math.pi * (i + 0.5) / sheets + 0.12)), turn(0, math.pi / 2))) for i in range(sheets)]
 
-    save("beam", ["yellow_stained_glass", "ochre_froglight[axis=y]"] * 2, {
+    save("beam", ["magenta_stained_glass"] * sheets, {
         "gone": (1, False, [frame(0.0, 0.0)]),
         "turn": (2, True, [frame(2 * math.pi * i / (SWEEP // 2)) for i in range(SWEEP // 2)])})
 
@@ -231,6 +255,7 @@ def write():
     """Every rig; answers how many ticks each cask's clips take."""
     lamp()
     beam()
+    lever()
     for n in DISHES:
         dish(n)
     return {n: cask(n) for n in CASKS}

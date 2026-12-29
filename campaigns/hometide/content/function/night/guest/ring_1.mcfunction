@@ -1,0 +1,20 @@
+execute as @a[distance=5.35..6.25,gamemode=adventure] if predicate hometide:stands run scoreboard players set @s ht_bitten 2
+execute rotated 0 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
+execute rotated 18 0 positioned ^ ^0.15 ^5.80 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 37 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
+execute rotated 56 0 positioned ^ ^0.15 ^5.80 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 75 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
+execute rotated 94 0 positioned ^ ^0.15 ^5.80 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 113 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
+execute rotated 132 0 positioned ^ ^0.15 ^5.80 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 151 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
+execute rotated 170 0 positioned ^ ^0.15 ^5.80 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 189 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
+execute rotated 208 0 positioned ^ ^0.15 ^5.80 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 227 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
+execute rotated 246 0 positioned ^ ^0.15 ^5.80 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 265 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
+execute rotated 284 0 positioned ^ ^0.15 ^5.80 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 303 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force
+execute rotated 322 0 positioned ^ ^0.15 ^5.80 run particle minecraft:cloud ~ ~ ~ 0.15 0.1 0.15 0.04 1 force
+execute rotated 341 0 positioned ^ ^0.15 ^5.80 run particle minecraft:splash ~ ~ ~ 0.15 0.1 0.15 0.04 7 force

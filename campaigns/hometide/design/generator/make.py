@@ -14,6 +14,7 @@ import devices
 import endings
 import guest
 import night
+import sail
 import site_plan
 import story
 import tells
@@ -22,7 +23,7 @@ import zh
 from catscene import scene as breakfast
 from dsl import CAMPAIGN, GONE, HERE, as_it_was, save
 
-PARTS = [story, day, cat, night, devices, guest, endings, breakfast, town, tells]
+PARTS = [story, day, cat, night, sail, devices, guest, endings, breakfast, town, tells]
 DEVICES = ("triggers", "shops", "waves", "actors", "modes", "state", "conditions", "signs", "loot", "assemblies", "plays")
 
 

@@ -1,5 +1,5 @@
 """The townsfolk's three faces, painted from the festival's skins (this project's own): at supper their own; when the party
-wakes, a napkin tied on and a smile; and what is under it, once the town falls."""
+wakes, a napkin tied on and a smile; and what the sea has made of them, once the town falls (`sea.py`)."""
 import os, struct, zlib
 from dsl import CAMPAIGN
 
@@ -74,39 +74,28 @@ def smiling(rows):
     mouth(rows, tuple(int(v * 0.45) for v in skin), 0)
 
 
-def peeled(rows):
-    """All the colour runs out of them, the face goes smooth as wet clay, and only the smile stays, wider than it was."""
-    for y, line in enumerate(rows):
-        for x in range(len(line) // 4):
-            r, g, b, a = line[x * 4:x * 4 + 4]
-            if a:
-                v = 0.3 * r + 0.55 * g + 0.15 * b
-                run = 0.82 if (x * 7 + y // 5 * 3) % 11 < 3 else 1.0  # water, down everything
-                line[x * 4:x * 4 + 3] = bytes(int(min(255, (v * 0.6 + 34) * k * run)) for k in (0.94, 1.0, 0.92))
-    for y in range(8, 16):
-        for x in range(8, 16):
-            shade = 0.84 + 0.04 * (abs(x - 11.5) + abs(y - 11.5) * 0.8)
-            put(rows, x, y, tuple(int(v * shade) for v in (190, 192, 176)))
-            rows[y][(x + 32) * 4:(x + 32) * 4 + 4] = bytes(4)
-    napkin(rows)
-    mouth(rows, (30, 30, 28), 1)
-
-
 def write():
     d = os.path.join(CAMPAIGN, "skins")
     os.makedirs(d, exist_ok=True)
     for who in TABLE:
         with open(os.path.join(FROM, who + ".png"), "rb") as f, open(os.path.join(d, who + ".png"), "wb") as out:
             out.write(f.read())
-        for face, paint in (("smiling", smiling), ("peeled", peeled)):
-            w, hh, rows = read(os.path.join(FROM, who + ".png"))
-            paint(rows)
-            write_png(os.path.join(d, "%s-%s.png" % (who, face)), w, hh, rows)
+        w, hh, rows = read(os.path.join(FROM, who + ".png"))
+        smiling(rows)
+        write_png(os.path.join(d, who + "-smiling.png"), w, hh, rows)
+    import sea  # which is painted out of this module's own reading
+    sea.write()
+    for name, (who, _, turned) in sea.GUESTS.items():
+        if not turned:
+            sea.whole(name).save("skins", who + "-peeled")
 
 
 def actors(where):
     """Bodies nobody ever sees stand: a face ships only with a declaration that names it."""
+    import sea
     write()
     return [{"id": "actor/%s-%s" % (w, f), "entity": "minecraft:mannequin", "anchor": "anchor/" + where,
              "skin": {"model": m, "texture_id": w if f == "plain" else "%s-%s" % (w, f)}}
-            for w, (m, _) in TABLE.items() for f in FACES + (("plain",) if w in ("magnhild", "bernt", "inga") else ())]
+            for w, (m, _) in TABLE.items() for f in FACES + (("plain",) if w in ("magnhild", "bernt", "inga") else ())] + [
+        {"id": "actor/%s-sea" % name, "entity": "minecraft:mannequin", "anchor": "anchor/" + where, "skin": {"model": "wide", "texture_id": name + "-sea"}}
+        for name in sea.GUESTS]

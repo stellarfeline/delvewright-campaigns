@@ -200,5 +200,5 @@ execute unless score street ht_night matches 0 run scoreboard players set window
 # `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.
 execute if score left ht_night matches 1..4 run scoreboard players add south ht_night 1
 execute unless score left ht_night matches 1..4 run scoreboard players set south ht_night 0
-execute positioned {{pos:anchor/rack-1}} positioned ~-200 ~-100 ~-250 if entity @a[dx=400,dy=250,dz=399] run scoreboard players set south ht_night 0
+execute positioned {{pos:anchor/rack-1}} positioned ~-200 ~-100 ~-251 if entity @a[dx=400,dy=250,dz=399] run scoreboard players set south ht_night 0
 schedule function {{own:night/rush_count}} 10t

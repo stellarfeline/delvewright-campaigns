@@ -173,3 +173,5 @@ execute positioned {{pos:anchor/guest-shore}} run summon minecraft:block_display
 execute unless score coats ht_night matches 1.. run kill @e[type=minecraft:block_display,tag=ht_guest_coat-1]
 execute unless score coats ht_night matches 2.. run kill @e[type=minecraft:block_display,tag=ht_guest_coat-2]
 execute unless score coats ht_night matches 3.. run kill @e[type=minecraft:block_display,tag=ht_guest_coat-3]
+execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:["ht_guest_sea","ht_guest_ring"]}
+execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:["ht_guest_sea","ht_guest_wave"]}

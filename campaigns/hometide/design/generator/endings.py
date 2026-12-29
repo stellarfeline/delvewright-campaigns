@@ -10,6 +10,7 @@ Two rules of the engine this shape rests on:
 - a guest list's offer repeats its gate on its effects, because the producer table reads the offer's own gate as open."""
 import devices
 import scenes
+import sets
 import tells
 import town
 from acts import *
@@ -151,7 +152,7 @@ def slipping_away():
 def a_chair():
     """A year later the party stands on the quay itself. The only thing to do there is to greet the first of the new guests,
     and there is one thing to say. After the first time it is said in a shot."""
-    lands = [carry("later-stand"), say("Go and say hello.", "actionbar"), flag(sees(3))]
+    lands = [carry("later-stand"), say("Go and say hello.", "actionbar"), flag(sees(3)), run("day/end/greets")]
     return shown(3, chosen("in-the-chairs"), [*town.later_year(), flag("took-a-chair"), put("year-later", 1), *scenes.the_quay("whole", lands)],
                  [*town.later_year(), *scenes.the_quay("short", after(3))])
 
@@ -164,8 +165,8 @@ def newcomer():
         return dict(e, when={**g, "requires_flags": ["flag/took-a-chair", *g.get("requires_flags", [])],
                              "requires_state": [eq("year-later", 1), *g.get("requires_state", [])]})
 
-    return {"id": "shop/newcomer", "anchor": "anchor/later-guest", "title": "\"Hello! Is this Kelderby?\"",
-            "prop": prop("decorated_pot[cracked=false,facing=north,waterlogged=false]"),
+    return {"id": "shop/newcomer", "anchor": "anchor/later-guest", "title": scenes.ASKS,
+            "prop": prop("barrier[waterlogged=false]"),  # nothing is seen but her, who stands in it
             "offers": [{"label": "Perfect timing, we're short of hands!", **gate(["took-a-chair"], state=[eq("year-later", 1)]),
                         "tooltip": "The words are out before you know it.", "effects": [now(e) for e in (
                             run("day/end/gone"), say(" ", "title"), say("A Chair at the Table", "subtitle"), *(e for e in after(3) if e != flag(sees(3))), put("year-later", 0))]}]}
@@ -173,7 +174,6 @@ def newcomer():
 
 def part():
     scenes.functions()
-    x, y, z = scenes.SPOT["later-stand"]
     return {
         "quests": [quest(FINALE, 3, "End the evening.", [
             task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.",
@@ -188,7 +188,8 @@ def part():
         "conditions": [{"id": "condition/evening-over", "subject": "party", "test": [flag_set("evening-over")]},
                        {"id": "condition/off-the-later-quay", "subject": "player", "test": [
                            "if score {{score:state/year-later}} matches 1", "if entity @s[gamemode=adventure]",
-                           "unless entity @s[x=%d,y=%d,z=%d,dx=24,dy=8,dz=24]" % (x - 12, y - 1, z - 12)]},
+                           "unless entity @s[%s]" % sets.within()],
+                           "note": "The quay is closed by a rail and by the sea. This is for a body that swims right out of the set."},
                        *({"id": "condition/" + c, "subject": "party", "test": ["if score lying %s matches 1" % S, "if score %s %s matches %d.." % (c, S, SURE)],
                           "note": "content/function/night/guest/breathes counts it, a second at a time."} for c in CHOICE)],
         "plays": [{"id": "play/" + c, "given": gate(["guest-felled", "tide-is-in"], state=[eq("guest", 4)]), "steps": [{"do": "go", "to": "anchor/" + a}],

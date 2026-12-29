@@ -7,6 +7,7 @@ import json, os, shutil
 import angler
 import stagecraft as sc
 import table
+import tells
 import town
 from acts import *
 from dsl import *
@@ -160,7 +161,7 @@ def the_quay(which, then):
                 for k, (who, dx, dz, yaw) in enumerate((("kettil", 0, -2, 180), ("fenna", 1, 1, 150), ("sverre", -1, 3, 200)))])
     if which == "whole":  # the one who walks up to the party, and stays until the party has said its line
         gx, gy, gz = SPOT["later-guest"]
-        cast(t, 1, [("hello", "runa", "later-guest", gx + 0.5, gy, gz + 1.5, 180)])
+        cast(t, 1, [("hello", "runa", "later-guest", gx + 0.5, gy - 1, gz + 0.5, 180)])
     tune(t, 6, end)
     if which == "short":
         gone(t, end)
@@ -172,9 +173,20 @@ def the_quay(which, then):
         (gx + 5, gy + 4, gz - 3), (gx + 3, gy + 3, gz - 2)], (gx - 3, gy, gz + 18))], "then": then}, run("day/landing_" + which), words]
 
 
+ASKS = "\"Hello! Is this Kelderby?\""
+
+
 def functions():
     for w in NEWCOMERS:
         shutil.copyfile(os.path.join(os.path.dirname(CAMPAIGN), "foot-of-the-mountain", "skins", w + ".png"), os.path.join(CAMPAIGN, "skins", w + ".png"))
+    who, there = WHO % ("mannequin", "hello"), "execute positioned {{pos:anchor/later-guest}} run "
+    sc.write("end/greets", ["# While the party stands on next year's quay: she turns to whoever is nearest, and asks again if nobody answers.",
+                            "execute unless score {{score:state/year-later}} matches 1 run return 0",
+                            "execute as %s at @s if entity @a[gamemode=adventure,distance=..24] run rotate @s facing entity @p[gamemode=adventure] eyes" % who,
+                            "scoreboard players add greets %s 1" % sc.S, "execute if score greets %s matches 60.. run scoreboard players set greets %s 0" % (sc.S, sc.S),
+                            "execute if score greets %s matches 10 run %s" % (sc.S, there + tells.cue("is-this-kelderby", ASKS)),
+                            "execute if score greets %s matches 10 run %s" % (sc.S, there + "playsound minecraft:entity.villager.ambient neutral @a ~ ~ ~ 1 1.3"),
+                            "schedule function %s 2t" % sc.own("end/greets")])
     sc.write("end/gone", ["kill @e[type=minecraft:mannequin,tag=%s]" % OWN, "kill @e[type=minecraft:item_display,tag=%s]" % OWN])
 
 

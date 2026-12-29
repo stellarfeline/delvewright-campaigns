@@ -3,7 +3,7 @@ jetty, the party's boat and its chain, the bar at the harbour's mouth, the board
 sail over the castle; and the square's own festival round the long table, which is `table.py`'s with its lamp."""
 import table
 from cells import AIR, h, pick, smooth, split
-from marks import CASKS, LAMPS, MARKS, walk
+from marks import CASKS, LAMPS, MARKS, POSTS, POST_HEIGHT, walk
 
 POST = "stripped_dark_oak_log[axis=y]"
 BEAM_X, BEAM_Z = "stripped_dark_oak_log[axis=x]", "stripped_dark_oak_log[axis=z]"
@@ -89,6 +89,9 @@ def streets(t):
         t.fill(x - 1, y, z - 1, x + 1, y + 3, z + 2, AIR)
     t.fill(118, walk(338), 338, 119, walk(338) + 3, 339, AIR)
     t.fill(125, walk(338), 338, 127, walk(338) + 3, 339, AIR)
+    for pair in POSTS.values():
+        for x, z in pair:
+            t.fill(x, walk(z), z, x, walk(z) + POST_HEIGHT - 1, z, "stripped_spruce_log[axis=y]")
     for lo, hi in ((268, 308), (335, 375)):
         for z in range(lo, hi + 1):
             t.fill(120, walk(z), z, 124, walk(z) + 2, z, AIR)

@@ -133,13 +133,13 @@ GONE, HERE = "offstage", "here"  # It has left; it has come, and says nothing ne
 def as_it_was(person):
     """The row of a quest that has no business with this body: it stands where it stood, and answers as it did."""
     n = person["npc"]
-    where = {"anchor": n["anchor"], **({"offset": n["offset"]} if "offset" in n else {})}
+    where = person["stays"] or {"anchor": n["anchor"], **({"offset": n["offset"]} if "offset" in n else {})}
     return {"at": where, "doing": "unchanged", "dialogue": "unchanged"}
 
 
-def person(id, name, where, persona, scenes, texture=None, model="wide", entity="minecraft:villager", later=False):
+def person(id, name, where, persona, scenes, texture=None, model="wide", entity="minecraft:villager", later=False, stays=None):
     """A body the story names. `scenes`: the quests whose opening changes where it is or what it says, each with its
-    rows of the cast ledger, or `GONE`; every other quest leaves it as it was. `later`: absent until it is spawned."""
+    rows of the cast ledger, or `GONE`; every other quest leaves it as it was. `later`: absent until it is spawned; `stays`: where it then walks to and stands."""
     spot = where if isinstance(where, dict) else {"anchor": where}
     archetype, motivation, speech = persona
     n = {"id": "npc/" + id, "name": name, "area": "area/site", "base_entity": entity, "role": "flavor", **spot,
@@ -148,7 +148,7 @@ def person(id, name, where, persona, scenes, texture=None, model="wide", entity=
         n["skin"] = {"model": model, "texture_id": texture}
     if later:
         n["deferred"] = True
-    return {"npc": n, "scenes": scenes, "here": not later}
+    return {"npc": n, "scenes": scenes, "here": not later, "stays": stays}
 
 
 def spawn(id):
@@ -157,6 +157,10 @@ def spawn(id):
 
 def leave(id):
     return {"type": "despawn-npc", "npc": "npc/" + id}
+
+
+def walks(id, to, *arrives, speed=0.13):
+    return {"type": "move-npc", "npc": "npc/" + id, "to": to if isinstance(to, dict) else {"anchor": to}, "speed": speed, "on_arrive": list(arrives)}
 
 
 def node(id, text, *options):

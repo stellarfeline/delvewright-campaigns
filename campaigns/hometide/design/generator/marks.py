@@ -17,10 +17,10 @@ MARKS = {
         "maren-seat": ((112, 84, 238), "east", "Maren's place at the foot of the table, by day and all night"),
         "fire-square": ((110, 84, 245), "south", "the night's first fire"),
         "list-square": ((110, 84, 248), "north", "the guest list beside it"),
-        "rack-1": ((126, 84, 249), "north", "the weapon rack: the lamplighter's spear"),
-        "rack-2": ((127, 84, 249), "north", "the weapon rack: the ferryman's great axe"),
-        "rack-3": ((128, 84, 249), "north", "the weapon rack: the cook's cleaver and shield"),
-        "rack-4": ((129, 84, 249), "north", "the weapon rack: the piper's crossbow"),
+        "rack-1": ((126, 85, 250), "north", "the weapon rack: the lamplighter's spear"),
+        "rack-2": ((127, 85, 250), "north", "the weapon rack: the ferryman's great axe"),
+        "rack-3": ((128, 85, 250), "north", "the weapon rack: the cook's cleaver and shield"),
+        "rack-4": ((129, 85, 250), "north", "the weapon rack: the piper's crossbow"),
     },
     "cathedral": {
         "bell-rope": ((153, 84, 238), "west", "the foot of the bell tower, where the ropes come down"),
@@ -71,7 +71,7 @@ MARKS = {
     # Sets, out past the shoals where nobody rows: laid by the endings that show them (`sets.py`).
     "shoals": {
         "later-stand": ((221, 64, 607), "south", "a year later: where the party stands on the quay"),
-        "later-guest": ((221, 64, 612), "north", "a year later: the first of the new guests, just off the boat"),
+        "later-guest": ((221, 65, 612), "north", "a year later: the first of the new guests, just off the boat; the mark is at her chest"),
         "later-boat": ((217, 63, 634), "north", "a year later: the deck of the boat they came in"),
         "later-grindstone": ((172, 64, 611), "south", "a year later: the grindstone before the smithy"),
         "later-yard": ((172, 64, 613), "north", "a year later: where the new guest stands to sharpen"),
@@ -102,11 +102,20 @@ def walk(z):
 
 # The street lamps: the cell under each lamp, and its winch. A lamp hangs HOOK above the cell; its light box is
 # (4, 3, 4) either way. The dish under a lamp lies two rows uphill, so that what follows it from the sea stops in the light.
-LAMPS = {1: ((133, 467), (133, 461)), 2: ((120, 467), (114, 466)), 3: ((X, 424), (119, 429)),
+# By night most of what walks comes up from the sea, and whoever falls back does so up the street: winch and cord stand on the town's side of
+# their lamp. Lamp 4 alone has them below it: Hanne and hers get up in the street above, behind a party that has gone down past it.
+LAMPS = {1: ((133, 467), (133, 461)), 2: ((120, 467), (115, 461)), 3: ((X, 424), (119, 419)),
          4: ((X, 379), (119, 384)), 5: ((X, 357), (119, 351))}
 HOOK = 7
 # The casks: where each stands wedged at the top of its run. The wedge is two rows downhill.
+# There is never more than one wedge under a barrel: the board that lies ready by day is gone once it is in, and the wedge that holds the
+# barrel, close under it, is there from that moment and not before (`devices.wedge`).
 CASKS = {1: (119, 339), 2: (125, 339), 3: (119, 335), 4: (119, 272), 5: (125, 272), 6: (119, 268)}
+
+
+# The rope's posts: the first is over the winch, by the end of cask 2 or 5, and hauls it; the other hauls the two of the far side.
+POSTS = {"low": ((127, 337), (117, 333)), "high": ((127, 270), (117, 266))}
+POST_HEIGHT = 3
 
 
 # Stations whose own blocks are not laid yet stand here until they are: the same names, on ground a body can reach.
@@ -139,11 +148,11 @@ MARKS.update({"bakery": {
 }, "lighthouse": {
     "lens": ((199, 100, 483), "east", "the crank that turns the lighthouse's lens"),
 }, "street-2": {
-    "heave-2": ((125, 80, 286), "north", "the barrels at the foot of the second pull"),
-    "shoulder-2": ((126, 80, 286), "north", "beside them: where a shoulder goes under a cask"),
+    "heave-2": ((127, 80, 286), "north", "the winch at the foot of the second pull"),
+    "shoulder-2": ((124, 80, 286), "north", "beside them: where a shoulder goes under a cask"),
     "rain-barrel": ((118, 80, 294), "east", "a rain barrel, where the bell rope is not"),
 }})
-MARKS["street-5"]["heave-1"] = (125, 74, 352), "north", "the barrels at the foot of the first pull"
+MARKS["street-5"]["heave-1"] = (127, 74, 352), "north", "the winch at the foot of the first pull"
 MARKS["street-4"]["wedge-day-1"] = (125, 76, 341), "south", "the wedge that holds the first pull's cask"
 MARKS["street-1"]["wedge-day-2"] = (125, 82, 274), "south", "the wedge that holds the second pull's cask"
 MARKS["quay"]["oil-can"] = (118, 64, 460), "south", "the lighthouse's oil can"
@@ -177,9 +186,9 @@ def _mark(name, cell, facing, note, place=None):
 for _k, _rows in ROLLS.items():
     for _n, _z in enumerate(_rows):
         _mark("roll-%s-%d" % (_k, _n), (X, walk(_z), _z), "south", "where a cask strikes on its way down")
-for _n, (_x, _z) in {1: (119, 341), 2: (124, 341), 3: (119, 337), 4: (119, 274), 5: (124, 274), 6: (119, 270)}.items():
+for _n, (_x, _z) in {n: (x, z + 1) for n, (x, z) in CASKS.items()}.items():
     _mark("wedge-%d" % _n, (_x, walk(_z), _z), "south", "the wedge that lets cask %d go at night" % _n)
-for _n, (_x, _z) in {1: (134, 461), 2: (115, 466), 3: (120, 429), 4: (120, 384), 5: (120, 351)}.items():
+for _n, (_x, _z) in {1: (134, 461), 2: (116, 461), 3: (120, 419), 4: (120, 384), 5: (120, 351)}.items():
     _mark("cord-%d" % _n, (_x, walk(_z), _z), "south", "the cord of street lamp %d, beside its winch" % _n,
           "quay" if _n < 3 else None)
 for _name, _z, _note in (("walk-1", 266, "the top of the street: the first fight comes up at whoever stands here"),

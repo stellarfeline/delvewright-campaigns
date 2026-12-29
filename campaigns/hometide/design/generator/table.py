@@ -48,10 +48,11 @@ def fills():
     out += [((x, TOP, z), (x, TOP, z), block) for (x, z), block in SETTINGS.items()]
     out += [((LAMP_X, BEAM, POSTS[0]), (LAMP_X, BEAM, POSTS[1]), "stripped_dark_oak_log[axis=z]"),
             ((CORD_X, TOP + 2, MID), (CORD_X, BEAM, MID), "iron_chain[axis=y,waterlogged=false]")]
-    # the weapon rack: two rails between two posts, behind the four stations `rack-1..4`
-    (x0, y, z), x1 = SQUARE["rack-1"][0], SQUARE["rack-4"][0][0]
+    # the weapon rack: two rails between two posts; the weapons hang on the upper, each in its own cell `rack-1..4`
+    (x0, _, z), x1 = SQUARE["rack-1"][0], SQUARE["rack-4"][0][0]
+    low, back = WALK, z
     rail = "dark_oak_fence[east=%s,north=false,south=false,waterlogged=false,west=%s]"
-    out += [((x, y + h, z + 1), (x, y + h, z + 1), rail % (str(x <= x1).lower(), str(x >= x0).lower())) for h in (0, 1) for x in range(x0 - 1, x1 + 2)]
+    out += [((x, low + h, back), (x, low + h, back), rail % (str(x <= x1).lower(), str(x >= x0).lower())) for h in (0, 1) for x in range(x0 - 1, x1 + 2)]
     x, y, z = DARK
     out += [((x - 3, y - 3, z - 3), (x + 3, y + 3, z + 3), "black_concrete"), ((x - 2, y - 2, z - 2), (x + 2, y + 2, z + 2), None)]
     return out

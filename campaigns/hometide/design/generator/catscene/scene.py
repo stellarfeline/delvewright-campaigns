@@ -254,11 +254,10 @@ def on(condition, effects):
 def part():
     lengths = stage.save()
     return {
-        # The real Maren stands by this table all night. The one in the scene is the scene's own, and by morning there is nobody. Only
-        # a quest may send a body away; this one is the last there is, and says nothing.
+        # The Maren in the scene is the scene's own: nobody of the day is at this table by night.
         "quests": [quest("the-cats-breakfast", 3, "The cat comes to dinner.", [
             task("when", "she-is-here", "square", condition="condition/she-is-here", look={"announcement": "hidden"})],
-            "the-cats-place", optional=True, done=[leave("maren-at-table")]),
+            "the-cats-place", optional=True),
             quest("the-cats-word", 3, "The cat comes to dinner.", [
                 task("when", "she-has-eaten", "square", condition="condition/breakfast-over", needs=[endings.closes(4)], look={"announcement": "hidden"})],
                 "the-cats-breakfast", optional=True, done=[endings.complete(4)])],

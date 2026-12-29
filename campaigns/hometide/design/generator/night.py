@@ -10,6 +10,7 @@ import devices
 import endings
 import guest
 import hides
+import sea
 import town
 from acts import *
 from devices import S, box, lay, write
@@ -30,16 +31,36 @@ WEAPONS = [("The lamplighter's spear", "iron_spear", {"lunge": 3, "knockback": 1
 LASTS = {"minecraft:unbreakable": {}}  # an evening is longer than an iron blade: at the last fire nobody stands with a bare hand
 
 
+RACK_FUNCTIONS = os.path.join(CAMPAIGN, "content", "function", "night", "rack")
+
+
 def rack():
-    """All four weapons, always there, as often as anyone likes. A day's sharpening adds each one's move."""
-    def offer(name, item, moves, tip, more):
-        plain = {"type": "give-item", "item": "minecraft:" + item, "name": name, "carrier": "one", "components": LASTS}
+    """All four weapons hang there, always, and whoever presses one has it. A day's sharpening adds each one's move.
+
+    One of each for each player: a second press gives nothing but arrows, to a crossbow that is running out of them. It goes to the first free
+    place of the bag; if there is none it falls at their feet, theirs to pick up."""
+    os.makedirs(RACK_FUNCTIONS, exist_ok=True)
+    conditions, triggers = [{"id": "condition/rack-%s" % name, "subject": "player", "test": ["if score @s ht_rack matches %d" % v]}
+                            for name, v in (("theirs", 1), ("taken", 0), ("short", 2))], []
+    for k, (name, item, moves, tip, more) in enumerate(WEAPONS, 1):
+        it = "minecraft:" + item
+        with open(os.path.join(RACK_FUNCTIONS, "ask_%d.mcfunction" % k), "w") as f:
+            f.write("\n".join(["# As whoever pressed it: 1 has none yet, 0 has one, 2 has one and few arrows.", "scoreboard objectives add ht_rack dummy", "scoreboard players set @s ht_rack 1"]
+                              + ["execute if items entity @s %s %s run scoreboard players set @s ht_rack 0" % (slot, it) for slot in ("container.*", "weapon.offhand", "player.cursor")]
+                              + (["execute store result score @s ht_arrows if items entity @s container.* minecraft:arrow", "execute if score @s ht_rack matches 0 if score @s ht_arrows matches ..31 run scoreboard players set @s ht_rack 2"]
+                                 if item == "crossbow" else [])).replace('ht_rack 1\n', 'ht_rack 1\nscoreboard objectives add ht_arrows dummy\n', 1) + "\n")
+        plain = {"type": "give-item", "item": it, "name": name, "carrier": "one", "components": LASTS}
         rest = [{"type": "give-item", "item": "minecraft:" + i, "count": n, "carrier": "one", **({"name": w, "components": LASTS} if w else {})} for i, w, n in more]
-        return {"label": name, "tooltip": tip, **gate(["first-fire-lit"]),
-                "effects": [when(plain, forbids=["weapons-sharp"]),
-                            when(dict(plain, enchantments={"minecraft:" + k: v for k, v in moves.items()}), ["weapons-sharp"]), *rest]}
-    return {"id": "shop/rack", "anchor": "anchor/rack-1", "title": "The Weapon Rack", "prop": prop("fletching_table"),
-            "offers": [offer(*w) for w in WEAPONS]}
+        only = lambda e, c, needs=(), forbids=(): dict(e, when={**gate(needs, forbids), "requires_conditions": ["condition/rack-" + c]})
+        triggers.append({"id": "trigger/take-%s" % item.replace("_", "-"), "at": "anchor/rack-%d" % k, "on": {"on": "use"}, "once": False, "audience": "presser",
+                         "prop": prop("dark_oak_fence[east=true,north=false,south=false,waterlogged=false,west=true]"), "highlight": {"within": 8},
+                         "answers": {"not_yet": "The weapon rack. It's only for show."}, **gate(["first-fire-lit"]), "effects": [
+                             dict(run("night/rack/ask_%d" % k), audience="actor"),
+                             only(plain, "theirs", forbids=["weapons-sharp"]),
+                             only(dict(plain, enchantments={"minecraft:" + m: v for m, v in moves.items()}), "theirs", ["weapons-sharp"]),
+                             *(only(e, "theirs") for e in rest), *(only(e, "short") for e in rest if item == "crossbow"),
+                             only(say(tip, "actionbar"), "theirs"), only(say("You have that one already.", "actionbar"), "taken")]})
+    return conditions, triggers
 
 
 # --- the bodies ----------------------------------------------------------------------
@@ -47,6 +68,24 @@ def rack():
 def blank(base, per, hp=20, dmg=5, speed=0.27, see=32):
     return {"entity": "minecraft:zombie", "count": {"base": base, "per_player": per},
             "attributes": {"max_health": hp, "attack_damage": dmg, "movement_speed": speed, "follow_range": see}}
+
+
+CROWDS = [0]
+
+
+def crowd(mob, chest=True):
+    """The same bodies, each with a face and a shirt of its own; a shirt is worth a hair of armour, and is paid for in health."""
+    count, out = mob["count"], []
+    n = max(1, count["base"])
+    for k in range(n):
+        CROWDS[0] += 1
+        wears = sea.dressed(CROWDS[0])
+        if not chest:
+            wears.pop("chest")
+        more = count["per_player"] // n + (k < count["per_player"] % n)
+        out.append(dict(mob, count={"base": 1, "per_player": more} if count["base"] else count, equipment={**mob.get("equipment", {}), **wears},
+                        attributes=dict(mob["attributes"], max_health=mob["attributes"]["max_health"] - 0.5 * chest)))
+    return out
 
 
 def door(base, per, see=32):
@@ -61,12 +100,13 @@ def thrower(base=1, per=0):
 
 # the ones the party met by day: the same trade, the same tool, a little harder to put down
 NAMED = {"Hanne": ("fisherman", "barrel", 0.29), "Torvald": ("weaponsmith", "iron_axe", 0.26), "Brann": ("cleric", "lead", 0.27),
-         "Sigurd": ("butcher", "cooked_chicken", 0.25), "Tove": ("cartographer", "lantern", 0.29)}
+         "Sigurd": ("butcher", "cooked_chicken", 0.25), "Tove": ("cartographer", "lantern", 0.29)}  # their clothes are `sea.FIVE`
 
 
 def named(who, see=32):
     trade, tool, speed = NAMED[who]
-    return {"entity": "minecraft:zombie_villager", "name": who, "count": 1, "variant": {"profession": "minecraft:" + trade},
+    return {"entity": "minecraft:zombie_villager", "name": who, "count": 1, "variant": {"variant": "minecraft:swamp", "profession": "minecraft:" + trade},  # a home that is not the usual one: without it one client in fifteen is never told the trade
+           
             "attributes": {"max_health": 40, "attack_damage": 6, "movement_speed": speed, "follow_range": see},
             "equipment": {"main_hand": "minecraft:" + tool}}
 
@@ -120,11 +160,14 @@ devices.WALKS += list(LATE)
 
 
 def wave(id, anchor, mobs):
-    return {"id": "wave/" + id, "anchor": "anchor/" + anchor, "tier": "elite", "mobs": mobs}
+    return {"id": "wave/" + id, "anchor": "anchor/" + anchor, "tier": "elite", "mobs": [m for mob in mobs for m in (
+        [mob] if "name" in mob else crowd(mob, "chest" not in mob.get("equipment", {})))]}
 
 
 def comes(w, *lines):
-    return [{"type": "spawn-wave", "wave": "wave/" + w}, *lines]
+    """They get up out of the wet: water and a cold light stand where they come from in the moment they are there."""
+    side = (WAVES.get(w) or LATE[w])[0]
+    return [{"type": "spawn-wave", "wave": "wave/" + w}, *(puff(what, (side, 0, 1, 0), n, (1.8, 1.0, 1.8), 0.05) for what, n in LIGHTS), *lines]
 
 
 def waits(name, anchor, near, waves, needs, lines=()):
@@ -135,15 +178,11 @@ def waits(name, anchor, near, waves, needs, lines=()):
 
 # --- the fires -------------------------------------------------------------------------
 
-SAIL = "minecraft:white_banner"
-HANDED = {"type": "give-item", "item": SAIL, "name": "The Sail", "carrier": "one"}
-
-
 def guest_list(id, anchor, needs):
-    """Beside each fire. Maren keeps everything left lying about: a sail nobody has any more is had back here."""
+    """Beside each fire. Maren keeps everything left lying about: a sail that lies somewhere is had back here."""
     s = endings.guest_list(id, anchor, needs)
-    gone = {"requires_flags": ["flag/have-the-sail"], "forbids_flags": ["flag/lock-off"], "requires_conditions": ["condition/no-sail"]}
-    s["offers"] = [{"label": "Take the sail back", "tooltip": "Somebody found it lying about.", **gone, "effects": [dict(HANDED, when=gone)]}, *s["offers"]]
+    gone = {"requires_flags": ["flag/have-the-sail"], "forbids_flags": ["flag/lock-off"], "requires_conditions": ["condition/the-sail-lies"]}
+    s["offers"] = [{"label": "Take the sail back", "tooltip": "Somebody found it lying about.", **gone, "effects": [dict(run("night/sail/had_back"), audience="actor", when=gone)]}, *s["offers"]]
     return s
 
 
@@ -162,7 +201,7 @@ BURNS = "The fire by the wall is burning. You can rest here."
 def begins():
     """The first fire: what the turn ends on."""
     return [flag("first-fire-lit"), *fire("fire-square"), {"type": "set-checkpoint", "anchor": "anchor/fire-square"},
-            run("night/clock"), *devices.restored(), built("dish-gate"),
+            run("night/clock"), when(run("day/whet/plain"), forbids=["weapons-sharp"]), *devices.restored(), built("dish-gate"),
             say("The weapons are on the rack. The only way out is down the main street, to the harbour.")]
 
 
@@ -228,12 +267,12 @@ def key():
 
 def sail():
     return quest("the-sail", 2, "Fetch the sail from the top of the castle.", [
-        task("collect", "fetch-the-sail", "castle", "Take the sail", "On the castle's highest tower. The whole town can see it.",
-             item=SAIL, item_name="The Sail", count=1, anchor="anchor/sail",
+        task("interact", "fetch-the-sail", "castle", "Take the sail", "On the castle's highest tower. The whole town can see it.",
+             anchor="anchor/sail", prop=prop("white_wool"), answers={"not_yet": "The sail.", "done": "The rope that held the sail."},
              told=beat("gains", "The party has the sail.", "item/the-sail"))],
         "the-street", opens=beat("opens", "The whole town can see the white sail."),
         done=[flag("have-the-sail"), *comes("yard"),
-              say("The sail is heavy: whoever carries it hits weakly. Cover them, or drop it to fight."),
+              say("Nobody fights with a sail on their shoulders. Cover whoever carries it, or lay it down first."),
               say("If the sail gets lost, take it back at Maren's guest list, beside any fire.")])
 
 
@@ -241,16 +280,16 @@ def lock():
     return quest("the-lock", 2, "Undo the lock on the harbour floor.", [
         reach("onto-the-mud", "bay", "harbour-floor", "Go down to the harbour floor", "Down the slip from the quay, with the key and the sail. Once the lock is off, there is no rest until it is over.",
               beat("arrives", "The party walks where the sea was."), 4, needs=["have-the-key", "have-the-sail"]),
-        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain, by the boat. You have the key. Hold the sail in your hand, and open it.",
-             anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/onto-the-mud"],
-             requires_item=SAIL, takes_item=True,
-             answers={"not_yet": "The lock needs its key, and the boat needs its sail.", "done": "The lock is off.",
-                      "missing_item": "Hold the sail in your hand. Lost it? Try Maren's guest list, by a fire."},
+        task("when", "the-sail-is-there", "bay", "Bring the sail to the boat", "The boat goes nowhere without it. Whoever carries the sail, down the slip and across the mud.",
+             condition="condition/the-sail-is-by-the-boat", needs=["have-the-sail"], after=["obj/onto-the-mud"]),
+        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain, by the boat. You have the key. Bring the sail along.",
+             anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/the-sail-is-there"],
+             answers={"not_yet": "The lock needs its key, and the boat needs its sail.", "done": "The lock is off."},
              told=beat("opens", "The lock is off the boat."))],
         "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
         after_each={"onto-the-mud": [*comes("mud"), say("Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!"),
                                      devices.if_up(steps((40, lay(["mud"], "glowing", 30, 0))), "oil")]},
-        done=[flag("lock-off"), put("last-stand", 1), run("night/rush_begins"),
+        done=[flag("lock-off"), run("night/sail/away"), put("last-stand", 1), run("night/rush_begins"),
               # a group nobody is near goes, and is owed at the quay; nobody sees one go. A tick or two for the conditions to be read
               steps((4, [x for w in LEFT for x in (
                   dict(run("night/ran_past_" + w), when={"requires_state": [{"op": "at-least", "state": "state/up-" + w, "value": 1}], "requires_conditions": ["condition/unseen-" + w]}),
@@ -376,7 +415,7 @@ def functions():
           "# `south`: for how many half seconds the last four or fewer are left and nobody of the party is up in the town.",
           "execute if score left %s matches 1..4 run scoreboard players add south %s 1" % (S, S),
           "execute unless score left %s matches 1..4 run scoreboard players set south %s 0" % (S, S),
-          "execute positioned {{pos:anchor/rack-1}} positioned ~-200 ~-100 ~-250 if entity @a[dx=400,dy=250,dz=%d] run scoreboard players set south %s 0" % (NORTH - 1, S), "schedule function {{own:night/rush_count}} 10t")
+          "execute positioned {{pos:anchor/rack-1}} positioned ~-200 ~-100 ~-251 if entity @a[dx=400,dy=250,dz=%d] run scoreboard players set south %s 0" % (NORTH - 1, S), "schedule function {{own:night/rush_count}} 10t")
     write("climb_down", "# Whoever is left at a window comes to the quay instead: the next group, and nobody stands until it does.",
           n("windows", 0), n("came", 0), n("next", 0), n("owed", 1), n("age", SOON))
     write("last_looks", "# As one of the last few. `ht_away`: for how long nobody of the party has been near it. `ht_called`: this player is the one it goes for.",
@@ -391,18 +430,15 @@ def part():
     hides.write()
     BEAT = "if score beat %s matches 1" % S
     score = lambda s, m: "score {{score:state/%s}} matches %s" % (s, m)
-    carries = {"id": "trigger/sail-weighs", "on": {"on": "when", "condition": "condition/carries-the-sail"}, "once": False,
-               "effects": [{"type": "give-effect", "effect": "minecraft:weakness", "seconds": 3, "amplifier": 0, "hide_particles": True}]}
+    at_the_rack, taking = rack()
     return {
         "quests": [street(), key(), sail(), lock(), rush()],
         "waves": [wave(w, *x) for w, x in {**WAVES, **LATE}.items()],
         "state": [*counted(), {"id": "state/last-stand", "scope": "party", "initial": 0, "note": "0 not yet, 1 called, 2 they stand."}],
         "conditions": [
+            *at_the_rack,
             {"id": "condition/night-beat", "subject": "party", "test": [BEAT],
              "note": "content/function/night/clock turns it over once a second."},
-            {"id": "condition/carries-the-sail", "subject": "player", "test": [
-                BEAT, flag_set("have-the-sail"), "if items entity @s container.* " + SAIL]},
-            {"id": "condition/no-sail", "subject": "party", "test": ["unless items entity @a container.* " + SAIL]},
             *({"id": "condition/few-" + w, "subject": "party", "test": [BEAT, "if " + score("up-" + w, "1..2")]} for w in STREET),
             {"id": "condition/few-at-last", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score left %s matches 1..4" % S]},
             {"id": "condition/strays", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score south %s matches 40.." % S]},
@@ -418,7 +454,7 @@ def part():
             {"id": "condition/all-down", "subject": "party", "test": ["if " + score("last-stand", "2"), *("if " + score("up-" + w, "0") for w in ALL)]},
             *({"id": "condition/unseen-" + w, "subject": "party", "test": ["if score near-%s %s matches 0" % (w, S)], "note": "Nobody was near them when the lock came off: night/rush_begins."} for w in LEFT)],
         "triggers": [
-            *(seen([w], "few-" + w) for w in STREET), seen(ALL, "few-at-last"),
+            *taking, *(seen([w], "few-" + w) for w in STREET), seen(ALL, "few-at-last"),
             # a blow from somebody is what sets a body after them wherever it stands: it needs no sight of them
             {"id": "trigger/last-looks-for", "on": {"on": "when", "condition": "condition/last-looks-for"}, "once": False, "audience": "presser", "effects": [
                 {"type": "damage", "amount": 1, "damage_type": "generic", "by": "actor", "audience": {"wave": "wave/" + w}} for w in ALL]},
@@ -429,10 +465,10 @@ def part():
                     puff("splash", (WAVES[w][0], 0, 1, 0), 60, (0.4, 0.8, 0.4), 0.1), *gone([w])))]},
             # the last few, left alone up in the town for twenty seconds, would never find the quay again: the silt takes them back
             {"id": "trigger/strays", "on": {"on": "when", "condition": "condition/strays"}, "once": False, "effects": [
-                {"type": "damage", "amount": 1000, "damage_type": "generic", "audience": {"wave": "wave/" + w}, "in": box("rack-1", 200, 100, 130)}
+                {"type": "damage", "amount": 1000, "damage_type": "generic", "audience": {"wave": "wave/" + w}, "in": box("rack-1", 200, 100, 129)}
                 for w in ALL]},
             *(group(k) for k in range(len(GROUPS))), {"id": "trigger/the-rush-starts-over", "on": endings.WIPE, "once": False, "effects": starts_over()},
-            carries, {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
+            {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
             {"id": "trigger/the-board", "at": "anchor/board-note", "on": {"on": "use"}, "once": False, "audience": "presser",
              "prop": prop("birch_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"), "highlight": {"within": 6}, "effects": [say(NOTE)]},
             waits("under-the-eaves", "cord-5", 5, ["eaves"], []),
@@ -444,5 +480,5 @@ def part():
                 devices.if_up(say("There is a mat before the gate. A dish on it would keep them busy."), "dish")]),
             waits("the-way-home", "walk-1", 7, ["home"], ["have-the-sail"], [say("More of them are coming up the street. They have seen the sail.")]),
             waits("on-the-tower", "wall-walk", 5, ["tower"], ["street-won"])],
-        "shops": [rack(), *(guest_list(f, "list-" + f, ["street-won"]) for f in ("street", "road", "castle")),
+        "shops": [*(guest_list(f, "list-" + f, ["street-won"]) for f in ("street", "road", "castle")),
                   endings.guest_list("quay-fire", "list-quay", ["quay-fire-lit"])]}
