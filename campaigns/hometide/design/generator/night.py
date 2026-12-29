@@ -327,7 +327,7 @@ def cleared(bundle):
 def rush():
     return quest("the-rush", 2, "Stand until the last of the townsfolk is down.", [
         task("when", "the-last-of-them", "quay", LEFT_STANDING, "They are all coming to the quay.",
-                        condition="condition/all-down",
+                        condition="condition/all-down", where={"waves": ["wave/" + w for w in LAST], "anchor": "anchor/fire-quay"},
                         told=beat("survives", "The last of the townsfolk is down."))],
         "the-lock", opens=beat("arrives", "Every monster left in the town comes running."),
         done=[flag("quay-fire-lit"), run("night/rush_ends"), *fire("fire-quay", last=True), steps((40, [say(BURNS)])), *guest.arrives(), put("last-stand", 2), *gone(ALL)])

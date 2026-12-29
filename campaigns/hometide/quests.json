@@ -3220,7 +3220,10 @@
             "hint": "It hangs over the middle of the long table.",
             "id": "obj/try-the-cord",
             "title": "Use the lamp cord",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/table-cord"
+            }
           }
         ],
         "on_complete": [
@@ -6763,7 +6766,10 @@
             "hint": "Lay one of the old blades on. Take it off while it sings. There are four.",
             "id": "obj/sharpen-the-weapons",
             "title": "Use the grindstone",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/forge-anvil"
+            }
           },
           {
             "after": [
@@ -9073,7 +9079,10 @@
               "flag/tied"
             ],
             "title": "Use the lamp cord",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/table-cord"
+            }
           }
         ],
         "on_complete": [
@@ -16806,7 +16815,28 @@
             "hint": "They are all coming to the quay.",
             "id": "obj/the-last-of-them",
             "title": "Defeat the townsfolk still standing",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/fire-quay",
+              "waves": [
+                "wave/rush-west",
+                "wave/rush-east",
+                "wave/rush-town",
+                "wave/late-upstairs",
+                "wave/late-cooper",
+                "wave/late-netloft",
+                "wave/late-eaves",
+                "wave/late-road",
+                "wave/late-road-high",
+                "wave/late-nave",
+                "wave/late-stair",
+                "wave/late-gate",
+                "wave/late-tower",
+                "wave/late-yard",
+                "wave/late-home",
+                "wave/late-mud"
+              ]
+            }
           }
         ],
         "on_complete": [
@@ -17772,7 +17802,10 @@
             "hint": "It stands in the harbour, and waits until you do.",
             "id": "obj/wake-it",
             "title": "Strike the Guest of Honour",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/guest-stand"
+            }
           },
           {
             "after": [
@@ -17787,7 +17820,11 @@
             "hint": "It is quicker than it looks. Everything you set up by day works on it too.",
             "id": "obj/bring-it-down",
             "title": "Bring the Guest of Honour down",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/guest-stand",
+              "wave": "wave/guest"
+            }
           }
         ],
         "on_complete": [
@@ -19158,7 +19195,24 @@
               "flag/may-end"
             ],
             "title": "Decide how the evening ends",
-            "type": "when"
+            "type": "when",
+            "where": [
+              {
+                "anchor": "anchor/later-guest",
+                "when": {
+                  "requires_state": [
+                    {
+                      "op": "equals",
+                      "state": "state/year-later",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "anchor": "anchor/guest-stand"
+              }
+            ]
           }
         ],
         "on_complete": [

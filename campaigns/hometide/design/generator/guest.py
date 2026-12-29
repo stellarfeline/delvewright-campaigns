@@ -443,9 +443,9 @@ def part():
     return {
         "quests": [quest("the-guest", 3, "Bring the Guest of Honour down.", [
             task("when", "wake-it", "bay", "Strike the Guest of Honour", "It stands in the harbour, and waits until you do.",
-                 condition="condition/guest-struck", told=beat("opens", "The party strikes the Guest of Honour, and it comes ashore.")),
+                 condition="condition/guest-struck", where={"anchor": "anchor/guest-stand"}, told=beat("opens", "The party strikes the Guest of Honour, and it comes ashore.")),
             task("when", "bring-it-down", "quay", "Bring the Guest of Honour down", "It is quicker than it looks. Everything you set up by day works on it too.",
-                 condition="condition/guest-is-down", after=["obj/wake-it"],
+                 condition="condition/guest-is-down", where={"wave": "wave/guest", "anchor": "anchor/guest-stand"}, after=["obj/wake-it"],
                  told=beat("loses", "For the first time in three hundred years, the Guest of Honour falls.", "wave/guest"))],
             "the-rush", opens=beat("arrives", "The Guest of Honour has come.", "wave/guest"),
             done=[flag("guest-felled"), steps(

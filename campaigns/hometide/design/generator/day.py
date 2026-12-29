@@ -119,7 +119,7 @@ def first_lamp():
                  answers={"not_yet": "The winch of the lamp over the long table.", "done": "The lamp is up."},
                  told=beat("opens", "A lamp hangs over the long table, tied off by the party.")),
             task("when", "try-the-cord", "square", "Use the lamp cord", "It hangs over the middle of the long table.",
-                 condition="condition/cord-tried", after=["obj/hang-the-first-lamp"],
+                 condition="condition/cord-tried", where={"anchor": "anchor/table-cord"}, after=["obj/hang-the-first-lamp"],
                  told=beat("learns", "One pull of its cord brings the lamp down."))],
             "ashore", done=[flag("lamp-hung")], opens=beat("opens", "There is a lamp to hang."),
             after_each={"hang-the-first-lamp": [up]}),
@@ -205,7 +205,7 @@ def weapons():
         "quest": errand("the-weapons", "Sharpen the old weapons with Torvald.", [
             ask("torvald", "Torvald", "smithy"),
             task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Lay one of the old blades on. Take it off while it sings. There are four.",
-                 condition="condition/four-edges", told=beat("opens", "The old weapons are sharp."), **BY_DAY),
+                 condition="condition/four-edges", where={"anchor": "anchor/forge-anvil"}, told=beat("opens", "The old weapons are sharp."), **BY_DAY),
             task("talk-to", "hand-them-back", "smithy", "Give the blades back to Torvald", "He is there in the smithy, waiting to see them.", npc="npc/torvald",
                  told=beat("opens", "Torvald has his weapons back."), **BY_DAY)],
             "weapons-sharp", {"ask-torvald": [run("day/whet/out"), flag("stone-turning")], "sharpen-the-weapons": [flag("blades-sharp")], "hand-them-back": [
@@ -312,7 +312,7 @@ def part():
                     *(leave(h) for h in ("tove", "hanne", "torvald", "brann", "brann-belted", "sigurd")), *turn.supper()], **each}),
             quest("the-turn", 2, "Pull the cord, and get off the table.", [
                 task("when", "pull-the-cord", "square", "Use the lamp cord", "It hangs down right over your head.",
-                     condition="condition/cord-pulled", needs=["tied"],
+                     condition="condition/cord-pulled", where={"anchor": "anchor/table-cord"}, needs=["tied"],
                      told=beat("survives", "The lamp comes down, the ropes burn through, and the party is loose."))],
                 "the-feast", opens=beat("learns", "The whole town means to serve the party for dinner."),
                 done=[table.FREE, run("day/face-out"), *night.begins()])],
