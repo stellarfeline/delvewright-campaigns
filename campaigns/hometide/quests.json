@@ -1302,22 +1302,6 @@
         ]
       },
       {
-        "id": "condition/carries-the-sail",
-        "subject": "player",
-        "test": [
-          "if score beat ht_night matches 1",
-          "if score {{score:flag/have-the-sail}} matches 1",
-          "if items entity @s container.* minecraft:white_banner"
-        ]
-      },
-      {
-        "id": "condition/no-sail",
-        "subject": "party",
-        "test": [
-          "unless items entity @a container.* minecraft:white_banner"
-        ]
-      },
-      {
         "id": "condition/few-low",
         "subject": "party",
         "test": [
@@ -1712,6 +1696,53 @@
         "subject": "party",
         "test": [
           "if score near-mud ht_night matches 0"
+        ]
+      },
+      {
+        "id": "condition/the-sail-is-had",
+        "subject": "party",
+        "test": [
+          "if score {{score:flag/have-the-sail}} matches 1"
+        ]
+      },
+      {
+        "id": "condition/the-sail-is-by-the-boat",
+        "note": "content/function/night/sail/keeps keeps it.",
+        "subject": "party",
+        "test": [
+          "if score boat ht_sail matches 1"
+        ]
+      },
+      {
+        "id": "condition/the-sail-lies",
+        "note": "content/function/night/sail/keeps keeps it.",
+        "subject": "party",
+        "test": [
+          "if score state ht_sail matches 2"
+        ]
+      },
+      {
+        "id": "condition/sail-says-1",
+        "note": "content/function/night/sail/keeps keeps it.",
+        "subject": "player",
+        "test": [
+          "if score @s ht_sail_says matches 1"
+        ]
+      },
+      {
+        "id": "condition/sail-says-2",
+        "note": "content/function/night/sail/keeps keeps it.",
+        "subject": "player",
+        "test": [
+          "if score @s ht_sail_says matches 2"
+        ]
+      },
+      {
+        "id": "condition/sail-says-3",
+        "note": "content/function/night/sail/keeps keeps it.",
+        "subject": "player",
+        "test": [
+          "if score @s ht_sail_says matches 3"
         ]
       },
       {
@@ -2582,6 +2613,30 @@
           "condition": "condition/not-the-main-course"
         },
         "within": 40
+      },
+      {
+        "given": {
+          "requires_flags": [
+            "flag/have-the-sail",
+            "flag/the-town-is-a-ruin"
+          ]
+        },
+        "id": "play/the-sail-is-by-the-boat",
+        "note": "Whoever is nearest when it comes down has it on their shoulders.",
+        "steps": [
+          {
+            "do": "wait",
+            "ticks": 20
+          },
+          {
+            "do": "go",
+            "to": "anchor/lock"
+          }
+        ],
+        "then": {
+          "condition": "condition/the-sail-is-by-the-boat"
+        },
+        "within": 100
       },
       {
         "given": {
@@ -15917,7 +15972,10 @@
         "objectives": [
           {
             "anchor": "anchor/sail",
-            "count": 1,
+            "answers": {
+              "done": "The rope that held the sail.",
+              "not_yet": "The sail."
+            },
             "happening": {
               "subject": "item/the-sail",
               "text": "The party has the sail.",
@@ -15925,10 +15983,11 @@
             },
             "hint": "On the castle's highest tower. The whole town can see it.",
             "id": "obj/fetch-the-sail",
-            "item": "minecraft:white_banner",
-            "item_name": "The Sail",
+            "prop": {
+              "block": "minecraft:white_wool"
+            },
             "title": "Take the sail",
-            "type": "collect"
+            "type": "interact"
           }
         ],
         "on_complete": [
@@ -15980,7 +16039,7 @@
           },
           {
             "style": "chat",
-            "text": "The sail is heavy: whoever carries it hits weakly. Cover them, or drop it to fight.",
+            "text": "Nobody fights with a sail on their shoulders. Cover whoever carries it, or lay it down first.",
             "type": "narrate"
           },
           {
@@ -16041,17 +16100,29 @@
             "after": [
               "obj/onto-the-mud"
             ],
+            "condition": "condition/the-sail-is-by-the-boat",
+            "hint": "The boat goes nowhere without it. Whoever carries the sail, down the slip and across the mud.",
+            "id": "obj/the-sail-is-there",
+            "requires_flags": [
+              "flag/have-the-sail"
+            ],
+            "title": "Bring the sail to the boat",
+            "type": "when"
+          },
+          {
+            "after": [
+              "obj/the-sail-is-there"
+            ],
             "anchor": "anchor/lock",
             "answers": {
               "done": "The lock is off.",
-              "missing_item": "Hold the sail in your hand. Lost it? Try Maren's guest list, by a fire.",
               "not_yet": "The lock needs its key, and the boat needs its sail."
             },
             "happening": {
               "text": "The lock is off the boat.",
               "verb": "opens"
             },
-            "hint": "On the chain, by the boat. You have the key. Hold the sail in your hand, and open it.",
+            "hint": "On the chain, by the boat. You have the key. Bring the sail along.",
             "id": "obj/undo-the-lock",
             "prop": {
               "block": "minecraft:iron_block"
@@ -16060,8 +16131,6 @@
               "flag/have-the-key",
               "flag/have-the-sail"
             ],
-            "requires_item": "minecraft:white_banner",
-            "takes_item": true,
             "title": "Use the lock",
             "type": "interact"
           }
@@ -16070,6 +16139,10 @@
           {
             "flag": "flag/lock-off",
             "type": "set-flag"
+          },
+          {
+            "function": "night/sail/away",
+            "type": "run"
           },
           {
             "state": "state/last-stand",
@@ -19066,16 +19139,15 @@
           {
             "effects": [
               {
-                "carrier": "one",
-                "item": "minecraft:white_banner",
-                "name": "The Sail",
-                "type": "give-item",
+                "audience": "actor",
+                "function": "night/sail/had_back",
+                "type": "run",
                 "when": {
                   "forbids_flags": [
                     "flag/lock-off"
                   ],
                   "requires_conditions": [
-                    "condition/no-sail"
+                    "condition/the-sail-lies"
                   ],
                   "requires_flags": [
                     "flag/have-the-sail"
@@ -19088,7 +19160,7 @@
             ],
             "label": "Take the sail back",
             "requires_conditions": [
-              "condition/no-sail"
+              "condition/the-sail-lies"
             ],
             "requires_flags": [
               "flag/have-the-sail"
@@ -19377,16 +19449,15 @@
           {
             "effects": [
               {
-                "carrier": "one",
-                "item": "minecraft:white_banner",
-                "name": "The Sail",
-                "type": "give-item",
+                "audience": "actor",
+                "function": "night/sail/had_back",
+                "type": "run",
                 "when": {
                   "forbids_flags": [
                     "flag/lock-off"
                   ],
                   "requires_conditions": [
-                    "condition/no-sail"
+                    "condition/the-sail-lies"
                   ],
                   "requires_flags": [
                     "flag/have-the-sail"
@@ -19399,7 +19470,7 @@
             ],
             "label": "Take the sail back",
             "requires_conditions": [
-              "condition/no-sail"
+              "condition/the-sail-lies"
             ],
             "requires_flags": [
               "flag/have-the-sail"
@@ -19688,16 +19759,15 @@
           {
             "effects": [
               {
-                "carrier": "one",
-                "item": "minecraft:white_banner",
-                "name": "The Sail",
-                "type": "give-item",
+                "audience": "actor",
+                "function": "night/sail/had_back",
+                "type": "run",
                 "when": {
                   "forbids_flags": [
                     "flag/lock-off"
                   ],
                   "requires_conditions": [
-                    "condition/no-sail"
+                    "condition/the-sail-lies"
                   ],
                   "requires_flags": [
                     "flag/have-the-sail"
@@ -19710,7 +19780,7 @@
             ],
             "label": "Take the sail back",
             "requires_conditions": [
-              "condition/no-sail"
+              "condition/the-sail-lies"
             ],
             "requires_flags": [
               "flag/have-the-sail"
@@ -19999,16 +20069,15 @@
           {
             "effects": [
               {
-                "carrier": "one",
-                "item": "minecraft:white_banner",
-                "name": "The Sail",
-                "type": "give-item",
+                "audience": "actor",
+                "function": "night/sail/had_back",
+                "type": "run",
                 "when": {
                   "forbids_flags": [
                     "flag/lock-off"
                   ],
                   "requires_conditions": [
-                    "condition/no-sail"
+                    "condition/the-sail-lies"
                   ],
                   "requires_flags": [
                     "flag/have-the-sail"
@@ -20021,7 +20090,7 @@
             ],
             "label": "Take the sail back",
             "requires_conditions": [
-              "condition/no-sail"
+              "condition/the-sail-lies"
             ],
             "requires_flags": [
               "flag/have-the-sail"
@@ -27896,23 +27965,6 @@
       {
         "effects": [
           {
-            "amplifier": 0,
-            "effect": "minecraft:weakness",
-            "hide_particles": true,
-            "seconds": 3,
-            "type": "give-effect"
-          }
-        ],
-        "id": "trigger/sail-weighs",
-        "on": {
-          "condition": "condition/carries-the-sail",
-          "on": "when"
-        },
-        "once": false
-      },
-      {
-        "effects": [
-          {
             "state": "state/last-stand",
             "type": "set-state",
             "value": 2
@@ -28390,6 +28442,68 @@
           "flag/first-fire-lit",
           "flag/street-won"
         ]
+      },
+      {
+        "effects": [
+          {
+            "function": "night/sail/begins",
+            "type": "run"
+          }
+        ],
+        "id": "trigger/the-sail-is-had",
+        "on": {
+          "condition": "condition/the-sail-is-had",
+          "on": "when"
+        },
+        "once": true
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "style": "actionbar",
+            "text": "The sail is on your shoulders. Crouch to lay it down.",
+            "type": "narrate"
+          }
+        ],
+        "id": "trigger/sail-says-1",
+        "on": {
+          "condition": "condition/sail-says-1",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "style": "actionbar",
+            "text": "You can't hit anybody with both arms full of sail.",
+            "type": "narrate"
+          }
+        ],
+        "id": "trigger/sail-says-2",
+        "on": {
+          "condition": "condition/sail-says-2",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "style": "actionbar",
+            "text": "The sail slid off your shoulders.",
+            "type": "narrate"
+          }
+        ],
+        "id": "trigger/sail-says-3",
+        "on": {
+          "condition": "condition/sail-says-3",
+          "on": "when"
+        },
+        "once": false
       },
       {
         "answers": {

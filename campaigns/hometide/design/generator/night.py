@@ -179,15 +179,11 @@ def waits(name, anchor, near, waves, needs, lines=()):
 
 # --- the fires -------------------------------------------------------------------------
 
-SAIL = "minecraft:white_banner"
-HANDED = {"type": "give-item", "item": SAIL, "name": "The Sail", "carrier": "one"}
-
-
 def guest_list(id, anchor, needs):
-    """Beside each fire. Maren keeps everything left lying about: a sail nobody has any more is had back here."""
+    """Beside each fire. Maren keeps everything left lying about: a sail that lies somewhere is had back here."""
     s = endings.guest_list(id, anchor, needs)
-    gone = {"requires_flags": ["flag/have-the-sail"], "forbids_flags": ["flag/lock-off"], "requires_conditions": ["condition/no-sail"]}
-    s["offers"] = [{"label": "Take the sail back", "tooltip": "Somebody found it lying about.", **gone, "effects": [dict(HANDED, when=gone)]}, *s["offers"]]
+    gone = {"requires_flags": ["flag/have-the-sail"], "forbids_flags": ["flag/lock-off"], "requires_conditions": ["condition/the-sail-lies"]}
+    s["offers"] = [{"label": "Take the sail back", "tooltip": "Somebody found it lying about.", **gone, "effects": [dict(run("night/sail/had_back"), audience="actor", when=gone)]}, *s["offers"]]
     return s
 
 
@@ -272,12 +268,12 @@ def key():
 
 def sail():
     return quest("the-sail", 2, "Fetch the sail from the top of the castle.", [
-        task("collect", "fetch-the-sail", "castle", "Take the sail", "On the castle's highest tower. The whole town can see it.",
-             item=SAIL, item_name="The Sail", count=1, anchor="anchor/sail",
+        task("interact", "fetch-the-sail", "castle", "Take the sail", "On the castle's highest tower. The whole town can see it.",
+             anchor="anchor/sail", prop=prop("white_wool"), answers={"not_yet": "The sail.", "done": "The rope that held the sail."},
              told=beat("gains", "The party has the sail.", "item/the-sail"))],
         "the-street", opens=beat("opens", "The whole town can see the white sail."),
         done=[flag("have-the-sail"), *comes("yard"),
-              say("The sail is heavy: whoever carries it hits weakly. Cover them, or drop it to fight."),
+              say("Nobody fights with a sail on their shoulders. Cover whoever carries it, or lay it down first."),
               say("If the sail gets lost, take it back at Maren's guest list, beside any fire.")])
 
 
@@ -285,16 +281,16 @@ def lock():
     return quest("the-lock", 2, "Undo the lock on the harbour floor.", [
         reach("onto-the-mud", "bay", "harbour-floor", "Go down to the harbour floor", "Down the slip from the quay, with the key and the sail. Once the lock is off, there is no rest until it is over.",
               beat("arrives", "The party walks where the sea was."), 4, needs=["have-the-key", "have-the-sail"]),
-        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain, by the boat. You have the key. Hold the sail in your hand, and open it.",
-             anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/onto-the-mud"],
-             requires_item=SAIL, takes_item=True,
-             answers={"not_yet": "The lock needs its key, and the boat needs its sail.", "done": "The lock is off.",
-                      "missing_item": "Hold the sail in your hand. Lost it? Try Maren's guest list, by a fire."},
+        task("when", "the-sail-is-there", "bay", "Bring the sail to the boat", "The boat goes nowhere without it. Whoever carries the sail, down the slip and across the mud.",
+             condition="condition/the-sail-is-by-the-boat", needs=["have-the-sail"], after=["obj/onto-the-mud"]),
+        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain, by the boat. You have the key. Bring the sail along.",
+             anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/the-sail-is-there"],
+             answers={"not_yet": "The lock needs its key, and the boat needs its sail.", "done": "The lock is off."},
              told=beat("opens", "The lock is off the boat."))],
         "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
         after_each={"onto-the-mud": [*comes("mud"), say("Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!"),
                                      devices.if_up(steps((40, lay(["mud"], "glowing", 30, 0))), "oil")]},
-        done=[flag("lock-off"), put("last-stand", 1), run("night/rush_begins"),
+        done=[flag("lock-off"), run("night/sail/away"), put("last-stand", 1), run("night/rush_begins"),
               # a group nobody is near goes, and is owed at the quay; nobody sees one go. A tick or two for the conditions to be read
               steps((4, [x for w in LEFT for x in (
                   dict(run("night/ran_past_" + w), when={"requires_state": [{"op": "at-least", "state": "state/up-" + w, "value": 1}], "requires_conditions": ["condition/unseen-" + w]}),
@@ -435,8 +431,6 @@ def part():
     hides.write()
     BEAT = "if score beat %s matches 1" % S
     score = lambda s, m: "score {{score:state/%s}} matches %s" % (s, m)
-    carries = {"id": "trigger/sail-weighs", "on": {"on": "when", "condition": "condition/carries-the-sail"}, "once": False,
-               "effects": [{"type": "give-effect", "effect": "minecraft:weakness", "seconds": 3, "amplifier": 0, "hide_particles": True}]}
     at_the_rack, taking = rack()
     return {
         "quests": [street(), key(), sail(), lock(), rush()],
@@ -446,9 +440,6 @@ def part():
             *at_the_rack,
             {"id": "condition/night-beat", "subject": "party", "test": [BEAT],
              "note": "content/function/night/clock turns it over once a second."},
-            {"id": "condition/carries-the-sail", "subject": "player", "test": [
-                BEAT, flag_set("have-the-sail"), "if items entity @s container.* " + SAIL]},
-            {"id": "condition/no-sail", "subject": "party", "test": ["unless items entity @a container.* " + SAIL]},
             *({"id": "condition/few-" + w, "subject": "party", "test": [BEAT, "if " + score("up-" + w, "1..2")]} for w in STREET),
             {"id": "condition/few-at-last", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score left %s matches 1..4" % S]},
             {"id": "condition/strays", "subject": "party", "test": [BEAT, "if " + score("last-stand", "2"), "if score south %s matches 40.." % S]},
@@ -478,7 +469,7 @@ def part():
                 {"type": "damage", "amount": 1000, "damage_type": "generic", "audience": {"wave": "wave/" + w}, "in": box("rack-1", 200, 100, 129)}
                 for w in ALL]},
             *(group(k) for k in range(len(GROUPS))), {"id": "trigger/the-rush-starts-over", "on": endings.WIPE, "once": False, "effects": starts_over()},
-            carries, {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
+            {"id": "trigger/they-stand", "on": {"on": "when", "condition": "condition/they-stand"}, "once": False, "effects": [put("last-stand", 2)]},
             {"id": "trigger/the-board", "at": "anchor/board-note", "on": {"on": "use"}, "once": False, "audience": "presser",
              "prop": prop("birch_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"), "highlight": {"within": 6}, "effects": [say(NOTE)]},
             waits("under-the-eaves", "cord-5", 5, ["eaves"], []),
