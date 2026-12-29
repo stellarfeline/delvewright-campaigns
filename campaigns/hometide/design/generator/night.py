@@ -10,6 +10,7 @@ import devices
 import endings
 import guest
 import hides
+import sea
 import town
 from acts import *
 from devices import S, box, lay, write
@@ -69,6 +70,24 @@ def blank(base, per, hp=20, dmg=5, speed=0.27, see=32):
             "attributes": {"max_health": hp, "attack_damage": dmg, "movement_speed": speed, "follow_range": see}}
 
 
+CROWDS = [0]
+
+
+def crowd(mob, chest=True):
+    """The same bodies, each with a face and a shirt of its own; a shirt is worth a hair of armour, and is paid for in health."""
+    count, out = mob["count"], []
+    n = max(1, count["base"])
+    for k in range(n):
+        CROWDS[0] += 1
+        wears = sea.dressed(CROWDS[0])
+        if not chest:
+            wears.pop("chest")
+        more = count["per_player"] // n + (k < count["per_player"] % n)
+        out.append(dict(mob, count={"base": 1, "per_player": more} if count["base"] else count, equipment={**mob.get("equipment", {}), **wears},
+                        attributes=dict(mob["attributes"], max_health=mob["attributes"]["max_health"] - 0.5 * chest)))
+    return out
+
+
 def door(base, per, see=32):
     """It has taken a house's door off, and carries it before it."""
     return dict(blank(base, per, 34, 7, 0.23, see), equipment={
@@ -80,15 +99,17 @@ def thrower(base=1, per=0):
 
 
 # the ones the party met by day: the same trade, the same tool, a little harder to put down
-NAMED = {"Hanne": ("fisherman", "barrel", 0.29), "Torvald": ("weaponsmith", "iron_axe", 0.26), "Brann": ("cleric", "lead", 0.27),
-         "Sigurd": ("butcher", "cooked_chicken", 0.25), "Tove": ("cartographer", "lantern", 0.29)}
+# (the armour their own coat is painted on (`sea.COATS`), the health of 40 less what that armour is worth, their tool, their pace)
+NAMED = {"Hanne": ("chainmail", 37.5, "barrel", 0.29), "Torvald": ("golden", 37.5, "iron_axe", 0.26), "Brann": ("copper", 38.5, "lead", 0.27),
+         "Sigurd": (None, 40, "cooked_chicken", 0.25), "Tove": ("diamond", 31.5, "lantern", 0.29)}
 
 
 def named(who, see=32):
-    trade, tool, speed = NAMED[who]
-    return {"entity": "minecraft:zombie_villager", "name": who, "count": 1, "variant": {"profession": "minecraft:" + trade},
-            "attributes": {"max_health": 40, "attack_damage": 6, "movement_speed": speed, "follow_range": see},
-            "equipment": {"main_hand": "minecraft:" + tool}}
+    coat, health, tool, speed = NAMED[who]
+    wears = {"chest": "minecraft:%s_chestplate" % coat} if coat else {}
+    return {"entity": "minecraft:zombie" if coat else "minecraft:husk", "name": who, "count": 1, "named": True,
+            "attributes": {"max_health": health, "attack_damage": 6, "movement_speed": speed, "follow_range": see},
+            "equipment": {"main_hand": "minecraft:" + tool, "head": sea.head(who.lower()), **wears}}
 
 
 # wave: (where it gets up, who)
@@ -140,7 +161,8 @@ devices.WALKS += list(LATE)
 
 
 def wave(id, anchor, mobs):
-    return {"id": "wave/" + id, "anchor": "anchor/" + anchor, "tier": "elite", "mobs": mobs}
+    return {"id": "wave/" + id, "anchor": "anchor/" + anchor, "tier": "elite", "mobs": [m for mob in mobs for m in (
+        [{k: v for k, v in mob.items() if k != "named"}] if "named" in mob else crowd(mob, "chest" not in mob.get("equipment", {})))]}
 
 
 def comes(w, *lines):

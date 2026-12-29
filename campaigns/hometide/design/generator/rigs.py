@@ -180,6 +180,13 @@ def cask(n):
     return {"up": len(path), "slip": len(slip), "roll": len(roll)}
 
 
+def lever():
+    """A heaving pole as long as a man, one end under the barrel. `rest`: it leans there; `heave`: a shoulder goes down on it, and it comes up again."""
+    at = lambda a: [pose((0, 0.42, 0.05), (0.15, 0.15, 1.7), turn(0, -a)), pose((0, 0.42 + 0.78 * math.sin(a), 0.05 + 0.78 * math.cos(a)), (0.19, 0.19, 0.12), turn(0, -a))]
+    push = [0.5 - 0.62 * math.sin(math.pi * min(1.0, t / 24)) ** 0.7 for t in range(25)]
+    save("lever", ["stripped_spruce_log[axis=z]", "iron_block"], {"rest": (20, False, [at(0.5)]), "heave": (1, False, [at(a) for a in push])})
+
+
 # --- the dishes ------------------------------------------------------------------
 
 def plate(d):
@@ -248,6 +255,7 @@ def write():
     """Every rig; answers how many ticks each cask's clips take."""
     lamp()
     beam()
+    lever()
     for n in DISHES:
         dish(n)
     return {n: cask(n) for n in CASKS}

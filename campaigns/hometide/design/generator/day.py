@@ -22,6 +22,7 @@ STATIONS = {  # an assembly's own mark, and the clip it stands in from the start
     "lamp-table": (spot("table", 2, 0, 0), "lamp", "rest"),
     **{"cask-%d" % n: (spot("cask-%d" % n), "cask-%d" % n, "foot") for n in CASKS},
     **{"dish-" + d: (spot("table", 4 + 3 * k, 0, 0), "dish-" + d, "gone") for k, d in enumerate(("chicken", "stew", "cakes"))},
+    "lever": (spot("shoulder-2"), "lever", "rest"),
     "beam": (spot("lamp-room"), "beam", "gone")}
 
 
@@ -170,7 +171,7 @@ def barrels():
         "heave-2": [steps(*roll(5, 0), *creak(5, 0, "heave-2"), (second["up"], [clip("cask-5", "teeter")]), (second["up"] + 12, [say("Hanne: Wedge! Wedge! ...Too late. Mind your toes!")]),
                           (rocks, [clip("cask-5", "slip")]), (rocks + second["slip"], [clip("cask-5", "foot"), sound("block.barrel.close", "heave-2", 2.0, 0.5),
                                                                                        flag("cask-slipped"), say("Hanne: Hahaha! Again, again! There's a pole. Put your shoulder to it this time!")]))],
-        "shoulder-2": [steps(*roll(5, 0), *creak(5, 0, "heave-2"), (second["up"], [clip("cask-5", "teeter"), flag("cask-rocks-again")]))],
+        "shoulder-2": [clip("lever", "heave"), steps(*roll(5, 0), *creak(5, 0, "heave-2"), (second["up"], [clip("cask-5", "teeter"), flag("cask-rocks-again")]))],
         "wedge-2": [{"type": "set-block", "anchor": "anchor/wedge-day-2", "block": "minecraft:air"}, devices.up("casks-high"), steps(in_place(5, 0), *roll(4, 16), in_place(4, 16 + rigs.TICKS[4]["up"]), *roll(6, 44), in_place(6, 44 + rigs.TICKS[6]["up"]),
                           (20, [say("Hanne: And there they stay! Unless somebody pulls a wedge out. Don't you dare! Hahaha!")]))]}
     board = "spruce_trapdoor[facing=south,half=bottom,open=false,powered=false,waterlogged=false]"  # the wedge as it lies ready: it is gone once it is in
@@ -183,7 +184,7 @@ def barrels():
             "Three casks stand wedged.", "A wedge. There is nothing for it to hold yet.", needs=["cask-rocks"], release=True),
         use("heave-2", "street-2", "heave-2", winch, "Use the winch of the next barrels", "Further up the main street, at the foot of the next steps.",
             "These barrels have gone up.", "The next cask goes up, and comes down again.", "The winch of three more barrels."),
-        use("shoulder-2", "street-2", "shoulder-2", "stripped_spruce_log[axis=x]", "Use the pole to heave it up", "At the foot of the steps, under the barrel.",
+        use("shoulder-2", "street-2", "shoulder-2", "barrier[waterlogged=false]", "Use the pole to heave it up", "At the foot of the steps, under the barrel.",
             "These barrels have gone up.", "Up it goes a second time.", "A pole for heaving barrels.", needs=["cask-slipped"]),
         use("wedge-2", "street-1", "wedge-day-2", board, "Use the wedge up at the top", "At the top of the steps, under the barrel.", "Wedged tight.",
             "Six casks stand at the top of the street.", "A wedge. There is nothing for it to hold yet.", needs=["cask-rocks-again"], release=True)],
