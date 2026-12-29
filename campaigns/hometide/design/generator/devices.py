@@ -66,7 +66,7 @@ def restored():
         out += [if_up(e, NEEDS[a]) for e in (put(spent(a), 0), clip(a, "hang"), run("day/lamps/lit_%d" % n))]
     for n in CASKS:
         a = "cask-%d" % n
-        out += [if_up(e, NEEDS[a]) for e in (put(spent(a), 0), clip(a, "rest"))]
+        out += [if_up(e, NEEDS[a]) for e in (put(spent(a), 0), clip(a, "rest"), wedge(n))]
     out += [if_up(put(spent(k), 0), k) for k in ("bell", "dish")]
     out += [if_up(e, "dish") for n in DISH_MATS for e in (put(spent("dish-%d" % n), 0), clip("dish-%d" % n, "gone"))]
     import guest  # which is built out of this module
@@ -95,6 +95,14 @@ def lamp(n):
         *burning, (100, [run("night/lamps/out_%d" % n)]))])
 
 
+WEDGE = "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+
+
+def wedge(n):
+    """The barrel stands, and its wedge under it: by day as each is rolled up, by night whenever the party has rested."""
+    return run("night/wedge/in_%d" % n)
+
+
 def cask(n):
     a, side = "cask-%d" % n, rigs.run_of(n)
     rows = [(0, [clip(a, "roll"), sound("block.wood.break", a, 2.0, 0.7)])]
@@ -111,8 +119,8 @@ def cask(n):
     rows.append((rigs.TICKS[n]["roll"], [sound("entity.zombie.break_wooden_door", foot, 1.5, 0.9), run("night/staves_" + side),
                                          puff("splash", foot, 60, (1.5, 0.3, 1.0))]))
     first = {3: "cask-1", 6: "cask-4"}.get(n)  # it lies behind another
-    return device("let-go-" + a, "wedge-%d" % n, "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
-                  "The barrel in front has to go first. Pull its wedge." if first else "A wedge. There is nothing behind it.", a, [steps(*rows)], first)
+    return device("let-go-" + a, "wedge-%d" % n, WEDGE, "The barrel in front has to go first. Pull its wedge." if first else "That barrel is heavier than you are.", a,
+                  [run("night/wedge/out_%d" % n), steps(*rows)], first)
 
 
 DAZED = ["nave", "stair"]
@@ -151,6 +159,9 @@ def functions():
         write("up/" + k.replace("-", "_"), "scoreboard objectives add %s dummy" % S, "scoreboard players set up-%s %s 1" % (k, S))
     for n in LAMPS:
         write("lamps/out_%d" % n, "execute positioned {{pos:anchor/lamp-%d}} run setblock ~ ~4 ~ minecraft:air" % n)
+    for n in CASKS:
+        write("wedge/in_%d" % n, "execute positioned {{pos:anchor/wedge-%d}} run setblock ~ ~ ~ minecraft:%s" % (n, WEDGE))
+        write("wedge/out_%d" % n, "execute positioned {{pos:anchor/wedge-%d}} run setblock ~ ~ ~ minecraft:air" % n)
     for side, rows in ROLLS.items():
         write("staves_" + side, 'execute positioned {{pos:anchor/roll-%s-%d}} run particle minecraft:block{block_state:"minecraft:barrel"} '
               "~ ~ ~ 1.4 0.7 0.7 0.05 140 force" % (side, len(rows) - 1))

@@ -1140,6 +1140,27 @@
         ]
       },
       {
+        "id": "condition/rack-theirs",
+        "subject": "player",
+        "test": [
+          "if score @s ht_rack matches 1"
+        ]
+      },
+      {
+        "id": "condition/rack-taken",
+        "subject": "player",
+        "test": [
+          "if score @s ht_rack matches 0"
+        ]
+      },
+      {
+        "id": "condition/rack-short",
+        "subject": "player",
+        "test": [
+          "if score @s ht_rack matches 2"
+        ]
+      },
+      {
         "id": "condition/night-beat",
         "note": "content/function/night/clock turns it over once a second.",
         "subject": "party",
@@ -1999,6 +2020,15 @@
         ]
       },
       {
+        "id": "condition/tell-whet-hold",
+        "note": "Cued by content/function/tell/whet_hold.",
+        "subject": "player",
+        "test": [
+          "if score whet-hold ht_tell matches 1",
+          "if entity @s[x=113,y=74,z=355,distance=..12]"
+        ]
+      },
+      {
         "id": "condition/tell-whet-now",
         "note": "Cued by content/function/tell/whet_now.",
         "subject": "player",
@@ -2162,7 +2192,7 @@
       {
         "given": {
           "forbids_flags": [
-            "flag/weapons-sharp",
+            "flag/blades-sharp",
             "flag/feast-begun"
           ],
           "requires_flags": [
@@ -2173,20 +2203,8 @@
         "note": "Four times: a blade on the stone, taken off while it sings (40 to 79 ticks after).",
         "steps": [
           {
-            "at": "anchor/treadle",
-            "do": "use-block"
-          },
-          {
-            "do": "wait",
-            "ticks": 52
-          },
-          {
-            "at": "anchor/treadle",
-            "do": "use-block"
-          },
-          {
-            "do": "wait",
-            "ticks": 10
+            "do": "hold",
+            "item": "minecraft:copper_spear"
           },
           {
             "at": "anchor/treadle",
@@ -2202,7 +2220,11 @@
           },
           {
             "do": "wait",
-            "ticks": 10
+            "ticks": 14
+          },
+          {
+            "do": "hold",
+            "item": "minecraft:copper_axe"
           },
           {
             "at": "anchor/treadle",
@@ -2218,7 +2240,11 @@
           },
           {
             "do": "wait",
-            "ticks": 10
+            "ticks": 14
+          },
+          {
+            "do": "hold",
+            "item": "minecraft:copper_sword"
           },
           {
             "at": "anchor/treadle",
@@ -2234,7 +2260,27 @@
           },
           {
             "do": "wait",
-            "ticks": 10
+            "ticks": 14
+          },
+          {
+            "do": "hold",
+            "item": "minecraft:copper_hoe"
+          },
+          {
+            "at": "anchor/treadle",
+            "do": "use-block"
+          },
+          {
+            "do": "wait",
+            "ticks": 52
+          },
+          {
+            "at": "anchor/treadle",
+            "do": "use-block"
+          },
+          {
+            "do": "wait",
+            "ticks": 14
           }
         ],
         "then": {
@@ -2557,7 +2603,6 @@
             }
           ],
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": [
             {
               "at": "anchor/node-bakery",
@@ -2586,14 +2631,26 @@
               "dialogue": "dlg/torvald-day",
               "doing": "holding a blade up to the light",
               "forbids_flags": [
+                "flag/weapons-sharp",
+                "flag/blades-sharp"
+              ]
+            },
+            {
+              "at": "anchor/node-smithy",
+              "dialogue": "dlg/torvald-back",
+              "doing": "holding a blade up to the light",
+              "forbids_flags": [
                 "flag/weapons-sharp"
+              ],
+              "requires_flags": [
+                "flag/blades-sharp"
               ]
             },
             {
               "at": "anchor/node-smithy",
               "dialogue": {
                 "barks": [
-                  "Look at that. You could shave a cloud."
+                  "They're on the rack in the square, edges out. Mind your sleeves."
                 ]
               },
               "doing": "done with it",
@@ -2746,7 +2803,6 @@
               ]
             }
           ],
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -3050,7 +3106,6 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -4286,7 +4341,6 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -4341,7 +4395,7 @@
             "anchor": "anchor/heave-1",
             "answers": {
               "done": "These barrels have gone up.",
-              "not_yet": "The wedge under Hanne's barrels."
+              "not_yet": "The winch of Hanne's barrels."
             },
             "forbids_flags": [
               "flag/feast-begun"
@@ -4350,12 +4404,12 @@
               "text": "The first cask goes up the hill.",
               "verb": "opens"
             },
-            "hint": "Pull it out, and the first barrel starts up the steps.",
+            "hint": "It hauls the first barrel up the steps on its rope.",
             "id": "obj/heave-1",
             "prop": {
-              "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+              "block": "minecraft:grindstone[face=floor,facing=east]"
             },
-            "title": "Use the wedge by Hanne",
+            "title": "Use the winch by Hanne",
             "type": "interact"
           },
           {
@@ -4364,7 +4418,6 @@
             ],
             "anchor": "anchor/wedge-day-1",
             "answers": {
-              "done": "Wedged tight.",
               "not_yet": "A wedge. There is nothing for it to hold yet."
             },
             "forbids_flags": [
@@ -4377,8 +4430,9 @@
             "hint": "At the top of the steps, under the barrel.",
             "id": "obj/wedge-1",
             "prop": {
-              "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+              "block": "minecraft:spruce_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"
             },
+            "release": true,
             "requires_flags": [
               "flag/cask-rocks"
             ],
@@ -4392,7 +4446,7 @@
             "anchor": "anchor/heave-2",
             "answers": {
               "done": "These barrels have gone up.",
-              "not_yet": "The wedge under three more barrels."
+              "not_yet": "The winch of three more barrels."
             },
             "forbids_flags": [
               "flag/feast-begun"
@@ -4404,9 +4458,9 @@
             "hint": "Further up the main street, at the foot of the next steps.",
             "id": "obj/heave-2",
             "prop": {
-              "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+              "block": "minecraft:grindstone[face=floor,facing=east]"
             },
-            "title": "Use the wedge of the next barrels",
+            "title": "Use the winch of the next barrels",
             "type": "interact"
           },
           {
@@ -4425,7 +4479,7 @@
               "text": "Up it goes a second time.",
               "verb": "opens"
             },
-            "hint": "Beside the wedge, at the foot of the steps.",
+            "hint": "At the foot of the steps, under the barrel.",
             "id": "obj/shoulder-2",
             "prop": {
               "block": "minecraft:stripped_spruce_log[axis=x]"
@@ -4442,7 +4496,6 @@
             ],
             "anchor": "anchor/wedge-day-2",
             "answers": {
-              "done": "Wedged tight.",
               "not_yet": "A wedge. There is nothing for it to hold yet."
             },
             "forbids_flags": [
@@ -4455,8 +4508,9 @@
             "hint": "At the top of the steps, under the barrel.",
             "id": "obj/wedge-2",
             "prop": {
-              "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+              "block": "minecraft:spruce_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"
             },
+            "release": true,
             "requires_flags": [
               "flag/cask-rocks-again"
             ],
@@ -4492,6 +4546,33 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    },
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 5,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4512,6 +4593,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 10,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 12,
                   "effects": [
                     {
@@ -4524,6 +4621,22 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 15,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4544,6 +4657,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 20,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 24,
                   "effects": [
                     {
@@ -4560,6 +4689,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 25,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 30,
                   "effects": [
                     {
@@ -4572,6 +4717,33 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    },
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 35,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4592,6 +4764,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 40,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 42,
                   "effects": [
                     {
@@ -4604,6 +4792,22 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 45,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-1",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4651,6 +4855,33 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    },
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 5,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4671,6 +4902,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 10,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 12,
                   "effects": [
                     {
@@ -4683,6 +4930,22 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 15,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4703,6 +4966,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 20,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 24,
                   "effects": [
                     {
@@ -4719,6 +4998,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 25,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 30,
                   "effects": [
                     {
@@ -4731,6 +5026,33 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    },
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 35,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4751,6 +5073,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 40,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 42,
                   "effects": [
                     {
@@ -4763,6 +5101,22 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 45,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4851,6 +5205,33 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    },
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 5,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4871,6 +5252,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 10,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 12,
                   "effects": [
                     {
@@ -4883,6 +5280,22 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 15,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4903,6 +5316,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 20,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 24,
                   "effects": [
                     {
@@ -4919,6 +5348,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 25,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 30,
                   "effects": [
                     {
@@ -4931,6 +5376,33 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    },
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 35,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4951,6 +5423,22 @@
                   ]
                 },
                 {
+                  "at_ticks": 40,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
+                    }
+                  ]
+                },
+                {
                   "at_ticks": 42,
                   "effects": [
                     {
@@ -4963,6 +5451,22 @@
                       "sound": "minecraft:block.wood.step",
                       "type": "play-sound",
                       "volume": 1.6
+                    }
+                  ]
+                },
+                {
+                  "at_ticks": 45,
+                  "effects": [
+                    {
+                      "at": {
+                        "anchor": "anchor/heave-2",
+                        "at": "anchor"
+                      },
+                      "category": "block",
+                      "pitch": 0.6,
+                      "sound": "minecraft:block.chain.place",
+                      "type": "play-sound",
+                      "volume": 1.4
                     }
                   ]
                 },
@@ -4986,6 +5490,11 @@
           ],
           "obj/wedge-1": [
             {
+              "anchor": "anchor/wedge-day-1",
+              "block": "minecraft:air",
+              "type": "set-block"
+            },
+            {
               "function": "night/up/casks_low",
               "type": "run"
             },
@@ -4998,6 +5507,10 @@
                       "assembly": "assembly/cask-2",
                       "clip": "rest",
                       "type": "play-clip"
+                    },
+                    {
+                      "function": "night/wedge/in_2",
+                      "type": "run"
                     },
                     {
                       "at": {
@@ -5151,6 +5664,10 @@
                       "assembly": "assembly/cask-1",
                       "clip": "rest",
                       "type": "play-clip"
+                    },
+                    {
+                      "function": "night/wedge/in_1",
+                      "type": "run"
                     },
                     {
                       "at": {
@@ -5318,6 +5835,10 @@
                       "type": "play-clip"
                     },
                     {
+                      "function": "night/wedge/in_3",
+                      "type": "run"
+                    },
+                    {
                       "at": {
                         "anchor": "anchor/cask-3",
                         "at": "anchor"
@@ -5336,6 +5857,11 @@
           ],
           "obj/wedge-2": [
             {
+              "anchor": "anchor/wedge-day-2",
+              "block": "minecraft:air",
+              "type": "set-block"
+            },
+            {
               "function": "night/up/casks_high",
               "type": "run"
             },
@@ -5348,6 +5874,10 @@
                       "assembly": "assembly/cask-5",
                       "clip": "rest",
                       "type": "play-clip"
+                    },
+                    {
+                      "function": "night/wedge/in_5",
+                      "type": "run"
                     },
                     {
                       "at": {
@@ -5567,6 +6097,10 @@
                       "type": "play-clip"
                     },
                     {
+                      "function": "night/wedge/in_4",
+                      "type": "run"
+                    },
+                    {
                       "at": {
                         "anchor": "anchor/cask-4",
                         "at": "anchor"
@@ -5732,6 +6266,10 @@
                       "type": "play-clip"
                     },
                     {
+                      "function": "night/wedge/in_6",
+                      "type": "run"
+                    },
+                    {
                       "at": {
                         "anchor": "anchor/cask-6",
                         "at": "anchor"
@@ -5798,7 +6336,6 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -5858,10 +6395,27 @@
               "text": "The old weapons are sharp.",
               "verb": "opens"
             },
-            "hint": "Once to lay a blade on, and again to take it off while it sings. There are four.",
+            "hint": "Hold one of the old blades and lay it on. Take it off while it sings. There are four.",
             "id": "obj/sharpen-the-weapons",
             "title": "Use the grindstone",
             "type": "when"
+          },
+          {
+            "after": [
+              "obj/sharpen-the-weapons"
+            ],
+            "forbids_flags": [
+              "flag/feast-begun"
+            ],
+            "happening": {
+              "text": "Torvald has his weapons back.",
+              "verb": "opens"
+            },
+            "hint": "He is there in the smithy, waiting to see them.",
+            "id": "obj/hand-them-back",
+            "npc": "npc/torvald",
+            "title": "Give the blades back to Torvald",
+            "type": "talk-to"
           }
         ],
         "on_complete": [
@@ -5873,11 +6427,19 @@
         "on_objective_complete": {
           "obj/ask-torvald": [
             {
+              "function": "day/whet/out",
+              "type": "run"
+            },
+            {
               "flag": "flag/stone-turning",
               "type": "set-flag"
             }
           ],
-          "obj/sharpen-the-weapons": [
+          "obj/hand-them-back": [
+            {
+              "function": "day/whet/back",
+              "type": "run"
+            },
             {
               "function": "day/whet/racked",
               "type": "run"
@@ -5886,6 +6448,12 @@
               "style": "chat",
               "text": "Torvald: Look at that. You could shave a cloud. I'll set them out on the rack in the square.",
               "type": "narrate"
+            }
+          ],
+          "obj/sharpen-the-weapons": [
+            {
+              "flag": "flag/blades-sharp",
+              "type": "set-flag"
             }
           ]
         },
@@ -5938,7 +6506,6 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -6134,7 +6701,6 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -6392,7 +6958,6 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -6858,7 +7423,6 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -7136,7 +7700,6 @@
               "doing": "laying the long table"
             }
           ],
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -8108,7 +8671,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -8142,19 +8704,6 @@
           {
             "function": "day/face-out",
             "type": "run"
-          },
-          {
-            "npc": "npc/maren-by-night",
-            "type": "spawn-npc"
-          },
-          {
-            "npc": "npc/maren-by-night",
-            "on_arrive": [],
-            "speed": 0.2,
-            "to": {
-              "anchor": "anchor/maren-seat"
-            },
-            "type": "move-npc"
           },
           {
             "flag": "flag/first-fire-lit",
@@ -8332,6 +8881,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_1",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-2",
                 "type": "set-state",
                 "value": 0,
@@ -8345,6 +8903,15 @@
                 "assembly": "assembly/cask-2",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_2",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -8372,6 +8939,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_3",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-4",
                 "type": "set-state",
                 "value": 0,
@@ -8385,6 +8961,15 @@
                 "assembly": "assembly/cask-4",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_4",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -8412,6 +8997,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_5",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-6",
                 "type": "set-state",
                 "value": 0,
@@ -8425,6 +9019,15 @@
                 "assembly": "assembly/cask-6",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_6",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -9211,6 +9814,15 @@
             "type": "run"
           },
           {
+            "function": "day/whet/plain",
+            "type": "run",
+            "when": {
+              "forbids_flags": [
+                "flag/weapons-sharp"
+              ]
+            }
+          },
+          {
             "state": "state/spent-lamp-1",
             "type": "set-state",
             "value": 0,
@@ -9376,6 +9988,15 @@
             }
           },
           {
+            "function": "night/wedge/in_1",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
             "state": "state/spent-cask-2",
             "type": "set-state",
             "value": 0,
@@ -9389,6 +10010,15 @@
             "assembly": "assembly/cask-2",
             "clip": "rest",
             "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "function": "night/wedge/in_2",
+            "type": "run",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -9416,6 +10046,15 @@
             }
           },
           {
+            "function": "night/wedge/in_3",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
             "state": "state/spent-cask-4",
             "type": "set-state",
             "value": 0,
@@ -9429,6 +10068,15 @@
             "assembly": "assembly/cask-4",
             "clip": "rest",
             "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "function": "night/wedge/in_4",
+            "type": "run",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -9456,6 +10104,15 @@
             }
           },
           {
+            "function": "night/wedge/in_5",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
             "state": "state/spent-cask-6",
             "type": "set-state",
             "value": 0,
@@ -9469,6 +10126,15 @@
             "assembly": "assembly/cask-6",
             "clip": "rest",
             "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "function": "night/wedge/in_6",
+            "type": "run",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -9834,17 +10500,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": [
-            {
-              "at": "anchor/maren-seat",
-              "dialogue": {
-                "barks": [
-                  "Don't mind me, dear."
-                ]
-              },
-              "doing": "sitting by with her guest list; nobody can fight her"
-            }
-          ],
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -10084,11 +10739,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -10249,11 +10899,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -10428,11 +11073,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -10587,11 +11227,6 @@
           ],
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -10744,11 +11379,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -10818,11 +11448,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -10900,11 +11525,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -11079,17 +11699,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": [
-            {
-              "at": "anchor/maren-seat",
-              "dialogue": {
-                "barks": [
-                  "Don't mind me, dear."
-                ]
-              },
-              "doing": "sitting by with her guest list; nobody can fight her"
-            }
-          ],
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -11425,6 +12034,15 @@
                   }
                 },
                 {
+                  "function": "night/wedge/in_1",
+                  "type": "run",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-low"
+                    ]
+                  }
+                },
+                {
                   "state": "state/spent-cask-2",
                   "type": "set-state",
                   "value": 0,
@@ -11438,6 +12056,15 @@
                   "assembly": "assembly/cask-2",
                   "clip": "rest",
                   "type": "play-clip",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-low"
+                    ]
+                  }
+                },
+                {
+                  "function": "night/wedge/in_2",
+                  "type": "run",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -11465,6 +12092,15 @@
                   }
                 },
                 {
+                  "function": "night/wedge/in_3",
+                  "type": "run",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-low"
+                    ]
+                  }
+                },
+                {
                   "state": "state/spent-cask-4",
                   "type": "set-state",
                   "value": 0,
@@ -11478,6 +12114,15 @@
                   "assembly": "assembly/cask-4",
                   "clip": "rest",
                   "type": "play-clip",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-high"
+                    ]
+                  }
+                },
+                {
+                  "function": "night/wedge/in_4",
+                  "type": "run",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -11505,6 +12150,15 @@
                   }
                 },
                 {
+                  "function": "night/wedge/in_5",
+                  "type": "run",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-high"
+                    ]
+                  }
+                },
+                {
                   "state": "state/spent-cask-6",
                   "type": "set-state",
                   "value": 0,
@@ -11518,6 +12172,15 @@
                   "assembly": "assembly/cask-6",
                   "clip": "rest",
                   "type": "play-clip",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-high"
+                    ]
+                  }
+                },
+                {
+                  "function": "night/wedge/in_6",
+                  "type": "run",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -12467,6 +13130,15 @@
                   }
                 },
                 {
+                  "function": "night/wedge/in_1",
+                  "type": "run",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-low"
+                    ]
+                  }
+                },
+                {
                   "state": "state/spent-cask-2",
                   "type": "set-state",
                   "value": 0,
@@ -12480,6 +13152,15 @@
                   "assembly": "assembly/cask-2",
                   "clip": "rest",
                   "type": "play-clip",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-low"
+                    ]
+                  }
+                },
+                {
+                  "function": "night/wedge/in_2",
+                  "type": "run",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -12507,6 +13188,15 @@
                   }
                 },
                 {
+                  "function": "night/wedge/in_3",
+                  "type": "run",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-low"
+                    ]
+                  }
+                },
+                {
                   "state": "state/spent-cask-4",
                   "type": "set-state",
                   "value": 0,
@@ -12520,6 +13210,15 @@
                   "assembly": "assembly/cask-4",
                   "clip": "rest",
                   "type": "play-clip",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-high"
+                    ]
+                  }
+                },
+                {
+                  "function": "night/wedge/in_4",
+                  "type": "run",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -12547,6 +13246,15 @@
                   }
                 },
                 {
+                  "function": "night/wedge/in_5",
+                  "type": "run",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-high"
+                    ]
+                  }
+                },
+                {
                   "state": "state/spent-cask-6",
                   "type": "set-state",
                   "value": 0,
@@ -12560,6 +13268,15 @@
                   "assembly": "assembly/cask-6",
                   "clip": "rest",
                   "type": "play-clip",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-high"
+                    ]
+                  }
+                },
+                {
+                  "function": "night/wedge/in_6",
+                  "type": "run",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -13620,6 +14337,15 @@
                   }
                 },
                 {
+                  "function": "night/wedge/in_1",
+                  "type": "run",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-low"
+                    ]
+                  }
+                },
+                {
                   "state": "state/spent-cask-2",
                   "type": "set-state",
                   "value": 0,
@@ -13633,6 +14359,15 @@
                   "assembly": "assembly/cask-2",
                   "clip": "rest",
                   "type": "play-clip",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-low"
+                    ]
+                  }
+                },
+                {
+                  "function": "night/wedge/in_2",
+                  "type": "run",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -13660,6 +14395,15 @@
                   }
                 },
                 {
+                  "function": "night/wedge/in_3",
+                  "type": "run",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-low"
+                    ]
+                  }
+                },
+                {
                   "state": "state/spent-cask-4",
                   "type": "set-state",
                   "value": 0,
@@ -13673,6 +14417,15 @@
                   "assembly": "assembly/cask-4",
                   "clip": "rest",
                   "type": "play-clip",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-high"
+                    ]
+                  }
+                },
+                {
+                  "function": "night/wedge/in_4",
+                  "type": "run",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -13700,6 +14453,15 @@
                   }
                 },
                 {
+                  "function": "night/wedge/in_5",
+                  "type": "run",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-high"
+                    ]
+                  }
+                },
+                {
                   "state": "state/spent-cask-6",
                   "type": "set-state",
                   "value": 0,
@@ -13713,6 +14475,15 @@
                   "assembly": "assembly/cask-6",
                   "clip": "rest",
                   "type": "play-clip",
+                  "when": {
+                    "requires_conditions": [
+                      "condition/up-casks-high"
+                    ]
+                  }
+                },
+                {
+                  "function": "night/wedge/in_6",
+                  "type": "run",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -14802,11 +15573,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -14918,11 +15684,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -15029,11 +15790,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -15568,11 +16324,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -15776,6 +16527,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_1",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-2",
                 "type": "set-state",
                 "value": 0,
@@ -15789,6 +16549,15 @@
                 "assembly": "assembly/cask-2",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_2",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -15816,6 +16585,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_3",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-4",
                 "type": "set-state",
                 "value": 0,
@@ -15829,6 +16607,15 @@
                 "assembly": "assembly/cask-4",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_4",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -15856,6 +16643,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_5",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-6",
                 "type": "set-state",
                 "value": 0,
@@ -15869,6 +16665,15 @@
                 "assembly": "assembly/cask-6",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_6",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -16478,11 +17283,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -17867,11 +18667,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -17967,11 +18762,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": {
-            "at": "anchor/maren-seat",
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -17985,12 +18775,7 @@
             "type": "when"
           }
         ],
-        "on_complete": [
-          {
-            "npc": "npc/maren-by-night",
-            "type": "despawn-npc"
-          }
-        ],
+        "on_complete": [],
         "trigger": {
           "quest": "quest/the-cats-place",
           "type": "quest-complete"
@@ -18020,7 +18805,6 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
-          "npc/maren-by-night": "offstage",
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -18364,202 +19148,6 @@
           "block": "minecraft:oak_sign[rotation=0,waterlogged=false]"
         },
         "title": "Maren's Guest List"
-      },
-      {
-        "anchor": "anchor/rack-1",
-        "id": "shop/rack",
-        "offers": [
-          {
-            "effects": [
-              {
-                "carrier": "one",
-                "components": {
-                  "minecraft:unbreakable": {}
-                },
-                "item": "minecraft:iron_spear",
-                "name": "The lamplighter's spear",
-                "type": "give-item",
-                "when": {
-                  "forbids_flags": [
-                    "flag/weapons-sharp"
-                  ]
-                }
-              },
-              {
-                "carrier": "one",
-                "components": {
-                  "minecraft:unbreakable": {}
-                },
-                "enchantments": {
-                  "minecraft:knockback": 1,
-                  "minecraft:lunge": 3
-                },
-                "item": "minecraft:iron_spear",
-                "name": "The lamplighter's spear",
-                "type": "give-item",
-                "when": {
-                  "requires_flags": [
-                    "flag/weapons-sharp"
-                  ]
-                }
-              }
-            ],
-            "label": "The lamplighter's spear",
-            "requires_flags": [
-              "flag/first-fire-lit"
-            ],
-            "tooltip": "Long reach. If you sharpened it by day, it also lunges."
-          },
-          {
-            "effects": [
-              {
-                "carrier": "one",
-                "components": {
-                  "minecraft:unbreakable": {}
-                },
-                "item": "minecraft:iron_axe",
-                "name": "The ferryman's great axe",
-                "type": "give-item",
-                "when": {
-                  "forbids_flags": [
-                    "flag/weapons-sharp"
-                  ]
-                }
-              },
-              {
-                "carrier": "one",
-                "components": {
-                  "minecraft:unbreakable": {}
-                },
-                "enchantments": {
-                  "minecraft:knockback": 2,
-                  "minecraft:sharpness": 2
-                },
-                "item": "minecraft:iron_axe",
-                "name": "The ferryman's great axe",
-                "type": "give-item",
-                "when": {
-                  "requires_flags": [
-                    "flag/weapons-sharp"
-                  ]
-                }
-              }
-            ],
-            "label": "The ferryman's great axe",
-            "requires_flags": [
-              "flag/first-fire-lit"
-            ],
-            "tooltip": "Slow and heavy. If you sharpened it by day, it also knocks them flying."
-          },
-          {
-            "effects": [
-              {
-                "carrier": "one",
-                "components": {
-                  "minecraft:unbreakable": {}
-                },
-                "item": "minecraft:iron_sword",
-                "name": "The cook's cleaver",
-                "type": "give-item",
-                "when": {
-                  "forbids_flags": [
-                    "flag/weapons-sharp"
-                  ]
-                }
-              },
-              {
-                "carrier": "one",
-                "components": {
-                  "minecraft:unbreakable": {}
-                },
-                "enchantments": {
-                  "minecraft:sharpness": 1,
-                  "minecraft:sweeping_edge": 3
-                },
-                "item": "minecraft:iron_sword",
-                "name": "The cook's cleaver",
-                "type": "give-item",
-                "when": {
-                  "requires_flags": [
-                    "flag/weapons-sharp"
-                  ]
-                }
-              },
-              {
-                "carrier": "one",
-                "components": {
-                  "minecraft:unbreakable": {}
-                },
-                "count": 1,
-                "item": "minecraft:shield",
-                "name": "The cook's pot lid",
-                "type": "give-item"
-              }
-            ],
-            "label": "The cook's cleaver",
-            "requires_flags": [
-              "flag/first-fire-lit"
-            ],
-            "tooltip": "Comes with a pot lid for a shield. If you sharpened it by day, it also cuts a whole row."
-          },
-          {
-            "effects": [
-              {
-                "carrier": "one",
-                "components": {
-                  "minecraft:unbreakable": {}
-                },
-                "item": "minecraft:crossbow",
-                "name": "The piper's crossbow",
-                "type": "give-item",
-                "when": {
-                  "forbids_flags": [
-                    "flag/weapons-sharp"
-                  ]
-                }
-              },
-              {
-                "carrier": "one",
-                "components": {
-                  "minecraft:unbreakable": {}
-                },
-                "enchantments": {
-                  "minecraft:multishot": 1,
-                  "minecraft:quick_charge": 2
-                },
-                "item": "minecraft:crossbow",
-                "name": "The piper's crossbow",
-                "type": "give-item",
-                "when": {
-                  "requires_flags": [
-                    "flag/weapons-sharp"
-                  ]
-                }
-              },
-              {
-                "carrier": "one",
-                "count": 64,
-                "item": "minecraft:arrow",
-                "type": "give-item"
-              },
-              {
-                "carrier": "one",
-                "count": 64,
-                "item": "minecraft:arrow",
-                "type": "give-item"
-              }
-            ],
-            "label": "The piper's crossbow",
-            "requires_flags": [
-              "flag/first-fire-lit"
-            ],
-            "tooltip": "Reaches an upstairs window. If you sharpened it by day, it also shoots three at a time."
-          }
-        ],
-        "prop": {
-          "block": "minecraft:fletching_table"
-        },
-        "title": "The Weapon Rack"
       },
       {
         "anchor": "anchor/list-street",
@@ -20200,6 +20788,25 @@
                 }
               },
               {
+                "function": "night/wedge/in_1",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ],
+                  "requires_flags": [
+                    "flag/took-a-chair"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "equals",
+                      "state": "state/year-later",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-2",
                 "type": "set-state",
                 "value": 0,
@@ -20223,6 +20830,25 @@
                 "assembly": "assembly/cask-2",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ],
+                  "requires_flags": [
+                    "flag/took-a-chair"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "equals",
+                      "state": "state/year-later",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_2",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -20280,6 +20906,25 @@
                 }
               },
               {
+                "function": "night/wedge/in_3",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ],
+                  "requires_flags": [
+                    "flag/took-a-chair"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "equals",
+                      "state": "state/year-later",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-4",
                 "type": "set-state",
                 "value": 0,
@@ -20303,6 +20948,25 @@
                 "assembly": "assembly/cask-4",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ],
+                  "requires_flags": [
+                    "flag/took-a-chair"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "equals",
+                      "state": "state/year-later",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_4",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -20360,6 +21024,25 @@
                 }
               },
               {
+                "function": "night/wedge/in_5",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ],
+                  "requires_flags": [
+                    "flag/took-a-chair"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "equals",
+                      "state": "state/year-later",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-6",
                 "type": "set-state",
                 "value": 0,
@@ -20383,6 +21066,25 @@
                 "assembly": "assembly/cask-6",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ],
+                  "requires_flags": [
+                    "flag/took-a-chair"
+                  ],
+                  "requires_state": [
+                    {
+                      "op": "equals",
+                      "state": "state/year-later",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_6",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -22147,14 +22849,16 @@
           "not_yet": "Torvald's grindstone."
         },
         "at": "anchor/forge-anvil",
+        "audience": "presser",
         "effects": [
           {
+            "audience": "actor",
             "function": "day/whet/press",
             "type": "run"
           }
         ],
         "forbids_flags": [
-          "flag/weapons-sharp",
+          "flag/blades-sharp",
           "flag/feast-begun"
         ],
         "highlight": {
@@ -22177,14 +22881,16 @@
           "not_yet": "Torvald's grindstone."
         },
         "at": "anchor/treadle",
+        "audience": "presser",
         "effects": [
           {
+            "audience": "actor",
             "function": "day/whet/press",
             "type": "run"
           }
         ],
         "forbids_flags": [
-          "flag/weapons-sharp",
+          "flag/blades-sharp",
           "flag/feast-begun"
         ],
         "id": "trigger/treadle",
@@ -22392,6 +23098,30 @@
           {
             "assembly": "assembly/beam",
             "type": "spawn-assembly"
+          },
+          {
+            "function": "night/wedge/out_1",
+            "type": "run"
+          },
+          {
+            "function": "night/wedge/out_2",
+            "type": "run"
+          },
+          {
+            "function": "night/wedge/out_3",
+            "type": "run"
+          },
+          {
+            "function": "night/wedge/out_4",
+            "type": "run"
+          },
+          {
+            "function": "night/wedge/out_5",
+            "type": "run"
+          },
+          {
+            "function": "night/wedge/out_6",
+            "type": "run"
           }
         ],
         "id": "trigger/the-day-is-set-out",
@@ -23410,6 +24140,409 @@
         "once": true
       },
       {
+        "answers": {
+          "not_yet": "The weapon rack. It's only for show."
+        },
+        "at": "anchor/rack-1",
+        "audience": "presser",
+        "effects": [
+          {
+            "audience": "actor",
+            "function": "night/rack/ask_1",
+            "type": "run"
+          },
+          {
+            "carrier": "one",
+            "components": {
+              "minecraft:unbreakable": {}
+            },
+            "item": "minecraft:iron_spear",
+            "name": "The lamplighter's spear",
+            "type": "give-item",
+            "when": {
+              "forbids_flags": [
+                "flag/weapons-sharp"
+              ],
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "components": {
+              "minecraft:unbreakable": {}
+            },
+            "enchantments": {
+              "minecraft:knockback": 1,
+              "minecraft:lunge": 3
+            },
+            "item": "minecraft:iron_spear",
+            "name": "The lamplighter's spear",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ],
+              "requires_flags": [
+                "flag/weapons-sharp"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "Long reach. If you sharpened it by day, it also lunges.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-taken"
+              ]
+            }
+          }
+        ],
+        "highlight": {
+          "within": 8
+        },
+        "id": "trigger/take-iron-spear",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:dark_oak_fence[east=true,north=false,south=false,waterlogged=false,west=true]"
+        },
+        "requires_flags": [
+          "flag/first-fire-lit"
+        ]
+      },
+      {
+        "answers": {
+          "not_yet": "The weapon rack. It's only for show."
+        },
+        "at": "anchor/rack-2",
+        "audience": "presser",
+        "effects": [
+          {
+            "audience": "actor",
+            "function": "night/rack/ask_2",
+            "type": "run"
+          },
+          {
+            "carrier": "one",
+            "components": {
+              "minecraft:unbreakable": {}
+            },
+            "item": "minecraft:iron_axe",
+            "name": "The ferryman's great axe",
+            "type": "give-item",
+            "when": {
+              "forbids_flags": [
+                "flag/weapons-sharp"
+              ],
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "components": {
+              "minecraft:unbreakable": {}
+            },
+            "enchantments": {
+              "minecraft:knockback": 2,
+              "minecraft:sharpness": 2
+            },
+            "item": "minecraft:iron_axe",
+            "name": "The ferryman's great axe",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ],
+              "requires_flags": [
+                "flag/weapons-sharp"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "Slow and heavy. If you sharpened it by day, it also knocks them flying.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-taken"
+              ]
+            }
+          }
+        ],
+        "highlight": {
+          "within": 8
+        },
+        "id": "trigger/take-iron-axe",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:dark_oak_fence[east=true,north=false,south=false,waterlogged=false,west=true]"
+        },
+        "requires_flags": [
+          "flag/first-fire-lit"
+        ]
+      },
+      {
+        "answers": {
+          "not_yet": "The weapon rack. It's only for show."
+        },
+        "at": "anchor/rack-3",
+        "audience": "presser",
+        "effects": [
+          {
+            "audience": "actor",
+            "function": "night/rack/ask_3",
+            "type": "run"
+          },
+          {
+            "carrier": "one",
+            "components": {
+              "minecraft:unbreakable": {}
+            },
+            "item": "minecraft:iron_sword",
+            "name": "The cook's cleaver",
+            "type": "give-item",
+            "when": {
+              "forbids_flags": [
+                "flag/weapons-sharp"
+              ],
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "components": {
+              "minecraft:unbreakable": {}
+            },
+            "enchantments": {
+              "minecraft:sharpness": 1,
+              "minecraft:sweeping_edge": 3
+            },
+            "item": "minecraft:iron_sword",
+            "name": "The cook's cleaver",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ],
+              "requires_flags": [
+                "flag/weapons-sharp"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "components": {
+              "minecraft:unbreakable": {}
+            },
+            "count": 1,
+            "item": "minecraft:shield",
+            "name": "The cook's pot lid",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "Comes with a pot lid for a shield. If you sharpened it by day, it also cuts a whole row.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-taken"
+              ]
+            }
+          }
+        ],
+        "highlight": {
+          "within": 8
+        },
+        "id": "trigger/take-iron-sword",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:dark_oak_fence[east=true,north=false,south=false,waterlogged=false,west=true]"
+        },
+        "requires_flags": [
+          "flag/first-fire-lit"
+        ]
+      },
+      {
+        "answers": {
+          "not_yet": "The weapon rack. It's only for show."
+        },
+        "at": "anchor/rack-4",
+        "audience": "presser",
+        "effects": [
+          {
+            "audience": "actor",
+            "function": "night/rack/ask_4",
+            "type": "run"
+          },
+          {
+            "carrier": "one",
+            "components": {
+              "minecraft:unbreakable": {}
+            },
+            "item": "minecraft:crossbow",
+            "name": "The piper's crossbow",
+            "type": "give-item",
+            "when": {
+              "forbids_flags": [
+                "flag/weapons-sharp"
+              ],
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "components": {
+              "minecraft:unbreakable": {}
+            },
+            "enchantments": {
+              "minecraft:multishot": 1,
+              "minecraft:quick_charge": 2
+            },
+            "item": "minecraft:crossbow",
+            "name": "The piper's crossbow",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ],
+              "requires_flags": [
+                "flag/weapons-sharp"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "count": 64,
+            "item": "minecraft:arrow",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "count": 64,
+            "item": "minecraft:arrow",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "count": 64,
+            "item": "minecraft:arrow",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-short"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "count": 64,
+            "item": "minecraft:arrow",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-short"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "Reaches an upstairs window. If you sharpened it by day, it also shoots three at a time.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-theirs"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-taken"
+              ]
+            }
+          }
+        ],
+        "highlight": {
+          "within": 8
+        },
+        "id": "trigger/take-crossbow",
+        "on": {
+          "on": "use"
+        },
+        "once": false,
+        "prop": {
+          "block": "minecraft:dark_oak_fence[east=true,north=false,south=false,waterlogged=false,west=true]"
+        },
+        "requires_flags": [
+          "flag/first-fire-lit"
+        ]
+      },
+      {
         "effects": [
           {
             "amplifier": 0,
@@ -24315,7 +25448,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24331,7 +25464,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24347,7 +25480,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24363,7 +25496,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24379,7 +25512,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24395,7 +25528,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24411,7 +25544,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24427,7 +25560,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24443,7 +25576,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24459,7 +25592,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24475,7 +25608,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24491,7 +25624,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24507,7 +25640,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24523,7 +25656,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24539,7 +25672,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24555,7 +25688,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24571,7 +25704,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24587,7 +25720,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24603,7 +25736,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24619,7 +25752,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24635,7 +25768,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24651,7 +25784,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24667,7 +25800,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24683,7 +25816,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24699,7 +25832,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24715,7 +25848,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24731,7 +25864,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24747,7 +25880,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -24763,7 +25896,7 @@
               "extent": [
                 200,
                 100,
-                130
+                129
               ]
             },
             "type": "damage"
@@ -39341,7 +40474,7 @@
       },
       {
         "answers": {
-          "not_yet": "A wedge. There is nothing behind it."
+          "not_yet": "That barrel is heavier than you are."
         },
         "at": "anchor/wedge-1",
         "audience": "presser",
@@ -39350,6 +40483,10 @@
             "state": "state/spent-cask-1",
             "type": "set-state",
             "value": 1
+          },
+          {
+            "function": "night/wedge/out_1",
+            "type": "run"
           },
           {
             "steps": [
@@ -43894,7 +45031,7 @@
       },
       {
         "answers": {
-          "not_yet": "A wedge. There is nothing behind it."
+          "not_yet": "That barrel is heavier than you are."
         },
         "at": "anchor/wedge-2",
         "audience": "presser",
@@ -43903,6 +45040,10 @@
             "state": "state/spent-cask-2",
             "type": "set-state",
             "value": 1
+          },
+          {
+            "function": "night/wedge/out_2",
+            "type": "run"
           },
           {
             "steps": [
@@ -48458,6 +49599,10 @@
             "value": 1
           },
           {
+            "function": "night/wedge/out_3",
+            "type": "run"
+          },
+          {
             "steps": [
               {
                 "at_ticks": 0,
@@ -53005,7 +54150,7 @@
       },
       {
         "answers": {
-          "not_yet": "A wedge. There is nothing behind it."
+          "not_yet": "That barrel is heavier than you are."
         },
         "at": "anchor/wedge-4",
         "audience": "presser",
@@ -53014,6 +54159,10 @@
             "state": "state/spent-cask-4",
             "type": "set-state",
             "value": 1
+          },
+          {
+            "function": "night/wedge/out_4",
+            "type": "run"
           },
           {
             "steps": [
@@ -57558,7 +58707,7 @@
       },
       {
         "answers": {
-          "not_yet": "A wedge. There is nothing behind it."
+          "not_yet": "That barrel is heavier than you are."
         },
         "at": "anchor/wedge-5",
         "audience": "presser",
@@ -57567,6 +58716,10 @@
             "state": "state/spent-cask-5",
             "type": "set-state",
             "value": 1
+          },
+          {
+            "function": "night/wedge/out_5",
+            "type": "run"
           },
           {
             "steps": [
@@ -62120,6 +63273,10 @@
             "state": "state/spent-cask-6",
             "type": "set-state",
             "value": 1
+          },
+          {
+            "function": "night/wedge/out_6",
+            "type": "run"
           },
           {
             "steps": [
@@ -72404,6 +73561,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_1",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-2",
                 "type": "set-state",
                 "value": 0,
@@ -72417,6 +73583,15 @@
                 "assembly": "assembly/cask-2",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_2",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -72444,6 +73619,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_3",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-4",
                 "type": "set-state",
                 "value": 0,
@@ -72457,6 +73641,15 @@
                 "assembly": "assembly/cask-4",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_4",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -72484,6 +73677,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_5",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-6",
                 "type": "set-state",
                 "value": 0,
@@ -72497,6 +73699,15 @@
                 "assembly": "assembly/cask-6",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_6",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -73099,6 +74310,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_1",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-2",
                 "type": "set-state",
                 "value": 0,
@@ -73112,6 +74332,15 @@
                 "assembly": "assembly/cask-2",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_2",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -73139,6 +74368,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_3",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-4",
                 "type": "set-state",
                 "value": 0,
@@ -73152,6 +74390,15 @@
                 "assembly": "assembly/cask-4",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_4",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -73179,6 +74426,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_5",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-6",
                 "type": "set-state",
                 "value": 0,
@@ -73192,6 +74448,15 @@
                 "assembly": "assembly/cask-6",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_6",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -73873,6 +75138,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_1",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-2",
                 "type": "set-state",
                 "value": 0,
@@ -73886,6 +75160,15 @@
                 "assembly": "assembly/cask-2",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_2",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -73913,6 +75196,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_3",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-low"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-4",
                 "type": "set-state",
                 "value": 0,
@@ -73926,6 +75218,15 @@
                 "assembly": "assembly/cask-4",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_4",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -73953,6 +75254,15 @@
                 }
               },
               {
+                "function": "night/wedge/in_5",
+                "type": "run",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
                 "state": "state/spent-cask-6",
                 "type": "set-state",
                 "value": 0,
@@ -73966,6 +75276,15 @@
                 "assembly": "assembly/cask-6",
                 "clip": "rest",
                 "type": "play-clip",
+                "when": {
+                  "requires_conditions": [
+                    "condition/up-casks-high"
+                  ]
+                }
+              },
+              {
+                "function": "night/wedge/in_6",
+                "type": "run",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -75630,6 +76949,15 @@
             }
           },
           {
+            "function": "night/wedge/in_1",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
             "state": "state/spent-cask-2",
             "type": "set-state",
             "value": 0,
@@ -75643,6 +76971,15 @@
             "assembly": "assembly/cask-2",
             "clip": "rest",
             "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "function": "night/wedge/in_2",
+            "type": "run",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -75670,6 +77007,15 @@
             }
           },
           {
+            "function": "night/wedge/in_3",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
             "state": "state/spent-cask-4",
             "type": "set-state",
             "value": 0,
@@ -75683,6 +77029,15 @@
             "assembly": "assembly/cask-4",
             "clip": "rest",
             "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "function": "night/wedge/in_4",
+            "type": "run",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -75710,6 +77065,15 @@
             }
           },
           {
+            "function": "night/wedge/in_5",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
             "state": "state/spent-cask-6",
             "type": "set-state",
             "value": 0,
@@ -75723,6 +77087,15 @@
             "assembly": "assembly/cask-6",
             "clip": "rest",
             "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "function": "night/wedge/in_6",
+            "type": "run",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -76135,6 +77508,15 @@
             }
           },
           {
+            "function": "night/wedge/in_1",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
             "state": "state/spent-cask-2",
             "type": "set-state",
             "value": 0,
@@ -76148,6 +77530,15 @@
             "assembly": "assembly/cask-2",
             "clip": "rest",
             "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
+            "function": "night/wedge/in_2",
+            "type": "run",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -76175,6 +77566,15 @@
             }
           },
           {
+            "function": "night/wedge/in_3",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-low"
+              ]
+            }
+          },
+          {
             "state": "state/spent-cask-4",
             "type": "set-state",
             "value": 0,
@@ -76188,6 +77588,15 @@
             "assembly": "assembly/cask-4",
             "clip": "rest",
             "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "function": "night/wedge/in_4",
+            "type": "run",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -76215,6 +77624,15 @@
             }
           },
           {
+            "function": "night/wedge/in_5",
+            "type": "run",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
             "state": "state/spent-cask-6",
             "type": "set-state",
             "value": 0,
@@ -76228,6 +77646,15 @@
             "assembly": "assembly/cask-6",
             "clip": "rest",
             "type": "play-clip",
+            "when": {
+              "requires_conditions": [
+                "condition/up-casks-high"
+              ]
+            }
+          },
+          {
+            "function": "night/wedge/in_6",
+            "type": "run",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -80562,6 +81989,22 @@
         "id": "trigger/tell-whet-on",
         "on": {
           "condition": "condition/tell-whet-on",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "style": "actionbar",
+            "text": "Hold one of Torvald's old blades, and lay it on the stone.",
+            "type": "narrate"
+          }
+        ],
+        "id": "trigger/tell-whet-hold",
+        "on": {
+          "condition": "condition/tell-whet-hold",
           "on": "when"
         },
         "once": false

@@ -25,10 +25,10 @@ STATIONS = {  # an assembly's own mark, and the clip it stands in from the start
     "beam": (spot("lamp-room"), "beam", "gone")}
 
 
-def helper(id, name, where, doing, persona, finished, texture, model="wide"):
+def helper(id, name, where, doing, persona, finished, texture, model="wide", more=()):
     """A townsperson by day. `finished`: the flag their errand leaves, and what they say from then on: nobody asks twice. By night they are among the monsters, and `night.py` has them."""
     done, words = finished
-    return person(id, name, where, persona, {"ashore": [stands(where, doing, id + "-day", forbids=[done]), stands(where, "done with it", [words], [done])],
+    return person(id, name, where, persona, {"ashore": [stands(where, doing, id + "-day", forbids=[done, *(f for f, _ in more)]), *(stands(where, doing, n, [f], [done]) for f, n in more), stands(where, "done with it", [words], [done])],
                                              "the-turn": GONE}, texture, model)
 
 
@@ -46,9 +46,9 @@ def ask(id, name, node):
                 told=beat("learns", name + " says what wants doing."), **BY_DAY)
 
 
-def use(id, node, anchor, block, title, hint, done, told, waits="Not just now.", item=None, needs_it=None, needs=(), look=SHOWN):
-    own = {"requires_item": "minecraft:" + item, "takes_item": True} if item else {}
-    answers = {"not_yet": waits, "done": done, **({"missing_item": needs_it} if item else {})}
+def use(id, node, anchor, block, title, hint, done, told, waits="Not just now.", item=None, needs_it=None, needs=(), look=SHOWN, release=False):
+    own = {"requires_item": "minecraft:" + item, "takes_item": True} if item else {"release": True} if release else {}
+    answers = {"not_yet": waits, **({} if release else {"done": done}), **({"missing_item": needs_it} if item else {})}
     return task("interact", id, node, title, hint, anchor="anchor/" + anchor, prop=prop(block), answers=answers,
                 told=beat("opens", told), needs=needs, look=look, **own, **BY_DAY)
 
@@ -152,37 +152,41 @@ def street_lamps():
     return q
 
 
-# --- the barrels: heaved off at the bottom, wedged at the top ------------------------------
+# --- the barrels: hauled up on a rope by a winch, wedged at the top -------------------------
+# A barrel climbs only because it is driven: the winch at the foot turns, its rope runs over the block on the post at the top and down to
+# the barrel (`rigs.cask`). What a wedge is for is to stop it coming down again; at night, pulled, it lets it.
 
 def barrels():
     roll = lambda n, t0: [(t0, [clip("cask-%d" % n, "up")])] + [
         (t0 + t, [sound("block.wood.step", "cask-%d" % n, 1.6, 0.6)]) for t in range(0, rigs.TICKS[n]["up"], 6)]
-    in_place = lambda n, t: (t, [clip("cask-%d" % n, "rest"), sound("block.barrel.close", "cask-%d" % n, 1.6, 0.6)])
+    creak = lambda n, t0, at: [(t0 + t, [sound("block.chain.place", at, 1.4, 0.6)]) for t in range(0, rigs.TICKS[n]["up"], 5)]  # the winch that hauls it
+    in_place = lambda n, t: (t, [clip("cask-%d" % n, "rest"), devices.wedge(n), sound("block.barrel.close", "cask-%d" % n, 1.6, 0.6)])
     first, second = rigs.TICKS[2]["up"], rigs.TICKS[5]
     rocks = second["up"] + 24
     each = {
-        "heave-1": [steps(*roll(2, 0), (first, [clip("cask-2", "teeter"), flag("cask-rocks"), say("Hanne: It won't stay! Up you go, get the wedge in!")]))],
-        "wedge-1": [devices.up("casks-low"), steps(in_place(2, 0), *roll(1, 16), in_place(1, 16 + rigs.TICKS[1]["up"]), *roll(3, 44), in_place(3, 44 + rigs.TICKS[3]["up"]),
+        "heave-1": [steps(*roll(2, 0), *creak(2, 0, "heave-1"), (first, [clip("cask-2", "teeter"), flag("cask-rocks"), say("Hanne: It won't stay! Up you go, get the wedge in!")]))],
+        "wedge-1": [{"type": "set-block", "anchor": "anchor/wedge-day-1", "block": "minecraft:air"}, devices.up("casks-low"), steps(in_place(2, 0), *roll(1, 16), in_place(1, 16 + rigs.TICKS[1]["up"]), *roll(3, 44), in_place(3, 44 + rigs.TICKS[3]["up"]),
                           (20, [say("Hanne: Ha! See that? The other two go up after it, like geese.")]))],
-        "heave-2": [steps(*roll(5, 0), (second["up"], [clip("cask-5", "teeter")]), (second["up"] + 12, [say("Hanne: Wedge! Wedge! ...Too late. Mind your toes!")]),
+        "heave-2": [steps(*roll(5, 0), *creak(5, 0, "heave-2"), (second["up"], [clip("cask-5", "teeter")]), (second["up"] + 12, [say("Hanne: Wedge! Wedge! ...Too late. Mind your toes!")]),
                           (rocks, [clip("cask-5", "slip")]), (rocks + second["slip"], [clip("cask-5", "foot"), sound("block.barrel.close", "heave-2", 2.0, 0.5),
                                                                                        flag("cask-slipped"), say("Hanne: Hahaha! Again, again! There's a pole. Put your shoulder to it this time!")]))],
-        "shoulder-2": [steps(*roll(5, 0), (second["up"], [clip("cask-5", "teeter"), flag("cask-rocks-again")]))],
-        "wedge-2": [devices.up("casks-high"), steps(in_place(5, 0), *roll(4, 16), in_place(4, 16 + rigs.TICKS[4]["up"]), *roll(6, 44), in_place(6, 44 + rigs.TICKS[6]["up"]),
+        "shoulder-2": [steps(*roll(5, 0), *creak(5, 0, "heave-2"), (second["up"], [clip("cask-5", "teeter"), flag("cask-rocks-again")]))],
+        "wedge-2": [{"type": "set-block", "anchor": "anchor/wedge-day-2", "block": "minecraft:air"}, devices.up("casks-high"), steps(in_place(5, 0), *roll(4, 16), in_place(4, 16 + rigs.TICKS[4]["up"]), *roll(6, 44), in_place(6, 44 + rigs.TICKS[6]["up"]),
                           (20, [say("Hanne: And there they stay! Unless somebody pulls a wedge out. Don't you dare! Hahaha!")]))]}
-    wedge = "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
+    board = "spruce_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]"  # the wedge as it lies ready: it is gone once it is in
+    winch = "grindstone[face=floor,facing=east]"
     q = errand("the-barrels", "Roll the barrels up the hill with Hanne.", [
         ask("hanne", "Hanne", "street-5"),
-        use("heave-1", "street-5", "heave-1", wedge, "Use the wedge by Hanne", "Pull it out, and the first barrel starts up the steps.",
-            "These barrels have gone up.", "The first cask goes up the hill.", "The wedge under Hanne's barrels."),
-        use("wedge-1", "street-4", "wedge-day-1", wedge, "Use the wedge up at the top", "At the top of the steps, under the barrel.", "Wedged tight.",
-            "Three casks stand wedged.", "A wedge. There is nothing for it to hold yet.", needs=["cask-rocks"]),
-        use("heave-2", "street-2", "heave-2", wedge, "Use the wedge of the next barrels", "Further up the main street, at the foot of the next steps.",
-            "These barrels have gone up.", "The next cask goes up, and comes down again.", "The wedge under three more barrels."),
-        use("shoulder-2", "street-2", "shoulder-2", "stripped_spruce_log[axis=x]", "Use the pole to heave it up", "Beside the wedge, at the foot of the steps.",
+        use("heave-1", "street-5", "heave-1", winch, "Use the winch by Hanne", "It hauls the first barrel up the steps on its rope.",
+            "These barrels have gone up.", "The first cask goes up the hill.", "The winch of Hanne's barrels."),
+        use("wedge-1", "street-4", "wedge-day-1", board, "Use the wedge up at the top", "At the top of the steps, under the barrel.", "Wedged tight.",
+            "Three casks stand wedged.", "A wedge. There is nothing for it to hold yet.", needs=["cask-rocks"], release=True),
+        use("heave-2", "street-2", "heave-2", winch, "Use the winch of the next barrels", "Further up the main street, at the foot of the next steps.",
+            "These barrels have gone up.", "The next cask goes up, and comes down again.", "The winch of three more barrels."),
+        use("shoulder-2", "street-2", "shoulder-2", "stripped_spruce_log[axis=x]", "Use the pole to heave it up", "At the foot of the steps, under the barrel.",
             "These barrels have gone up.", "Up it goes a second time.", "A pole for heaving barrels.", needs=["cask-slipped"]),
-        use("wedge-2", "street-1", "wedge-day-2", wedge, "Use the wedge up at the top", "At the top of the steps, under the barrel.", "Wedged tight.",
-            "Six casks stand at the top of the street.", "A wedge. There is nothing for it to hold yet.", needs=["cask-rocks-again"])],
+        use("wedge-2", "street-1", "wedge-day-2", board, "Use the wedge up at the top", "At the top of the steps, under the barrel.", "Wedged tight.",
+            "Six casks stand at the top of the street.", "A wedge. There is nothing for it to hold yet.", needs=["cask-rocks-again"], release=True)],
         "barrels-up", each)
     return q
 
@@ -192,23 +196,25 @@ def barrels():
 def weapons():
     # A press the engine boxes cannot be an act of a play, and a grindstone's own use opens a screen: the treadle beside it
     # is a button, pressed as it stands, and does the same. Either answers the party; the play works the treadle.
-    turning = {"on": {"on": "use"}, "once": False, "answers": {"not_yet": "Torvald's grindstone."}, "effects": [run("day/whet/press")],
-               **gate(["stone-turning"], ["weapons-sharp", "feast-begun"])}
-    presses = [s for _ in range(4) for s in ({"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 52},
-                                             {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 10})]
+    turning = {"on": {"on": "use"}, "once": False, "audience": "presser", "answers": {"not_yet": "Torvald's grindstone."}, "effects": [dict(run("day/whet/press"), audience="actor")],
+               **gate(["stone-turning"], ["blades-sharp", "feast-begun"])}
+    presses = [s for item in ("copper_spear", "copper_axe", "copper_sword", "copper_hoe") for s in ({"do": "hold", "item": "minecraft:" + item}, {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 52},
+                                             {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 14})]
     return {
         "quest": errand("the-weapons", "Sharpen the old weapons with Torvald.", [
             ask("torvald", "Torvald", "smithy"),
-            task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Once to lay a blade on, and again to take it off while it sings. There are four.",
-                 condition="condition/four-edges", told=beat("opens", "The old weapons are sharp."), **BY_DAY)],
-            "weapons-sharp", {"ask-torvald": [flag("stone-turning")], "sharpen-the-weapons": [
-                run("day/whet/racked"), say("Torvald: Look at that. You could shave a cloud. I'll set them out on the rack in the square.")]}),
+            task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Hold one of the old blades and lay it on. Take it off while it sings. There are four.",
+                 condition="condition/four-edges", told=beat("opens", "The old weapons are sharp."), **BY_DAY),
+            task("talk-to", "hand-them-back", "smithy", "Give the blades back to Torvald", "He is there in the smithy, waiting to see them.", npc="npc/torvald",
+                 told=beat("opens", "Torvald has his weapons back."), **BY_DAY)],
+            "weapons-sharp", {"ask-torvald": [run("day/whet/out"), flag("stone-turning")], "sharpen-the-weapons": [flag("blades-sharp")], "hand-them-back": [
+                run("day/whet/back"), run("day/whet/racked"), say("Torvald: Look at that. You could shave a cloud. I'll set them out on the rack in the square.")]}),
         "condition": {"id": "condition/four-edges", "subject": "party", "test": ["if score blades ht_day matches 4.."],
                       "note": "Counted by content/function/day/whet: a blade taken off the stone while it sings."},
         "triggers": [{"id": "trigger/grindstone", "at": "anchor/forge-anvil", "highlight": {"within": 6},
                       "prop": prop("grindstone[face=floor,facing=west]"), **turning},
                      {"id": "trigger/treadle", "at": "anchor/treadle", "prop": prop("polished_blackstone_button[face=floor,facing=east]"), **turning}],
-        "play": {"id": "play/four-edges", "given": gate(["stone-turning"], ["weapons-sharp", "feast-begun"]), "steps": presses,
+        "play": {"id": "play/four-edges", "given": gate(["stone-turning"], ["blades-sharp", "feast-begun"]), "steps": presses,
                  "then": {"condition": "condition/four-edges"}, "within": 40,
                  "note": "Four times: a blade on the stone, taken off while it sings (40 to 79 ticks after)."}}
 
@@ -306,7 +312,7 @@ def part():
                      condition="condition/cord-pulled", needs=["tied"],
                      told=beat("survives", "The lamp comes down, the ropes burn through, and the party is loose."))],
                 "the-feast", opens=beat("learns", "The whole town means to serve the party for dinner."),
-                done=[table.FREE, run("day/face-out"), spawn("maren-by-night"), walks("maren-by-night", "anchor/maren-seat", speed=0.2), *night.begins()])],
+                done=[table.FREE, run("day/face-out"), *night.begins()])],
         "people": [
             person("maren-at-table", "Maren", at("maren-seat"),
                    MAREN, {
@@ -314,11 +320,6 @@ def part():
                                stands(at("maren-seat"), "laying the long table", ["Go on, give that cord a tug. We always test it."], ["cord-hangs"])],
                 "the-feast": [stands(at("maren-seat"), "laying the long table", "maren-table")],
                 "the-turn": GONE}, "hedda", "slim", later=True),
-            # out of the church, once the lamp is down: nobody sees her begin
-            person("maren-by-night", "Maren", at("maren-comes"), MAREN, {
-                # she is there at its end; the cat's quests, next in the list, open by day
-                **{q: [stands(at("maren-seat"), "sitting by with her guest list; nobody can fight her", ["Don't mind me, dear."])] for q in ("the-cats-nap", "the-street")}, "the-cats-word": GONE},
-                   "hedda", "slim", later=True, stays=at("maren-seat")),
             helper("tove", "Tove", at("node-street-3", 2, 0, 0), "winding lamp cord",
                    ("the lamplighter", "see every lamp lit by dark", "cheerful, out of breath"),
                    ("lamps-hung", "All five! Now nobody can miss the way up, not even from the sea!"), "sanna", "slim"),
@@ -328,7 +329,7 @@ def part():
                    "elin", "slim"),
             helper("torvald", "Torvald", at("node-smithy"), "holding a blade up to the light",
                    ("the smith", "a good show of old iron", "soft-spoken, proud of an edge"),
-                   ("weapons-sharp", "Look at that. You could shave a cloud."), "torvald"),
+                   ("weapons-sharp", "They're on the rack in the square, edges out. Mind your sleeves."), "torvald", more=[("blades-sharp", "torvald-back")]),
             # two bodies of one man: he is looking for the rope, and then he is wearing it
             person("brann", "Brann", at("node-cathedral", 2, 0, 0), BRANN, {
                 "ashore": [stands(at("node-cathedral", 2, 0, 0), "looking for a bell rope", "brann-day")], "the-rope": GONE}, "vidar"),
@@ -350,7 +351,6 @@ def part():
                  node("maren-list", "Sigurd is in the bakery, just below the square. Tove is further down the street, under her lamps. Half way down is the "
                       "smithy: Torvald inside, Hanne outside with her barrels. Brann is at the cathedral. And the lighthouse has its oil can standing on the quay, by the wall."),
                  node("maren-guest", "Oh, look at you, blushing! Every year they ask, and every year they blush.")),
-            talk("maren-by-night", node("maren-night", "Don't mind me, dear.")),
             talk("tove", node("tove-day", "Are you the helpers? Oh, good! Five lamps, all the way down to the water! There's a "
                               "winch at every one. You wind, up it goes, and on to the next. I've only got the two legs!",
                               option("Leave them to us.", "ask-tove"))),
@@ -358,6 +358,7 @@ def part():
                                "you wedge, and I'll do the laughing!",
                                option("We'll get them up there.", "ask-hanne"))),
             talk("torvald",
+                 node("torvald-back", "All four? Give them here, let me see.", option("Here they are.", "hand-them-back"), option("One moment.")),
                  node("torvald-day", "Come in. Four old weapons, for the rack in the square. Lay one on the stone, and then "
                       "just listen. A good edge sings when it's ready. Take it off then. Don't be greedy.", option("We'll grind them.", "ask-torvald"),
                       option("Whose are they?", next="torvald-whose")),
@@ -387,4 +388,4 @@ def part():
         "shops": [night.guest_list("first-fire", "list-square", ["first-fire-lit"])]}
 
 
-STANDS = [built(n) for n in STATIONS]
+STANDS = [*(built(n) for n in STATIONS), *(run("night/wedge/out_%d" % n) for n in CASKS)]

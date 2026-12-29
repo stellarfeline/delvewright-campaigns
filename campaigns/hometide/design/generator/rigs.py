@@ -4,7 +4,7 @@ A rig is parts and keyframes. Its origin is the mark cell's centre at its floor 
 faces south, so its axes are the world's. No clock, no random source."""
 import json, math, os
 from dsl import NAME, PREFABS
-from marks import CASKS, HOOK, LANES, ROLLS, walk
+from marks import CASKS, HOOK, LANES, MARKS, POST_HEIGHT, POSTS, ROLLS, walk
 
 ID = (0.0, 0.0, 0.0, 1.0)
 GONE = 0.001
@@ -137,26 +137,44 @@ def blows(n):
 
 def cask(n):
     """A long cask, three barrels end to end. `rest` is where it stands at the top. `up` rolls it there; `teeter` rocks it
-    there till it is wedged; `slip` takes it back to the foot; `foot` leaves it there; `roll` is the night's, down the street."""
+    there till it is wedged; both on the rope that hauls it; `slip` takes it back to the foot; `foot` leaves it there; `roll` is the night's, down the street."""
     x0, z0 = CASKS[n]
     y0 = walk(z0)
     d = 2 * RADIUS
 
-    def frame(y, z, scale=1.0, x=0.0):
+    near, far = POSTS[run_of(n)]
+    first = n in (2, 5)
+    top = lambda post: (post[0] + 0.5, walk(post[1]) + POST_HEIGHT + 0.06, post[1] + 0.5)
+    (wx, wy, wz), *_ = MARKS["street-5" if n <= 3 else "street-2"]["heave-1" if n <= 3 else "heave-2"]
+    # from post to post over everybody's heads, and down to the winch
+    over = [(top(near), (wx + 0.5, wy + 0.8, wz + 0.5)), (top(near), top(far) if not first else top(near))]
+
+    def line(a, b, on):
+        """A taut rope from `a` to `b`, in the world's own cells."""
+        a, b = ([p - o for p, o in zip(v, (x0 + 0.5, y0, z0 + 0.5))] for v in (a, b))
+        run = [q - p for p, q in zip(a, b)]
+        flat = math.hypot(run[0], run[2])
+        thick = 0.09 if on and flat > 0.01 else GONE
+        return pose([(p + q) / 2 for p, q in zip(a, b)], (thick, thick, math.hypot(flat, run[1]) if thick > GONE else GONE),
+                    mul(turn(1, math.atan2(run[0], run[2])), turn(0, -math.atan2(run[1], flat))))
+
+    def frame(y, z, scale=1.0, x=0.0, roped=False):
         q = turn(0, (z - z0 - 0.5) / RADIUS)
-        return [pose((x + i - 1.0, y - y0, z - z0 - 0.5), (scale, d * scale, d * scale), q) for i in range(3)]
+        hub = (x0 + 0.5 + (1.56 if first else -1.56), y, z)  # the pin at its end, on the post's side
+        return ([pose((x + i - 1.0, y - y0, z - z0 - 0.5), (scale, d * scale, d * scale), q) for i in range(3)]
+                + [line(a, b, roped) for a, b in [(top(near if first else far), hub), *over]])
 
     path = up_the_hill(n)
     end = path[-1]
-    teeter = [frame(end[0], end[1] + 0.35 * (1 - math.cos(2 * math.pi * i / 20)) / 2 * 2) for i in range(20)]
+    teeter = [frame(end[0], end[1] - 0.12 * (1 - math.cos(2 * math.pi * i / 20)), roped=True) for i in range(20)]
     back = path[::-1]
-    slip = [frame(*back[min(len(back) - 1, int(0.02 * t * t))]) for t in range(int(math.sqrt(len(back) / 0.02)) + 2)]
+    slip = [frame(*back[min(len(back) - 1, int(0.02 * t * t))], roped=True) for t in range(int(math.sqrt(len(back) / 0.02)) + 2)]
     roll = [frame(y, z, 1.0, x - x0 - 0.5) for x, y, z in down_the_hill(n)]
     x, y, z = down_the_hill(n)[-1]
     roll.append(frame(y, z, GONE, x - x0 - 0.5))
-    save("cask-%d" % n, ["barrel[facing=west,open=false]", "barrel[facing=west,open=false]", "barrel[facing=east,open=false]"], {
-        "rest": (20, False, [frame(*end)]), "up": (1, False, [frame(*p) for p in path]), "teeter": (2, True, teeter),
-        "slip": (1, False, slip), "foot": (20, False, [frame(*path[0])]), "roll": (1, False, roll),
+    save("cask-%d" % n, ["barrel[facing=west,open=false]", "barrel[facing=west,open=false]", "barrel[facing=east,open=false]"] + ["brown_wool"] * 3, {
+        "rest": (20, False, [frame(*end)]), "up": (1, False, [frame(*p, roped=True) for p in path]), "teeter": (2, True, teeter),
+        "slip": (1, False, slip), "foot": (20, False, [frame(*path[0], roped=first)]), "roll": (1, False, roll),
         "gone": (1, False, [frame(*end, scale=GONE)])})
     return {"up": len(path), "slip": len(slip), "roll": len(roll)}
 

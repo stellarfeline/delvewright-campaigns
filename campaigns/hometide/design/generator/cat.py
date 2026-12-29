@@ -42,7 +42,7 @@ ANOTHER = t("(She looks over the edge at what fell, and pats the bench again.) N
             "（她探头看看掉下去的那个，又拍拍凳子。）不是这个。还有别的没有？")
 ONE_MORE = t("(Two things on the ground. She is looking at the bench, not at them.) One more, then. The cat has time.",
              "（地上两样了，她一眼也不看，只看凳子。）那就再来一样。猫有的是工夫。")
-NO_HANDS = t("(She scratches at the door, and looks round.) The cat has no hands. You have.", "（她挠了两下门，回头看你。）猫没有手。你有。")
+YOU_DO_IT = t("(She scratches at the door, and looks round.) This door won't mind the cat. You do it.", "（她挠了两下门，回头看你。）这门不听猫的。你来。")
 DRAUGHT = t("(She considers the door.) Open, there is a draught. Shut, it is stuffy.", "（她琢磨着那扇门。）开着有风。关上又闷。")
 AGAIN = t("(She looks through the door, and past it.) Shut it and open it again. It may be better in there.", "（她朝门里看看，又看看别处。）关上，再开一回。兴许里头就不一样了。")
 NOT_YET = t("(The stone is warm. She has shut her eyes.) Not now. When it gets dark, and cold.", "（石头晒得正暖，她眯着眼。）这会儿不用。等天黑了，凉了再说。")
@@ -294,7 +294,7 @@ def part():
         "dialogues": [
             talk("cat", *(node("cat-%d" % (i + 1), line, option(AWAY, "purr-%d" % (i + 1))) for i, line in enumerate(LINES))),
             talk("kelda", node("kelda-name", NINTH, option(AWAY, "kelda")), node("kelda-fish", FISH, asked("bench")), *(node(n, words, option(AWAY)) for n, words in (("kelda-empty", EMPTY), ("kelda-another", ANOTHER), ("kelda-one-more", ONE_MORE))),
-                 node("kelda-door", DOOR, asked("door")), *(node(n, words, option(AWAY)) for n, words in (("kelda-hands", NO_HANDS), ("kelda-draught", DRAUGHT), ("kelda-again", AGAIN)))),
+                 node("kelda-door", DOOR, asked("door")), *(node(n, words, option(AWAY)) for n, words in (("kelda-hands", YOU_DO_IT), ("kelda-draught", DRAUGHT), ("kelda-again", AGAIN)))),
             talk("kelda-yard", node("kelda-yard", FOLDED, asked("blanket")), node("kelda-warm", NOT_YET, option(AWAY)), node("kelda-hard", HARD, option(AWAY))),
             talk("kelda-hungry", node("kelda-hungry", HUNGRY, option(AWAY, "hungry")), node("kelda-stares", STARES, option(AWAY)), node("kelda-later", LATER, option(AWAY)), node("kelda-fire", LINES[0], option(AWAY)))],
         "conditions": [counts("three-not-fish", score("fallen", "3..")), counts("not-the-main-course", score("refused", "1")),
