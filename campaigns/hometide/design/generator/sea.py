@@ -83,10 +83,11 @@ def shell(s, x, y, seed=0):
                 s.put(x + p + i, y + q + j, SHELL[c])
 
 
-def mask(s, seed, ox, oy, kind="smile", deep=0):
+def mask(s, seed, ox, oy, kind="smile", deep=0, low=None):
     """A face, sixteen grains across: eyes sunk in the dark of their sockets, each with a glimmer that does not match the other, and
     a mouth a little too wide for the head. `kind`: `smile`, the festival's, on whoever has a name; `teeth`, closed and level;
-    `shut`; `gape`; `aside`, which looks at something behind you. `deep`: rows the mouth lies lower, on a longer head."""
+    `shut`; `gape`; `aside`, which looks at something behind you. `deep`: rows the mouth lies lower, on a longer head; `low`: rows the eyes do, under a brim."""
+    low = deep * 0.5 if low is None else low
     r_ = lambda k: h(seed + 100, k, 7)
     bruise, dark = (74, 84, 100), (24, 27, 36)
     def over(i, j, c, k):
@@ -95,8 +96,8 @@ def mask(s, seed, ox, oy, kind="smile", deep=0):
             s.put(ox + i, oy + j, mix(old, c, k))
     blind = int(r_(1) * 3)  # 0 the left is clouded, 1 the right, 2 neither
     for e, cx in enumerate((3.5, 11.5)):
-        cy, big = 6.5 + (0.5 if r_(2 + e) > 0.6 else 0.0) + deep * 0.5, 1.5 + 0.45 * r_(4 + e)
-        for j in range(2, 13):
+        cy, big = 6.5 + (0.5 if r_(2 + e) > 0.6 else 0.0) + low, 1.5 + 0.45 * r_(4 + e)
+        for j in range(2, 16):
             for i in range(16):
                 r = math.hypot((i - cx) * 0.92, j - cy)
                 if r < 3.6:
@@ -114,7 +115,7 @@ def mask(s, seed, ox, oy, kind="smile", deep=0):
         for i in (-2, -1, 0, 1, 2):  # a heavy lid
             over(math.floor(cx) + i, math.floor(cy) - 2, dark, 0.5)
     for x in (7, 8):
-        over(x, 9 + deep // 2, dark, 0.45)
+        over(x, 9 + int(low), dark, 0.45)
     y0 = 12 + deep
     if kind == "gape":
         for j in range(-2, 5):
@@ -328,7 +329,7 @@ def five(trade):
         if name == "hanne" and side in ("right", "left"):
             hairy = True
         s.put(x, y, soaked(tuple(v * (0.8 + 0.4 * h(seed + 8, turn, j // 4)) for v in hair), seed, turn, j) if hairy else wet_skin((180, 180, 180), seed, turn, j))
-    mask(s, seed, 8 * N, 8 * N, "smile", 1)
+    mask(s, seed, 8 * N, 8 * N, "smile", *((4, 5) if known == "straw" else (1,)))
     for x, y, side, i, j, a, b, turn in sides(V["head"]):
         if beard and (side == "front" and (j >= 17 or j >= 11 and (i < 2 or i > 13)) or side in ("right", "left") and j >= 12 and (i >= a * 0.55 if side == "right" else i <= a * 0.45)):
             s.put(x, y, soaked(tuple(v * (0.75 + 0.6 * h(seed + 9, turn, j // 3)) for v in hair), seed, turn, j))
@@ -401,7 +402,8 @@ def five(trade):
 COATS = {"iron": "bernt"}
 DYES = [0x466EA0, 0xAA7832, 0x608250, 0x963C3C, 0xB4AA96, 0x6E5082, 0x3C6E6E, 0x8C6450]
 CROWD = [k for k in GUESTS if k not in ("hanne", "torvald", "brann", "sigurd", "tove", "maren")]
-PICTURES = {"night-body": "entity/zombie/zombie", "night-no-badge": "entity/zombie_villager/profession_level/stone", "night-swimmer": "entity/zombie/drowned",
+PICTURES = {"night-body": "entity/zombie/zombie", "night-no-badge": "entity/zombie_villager/profession_level/stone",
+            "night-no-body": "entity/zombie_villager/zombie_villager", "night-no-home": "entity/zombie_villager/type/swamp", "night-swimmer": "entity/zombie/drowned",
             "night-shirt": "entity/equipment/humanoid/leather", "night-shirt-wet": "entity/equipment/humanoid/leather_overlay",
             **{"night-" + who: "entity/equipment/humanoid/" + sheet for sheet, who in COATS.items()},
             **{"night-" + who: "entity/zombie_villager/profession/" + trade for trade, (who, *_) in FIVE.items()}}
@@ -419,7 +421,8 @@ def dressed(k):
 def write():
     for name in GUESTS:
         face(name).save("skins", name + "-sea")
-    Sheet(64, 64).save("textures", "night-no-badge")
+    for none in ("badge", "body", "home"):  # the five are painted whole on their trade; the rest of the game's own body is empty
+        Sheet(64, 64).save("textures", "night-no-" + none)
     figure(40).save("textures", "night-body")
     for trade, (who, *_) in FIVE.items():
         five(trade).save("textures", "night-" + who)

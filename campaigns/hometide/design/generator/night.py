@@ -105,7 +105,8 @@ NAMED = {"Hanne": ("fisherman", "barrel", 0.29), "Torvald": ("weaponsmith", "iro
 
 def named(who, see=32):
     trade, tool, speed = NAMED[who]
-    return {"entity": "minecraft:zombie_villager", "name": who, "count": 1, "variant": {"profession": "minecraft:" + trade},
+    return {"entity": "minecraft:zombie_villager", "name": who, "count": 1, "variant": {"variant": "minecraft:swamp", "profession": "minecraft:" + trade},  # a home that is not the usual one: without it one client in fifteen is never told the trade
+           
             "attributes": {"max_health": 40, "attack_damage": 6, "movement_speed": speed, "follow_range": see},
             "equipment": {"main_hand": "minecraft:" + tool}}
 
