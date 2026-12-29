@@ -291,7 +291,7 @@ def lock():
              answers={"not_yet": "The lock needs its key, and the boat needs its sail.", "done": "The lock is off."},
              told=beat("opens", "The lock is off the boat."))],
         "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
-        after_each={"onto-the-mud": [*comes("mud"), say("Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!"),
+        after_each={"the-sail-is-there": [*comes("mud"), say("Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!"),
                                      devices.if_up(steps((40, lay(["mud"], "glowing", 30, 0))), "oil")]},
         done=[flag("lock-off"), run("night/sail/away"), put("last-stand", 1), run("night/rush_begins"),
               # a group nobody is near goes, and is owed at the quay; nobody sees one go. A tick or two for the conditions to be read

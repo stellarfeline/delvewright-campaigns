@@ -1284,6 +1284,13 @@
         ]
       },
       {
+        "id": "condition/she-is-on-the-road",
+        "subject": "party",
+        "test": [
+          "if score {{score:flag/she-is-on-the-road}} matches 1"
+        ]
+      },
+      {
         "id": "condition/rack-theirs-1",
         "subject": "player",
         "test": [
@@ -11597,28 +11604,13 @@
                     "npc": "npc/kelda",
                     "on_arrive": [
                       {
-                        "npc": "npc/kelda",
-                        "type": "despawn-npc"
-                      },
-                      {
-                        "npc": "npc/kelda-yard",
-                        "type": "spawn-npc"
-                      },
-                      {
-                        "audience": {
-                          "npc": "npc/kelda-yard"
-                        },
-                        "pose": "sitting",
-                        "type": "pose"
-                      },
-                      {
-                        "function": "day/kelda/wants_4",
-                        "type": "run"
+                        "flag": "flag/she-is-on-the-road",
+                        "type": "set-flag"
                       }
                     ],
                     "speed": 0.45,
                     "to": {
-                      "anchor": "anchor/cat-slab"
+                      "anchor": "anchor/node-road-6"
                     },
                     "type": "move-npc"
                   }
@@ -11630,6 +11622,72 @@
         ],
         "trigger": {
           "quest": "quest/the-cats-fish",
+          "type": "quest-complete"
+        }
+      },
+      {
+        "cast": {
+          "npc/brann": "offstage",
+          "npc/brann-belted": "offstage",
+          "npc/cat": "offstage",
+          "npc/hanne": "offstage",
+          "npc/kelda": [
+            {
+              "at": "anchor/node-road-6",
+              "dialogue": "dlg/kelda-again",
+              "doing": "on the road to the castle, and gone the next moment"
+            }
+          ],
+          "npc/kelda-hungry": "offstage",
+          "npc/kelda-yard": "offstage",
+          "npc/maren": "offstage",
+          "npc/maren-at-table": "offstage",
+          "npc/sigurd": "offstage",
+          "npc/torvald": "offstage",
+          "npc/tove": "offstage"
+        },
+        "id": "quest/the-cats-road",
+        "objectives": [
+          {
+            "announcement": "hidden",
+            "condition": "condition/she-is-on-the-road",
+            "id": "obj/on-the-road",
+            "type": "when"
+          }
+        ],
+        "on_complete": [
+          {
+            "npc": "npc/kelda",
+            "on_arrive": [
+              {
+                "npc": "npc/kelda",
+                "type": "despawn-npc"
+              },
+              {
+                "npc": "npc/kelda-yard",
+                "type": "spawn-npc"
+              },
+              {
+                "audience": {
+                  "npc": "npc/kelda-yard"
+                },
+                "pose": "sitting",
+                "type": "pose"
+              },
+              {
+                "function": "day/kelda/wants_4",
+                "type": "run"
+              }
+            ],
+            "speed": 0.45,
+            "to": {
+              "anchor": "anchor/cat-slab"
+            },
+            "type": "move-npc"
+          }
+        ],
+        "trigger": {
+          "quest": "quest/the-cats-door",
           "type": "quest-complete"
         }
       },
@@ -11774,7 +11832,7 @@
           }
         ],
         "trigger": {
-          "quest": "quest/the-cats-door",
+          "quest": "quest/the-cats-road",
           "type": "quest-complete"
         }
       },
@@ -16743,7 +16801,7 @@
           }
         ],
         "on_objective_complete": {
-          "obj/onto-the-mud": [
+          "obj/the-sail-is-there": [
             {
               "type": "spawn-wave",
               "wave": "wave/mud"
