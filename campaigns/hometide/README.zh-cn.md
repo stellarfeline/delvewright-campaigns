@@ -2,8 +2,8 @@
 
 ![归潮节：从海上看窖湾，山上是古堡，海角上是灯塔](media/banner.zh-cn.jpg)
 
-> **Requires delve engine 0.95.0 or newer**, on Minecraft Java 1.21.11. Not released yet.
-> （上一行是版本说明，保留英文：需要 0.95.0 或更新的引擎，对应 Minecraft Java 1.21.11，还没有正式发布。）
+> **Requires delve engine 0.95.0 or newer** — last verified with delvec 1.20.0 on Minecraft Java 1.21.11.
+> （上一行是版本说明，保留英文：需要 0.95.0 或更新的引擎格式，最近一次验证用的是 delvec 1.20.0，对应 Minecraft Java 1.21.11。）
 
 窖湾一年一度的归潮节，今年正缺人手，你们来得正好。挂灯，运酒，磨兵器，忙完了上长桌，全镇就等你们开席。菜很多，主菜最后上。
 
@@ -67,12 +67,12 @@
 
 ```sh
 docker run -d --name delve -p 25565:25565 -v delve-data:/data \
-  -e EULA=TRUE ghcr.io/stellarfeline/delve-hometide:latest
+  -e EULA=TRUE ghcr.io/stellarfeline/delve-hometide:v1.0.0-beta.1
 ```
 
 然后打开 Minecraft Java 版（版本见页首）：多人游戏 → 直接连接 → `localhost:25565`。
 
-想固定在某个版本，就用发布页上的 `:vX.Y.Z` 标签。进服时客户端会问要不要装资源包，请选“是”：镇上人的长相和中文都在里头。想从头再来，先运行 `docker rm -f delve && docker volume rm delve-data`，再运行一次上面那条命令。
+现在是预发布版，正式发布前先拿出来试玩。新版本都在[发布页](https://github.com/stellarfeline/delvewright-campaigns/releases)上，把冒号后面的版本号换成你要的就行。进服时客户端会问要不要装资源包，请选“是”：镇上人的长相和中文都在里头。想从头再来，先运行 `docker rm -f delve && docker volume rm delve-data`，再运行一次上面那条命令。
 
 ---
 
