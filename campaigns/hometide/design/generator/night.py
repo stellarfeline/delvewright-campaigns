@@ -44,7 +44,7 @@ def rack():
     for k, (name, item, moves, tip, more) in enumerate(WEAPONS, 1):
         it = "minecraft:" + item
         # one that found no room lies before the rack: it is the one they get, and they are told to make room for it
-        lies = 'entity @e[type=minecraft:item,x=%d,y=%d,z=%d,distance=..6,nbt={Item:{id:"%s"}}]' % (*marks.MARKS["square"]["rack-%d" % k][0], it)
+        lies = 'entity @e[type=minecraft:item,tag=!dw_fixture,x=%d,y=%d,z=%d,distance=..6,nbt={Item:{id:"%s"}}]' % (*marks.MARKS["square"]["rack-%d" % k][0], it)
         none = has(item, "container.*", "weapon.offhand", "player.cursor", how="unless")
         add("theirs-%d" % k, *none, "unless " + lies)
         add("lies-%d" % k, *none, "if " + lies)
