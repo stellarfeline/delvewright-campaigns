@@ -53,12 +53,12 @@ def functions():
     at = "execute positioned {{pos:anchor/sail}} run "
     write("begins", "# It comes down off its yard, into the arms of whoever let it down.", "scoreboard objectives add %s dummy" % S,
           "scoreboard objectives add ht_sail_says dummy", "scoreboard objectives add ht_sail_shot minecraft.used:minecraft.crossbow", "function " + own("away"),
-          "# Nobody is there to take it while a scene holds everybody: it waits for the first who is back, unless the boat has it.",
-          "execute unless entity @a[gamemode=adventure] unless score {{score:flag/lock-off}} matches 1 run return run schedule function %s 5t" % own("begins"),
+          "# Nobody is there to take it while a scene holds everybody, or all are dead: it waits for the first who is back, unless the boat has it.",
+          "execute unless entity @e[type=minecraft:player,gamemode=adventure,limit=1] unless score {{score:flag/lock-off}} matches 1 run return run schedule function %s 5t" % own("begins"),
           "execute if score {{score:flag/lock-off}} matches 1 run return 0", n("state", 1),
           *(at + p for p in parts), at + 'summon minecraft:interaction ~ ~ ~ {Tags:["ht_sail_box"],width:0f,height:0f,response:1b}',
           at + 'summon minecraft:marker ~ ~ ~ {Tags:["ht_sail_good"]}', at + 'summon minecraft:marker ~ ~ ~ {Tags:["ht_sail_last"]}',
-          "execute positioned {{pos:anchor/sail}} as @p[gamemode=adventure] " + call + own("taken"), "function " + own("keeps"))
+          "execute positioned {{pos:anchor/sail}} as @e[type=minecraft:player,gamemode=adventure,sort=nearest,limit=1] " + call + own("taken"), "function " + own("keeps"))
     write("away", "# Stowed in the boat, or not begun.", *("kill " + who.split(",limit")[0] + "]" for who in (PART, BOX, GOOD, LAST)), *(n(k, 0) for k in ("state", "boat", "clock", "says", "bends")))
     write("taken", "# As whoever takes it up.", *("execute if %s run return run function %s" % (LOADED % slot, own("refused")) for slot in ("container.*", "weapon.offhand")), n("gen", 1, "add"), "scoreboard players operation @s %s = gen %s" % (S, S), n("state", 1), n("bends", -1000),
           "scoreboard players set @s ht_sail_shot 0", "data modify entity %s width set value 0f" % BOX, "data modify entity %s height set value 0f" % BOX,
