@@ -3,7 +3,8 @@ scoreboard players add sea ht_night 2
 execute if score hold ht_night matches 1.. if score blow ht_night matches 1 run function {{own:night/guest/mouth_shut}}
 execute if score hold ht_night matches 1.. run scoreboard players set brace ht_night 0
 execute if score hold ht_night matches 1.. run scoreboard players set blow ht_night 0
-execute if score hold ht_night matches 1.. run return run scoreboard players set jaws ht_night 0
+# What is left of its rest runs on while it is held: a device never brings a blow nearer.
+execute if score hold ht_night matches 1.. unless score jaws ht_night matches ..-1 run return run scoreboard players set jaws ht_night 0
 execute if score jaws ht_night matches ..-1 run return run scoreboard players add jaws ht_night 2
 execute unless score blow ht_night matches 1.. run function {{own:night/guest/chooses}}
 execute unless score blow ht_night matches 1.. run return 0

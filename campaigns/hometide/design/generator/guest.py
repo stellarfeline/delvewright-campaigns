@@ -148,7 +148,8 @@ def blows():
     guest("jaws", "# Two ticks of what it is about to do.", "scoreboard players add sea %s 2" % S,
           "execute if %s if %s run function %s" % (on("hold", "1.."), on("blow", str(BITE)), fn("mouth_shut")),
           "execute if %s run %s" % (on("hold", "1.."), score("brace", 0)), "execute if %s run %s" % (on("hold", "1.."), score("blow", 0)),
-          "execute if %s run return run %s" % (on("hold", "1.."), score("jaws", 0)),
+          "# What is left of its rest runs on while it is held: a device never brings a blow nearer.",
+          "execute if %s unless %s run return run %s" % (on("hold", "1.."), on("jaws", "..-1"), score("jaws", 0)),
           "execute if %s run return run scoreboard players add jaws %s 2" % (on("jaws", "..-1"), S),
           "execute unless %s run function %s" % (on("blow", "1.."), fn("chooses")), "execute unless %s run return 0" % on("blow", "1.."),
           "scoreboard players add jaws %s 2" % S,
@@ -219,6 +220,7 @@ def functions():
           "execute store result score guests %s if entity @a[gamemode=!spectator]" % S,
           "execute unless %s run function %s" % (on("met", "1"), fn("nobody_lost")),
           "execute if %s run %s" % (on("met", "1"), score("guests", 0)), score("met", 1), score("ashore", 1),
+          "# Whoever it comes up beside has as long as after a bite before it begins to mean anything.", score("jaws", -BLOWS[BITE][1]),
           "function " + fn("made"),
           "execute at %s run %s" % (BODY, heard("entity.elder_guardian.curse", 2, 0.6)),
           "schedule function %s 2t" % fn("step"))
