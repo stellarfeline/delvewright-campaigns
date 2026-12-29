@@ -1,6 +1,6 @@
 scoreboard players set last ht_night 2
 scoreboard players set blow ht_night 0
-scoreboard players set jaws ht_night -30
+scoreboard players set jaws ht_night -44
 scoreboard players set brace ht_night 0
 scoreboard players set after ht_night 7
 scoreboard players set still ht_night 0

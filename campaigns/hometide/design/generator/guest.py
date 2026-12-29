@@ -28,9 +28,9 @@ HURTS = {1: 10, 2: 6}  # of the 20 a player has: the bite, and every other blow
 BITE, SWEEP, SLAM, WAVE = 1, 2, 3, 4
 # blow: (ticks of warning, ticks of rest after it, its sound, that sound's pitch, where it lands: (aside, ahead, radius)).
 # Drawn, it is 11 wide and reaches from 3 before its middle to 10 behind: a blow lands where the body goes, and a little beyond.
-BLOWS = {BITE: (20, 30, "entity.ravager.roar", 0.5, ((0, 1.5, 2.6), (-2.6, 2.2, 2.4), (2.6, 2.2, 2.4), (-1.3, 4.0, 2.2), (1.3, 4.0, 2.2))),
-         SWEEP: (26, 30, "entity.ender_dragon.growl", 1.4, ((-4.4, -1.0, 3.0), (4.4, -1.0, 3.0), (-4.2, -5.5, 3.3), (4.2, -5.5, 3.3), (0, -9.0, 3.3))),
-         SLAM: (30, 44, "entity.warden.sonic_charge", 0.7, ((0, 0, 4.5),)), WAVE: (26, 46, "entity.elder_guardian.ambient", 0.6, ())}
+BLOWS = {BITE: (28, 44, "entity.ravager.roar", 0.5, ((0, 1.5, 2.6), (-2.6, 2.2, 2.4), (2.6, 2.2, 2.4), (-1.3, 4.0, 2.2), (1.3, 4.0, 2.2))),
+         SWEEP: (32, 44, "entity.ender_dragon.growl", 1.4, ((-4.4, -1.0, 3.0), (4.4, -1.0, 3.0), (-4.2, -5.5, 3.3), (4.2, -5.5, 3.3), (0, -9.0, 3.3))),
+         SLAM: (36, 54, "entity.warden.sonic_charge", 0.7, ((0, 0, 4.5),)), WAVE: (30, 46, "entity.elder_guardian.ambient", 0.6, ())}
 RING = [4.9 + 0.9 * k for k in range(12)]  # the ring the slam sends out, two ticks to each: to be jumped
 RUNS, WIDE = 22, 1.9  # the wave along a line: how many times it moves on by 1.1 blocks, and how far to its sides it catches
 LATELY = 60  # seconds a death still counts towards the whole party having lost to it
