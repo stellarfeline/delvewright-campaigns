@@ -299,7 +299,7 @@ says({
     "Cold ashes. It is not lit.": "一堆冷灰，火还没生起来。",
     "The weapon rack. It's only for show.": "兵器架。摆着好看的。",
     "You have that one already.": "这件你已经拿着了。",
-    "Your bag is full. It is lying right here.": "你的背包满了，兵器就掉在这儿。",
+    "Your bag is full. It is lying right here.": "你的背包满了，兵器掉在架子前了。",
     "Give the blades back to Torvald": "把兵器还给托瓦尔德",
     "He is there in the smithy, waiting to see them.": "他就在铁匠铺里，等着看呢。",
     "All four? Give them here, let me see.": "四件都磨好了？拿来，我瞧瞧。",
