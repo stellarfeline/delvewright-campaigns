@@ -67,7 +67,7 @@ The town on the day of the festival, from the boat to the table.
 
 ![Spoiler picture 4](media/spoilers/04.jpg)
 
-*Sigurd still wants to know if you've eaten.*
+*Sigurd: "Oh, go on. Have a leg!"*
 
 ![Spoiler picture 5](media/spoilers/05.jpg)
 
@@ -79,7 +79,7 @@ The town on the day of the festival, from the boat to the table.
 
 ![Spoiler picture 7](media/spoilers/07.jpg)
 
-*The castle after dark. What you came for is hanging on that mast.*
+*The bridge to the castle. They've come all the way out to meet you.*
 
 ![Spoiler picture 8](media/spoilers/08.jpg)
 
