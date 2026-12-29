@@ -179,11 +179,11 @@ def blows():
                 SLAM: [here("entity.generic.explode", 1.8, 0.6), "particle minecraft:dust_plume ~ ~0.3 ~ 2.6 0.2 2.6 0.05 80 force", "tp @e[type=minecraft:marker,tag=ht_guest_ring,limit=1] ~ ~ ~", score("ring", 1)],
                 WAVE: [here("item.trident.riptide_3", 2, 0.6), "execute rotated ~ 0 positioned ^ ^ ^4 run tp @e[type=minecraft:marker,tag=ht_guest_wave,limit=1] ~ ~ ~ ~ ~", score("wave", 1)]}[b])
     guest("mark_at", "# Here, on whatever ground there is.", *on_ground("mark_on"))
-    guest("mark_on", "particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~0.2 ~ 0.04 0.02 0.04 0 2 force")
+    guest("mark_on", "# Something that shines by itself: the ground there is dark.", "particle minecraft:glow_squid_ink ~ ~0.2 ~ 0 0 0 0 1 force")
     guest("line", "# One step of the wave's way, over the ground as the wave goes over it (`runs_on`).",
           "execute %s %s positioned ~ ~-1 ~ run return run function %s" % (free % 0.2, free % -0.8, fn("line_on")), "execute %s %s run return 0" % (none % 0.2, none % 1.2),
           "execute %s positioned ~ ~1 ~ run return run function %s" % (none % 0.2, fn("line_on")), "function " + fn("line_on"))
-    guest("line_on", *("execute positioned ^%g ^ ^ run function %s" % (s * WIDE * 0.85, fn("mark_at")) for s in (-1, 1)), "scoreboard players remove line %s 1" % S,
+    guest("line_on", *("execute positioned ^%g ^ ^%g run function %s" % (s * WIDE * 0.85, a, fn("mark_at")) for s in (-1, 1) for a in (0, 0.55)), "scoreboard players remove line %s 1" % S,
           "execute if %s positioned ^ ^ ^1.1 run function %s" % (on("line", "1.."), fn("line")))
     guest("ring", "# It runs out along the ground, and passes under whoever is in the air.",
           *("execute if %s at @e[type=minecraft:marker,tag=ht_guest_ring,limit=1] run function %s" % (on("ring", str(k + 1)), fn("ring_%d" % k)) for k in range(len(RING))),
