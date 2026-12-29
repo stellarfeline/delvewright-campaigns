@@ -211,7 +211,7 @@ says({
     "Sigurd: And cakes! Is that all you're having? You're skin and bone!": "西格德：还有饼！就吃这么点？看你们瘦的，多吃点！",
     "Use the mat on the long table": "把菜摆上长桌",
     "Hold the dish, and carry it to the square.": "拿着菜，端到广场，摆在长桌的餐垫上。",
-    "A mat on the long table, for a dish.": "长桌上的餐垫，摆菜用的。",
+    "The long table. There is room on it for more.": "长桌，还摆得下几盘菜。",
     "Hold the dish in your hand to set it down.": "把菜拿在手上，才能摆。",
     "It looks very good here.": "摆在这儿真好看。",
     "Roast Chicken": "烤鸡",
@@ -390,7 +390,6 @@ says({
     "They are all coming to the quay.": "他们全往码头来了。",
     "The cord of a street lamp.": "路灯的灯绳。",
     "That barrel is heavier than you are.": "这桶比你还沉。",
-    "The barrel in front has to go first. Pull its wedge.": "前头那桶还没滚下去，先抽它的楔子。",
 })
 
 # --- 贵客 ----------------------------------------------------------------------------------

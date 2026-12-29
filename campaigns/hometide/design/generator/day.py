@@ -256,9 +256,11 @@ def dishes():
 
     def lay(id, mat, item, what, look=SHOWN):
         return use("lay-" + id, "square", mat, "white_carpet", "Use the mat on the long table", "Hold the dish, and carry it to the square.",
-                   "It looks very good here.", "%s stands on the long table." % what, "A mat on the long table, for a dish.", item, "Hold the dish in your hand to set it down.", look=look)
+                   "It looks very good here.", "%s stands on the long table." % what, "The long table. There is room on it for more.", item, "Hold the dish in your hand to set it down.", look=look)
 
     smell = lambda a: [sound("block.smoker.smoke", a, 1.5, 1.0), puff("campfire_cosy_smoke", a, 6, (0.2, 0.3, 0.2), 0.01)]
+    # a mat is laid for the dish that is on its way, and never for two at a time
+    mat = lambda n: {"type": "set-block", "anchor": "anchor/mat-%d" % n, "block": "minecraft:white_carpet"}
     down = lambda d: [lays(d), clip("dish-" + d, "rest"), sound("block.decorated_pot.place", "table", 1.4, 1.1)]
     return errand("the-dishes", "Cook the side dishes with Sigurd.", [
         ask("sigurd", "Sigurd", "bakery"),
@@ -269,11 +271,11 @@ def dishes():
         cook("cakes", "cook-cakes", "carved_pumpkin[facing=east]", "Use the pumpkin", "In the bakery too.", "The cakes are iced."),
         lay("cakes", "mat-3", "paper", "The heap of cakes")],
         "dishes-cooked", {
-            "cook-chicken": [*takes("chicken"), *smell("bakery-counter"), say("Sigurd: Golden! That one is for the table. ...Oh, go on. Have a leg!")],
+            "cook-chicken": [mat(1), *takes("chicken"), *smell("bakery-counter"), say("Sigurd: Golden! That one is for the table. ...Oh, go on. Have a leg!")],
             "lay-chicken": down("chicken"),
-            "cook-stew": [*takes("stew"), *smell("cook-stew"), say("Sigurd: Turnips! They'll put some flesh on you.")],
+            "cook-stew": [mat(2), *takes("stew"), *smell("cook-stew"), say("Sigurd: Turnips! They'll put some flesh on you.")],
             "lay-stew": down("stew"),
-            "cook-cakes": [*takes("cakes"), *smell("cook-cakes"), say("Sigurd: And cakes! Is that all you're having? You're skin and bone!")],
+            "cook-cakes": [mat(3), *takes("cakes"), *smell("cook-cakes"), say("Sigurd: And cakes! Is that all you're having? You're skin and bone!")],
             "lay-cakes": down("cakes") + [devices.up("dish"), say("Sigurd: Beautiful! Me? No, no, I'm saving room.")]})
 
 
@@ -388,4 +390,5 @@ def part():
         "shops": [night.guest_list("first-fire", "list-square", ["first-fire-lit"])]}
 
 
-STANDS = [*(built(n) for n in STATIONS), *(run("night/wedge/out_%d" % n) for n in CASKS)]
+STANDS = [*(built(n) for n in STATIONS), *(run("night/wedge/out_%d" % n) for n in CASKS),
+          *({"type": "set-block", "anchor": "anchor/mat-%d" % n, "block": "minecraft:air"} for n in (1, 2, 3))]

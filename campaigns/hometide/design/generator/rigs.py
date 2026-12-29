@@ -112,12 +112,13 @@ def run_of(n):
 
 
 def down_the_hill(n):
-    """Let go: the cask's middle, tick by tick, out into its lane and down the steps, `[(x, y, z)]`."""
+    """Let go: the cask's middle, tick by tick, out into its lane and down the steps, `[(x, y, z)]`. It is out before it comes to the one
+    that may still lie below it: any of them can go first."""
     x0, z0 = CASKS[n][0] + 0.5, CASKS[n][1] + 0.5
     x1, end = LANES[n] + 0.5, ROLLS[run_of(n)][-1] + 1.5
     out, z, v, y, vy = [], z0, 0.08, walk(int(z0)) + RADIUS, 0.0
     while z < end:
-        out.append((x0 + (x1 - x0) * min(1.0, (z - z0) / 3.0), y, z))
+        out.append((x0 + (x1 - x0) * min(1.0, (z - z0) / 2.0), y, z))
         v = min(0.72, v + 0.045)
         z += v
         floor = walk(int(z)) + RADIUS

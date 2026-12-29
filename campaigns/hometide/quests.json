@@ -7037,7 +7037,7 @@
             "answers": {
               "done": "It looks very good here.",
               "missing_item": "Hold the dish in your hand to set it down.",
-              "not_yet": "A mat on the long table, for a dish."
+              "not_yet": "The long table. There is room on it for more."
             },
             "forbids_flags": [
               "flag/feast-begun"
@@ -7088,7 +7088,7 @@
             "answers": {
               "done": "It looks very good here.",
               "missing_item": "Hold the dish in your hand to set it down.",
-              "not_yet": "A mat on the long table, for a dish."
+              "not_yet": "The long table. There is room on it for more."
             },
             "forbids_flags": [
               "flag/feast-begun"
@@ -7139,7 +7139,7 @@
             "answers": {
               "done": "It looks very good here.",
               "missing_item": "Hold the dish in your hand to set it down.",
-              "not_yet": "A mat on the long table, for a dish."
+              "not_yet": "The long table. There is room on it for more."
             },
             "forbids_flags": [
               "flag/feast-begun"
@@ -7167,6 +7167,11 @@
         ],
         "on_objective_complete": {
           "obj/cook-cakes": [
+            {
+              "anchor": "anchor/mat-3",
+              "block": "minecraft:white_carpet",
+              "type": "set-block"
+            },
             {
               "components": {
                 "minecraft:item_model": "minecraft:pumpkin_pie"
@@ -7212,6 +7217,11 @@
           ],
           "obj/cook-chicken": [
             {
+              "anchor": "anchor/mat-1",
+              "block": "minecraft:white_carpet",
+              "type": "set-block"
+            },
+            {
               "components": {
                 "minecraft:item_model": "minecraft:cooked_chicken"
               },
@@ -7255,6 +7265,11 @@
             }
           ],
           "obj/cook-stew": [
+            {
+              "anchor": "anchor/mat-2",
+              "block": "minecraft:white_carpet",
+              "type": "set-block"
+            },
             {
               "components": {
                 "minecraft:item_model": "minecraft:beetroot_soup"
@@ -23122,6 +23137,21 @@
           {
             "function": "night/wedge/out_6",
             "type": "run"
+          },
+          {
+            "anchor": "anchor/mat-1",
+            "block": "minecraft:air",
+            "type": "set-block"
+          },
+          {
+            "anchor": "anchor/mat-2",
+            "block": "minecraft:air",
+            "type": "set-block"
+          },
+          {
+            "anchor": "anchor/mat-3",
+            "block": "minecraft:air",
+            "type": "set-block"
           }
         ],
         "id": "trigger/the-day-is-set-out",
@@ -49588,7 +49618,7 @@
       },
       {
         "answers": {
-          "not_yet": "The barrel in front has to go first. Pull its wedge."
+          "not_yet": "That barrel is heavier than you are."
         },
         "at": "anchor/wedge-3",
         "audience": "presser",
@@ -54140,11 +54170,6 @@
             "op": "equals",
             "state": "state/spent-cask-3",
             "value": 0
-          },
-          {
-            "op": "equals",
-            "state": "state/spent-cask-1",
-            "value": 1
           }
         ]
       },
@@ -63264,7 +63289,7 @@
       },
       {
         "answers": {
-          "not_yet": "The barrel in front has to go first. Pull its wedge."
+          "not_yet": "That barrel is heavier than you are."
         },
         "at": "anchor/wedge-6",
         "audience": "presser",
@@ -67816,11 +67841,6 @@
             "op": "equals",
             "state": "state/spent-cask-6",
             "value": 0
-          },
-          {
-            "op": "equals",
-            "state": "state/spent-cask-4",
-            "value": 1
           }
         ]
       },

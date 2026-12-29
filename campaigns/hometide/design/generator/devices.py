@@ -73,11 +73,10 @@ def restored():
     return out + guest.stands_again()
 
 
-def device(id, anchor, block, not_yet, key, effects, first=None):
-    ready = [eq(spent(key), 0)] + ([eq(spent(first), 1)] if first else [])
+def device(id, anchor, block, not_yet, key, effects):
     return {"id": "trigger/" + id, "at": "anchor/" + anchor, "on": {"on": "use"}, "once": False, "audience": "presser",
             "prop": prop(block), "answers": {"not_yet": not_yet}, "highlight": {"within": 8},
-            **gate(["first-fire-lit"], state=ready), "requires_conditions": ["condition/up-" + NEEDS[key]], "effects": [put(spent(key), 1), *effects]}
+            **gate(["first-fire-lit"], state=[eq(spent(key), 0)]), "requires_conditions": ["condition/up-" + NEEDS[key]], "effects": [put(spent(key), 1), *effects]}
 
 
 def lamp(n):
@@ -118,9 +117,7 @@ def cask(n):
     foot = "roll-%s-%d" % (side, len(ROLLS[side]) - 1)
     rows.append((rigs.TICKS[n]["roll"], [sound("entity.zombie.break_wooden_door", foot, 1.5, 0.9), run("night/staves_" + side),
                                          puff("splash", foot, 60, (1.5, 0.3, 1.0))]))
-    first = {3: "cask-1", 6: "cask-4"}.get(n)  # it lies behind another
-    return device("let-go-" + a, "wedge-%d" % n, WEDGE, "The barrel in front has to go first. Pull its wedge." if first else "That barrel is heavier than you are.", a,
-                  [run("night/wedge/out_%d" % n), steps(*rows)], first)
+    return device("let-go-" + a, "wedge-%d" % n, WEDGE, "That barrel is heavier than you are.", a, [run("night/wedge/out_%d" % n), steps(*rows)])
 
 
 DAZED = ["nave", "stair"]
