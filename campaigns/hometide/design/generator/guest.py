@@ -185,7 +185,7 @@ def blows():
           "particle minecraft:dust{color:[0.75,0.95,0.95],scale:1.6} ~ ~0.25 ~ 0.1 0.15 0.1 0 1 force")
     guest("wave", "execute as @e[type=minecraft:marker,tag=ht_guest_wave,limit=1] at @s run function " + fn("runs_on"), "execute if %s run scoreboard players add wave %s 1" % (on("wave", "1.."), S),
           "execute if %s run %s" % (on("wave", "%d.." % (RUNS + 1)), score("wave", 0)))
-    guest("breaks_up", "# Against a wall.", score("wave", 0), "particle minecraft:splash ~ ~1 ~ 1.2 1 1.2 0.3 120 force", "playsound minecraft:entity.generic.splash hostile @a ~ ~ ~ 1 0.8")
+    guest("breaks_up", "# Against a wall.", score("wave", 0), "particle minecraft:splash ~ ~1 ~ 1.2 1 1.2 0.3 120 force", "execute at @s run playsound minecraft:entity.generic.splash hostile @a ~ ~ ~ 1 0.8")
     guest("runs_on", "# As the wave: on over the ground, a step up or down with it.", "tp @s ^ ^ ^1.1",
           "execute at @s if block ~ ~0.2 ~ #minecraft:replaceable if block ~ ~-0.8 ~ #minecraft:replaceable run tp @s ~ ~-1 ~", "execute at @s unless block ~ ~0.2 ~ #minecraft:replaceable unless block ~ ~1.2 ~ #minecraft:replaceable run return run function %s" % fn("breaks_up"),
           "execute at @s unless block ~ ~0.2 ~ #minecraft:replaceable run tp @s ~ ~1 ~",
