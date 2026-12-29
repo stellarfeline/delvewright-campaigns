@@ -391,5 +391,5 @@ def part():
         "shops": [night.guest_list("first-fire", "list-square", ["first-fire-lit"])]}
 
 
-STANDS = [*(built(n) for n in STATIONS), *(run("night/wedge/out_%d" % n) for n in CASKS),
+STANDS = [*(built(n) for n in STATIONS), *(devices.no_wedge(n) for n in CASKS),
           *({"type": "set-block", "anchor": "anchor/mat-%d" % n, "block": "minecraft:air"} for n in (1, 2, 3))]
