@@ -31,35 +31,33 @@ WEAPONS = [("The lamplighter's spear", "iron_spear", {"lunge": 3, "knockback": 1
 LASTS = {"minecraft:unbreakable": {}}  # an evening is longer than an iron blade: at the last fire nobody stands with a bare hand
 
 
-RACK_FUNCTIONS = os.path.join(CAMPAIGN, "content", "function", "night", "rack")
-
-
 def rack():
     """All four weapons hang there, always, and whoever presses one has it. A day's sharpening adds each one's move.
 
-    One of each for each player: a second press gives nothing but arrows, to a crossbow that is running out of them. It goes to the first free
-    place of the bag; if there is none it falls at their feet, theirs to pick up."""
-    os.makedirs(RACK_FUNCTIONS, exist_ok=True)
-    conditions, triggers = [{"id": "condition/rack-%s" % name, "subject": "player", "test": ["if score @s ht_rack matches %d" % v]}
-                            for name, v in (("theirs", 1), ("taken", 0), ("short", 2))], []
+    One of each for each player: a second press gives nothing but arrows, to a crossbow that has none left. It goes to the first free
+    place of the bag; if there is none it falls at their feet, theirs to pick up. What they have is read where it lies, never
+    counted by the press itself: a condition is read once a tick, and a count made in the press comes too late for it."""
+    conditions, triggers = [], []
+    has = lambda it, *slots, how="if": ["%s items entity @s %s minecraft:%s" % (how, slot, it) for slot in slots]
+    add = lambda id, *test: conditions.append({"id": "condition/rack-" + id, "subject": "player", "test": list(test)})
     for k, (name, item, moves, tip, more) in enumerate(WEAPONS, 1):
         it = "minecraft:" + item
-        with open(os.path.join(RACK_FUNCTIONS, "ask_%d.mcfunction" % k), "w") as f:
-            f.write("\n".join(["# As whoever pressed it: 1 has none yet, 0 has one, 2 has one and few arrows.", "scoreboard objectives add ht_rack dummy", "scoreboard players set @s ht_rack 1"]
-                              + ["execute if items entity @s %s %s run scoreboard players set @s ht_rack 0" % (slot, it) for slot in ("container.*", "weapon.offhand", "player.cursor")]
-                              + (["execute store result score @s ht_arrows if items entity @s container.* minecraft:arrow", "execute if score @s ht_rack matches 0 if score @s ht_arrows matches ..31 run scoreboard players set @s ht_rack 2"]
-                                 if item == "crossbow" else [])).replace('ht_rack 1\n', 'ht_rack 1\nscoreboard objectives add ht_arrows dummy\n', 1) + "\n")
+        add("theirs-%d" % k, *has(item, "container.*", "weapon.offhand", "player.cursor", how="unless"))
+        add("taken-%d" % k, *has(item, "container.*"))
+        add("held-%d" % k, *has(item, "weapon.offhand"))
+        if item == "crossbow":
+            add("short-%d" % k, *has(item, "container.*"), *has("arrow", "container.*", "weapon.offhand", how="unless"))
+            add("shortheld-%d" % k, *has(item, "weapon.offhand"), *has("arrow", "container.*", how="unless"))
         plain = {"type": "give-item", "item": it, "name": name, "carrier": "one", "components": LASTS}
         rest = [{"type": "give-item", "item": "minecraft:" + i, "count": n, "carrier": "one", **({"name": w, "components": LASTS} if w else {})} for i, w, n in more]
-        only = lambda e, c, needs=(), forbids=(): dict(e, when={**gate(needs, forbids), "requires_conditions": ["condition/rack-" + c]})
+        only = lambda e, c, needs=(), forbids=(): dict(e, when={**gate(needs, forbids), "requires_conditions": ["condition/rack-%s-%d" % (c, k)]})
         triggers.append({"id": "trigger/take-%s" % item.replace("_", "-"), "at": "anchor/rack-%d" % k, "on": {"on": "use"}, "once": False, "audience": "presser",
                          "prop": prop("dark_oak_fence[east=true,north=false,south=false,waterlogged=false,west=true]"), "highlight": {"within": 8},
                          "answers": {"not_yet": "The weapon rack. It's only for show."}, **gate(["first-fire-lit"]), "effects": [
-                             dict(run("night/rack/ask_%d" % k), audience="actor"),
                              only(plain, "theirs", forbids=["weapons-sharp"]),
                              only(dict(plain, enchantments={"minecraft:" + m: v for m, v in moves.items()}), "theirs", ["weapons-sharp"]),
-                             *(only(e, "theirs") for e in rest), *(only(e, "short") for e in rest if item == "crossbow"),
-                             only(say(tip, "actionbar"), "theirs"), only(say("You have that one already.", "actionbar"), "taken")]})
+                             *(only(e, "theirs") for e in rest), *(only(e, c) for e in rest if item == "crossbow" for c in ("short", "shortheld")),
+                             only(say(tip, "actionbar"), "theirs"), *(only(say("You have that one already.", "actionbar"), c) for c in ("taken", "held"))]})
     return conditions, triggers
 
 

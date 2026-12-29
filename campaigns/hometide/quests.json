@@ -1273,24 +1273,112 @@
         ]
       },
       {
-        "id": "condition/rack-theirs",
+        "id": "condition/rack-theirs-1",
         "subject": "player",
         "test": [
-          "if score @s ht_rack matches 1"
+          "unless items entity @s container.* minecraft:iron_spear",
+          "unless items entity @s weapon.offhand minecraft:iron_spear",
+          "unless items entity @s player.cursor minecraft:iron_spear"
         ]
       },
       {
-        "id": "condition/rack-taken",
+        "id": "condition/rack-taken-1",
         "subject": "player",
         "test": [
-          "if score @s ht_rack matches 0"
+          "if items entity @s container.* minecraft:iron_spear"
         ]
       },
       {
-        "id": "condition/rack-short",
+        "id": "condition/rack-held-1",
         "subject": "player",
         "test": [
-          "if score @s ht_rack matches 2"
+          "if items entity @s weapon.offhand minecraft:iron_spear"
+        ]
+      },
+      {
+        "id": "condition/rack-theirs-2",
+        "subject": "player",
+        "test": [
+          "unless items entity @s container.* minecraft:iron_axe",
+          "unless items entity @s weapon.offhand minecraft:iron_axe",
+          "unless items entity @s player.cursor minecraft:iron_axe"
+        ]
+      },
+      {
+        "id": "condition/rack-taken-2",
+        "subject": "player",
+        "test": [
+          "if items entity @s container.* minecraft:iron_axe"
+        ]
+      },
+      {
+        "id": "condition/rack-held-2",
+        "subject": "player",
+        "test": [
+          "if items entity @s weapon.offhand minecraft:iron_axe"
+        ]
+      },
+      {
+        "id": "condition/rack-theirs-3",
+        "subject": "player",
+        "test": [
+          "unless items entity @s container.* minecraft:iron_sword",
+          "unless items entity @s weapon.offhand minecraft:iron_sword",
+          "unless items entity @s player.cursor minecraft:iron_sword"
+        ]
+      },
+      {
+        "id": "condition/rack-taken-3",
+        "subject": "player",
+        "test": [
+          "if items entity @s container.* minecraft:iron_sword"
+        ]
+      },
+      {
+        "id": "condition/rack-held-3",
+        "subject": "player",
+        "test": [
+          "if items entity @s weapon.offhand minecraft:iron_sword"
+        ]
+      },
+      {
+        "id": "condition/rack-theirs-4",
+        "subject": "player",
+        "test": [
+          "unless items entity @s container.* minecraft:crossbow",
+          "unless items entity @s weapon.offhand minecraft:crossbow",
+          "unless items entity @s player.cursor minecraft:crossbow"
+        ]
+      },
+      {
+        "id": "condition/rack-taken-4",
+        "subject": "player",
+        "test": [
+          "if items entity @s container.* minecraft:crossbow"
+        ]
+      },
+      {
+        "id": "condition/rack-held-4",
+        "subject": "player",
+        "test": [
+          "if items entity @s weapon.offhand minecraft:crossbow"
+        ]
+      },
+      {
+        "id": "condition/rack-short-4",
+        "subject": "player",
+        "test": [
+          "if items entity @s container.* minecraft:crossbow",
+          "unless items entity @s container.* minecraft:arrow",
+          "unless items entity @s weapon.offhand minecraft:arrow"
+        ]
+      },
+      {
+        "id": "condition/rack-shortheld-4",
+        "subject": "player",
+        "test": [
+          "if items entity @s weapon.offhand minecraft:crossbow",
+          "unless items entity @s container.* minecraft:arrow"
         ]
       },
       {
@@ -24549,11 +24637,6 @@
         "audience": "presser",
         "effects": [
           {
-            "audience": "actor",
-            "function": "night/rack/ask_1",
-            "type": "run"
-          },
-          {
             "carrier": "one",
             "components": {
               "minecraft:unbreakable": {}
@@ -24566,7 +24649,7 @@
                 "flag/weapons-sharp"
               ],
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-1"
               ]
             }
           },
@@ -24584,7 +24667,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-1"
               ],
               "requires_flags": [
                 "flag/weapons-sharp"
@@ -24597,7 +24680,7 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-1"
               ]
             }
           },
@@ -24607,7 +24690,17 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-taken"
+                "condition/rack-taken-1"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-held-1"
               ]
             }
           }
@@ -24635,11 +24728,6 @@
         "audience": "presser",
         "effects": [
           {
-            "audience": "actor",
-            "function": "night/rack/ask_2",
-            "type": "run"
-          },
-          {
             "carrier": "one",
             "components": {
               "minecraft:unbreakable": {}
@@ -24652,7 +24740,7 @@
                 "flag/weapons-sharp"
               ],
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-2"
               ]
             }
           },
@@ -24670,7 +24758,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-2"
               ],
               "requires_flags": [
                 "flag/weapons-sharp"
@@ -24683,7 +24771,7 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-2"
               ]
             }
           },
@@ -24693,7 +24781,17 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-taken"
+                "condition/rack-taken-2"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-held-2"
               ]
             }
           }
@@ -24721,11 +24819,6 @@
         "audience": "presser",
         "effects": [
           {
-            "audience": "actor",
-            "function": "night/rack/ask_3",
-            "type": "run"
-          },
-          {
             "carrier": "one",
             "components": {
               "minecraft:unbreakable": {}
@@ -24738,7 +24831,7 @@
                 "flag/weapons-sharp"
               ],
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-3"
               ]
             }
           },
@@ -24756,7 +24849,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-3"
               ],
               "requires_flags": [
                 "flag/weapons-sharp"
@@ -24774,7 +24867,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-3"
               ]
             }
           },
@@ -24784,7 +24877,7 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-3"
               ]
             }
           },
@@ -24794,7 +24887,17 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-taken"
+                "condition/rack-taken-3"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-held-3"
               ]
             }
           }
@@ -24822,11 +24925,6 @@
         "audience": "presser",
         "effects": [
           {
-            "audience": "actor",
-            "function": "night/rack/ask_4",
-            "type": "run"
-          },
-          {
             "carrier": "one",
             "components": {
               "minecraft:unbreakable": {}
@@ -24839,7 +24937,7 @@
                 "flag/weapons-sharp"
               ],
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ]
             }
           },
@@ -24857,7 +24955,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ],
               "requires_flags": [
                 "flag/weapons-sharp"
@@ -24871,7 +24969,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ]
             }
           },
@@ -24882,7 +24980,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ]
             }
           },
@@ -24893,7 +24991,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-short"
+                "condition/rack-short-4"
               ]
             }
           },
@@ -24904,7 +25002,29 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-short"
+                "condition/rack-shortheld-4"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "count": 64,
+            "item": "minecraft:arrow",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-short-4"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "count": 64,
+            "item": "minecraft:arrow",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-shortheld-4"
               ]
             }
           },
@@ -24914,7 +25034,7 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ]
             }
           },
@@ -24924,7 +25044,17 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-taken"
+                "condition/rack-taken-4"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-held-4"
               ]
             }
           }
