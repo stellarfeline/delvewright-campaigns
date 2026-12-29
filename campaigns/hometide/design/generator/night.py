@@ -124,7 +124,9 @@ def wave(id, anchor, mobs):
 
 
 def comes(w, *lines):
-    return [{"type": "spawn-wave", "wave": "wave/" + w}, *lines]
+    """They get up out of the wet: water and a cold light stand where they come from in the moment they are there."""
+    side = (WAVES.get(w) or LATE[w])[0]
+    return [{"type": "spawn-wave", "wave": "wave/" + w}, *(puff(what, (side, 0, 1, 0), n, (1.8, 1.0, 1.8), 0.05) for what, n in LIGHTS), *lines]
 
 
 def waits(name, anchor, near, waves, needs, lines=()):

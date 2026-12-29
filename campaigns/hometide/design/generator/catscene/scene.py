@@ -258,7 +258,7 @@ def part():
         # a quest may send a body away; this one is the last there is, and says nothing.
         "quests": [quest("the-cats-breakfast", 3, "The cat comes to dinner.", [
             task("when", "she-is-here", "square", condition="condition/she-is-here", look={"announcement": "hidden"})],
-            "the-cats-place", optional=True, done=[leave("maren-at-table")]),
+            "the-cats-place", optional=True, done=[leave("maren-by-night")]),
             quest("the-cats-word", 3, "The cat comes to dinner.", [
                 task("when", "she-has-eaten", "square", condition="condition/breakfast-over", needs=[endings.closes(4)], look={"announcement": "hidden"})],
                 "the-cats-breakfast", optional=True, done=[endings.complete(4)])],

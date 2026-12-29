@@ -39,8 +39,9 @@ def part():
             task("talk-to", "meet-maren", "quay", "Talk to Maren", "She is on the quay, holding the guest list.", npc="npc/maren",
                  told=beat("arrives", "The party comes ashore, and Maren is short of hands.", "npc/maren"))],
             opens=beat("arrives", "A boat comes in for the Hometide festival."),
-            # what the day will move is set out, up in the square and down the street
-            done=[*day.STANDS, leave("maren")])],
+            # she goes up to the long table herself, before their eyes: whoever follows her is there. At her seat the day's own body
+            # takes over, in the same tick, on the same spot
+            done=[walks("maren", "anchor/maren-seat", leave("maren"), spawn("maren-at-table"), speed=0.27)])],
         "people": [person("maren", "Maren", at("node-quay", 2, 0, 0), MAREN, {
             "ashore": [stands(at("node-quay", 2, 0, 0), "meeting the boats with her guest list", "maren-quay")],
             "first-lamp": GONE}, "hedda", "slim")],
@@ -48,4 +49,8 @@ def part():
             "maren-quay", "Perfect timing, we're short of hands! Let me count you... good, all here. I'm Maren, I run the "
             "harbour. There's a lamp to go up over the long table. Straight up the main street, all the way to the square. "
             "After that, do as much as you like, or as little.",
+            option("Happy to help.", "meet-maren", "You'll hang the lamp first."), option("Who else needs a hand?", next="maren-work")), node(
+            "maren-work", "I've got it written down. Sigurd, in the bakery just below the square: the cooking. Further down the street, Tove: five "
+            "lamps to hang. Half way down is the smithy, with Torvald inside and old weapons to sharpen, and Hanne just outside with her barrels. "
+            "Brann's at the cathedral, looking for something. And the lighthouse wants its oil. The can's here on the quay, by the wall.",
             option("Happy to help.", "meet-maren", "You'll hang the lamp first.")))]}

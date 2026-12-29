@@ -998,7 +998,7 @@
         "note": "content/function/day/kelda/ keeps it.",
         "subject": "party",
         "test": [
-          "if score kelda-wants ht_day matches 2..",
+          "if score kelda-wants ht_day matches 2..3",
           "if score kelda-bench ht_day matches 0"
         ]
       },
@@ -1055,6 +1055,88 @@
         "subject": "party",
         "test": [
           "if score kelda-door ht_day matches 3.."
+        ]
+      },
+      {
+        "id": "condition/she-asks-at-the-door",
+        "note": "content/function/day/kelda/ keeps it.",
+        "subject": "party",
+        "test": [
+          "if score kelda-clock ht_day matches 0",
+          "if score kelda-wants ht_day matches 1",
+          "if block {{pos:anchor/cat-door}} minecraft:oak_door[open=false]"
+        ]
+      },
+      {
+        "id": "condition/she-minds-the-draught",
+        "note": "content/function/day/kelda/ keeps it.",
+        "subject": "party",
+        "test": [
+          "if score kelda-clock ht_day matches 0",
+          "if score kelda-wants ht_day matches 1",
+          "if block {{pos:anchor/cat-door}} minecraft:oak_door[open=true]"
+        ]
+      },
+      {
+        "id": "condition/she-asks-for-a-fish",
+        "note": "content/function/day/kelda/ keeps it.",
+        "subject": "party",
+        "test": [
+          "if score kelda-clock ht_day matches 0",
+          "if score kelda-wants ht_day matches 2",
+          "if score kelda-bench ht_day matches 0"
+        ]
+      },
+      {
+        "id": "condition/she-asks-for-supper",
+        "note": "content/function/day/kelda/ keeps it.",
+        "subject": "party",
+        "test": [
+          "if score kelda-clock ht_day matches 0",
+          "if score kelda-wants ht_day matches 3",
+          "if score kelda-bench ht_day matches 0"
+        ]
+      },
+      {
+        "id": "condition/she-asks-for-the-blanket",
+        "note": "content/function/day/kelda/ keeps it.",
+        "subject": "party",
+        "test": [
+          "if score kelda-clock ht_day matches 0",
+          "if score kelda-wants ht_day matches 4",
+          "if score {{score:flag/the-town-is-a-ruin}} matches 1"
+        ]
+      },
+      {
+        "id": "condition/one-fell",
+        "note": "content/function/day/kelda/ keeps it.",
+        "subject": "party",
+        "test": [
+          "if score kelda-fallen ht_day matches 1.."
+        ]
+      },
+      {
+        "id": "condition/two-fell",
+        "note": "content/function/day/kelda/ keeps it.",
+        "subject": "party",
+        "test": [
+          "if score kelda-fallen ht_day matches 2.."
+        ]
+      },
+      {
+        "id": "condition/opened-once",
+        "note": "content/function/day/kelda/ keeps it.",
+        "subject": "party",
+        "test": [
+          "if score kelda-door ht_day matches 1.."
+        ]
+      },
+      {
+        "id": "condition/opened-twice",
+        "note": "content/function/day/kelda/ keeps it.",
+        "subject": "party",
+        "test": [
+          "if score kelda-door ht_day matches 2.."
         ]
       },
       {
@@ -2432,7 +2514,29 @@
                 ]
               },
               "dialogue": "dlg/hanne-day",
-              "doing": "leaning on a barrel, laughing"
+              "doing": "leaning on a barrel, laughing",
+              "forbids_flags": [
+                "flag/barrels-up"
+              ]
+            },
+            {
+              "at": {
+                "anchor": "anchor/node-street-5",
+                "offset": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              "dialogue": {
+                "barks": [
+                  "And there they stay! Unless somebody pulls a wedge out. Don't you dare! Hahaha!"
+                ]
+              },
+              "doing": "done with it",
+              "requires_flags": [
+                "flag/barrels-up"
+              ]
             }
           ],
           "npc/kelda": "offstage",
@@ -2453,18 +2557,49 @@
             }
           ],
           "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": [
             {
               "at": "anchor/node-bakery",
               "dialogue": "dlg/sigurd-day",
-              "doing": "cooking for fifty"
+              "doing": "cooking for fifty",
+              "forbids_flags": [
+                "flag/dishes-cooked"
+              ]
+            },
+            {
+              "at": "anchor/node-bakery",
+              "dialogue": {
+                "barks": [
+                  "Me? No, no, I'm saving room."
+                ]
+              },
+              "doing": "done with it",
+              "requires_flags": [
+                "flag/dishes-cooked"
+              ]
             }
           ],
           "npc/torvald": [
             {
               "at": "anchor/node-smithy",
               "dialogue": "dlg/torvald-day",
-              "doing": "holding a blade up to the light"
+              "doing": "holding a blade up to the light",
+              "forbids_flags": [
+                "flag/weapons-sharp"
+              ]
+            },
+            {
+              "at": "anchor/node-smithy",
+              "dialogue": {
+                "barks": [
+                  "Look at that. You could shave a cloud."
+                ]
+              },
+              "doing": "done with it",
+              "requires_flags": [
+                "flag/weapons-sharp"
+              ]
             }
           ],
           "npc/tove": [
@@ -2478,7 +2613,29 @@
                 ]
               },
               "dialogue": "dlg/tove-day",
-              "doing": "winding lamp cord"
+              "doing": "winding lamp cord",
+              "forbids_flags": [
+                "flag/lamps-hung"
+              ]
+            },
+            {
+              "at": {
+                "anchor": "anchor/node-street-3",
+                "offset": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "dialogue": {
+                "barks": [
+                  "All five! Now nobody can miss the way up, not even from the sea!"
+                ]
+              },
+              "doing": "done with it",
+              "requires_flags": [
+                "flag/lamps-hung"
+              ]
             }
           ]
         },
@@ -2503,72 +2660,22 @@
         ],
         "on_complete": [
           {
-            "assembly": "assembly/lamp-1",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/lamp-2",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/lamp-3",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/lamp-4",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/lamp-5",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/lamp-table",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/cask-1",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/cask-2",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/cask-3",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/cask-4",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/cask-5",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/cask-6",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/dish-chicken",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/dish-stew",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/dish-cakes",
-            "type": "spawn-assembly"
-          },
-          {
-            "assembly": "assembly/beam",
-            "type": "spawn-assembly"
-          },
-          {
             "npc": "npc/maren",
-            "type": "despawn-npc"
+            "on_arrive": [
+              {
+                "npc": "npc/maren",
+                "type": "despawn-npc"
+              },
+              {
+                "npc": "npc/maren-at-table",
+                "type": "spawn-npc"
+              }
+            ],
+            "speed": 0.27,
+            "to": {
+              "anchor": "anchor/maren-seat"
+            },
+            "type": "move-npc"
           }
         ],
         "trigger": {
@@ -2613,7 +2720,33 @@
           "npc/kelda-hungry": "offstage",
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": "offstage",
+          "npc/maren-at-table": [
+            {
+              "at": "anchor/maren-seat",
+              "dialogue": {
+                "barks": [
+                  "The winch is right there, by the table. Round it goes, until the lamp's all the way up."
+                ]
+              },
+              "doing": "laying the long table",
+              "forbids_flags": [
+                "flag/cord-hangs"
+              ]
+            },
+            {
+              "at": "anchor/maren-seat",
+              "dialogue": {
+                "barks": [
+                  "Go on, give that cord a tug. We always test it."
+                ]
+              },
+              "doing": "laying the long table",
+              "requires_flags": [
+                "flag/cord-hangs"
+              ]
+            }
+          ],
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -2684,10 +2817,6 @@
           {
             "flag": "flag/lamp-hung",
             "type": "set-flag"
-          },
-          {
-            "npc": "npc/maren-at-table",
-            "type": "spawn-npc"
           }
         ],
         "on_objective_complete": {
@@ -2914,13 +3043,14 @@
           "npc/kelda-hungry": "offstage",
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": [
-            {
-              "at": "anchor/maren-seat",
-              "dialogue": "dlg/maren-table",
-              "doing": "laying the long table"
-            }
-          ],
+          "npc/maren-at-table": {
+            "at": {
+              "anchor": "anchor/maren-seat"
+            },
+            "dialogue": "unchanged",
+            "doing": "unchanged"
+          },
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -2955,6 +3085,8 @@
         "id": "quest/the-lamps",
         "objectives": [
           {
+            "announcement": "hidden",
+            "compass": "hidden",
             "forbids_flags": [
               "flag/feast-begun"
             ],
@@ -2962,10 +3094,8 @@
               "text": "Tove says what wants doing.",
               "verb": "learns"
             },
-            "hint": "The lamplighter. On the main street, a little way down from the square.",
             "id": "obj/ask-tove",
             "npc": "npc/tove",
-            "title": "Talk to Tove",
             "type": "talk-to"
           },
           {
@@ -2997,7 +3127,6 @@
               "obj/raise-lamp-5"
             ],
             "anchor": "anchor/winch-4",
-            "announcement": "hidden",
             "answers": {
               "done": "This lamp is up.",
               "not_yet": "The winch of a street lamp."
@@ -3022,7 +3151,6 @@
               "obj/raise-lamp-4"
             ],
             "anchor": "anchor/winch-3",
-            "announcement": "hidden",
             "answers": {
               "done": "This lamp is up.",
               "not_yet": "The winch of a street lamp."
@@ -3047,7 +3175,6 @@
               "obj/raise-lamp-3"
             ],
             "anchor": "anchor/winch-2",
-            "announcement": "hidden",
             "answers": {
               "done": "This lamp is up.",
               "not_yet": "The winch of a street lamp."
@@ -3072,7 +3199,6 @@
               "obj/raise-lamp-2"
             ],
             "anchor": "anchor/winch-1",
-            "announcement": "hidden",
             "answers": {
               "done": "This lamp is up.",
               "not_yet": "The winch of a street lamp."
@@ -4112,8 +4238,7 @@
           ]
         },
         "trigger": {
-          "quest": "quest/first-lamp",
-          "type": "quest-complete"
+          "type": "campaign-start"
         }
       },
       {
@@ -4161,6 +4286,7 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -4195,6 +4321,8 @@
         "id": "quest/the-barrels",
         "objectives": [
           {
+            "announcement": "hidden",
+            "compass": "hidden",
             "forbids_flags": [
               "flag/feast-begun"
             ],
@@ -4202,10 +4330,8 @@
               "text": "Hanne says what wants doing.",
               "verb": "learns"
             },
-            "hint": "She has the barrels. On the main street, by the smithy.",
             "id": "obj/ask-hanne",
             "npc": "npc/hanne",
-            "title": "Talk to Hanne",
             "type": "talk-to"
           },
           {
@@ -5624,8 +5750,7 @@
           ]
         },
         "trigger": {
-          "quest": "quest/first-lamp",
-          "type": "quest-complete"
+          "type": "campaign-start"
         }
       },
       {
@@ -5673,6 +5798,7 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -5707,6 +5833,8 @@
         "id": "quest/the-weapons",
         "objectives": [
           {
+            "announcement": "hidden",
+            "compass": "hidden",
             "forbids_flags": [
               "flag/feast-begun"
             ],
@@ -5714,10 +5842,8 @@
               "text": "Torvald says what wants doing.",
               "verb": "learns"
             },
-            "hint": "The smith. In the smithy, half way down the main street.",
             "id": "obj/ask-torvald",
             "npc": "npc/torvald",
-            "title": "Talk to Torvald",
             "type": "talk-to"
           },
           {
@@ -5764,8 +5890,7 @@
           ]
         },
         "trigger": {
-          "quest": "quest/first-lamp",
-          "type": "quest-complete"
+          "type": "campaign-start"
         }
       },
       {
@@ -5813,6 +5938,7 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -5847,6 +5973,8 @@
         "id": "quest/the-bell",
         "objectives": [
           {
+            "announcement": "hidden",
+            "compass": "hidden",
             "forbids_flags": [
               "flag/feast-begun"
             ],
@@ -5854,10 +5982,8 @@
               "text": "Brann says what wants doing.",
               "verb": "learns"
             },
-            "hint": "The bell-ringer. By the cathedral, next to the square.",
             "id": "obj/ask-brann",
             "npc": "npc/brann",
-            "title": "Talk to Brann",
             "type": "talk-to"
           },
           {
@@ -5936,8 +6062,7 @@
           ]
         },
         "trigger": {
-          "quest": "quest/first-lamp",
-          "type": "quest-complete"
+          "type": "campaign-start"
         }
       },
       {
@@ -5954,7 +6079,29 @@
                 ]
               },
               "dialogue": "dlg/brann-belt",
-              "doing": "looking for a bell rope, wearing one"
+              "doing": "looking for a bell rope, wearing one",
+              "forbids_flags": [
+                "flag/bell-mended"
+              ]
+            },
+            {
+              "at": {
+                "anchor": "anchor/node-cathedral",
+                "offset": [
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "dialogue": {
+                "barks": [
+                  "One ring for dinner, one when it's over. Never the other way round!"
+                ]
+              },
+              "doing": "listening to it",
+              "requires_flags": [
+                "flag/bell-mended"
+              ]
             }
           ],
           "npc/cat": {
@@ -5987,6 +6134,7 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -6244,6 +6392,7 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -6278,6 +6427,8 @@
         "id": "quest/the-dishes",
         "objectives": [
           {
+            "announcement": "hidden",
+            "compass": "hidden",
             "forbids_flags": [
               "flag/feast-begun"
             ],
@@ -6285,10 +6436,8 @@
               "text": "Sigurd says what wants doing.",
               "verb": "learns"
             },
-            "hint": "The cook. In the bakery, just below the square.",
             "id": "obj/ask-sigurd",
             "npc": "npc/sigurd",
-            "title": "Talk to Sigurd",
             "type": "talk-to"
           },
           {
@@ -6661,8 +6810,7 @@
           ]
         },
         "trigger": {
-          "quest": "quest/first-lamp",
-          "type": "quest-complete"
+          "type": "campaign-start"
         }
       },
       {
@@ -6710,6 +6858,7 @@
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -6745,10 +6894,12 @@
         "objectives": [
           {
             "anchor": "anchor/oil-can",
+            "announcement": "hidden",
             "answers": {
               "done": "The oil has gone to the lighthouse.",
               "not_yet": "Oil for the lighthouse."
             },
+            "compass": "hidden",
             "forbids_flags": [
               "flag/feast-begun"
             ],
@@ -6756,12 +6907,10 @@
               "text": "The party takes the lighthouse's oil.",
               "verb": "opens"
             },
-            "hint": "On the quay. The label says: \"For the lighthouse. My knees are bad. Thank you.\"",
             "id": "obj/take-the-oil",
             "prop": {
               "block": "minecraft:decorated_pot[cracked=false,facing=south,waterlogged=false]"
             },
-            "title": "Take the oil can",
             "type": "interact"
           },
           {
@@ -6882,6 +7031,11 @@
               "sound": "minecraft:item.bucket.fill",
               "type": "play-sound",
               "volume": 1.0
+            },
+            {
+              "style": "chat",
+              "text": "The label says: \"For the lighthouse. My knees are bad. Thank you.\"",
+              "type": "narrate"
             }
           ],
           "obj/turn-the-lens": [
@@ -6934,8 +7088,7 @@
           ]
         },
         "trigger": {
-          "quest": "quest/first-lamp",
-          "type": "quest-complete"
+          "type": "campaign-start"
         }
       },
       {
@@ -6983,6 +7136,7 @@
               "doing": "laying the long table"
             }
           ],
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": {
             "at": {
               "anchor": "anchor/node-bakery"
@@ -7021,7 +7175,7 @@
               "text": "The party sits down to supper.",
               "verb": "opens"
             },
-            "hint": "At the long table, whenever you want supper to begin.",
+            "hint": "At the long table, whenever you like. Supper ends the day: what isn't done by then stays undone.",
             "id": "obj/sit-down",
             "npc": "npc/maren-at-table",
             "title": "Talk to Maren",
@@ -7954,6 +8108,7 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -7989,8 +8144,17 @@
             "type": "run"
           },
           {
-            "npc": "npc/maren-at-table",
+            "npc": "npc/maren-by-night",
             "type": "spawn-npc"
+          },
+          {
+            "npc": "npc/maren-by-night",
+            "on_arrive": [],
+            "speed": 0.2,
+            "to": {
+              "anchor": "anchor/maren-seat"
+            },
+            "type": "move-npc"
           },
           {
             "flag": "flag/first-fire-lit",
@@ -9669,11 +9833,16 @@
           "npc/kelda-hungry": "offstage",
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": [
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": [
             {
               "at": "anchor/maren-seat",
-              "dialogue": "dlg/maren-table",
-              "doing": "laying the long table"
+              "dialogue": {
+                "barks": [
+                  "Don't mind me, dear."
+                ]
+              },
+              "doing": "sitting by with her guest list; nobody can fight her"
             }
           ],
           "npc/sigurd": "offstage",
@@ -9914,10 +10083,9 @@
           "npc/kelda-hungry": "offstage",
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -10038,16 +10206,51 @@
             {
               "at": "anchor/cat-spot",
               "dialogue": "dlg/kelda-fish",
-              "doing": "beside an empty bench"
+              "doing": "beside an empty bench",
+              "forbids_flags": [
+                "flag/asked-at-the-bench",
+                "flag/one-fell",
+                "flag/two-fell"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/kelda-empty",
+              "doing": "beside an empty bench",
+              "forbids_flags": [
+                "flag/one-fell",
+                "flag/two-fell"
+              ],
+              "requires_flags": [
+                "flag/asked-at-the-bench"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/kelda-another",
+              "doing": "beside an empty bench",
+              "forbids_flags": [
+                "flag/two-fell"
+              ],
+              "requires_flags": [
+                "flag/one-fell"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/kelda-one-more",
+              "doing": "beside an empty bench",
+              "requires_flags": [
+                "flag/two-fell"
+              ]
             }
           ],
           "npc/kelda-hungry": "offstage",
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -10161,16 +10364,72 @@
                 ]
               },
               "dialogue": "dlg/kelda-door",
-              "doing": "beside a shut door"
+              "doing": "beside a shut door",
+              "forbids_flags": [
+                "flag/asked-at-the-door",
+                "flag/opened-once",
+                "flag/opened-twice"
+              ]
+            },
+            {
+              "at": {
+                "anchor": "anchor/cat-door",
+                "offset": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              "dialogue": "dlg/kelda-hands",
+              "doing": "beside a shut door",
+              "forbids_flags": [
+                "flag/opened-once",
+                "flag/opened-twice"
+              ],
+              "requires_flags": [
+                "flag/asked-at-the-door"
+              ]
+            },
+            {
+              "at": {
+                "anchor": "anchor/cat-door",
+                "offset": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              "dialogue": "dlg/kelda-draught",
+              "doing": "beside a shut door",
+              "forbids_flags": [
+                "flag/opened-twice"
+              ],
+              "requires_flags": [
+                "flag/opened-once"
+              ]
+            },
+            {
+              "at": {
+                "anchor": "anchor/cat-door",
+                "offset": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              "dialogue": "dlg/kelda-again",
+              "doing": "beside a shut door",
+              "requires_flags": [
+                "flag/opened-twice"
+              ]
             }
           ],
           "npc/kelda-hungry": "offstage",
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -10213,11 +10472,41 @@
                     },
                     "pose": "standing",
                     "type": "pose"
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "to": {
+                      "anchor": "anchor/cat-door",
+                      "offset": [
+                        0,
+                        0,
+                        5
+                      ]
+                    },
+                    "type": "face"
                   }
                 ]
               },
               {
-                "at_ticks": 76,
+                "at_ticks": 90,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-door",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 0.8,
+                    "sound": "minecraft:entity.cat.purreow",
+                    "type": "play-sound",
+                    "volume": 1.0
+                  }
+                ]
+              },
+              {
+                "at_ticks": 96,
                 "effects": [
                   {
                     "npc": "npc/kelda",
@@ -10236,16 +10525,15 @@
                         },
                         "pose": "sitting",
                         "type": "pose"
+                      },
+                      {
+                        "function": "day/kelda/wants_4",
+                        "type": "run"
                       }
                     ],
-                    "speed": 0.13,
+                    "speed": 0.45,
                     "to": {
-                      "anchor": "anchor/cat-door",
-                      "offset": [
-                        5,
-                        0,
-                        -4
-                      ]
+                      "anchor": "anchor/cat-slab"
                     },
                     "type": "move-npc"
                   }
@@ -10271,15 +10559,36 @@
           "npc/kelda-yard": [
             {
               "at": "anchor/cat-slab",
+              "dialogue": "dlg/kelda-warm",
+              "doing": "beside a folded blanket, in the sun",
+              "forbids_flags": [
+                "flag/the-town-is-a-ruin"
+              ]
+            },
+            {
+              "at": "anchor/cat-slab",
               "dialogue": "dlg/kelda-yard",
-              "doing": "beside a folded blanket"
+              "doing": "beside a folded blanket",
+              "forbids_flags": [
+                "flag/asked-at-the-blanket"
+              ],
+              "requires_flags": [
+                "flag/the-town-is-a-ruin"
+              ]
+            },
+            {
+              "at": "anchor/cat-slab",
+              "dialogue": "dlg/kelda-hard",
+              "doing": "beside a folded blanket",
+              "requires_flags": [
+                "flag/asked-at-the-blanket"
+              ]
             }
           ],
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -10308,6 +10617,10 @@
           }
         ],
         "on_complete": [
+          {
+            "function": "day/kelda/wants_0",
+            "type": "run"
+          },
           {
             "function": "day/kelda/spread",
             "type": "run"
@@ -10386,14 +10699,9 @@
                         "type": "pose"
                       }
                     ],
-                    "speed": 0.13,
+                    "speed": 0.45,
                     "to": {
-                      "anchor": "anchor/cat-slab",
-                      "offset": [
-                        4,
-                        0,
-                        5
-                      ]
+                      "anchor": "anchor/cat-spot"
                     },
                     "type": "move-npc"
                   }
@@ -10419,15 +10727,25 @@
             {
               "at": "anchor/cat-spot",
               "dialogue": "dlg/kelda-hungry",
-              "doing": "by the ruined pond, hungry"
+              "doing": "by the ruined pond, hungry",
+              "forbids_flags": [
+                "flag/cat-hungry"
+              ]
+            },
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/kelda-stares",
+              "doing": "by the ruined pond, hungry",
+              "requires_flags": [
+                "flag/cat-hungry"
+              ]
             }
           ],
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -10469,6 +10787,10 @@
         "on_objective_complete": {
           "obj/hungry": [
             {
+              "flag": "flag/cat-hungry",
+              "type": "set-flag"
+            },
+            {
               "function": "day/kelda/wants_3",
               "type": "run"
             }
@@ -10486,19 +10808,18 @@
           "npc/cat": "offstage",
           "npc/hanne": "offstage",
           "npc/kelda": "offstage",
-          "npc/kelda-hungry": {
-            "at": {
-              "anchor": "anchor/cat-spot"
-            },
-            "dialogue": "unchanged",
-            "doing": "unchanged"
-          },
+          "npc/kelda-hungry": [
+            {
+              "at": "anchor/cat-spot",
+              "dialogue": "dlg/kelda-later",
+              "doing": "by the ruined pond, waiting"
+            }
+          ],
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -10578,10 +10899,9 @@
           ],
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -10758,7 +11078,8 @@
           ],
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": [
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": [
             {
               "at": "anchor/maren-seat",
               "dialogue": {
@@ -13041,8 +13362,84 @@
               "wave": "wave/doors"
             },
             {
+              "at": {
+                "anchor": "anchor/doors",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 90,
+              "particle": "minecraft:soul_fire_flame",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
+              "at": {
+                "anchor": "anchor/doors",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 120,
+              "particle": "minecraft:splash",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
               "type": "spawn-wave",
               "wave": "wave/netloft"
+            },
+            {
+              "at": {
+                "anchor": "anchor/netloft-window",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 90,
+              "particle": "minecraft:soul_fire_flame",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
+              "at": {
+                "anchor": "anchor/netloft-window",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 120,
+              "particle": "minecraft:splash",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
             },
             {
               "style": "chat",
@@ -14105,8 +14502,84 @@
               "wave": "wave/hanne"
             },
             {
+              "at": {
+                "anchor": "anchor/hanne-comes",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 90,
+              "particle": "minecraft:soul_fire_flame",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
+              "at": {
+                "anchor": "anchor/hanne-comes",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 120,
+              "particle": "minecraft:splash",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
               "type": "spawn-wave",
               "wave": "wave/cooper"
+            },
+            {
+              "at": {
+                "anchor": "anchor/cooper-window",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 90,
+              "particle": "minecraft:soul_fire_flame",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
+              "at": {
+                "anchor": "anchor/cooper-window",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 120,
+              "particle": "minecraft:splash",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
             },
             {
               "at": {
@@ -14141,6 +14614,44 @@
               "wave": "wave/mid"
             },
             {
+              "at": {
+                "anchor": "anchor/mid",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 90,
+              "particle": "minecraft:soul_fire_flame",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
+              "at": {
+                "anchor": "anchor/mid",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 120,
+              "particle": "minecraft:splash",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
               "style": "chat",
               "text": "Torvald, from below: Gently with those. A chip in the edge would break my heart.",
               "type": "narrate"
@@ -14162,8 +14673,84 @@
               "wave": "wave/low"
             },
             {
+              "at": {
+                "anchor": "anchor/low",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 90,
+              "particle": "minecraft:soul_fire_flame",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
+              "at": {
+                "anchor": "anchor/low",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 120,
+              "particle": "minecraft:splash",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
               "type": "spawn-wave",
               "wave": "wave/upstairs"
+            },
+            {
+              "at": {
+                "anchor": "anchor/weaver-window",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 90,
+              "particle": "minecraft:soul_fire_flame",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
+              "at": {
+                "anchor": "anchor/weaver-window",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 120,
+              "particle": "minecraft:splash",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
             },
             {
               "at": {
@@ -14214,10 +14801,9 @@
           },
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -14257,6 +14843,44 @@
             "wave": "wave/stair"
           },
           {
+            "at": {
+              "anchor": "anchor/tower-foot",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 90,
+            "particle": "minecraft:soul_fire_flame",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
+            "at": {
+              "anchor": "anchor/tower-foot",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 120,
+            "particle": "minecraft:splash",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
             "style": "chat",
             "text": "Brann, on the stairs below: Up there! Left! No, right! ...It only goes one way, doesn't it.",
             "type": "narrate"
@@ -14293,10 +14917,9 @@
           },
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -14336,6 +14959,44 @@
             "wave": "wave/yard"
           },
           {
+            "at": {
+              "anchor": "anchor/yard-back",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 90,
+            "particle": "minecraft:soul_fire_flame",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
+            "at": {
+              "anchor": "anchor/yard-back",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 120,
+            "particle": "minecraft:splash",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
             "style": "chat",
             "text": "The sail is heavy: whoever carries it hits weakly. Cover them, or drop it to fight.",
             "type": "narrate"
@@ -14367,10 +15028,9 @@
           },
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -14817,6 +15477,44 @@
               "wave": "wave/mud"
             },
             {
+              "at": {
+                "anchor": "anchor/guest-shore",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 90,
+              "particle": "minecraft:soul_fire_flame",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
+              "at": {
+                "anchor": "anchor/guest-shore",
+                "offset": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "count": 120,
+              "particle": "minecraft:splash",
+              "speed": 0.05,
+              "spread": [
+                1.8,
+                1.0,
+                1.8
+              ],
+              "type": "particle"
+            },
+            {
               "style": "chat",
               "text": "Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!",
               "type": "narrate"
@@ -14869,10 +15567,9 @@
           },
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -15780,10 +16477,9 @@
           ],
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -17170,10 +17866,9 @@
           ],
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -17271,10 +17966,9 @@
           ],
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
-          "npc/maren-at-table": {
-            "at": {
-              "anchor": "anchor/maren-seat"
-            },
+          "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": {
+            "at": "anchor/maren-seat",
             "dialogue": "unchanged",
             "doing": "unchanged"
           },
@@ -17293,7 +17987,7 @@
         ],
         "on_complete": [
           {
-            "npc": "npc/maren-at-table",
+            "npc": "npc/maren-by-night",
             "type": "despawn-npc"
           }
         ],
@@ -17326,6 +18020,7 @@
           "npc/kelda-yard": "offstage",
           "npc/maren": "offstage",
           "npc/maren-at-table": "offstage",
+          "npc/maren-by-night": "offstage",
           "npc/sigurd": "offstage",
           "npc/torvald": "offstage",
           "npc/tove": "offstage"
@@ -21632,6 +22327,81 @@
         "once": false
       },
       {
+        "at": "anchor/node-quay",
+        "effects": [
+          {
+            "assembly": "assembly/lamp-1",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/lamp-2",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/lamp-3",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/lamp-4",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/lamp-5",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/lamp-table",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/cask-1",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/cask-2",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/cask-3",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/cask-4",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/cask-5",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/cask-6",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/dish-chicken",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/dish-stew",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/dish-cakes",
+            "type": "spawn-assembly"
+          },
+          {
+            "assembly": "assembly/beam",
+            "type": "spawn-assembly"
+          }
+        ],
+        "id": "trigger/the-day-is-set-out",
+        "on": {
+          "on": "approach",
+          "range": 12
+        },
+        "once": true
+      },
+      {
         "answers": {
           "not_yet": "A bench."
         },
@@ -21740,6 +22510,25 @@
                     "type": "face"
                   }
                 ]
+              },
+              {
+                "at_ticks": 50,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "to": {
+                      "anchor": "anchor/cat-door",
+                      "offset": [
+                        5,
+                        0,
+                        5
+                      ]
+                    },
+                    "type": "face"
+                  }
+                ]
               }
             ],
             "type": "sequence"
@@ -21791,6 +22580,813 @@
           "on": "when"
         },
         "once": false
+      },
+      {
+        "effects": [
+          {
+            "audience": {
+              "npc": "npc/kelda"
+            },
+            "pose": "standing",
+            "type": "pose"
+          },
+          {
+            "audience": {
+              "npc": "npc/kelda"
+            },
+            "to": {
+              "anchor": "anchor/cat-door"
+            },
+            "type": "face"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 6,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-door",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:item.brush.brushing.generic",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "by": 14,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 8,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "height": 0.25,
+                    "type": "hop"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 10,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-door",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:item.brush.brushing.generic",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "by": -24,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 14,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-door",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:item.brush.brushing.generic",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "by": 22,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 18,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-door",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:item.brush.brushing.generic",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "by": -12,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 28,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "to": "watch",
+                    "type": "face"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-door",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 0.8,
+                    "sound": "minecraft:entity.cat.stray_ambient",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  }
+                ]
+              },
+              {
+                "at_ticks": 44,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "pose": "sitting",
+                    "type": "pose"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/she-asks-at-the-door",
+        "on": {
+          "condition": "condition/she-asks-at-the-door",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "audience": {
+              "npc": "npc/kelda"
+            },
+            "to": {
+              "anchor": "anchor/cat-door"
+            },
+            "type": "face"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 12,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-door",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.3,
+                    "sound": "minecraft:entity.cat.hiss",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  }
+                ]
+              },
+              {
+                "at_ticks": 24,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "to": "watch",
+                    "type": "face"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 44,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "to": {
+                      "anchor": "anchor/cat-door",
+                      "offset": [
+                        5,
+                        0,
+                        5
+                      ]
+                    },
+                    "type": "face"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/she-minds-the-draught",
+        "on": {
+          "condition": "condition/she-minds-the-draught",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "audience": {
+              "npc": "npc/kelda"
+            },
+            "pose": "standing",
+            "type": "pose"
+          },
+          {
+            "audience": {
+              "npc": "npc/kelda"
+            },
+            "to": {
+              "anchor": "anchor/cat-bench"
+            },
+            "type": "face"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 6,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wood.hit",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "by": 14,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 8,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "height": 0.25,
+                    "type": "hop"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 10,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wood.hit",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "by": -24,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 14,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wood.hit",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "by": 22,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 18,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wood.hit",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "by": -12,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 28,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "to": "watch",
+                    "type": "face"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 0.8,
+                    "sound": "minecraft:entity.cat.stray_ambient",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  }
+                ]
+              },
+              {
+                "at_ticks": 44,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda"
+                    },
+                    "pose": "sitting",
+                    "type": "pose"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/she-asks-for-a-fish",
+        "on": {
+          "condition": "condition/she-asks-for-a-fish",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "audience": {
+              "npc": "npc/kelda-hungry"
+            },
+            "pose": "standing",
+            "type": "pose"
+          },
+          {
+            "audience": {
+              "npc": "npc/kelda-hungry"
+            },
+            "to": {
+              "anchor": "anchor/cat-bench"
+            },
+            "type": "face"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 6,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wood.hit",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-hungry"
+                    },
+                    "by": 14,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 8,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-hungry"
+                    },
+                    "height": 0.25,
+                    "type": "hop"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 10,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wood.hit",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-hungry"
+                    },
+                    "by": -24,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 14,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wood.hit",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-hungry"
+                    },
+                    "by": 22,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 18,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wood.hit",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-hungry"
+                    },
+                    "by": -12,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 28,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-hungry"
+                    },
+                    "to": "watch",
+                    "type": "face"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-bench",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 0.9,
+                    "sound": "minecraft:entity.cat.beg_for_food",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  }
+                ]
+              },
+              {
+                "at_ticks": 44,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-hungry"
+                    },
+                    "pose": "sitting",
+                    "type": "pose"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/she-asks-for-supper",
+        "on": {
+          "condition": "condition/she-asks-for-supper",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "audience": {
+              "npc": "npc/kelda-yard"
+            },
+            "pose": "standing",
+            "type": "pose"
+          },
+          {
+            "audience": {
+              "npc": "npc/kelda-yard"
+            },
+            "to": {
+              "anchor": "anchor/cat-blanket"
+            },
+            "type": "face"
+          },
+          {
+            "steps": [
+              {
+                "at_ticks": 6,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-blanket",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wool.step",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-yard"
+                    },
+                    "by": 14,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 8,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-yard"
+                    },
+                    "height": 0.25,
+                    "type": "hop"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 10,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-blanket",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wool.step",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-yard"
+                    },
+                    "by": -24,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 14,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-blanket",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wool.step",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-yard"
+                    },
+                    "by": 22,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 18,
+                "effects": [
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-blanket",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 1.6,
+                    "sound": "minecraft:block.wool.step",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  },
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-yard"
+                    },
+                    "by": -12,
+                    "type": "turn"
+                  }
+                ]
+              },
+              {
+                "at_ticks": 28,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-yard"
+                    },
+                    "to": "watch",
+                    "type": "face"
+                  },
+                  {
+                    "at": {
+                      "anchor": "anchor/cat-slab",
+                      "at": "anchor"
+                    },
+                    "category": "neutral",
+                    "pitch": 0.8,
+                    "sound": "minecraft:entity.cat.purreow",
+                    "type": "play-sound",
+                    "volume": 0.9
+                  }
+                ]
+              },
+              {
+                "at_ticks": 44,
+                "effects": [
+                  {
+                    "audience": {
+                      "npc": "npc/kelda-yard"
+                    },
+                    "pose": "sitting",
+                    "type": "pose"
+                  }
+                ]
+              }
+            ],
+            "type": "sequence"
+          }
+        ],
+        "id": "trigger/she-asks-for-the-blanket",
+        "on": {
+          "condition": "condition/she-asks-for-the-blanket",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "flag": "flag/one-fell",
+            "type": "set-flag"
+          }
+        ],
+        "id": "trigger/one-fell",
+        "on": {
+          "condition": "condition/one-fell",
+          "on": "when"
+        },
+        "once": true
+      },
+      {
+        "effects": [
+          {
+            "flag": "flag/two-fell",
+            "type": "set-flag"
+          }
+        ],
+        "id": "trigger/two-fell",
+        "on": {
+          "condition": "condition/two-fell",
+          "on": "when"
+        },
+        "once": true
+      },
+      {
+        "effects": [
+          {
+            "flag": "flag/opened-once",
+            "type": "set-flag"
+          }
+        ],
+        "id": "trigger/opened-once",
+        "on": {
+          "condition": "condition/opened-once",
+          "on": "when"
+        },
+        "once": true
+      },
+      {
+        "effects": [
+          {
+            "flag": "flag/opened-twice",
+            "type": "set-flag"
+          }
+        ],
+        "id": "trigger/opened-twice",
+        "on": {
+          "condition": "condition/opened-twice",
+          "on": "when"
+        },
+        "once": true
       },
       {
         "effects": [
@@ -24970,6 +26566,44 @@
           {
             "type": "spawn-wave",
             "wave": "wave/eaves"
+          },
+          {
+            "at": {
+              "anchor": "anchor/eaves",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 90,
+            "particle": "minecraft:soul_fire_flame",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
+            "at": {
+              "anchor": "anchor/eaves",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 120,
+            "particle": "minecraft:splash",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
           }
         ],
         "forbids_flags": [
@@ -24991,6 +26625,44 @@
           {
             "type": "spawn-wave",
             "wave": "wave/road"
+          },
+          {
+            "at": {
+              "anchor": "anchor/node-road-16",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 90,
+            "particle": "minecraft:soul_fire_flame",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
+            "at": {
+              "anchor": "anchor/node-road-16",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 120,
+            "particle": "minecraft:splash",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
           }
         ],
         "forbids_flags": [
@@ -25013,6 +26685,44 @@
           {
             "type": "spawn-wave",
             "wave": "wave/road-high"
+          },
+          {
+            "at": {
+              "anchor": "anchor/node-road-35",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 90,
+            "particle": "minecraft:soul_fire_flame",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
+            "at": {
+              "anchor": "anchor/node-road-35",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 120,
+            "particle": "minecraft:splash",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
           }
         ],
         "forbids_flags": [
@@ -25035,6 +26745,44 @@
           {
             "type": "spawn-wave",
             "wave": "wave/nave"
+          },
+          {
+            "at": {
+              "anchor": "anchor/nave",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 90,
+            "particle": "minecraft:soul_fire_flame",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
+            "at": {
+              "anchor": "anchor/nave",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 120,
+            "particle": "minecraft:splash",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
           },
           {
             "style": "chat",
@@ -25062,6 +26810,44 @@
           {
             "type": "spawn-wave",
             "wave": "wave/gate"
+          },
+          {
+            "at": {
+              "anchor": "anchor/castle-gate",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 90,
+            "particle": "minecraft:soul_fire_flame",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
+            "at": {
+              "anchor": "anchor/castle-gate",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 120,
+            "particle": "minecraft:splash",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
           },
           {
             "style": "chat",
@@ -25101,6 +26887,44 @@
             "wave": "wave/home"
           },
           {
+            "at": {
+              "anchor": "anchor/low",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 90,
+            "particle": "minecraft:soul_fire_flame",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
+            "at": {
+              "anchor": "anchor/low",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 120,
+            "particle": "minecraft:splash",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
             "style": "chat",
             "text": "More of them are coming up the street. They have seen the sail.",
             "type": "narrate"
@@ -25126,6 +26950,44 @@
           {
             "type": "spawn-wave",
             "wave": "wave/tower"
+          },
+          {
+            "at": {
+              "anchor": "anchor/tower-top",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 90,
+            "particle": "minecraft:soul_fire_flame",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
+          },
+          {
+            "at": {
+              "anchor": "anchor/tower-top",
+              "offset": [
+                0,
+                1,
+                0
+              ]
+            },
+            "count": 120,
+            "particle": "minecraft:splash",
+            "speed": 0.05,
+            "spread": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "type": "particle"
           }
         ],
         "forbids_flags": [

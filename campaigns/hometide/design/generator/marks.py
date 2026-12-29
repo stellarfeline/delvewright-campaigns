@@ -24,6 +24,7 @@ MARKS = {
     },
     "cathedral": {
         "bell-rope": ((153, 84, 238), "west", "the foot of the bell tower, where the ropes come down"),
+        "maren-comes": ((157, 84, 237), "west", "inside the church, out of sight of the square: where Maren comes from at night"),
         "tower-key": ((151, 105, 239), "west", "beside the bells, at the top of the tower's stair"),
     },
     "smithy": {

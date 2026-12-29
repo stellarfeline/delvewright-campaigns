@@ -16,9 +16,29 @@
                 ],
                 "label": "Happy to help.",
                 "tooltip": "You'll hang the lamp first."
+              },
+              {
+                "label": "Who else needs a hand?",
+                "next": "dlg/maren-work"
               }
             ],
             "text": "Perfect timing, we're short of hands! Let me count you... good, all here. I'm Maren, I run the harbour. There's a lamp to go up over the long table. Straight up the main street, all the way to the square. After that, do as much as you like, or as little."
+          },
+          {
+            "id": "dlg/maren-work",
+            "options": [
+              {
+                "effects": [
+                  {
+                    "objective": "obj/meet-maren",
+                    "type": "complete-objective"
+                  }
+                ],
+                "label": "Happy to help.",
+                "tooltip": "You'll hang the lamp first."
+              }
+            ],
+            "text": "I've got it written down. Sigurd, in the bakery just below the square: the cooking. Further down the street, Tove: five lamps to hang. Half way down is the smithy, with Torvald inside and old weapons to sharpen, and Hanne just outside with her barrels. Brann's at the cathedral, looking for something. And the lighthouse wants its oil. The can's here on the quay, by the wall."
           }
         ],
         "npc": "npc/maren",
@@ -30,14 +50,12 @@
             "id": "dlg/maren-table",
             "options": [
               {
-                "effects": [
-                  {
-                    "objective": "obj/sit-down",
-                    "type": "complete-objective"
-                  }
-                ],
                 "label": "We're ready for supper.",
-                "tooltip": "Once supper begins, the errands are over."
+                "next": "dlg/maren-supper"
+              },
+              {
+                "label": "Where do I find everybody?",
+                "next": "dlg/maren-list"
               },
               {
                 "label": "A guest of honour?",
@@ -47,6 +65,30 @@
             "text": "Sit down whenever you're ready! If there's something you'd still like to finish, off you go, I'll keep your places. We have a guest of honour tonight, you know."
           },
           {
+            "id": "dlg/maren-supper",
+            "options": [
+              {
+                "effects": [
+                  {
+                    "objective": "obj/sit-down",
+                    "type": "complete-objective"
+                  }
+                ],
+                "label": "Let's eat.",
+                "tooltip": "Once supper begins, the errands are over."
+              },
+              {
+                "label": "Not yet."
+              }
+            ],
+            "text": "All here? Then hear me first. Once we sit down, the day is over, and whatever isn't done by then stays undone."
+          },
+          {
+            "id": "dlg/maren-list",
+            "options": [],
+            "text": "Sigurd is in the bakery, just below the square. Tove is further down the street, under her lamps. Half way down is the smithy: Torvald inside, Hanne outside with her barrels. Brann is at the cathedral. And the lighthouse has its oil can standing on the quay, by the wall."
+          },
+          {
             "id": "dlg/maren-guest",
             "options": [],
             "text": "Oh, look at you, blushing! Every year they ask, and every year they blush."
@@ -54,6 +96,17 @@
         ],
         "npc": "npc/maren-at-table",
         "root": "dlg/maren-table"
+      },
+      {
+        "nodes": [
+          {
+            "id": "dlg/maren-night",
+            "options": [],
+            "text": "Don't mind me, dear."
+          }
+        ],
+        "npc": "npc/maren-by-night",
+        "root": "dlg/maren-night"
       },
       {
         "nodes": [
@@ -352,19 +405,93 @@
             "id": "dlg/kelda-fish",
             "options": [
               {
+                "effects": [
+                  {
+                    "flag": "flag/asked-at-the-bench",
+                    "type": "set-flag"
+                  }
+                ],
+                "happening": {
+                  "text": "She has been asked what she is after.",
+                  "verb": "learns"
+                },
                 "label": "Walk away"
               }
             ],
             "text": "(There is a fish painted in the bottom of an empty dish. She looks at the fish, and then at you.)"
           },
           {
-            "id": "dlg/kelda-door",
+            "id": "dlg/kelda-empty",
             "options": [
               {
                 "label": "Walk away"
               }
             ],
+            "text": "(She pats the empty bench with one paw, and looks at your hands.) There is nothing on this. The cat does not like it empty."
+          },
+          {
+            "id": "dlg/kelda-another",
+            "options": [
+              {
+                "label": "Walk away"
+              }
+            ],
+            "text": "(She looks over the edge at what fell, and pats the bench again.) Not that. What else have you got?"
+          },
+          {
+            "id": "dlg/kelda-one-more",
+            "options": [
+              {
+                "label": "Walk away"
+              }
+            ],
+            "text": "(Two things on the ground. She is looking at the bench, not at them.) One more, then. The cat has time."
+          },
+          {
+            "id": "dlg/kelda-door",
+            "options": [
+              {
+                "effects": [
+                  {
+                    "flag": "flag/asked-at-the-door",
+                    "type": "set-flag"
+                  }
+                ],
+                "happening": {
+                  "text": "She has been asked what she is after.",
+                  "verb": "learns"
+                },
+                "label": "Walk away"
+              }
+            ],
             "text": "(She looks at the door, and then at you.)"
+          },
+          {
+            "id": "dlg/kelda-hands",
+            "options": [
+              {
+                "label": "Walk away"
+              }
+            ],
+            "text": "(She scratches at the door, and looks round.) The cat has no hands. You have."
+          },
+          {
+            "id": "dlg/kelda-draught",
+            "options": [
+              {
+                "label": "Walk away"
+              }
+            ],
+            "text": "(She considers the door.) Open, there is a draught. Shut, it is stuffy."
+          },
+          {
+            "id": "dlg/kelda-again",
+            "options": [
+              {
+                "label": "Walk away"
+              }
+            ],
+            "text": "(She looks through the door, and past it.) Shut it and open it again. It may be better in there."
           }
         ],
         "npc": "npc/kelda",
@@ -376,10 +503,38 @@
             "id": "dlg/kelda-yard",
             "options": [
               {
+                "effects": [
+                  {
+                    "flag": "flag/asked-at-the-blanket",
+                    "type": "set-flag"
+                  }
+                ],
+                "happening": {
+                  "text": "She has been asked what she is after.",
+                  "verb": "learns"
+                },
                 "label": "Walk away"
               }
             ],
             "text": "(A red blanket, folded. She looks at it, and then at you.)"
+          },
+          {
+            "id": "dlg/kelda-warm",
+            "options": [
+              {
+                "label": "Walk away"
+              }
+            ],
+            "text": "(The stone is warm. She has shut her eyes.) Not now. When it gets dark, and cold."
+          },
+          {
+            "id": "dlg/kelda-hard",
+            "options": [
+              {
+                "label": "Walk away"
+              }
+            ],
+            "text": "(She treads on the folded blanket, all four feet.) Hard. It is always hard when it is folded."
           }
         ],
         "npc": "npc/kelda-yard",
@@ -401,6 +556,24 @@
               }
             ],
             "text": "Hungry."
+          },
+          {
+            "id": "dlg/kelda-stares",
+            "options": [
+              {
+                "label": "Walk away"
+              }
+            ],
+            "text": "(She sits down in front of the empty bench and stares at it.) Still hungry. Still empty."
+          },
+          {
+            "id": "dlg/kelda-later",
+            "options": [
+              {
+                "label": "Walk away"
+              }
+            ],
+            "text": "(She has tucked her feet in.) The cat will have the main course. Go and see to your boat."
           },
           {
             "id": "dlg/kelda-fire",

@@ -15,8 +15,8 @@ from marks import CASKS, LAMPS
 
 # An errand can be done until supper is served.
 BY_DAY = dict(forbids=["feast-begun"])
+MAREN = ("the harbour mistress, who keeps the guest list", "seat every guest for supper", "brisk, kind, always counting heads")
 BRANN = ("the bell-ringer", "one good ring tonight", "gives directions, all wrong")
-QUIET = {"announcement": "hidden"}
 STATIONS = {  # an assembly's own mark, and the clip it stands in from the start
     **{"lamp-%d" % n: (spot("lamp-%d" % n), "lamp", "rest") for n in LAMPS},
     "lamp-table": (spot("table", 2, 0, 0), "lamp", "rest"),
@@ -25,21 +25,24 @@ STATIONS = {  # an assembly's own mark, and the clip it stands in from the start
     "beam": (spot("lamp-room"), "beam", "gone")}
 
 
-def helper(id, name, where, doing, persona, texture, model="wide"):
-    """A townsperson by day. By night they are among the monsters, and `night.py` has them."""
-    return person(id, name, where, persona, {"ashore": [stands(where, doing, id + "-day")], "the-turn": GONE}, texture, model)
+def helper(id, name, where, doing, persona, finished, texture, model="wide"):
+    """A townsperson by day. `finished`: the flag their errand leaves, and what they say from then on: nobody asks twice. By night they are among the monsters, and `night.py` has them."""
+    done, words = finished
+    return person(id, name, where, persona, {"ashore": [stands(where, doing, id + "-day", forbids=[done]), stands(where, "done with it", [words], [done])],
+                                             "the-turn": GONE}, texture, model)
 
 
-def errand(id, goal, tasks, flagged, after_each=None, armed="first-lamp", done=()):
-    """An optional errand, and the flag it leaves for the night. One thing after another."""
+def errand(id, goal, tasks, flagged, after_each=None, armed=None, done=()):
+    """An optional errand, and the flag it leaves for the night. One thing after another. It is open from the landing on, and in the
+    book once the party has taken it up: its first step has no title."""
     for before, t in zip(tasks, tasks[1:]):
         t.setdefault("after", [before["id"]])
     return quest(id, 1, goal, tasks, armed, optional=True, done=[flag(flagged)] if flagged else done, opens=beat("opens", goal),
                  after_each=after_each)
 
 
-def ask(id, name, node, hint):
-    return task("talk-to", "ask-" + id, node, "Talk to " + name, hint, npc="npc/" + id,
+def ask(id, name, node):
+    return task("talk-to", "ask-" + id, node, npc="npc/" + id, look=HIDDEN,
                 told=beat("learns", name + " says what wants doing."), **BY_DAY)
 
 
@@ -117,7 +120,7 @@ def first_lamp():
             task("when", "try-the-cord", "square", "Use the lamp cord", "It hangs over the middle of the long table.",
                  condition="condition/cord-tried", after=["obj/hang-the-first-lamp"],
                  told=beat("learns", "One pull of its cord brings the lamp down."))],
-            "ashore", done=[flag("lamp-hung"), spawn("maren-at-table")], opens=beat("opens", "There is a lamp to hang."),
+            "ashore", done=[flag("lamp-hung")], opens=beat("opens", "There is a lamp to hang."),
             after_each={"hang-the-first-lamp": [up]}),
         "trigger": {"id": "trigger/cord", "at": "anchor/table-cord", "on": {"on": "use"}, "once": False,
                     "prop": prop("iron_chain[axis=y,waterlogged=false]"), **gate(["cord-hangs"], endings.WAYS),
@@ -133,13 +136,13 @@ TUNE = {1: 0.6, 2: 0.67, 3: 0.75, 4: 0.9, 5: 1.0}
 def street_lamps():
     places = {1: "quay", 2: "quay", 3: "street-8", 4: "street-6", 5: "street-5"}
     order = [5, 4, 3, 2, 1]  # down to the water, as Tove says
-    tasks = [ask("tove", "Tove", "street-3", "The lamplighter. On the main street, a little way down from the square.")]
+    tasks = [ask("tove", "Tove", "street-3")]
     each = {}
     for k, n in enumerate(order):
         tasks.append(use("raise-lamp-%d" % n, places[n], "winch-%d" % n, "grindstone[face=floor,facing=south]",
                          "Use the lamp winches" if not k else "Use the next lamp winch",
                          "Five of them, one at every lamp, down the main street to the quay.", "This lamp is up.", "A street lamp goes up.",
-                         "The winch of a street lamp.", look=SHOWN if not k else QUIET))
+                         "The winch of a street lamp."))
         at = "lamp-%d" % n
         each["raise-lamp-%d" % n] = [devices.up("lamp-%d" % n), steps(
             *rise("lamp-%d" % n, at, 0.05 * k), (rigs.RISE, [run("day/lamps/lit_%d" % n), sound("block.note_block.bell", at, 2.0, TUNE[n] * 1.2),
@@ -169,7 +172,7 @@ def barrels():
                           (20, [say("Hanne: And there they stay! Unless somebody pulls a wedge out. Don't you dare! Hahaha!")]))]}
     wedge = "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
     q = errand("the-barrels", "Roll the barrels up the hill with Hanne.", [
-        ask("hanne", "Hanne", "street-5", "She has the barrels. On the main street, by the smithy."),
+        ask("hanne", "Hanne", "street-5"),
         use("heave-1", "street-5", "heave-1", wedge, "Use the wedge by Hanne", "Pull it out, and the first barrel starts up the steps.",
             "These barrels have gone up.", "The first cask goes up the hill.", "The wedge under Hanne's barrels."),
         use("wedge-1", "street-4", "wedge-day-1", wedge, "Use the wedge up at the top", "At the top of the steps, under the barrel.", "Wedged tight.",
@@ -195,7 +198,7 @@ def weapons():
                                              {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 10})]
     return {
         "quest": errand("the-weapons", "Sharpen the old weapons with Torvald.", [
-            ask("torvald", "Torvald", "smithy", "The smith. In the smithy, half way down the main street."),
+            ask("torvald", "Torvald", "smithy"),
             task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Once to lay a blade on, and again to take it off while it sings. There are four.",
                  condition="condition/four-edges", told=beat("opens", "The old weapons are sharp."), **BY_DAY)],
             "weapons-sharp", {"ask-torvald": [flag("stone-turning")], "sharpen-the-weapons": [
@@ -221,7 +224,7 @@ def bell():
         (110, [say("All down the street, people stop, look up at the tower and smile.")]),
         (150, [say("Brann: One ring for dinner, one when it's over. Never the other way round!")]))]
     return [errand("the-bell", "Find the bell a rope, with Brann.", [
-        ask("brann", "Brann", "cathedral", "The bell-ringer. By the cathedral, next to the square."),
+        ask("brann", "Brann", "cathedral"),
         use("rope-locker", "chandler", "rope-locker", "beehive[facing=north,honey_level=0]", "Use the rope locker",
             "At the ship's chandler, half way down the main street. Brann says you can't miss it.", "Nothing in it but the note.", "The rope is not at the chandler's.", "The chandler's rope locker."),
         use("rain-barrel", "street-2", "rain-barrel", "water_cauldron[level=3]", "Use the rain barrel",
@@ -252,7 +255,7 @@ def dishes():
     smell = lambda a: [sound("block.smoker.smoke", a, 1.5, 1.0), puff("campfire_cosy_smoke", a, 6, (0.2, 0.3, 0.2), 0.01)]
     down = lambda d: [lays(d), clip("dish-" + d, "rest"), sound("block.decorated_pot.place", "table", 1.4, 1.1)]
     return errand("the-dishes", "Cook the side dishes with Sigurd.", [
-        ask("sigurd", "Sigurd", "bakery", "The cook. In the bakery, just below the square."),
+        ask("sigurd", "Sigurd", "bakery"),
         cook("chicken", "bakery-counter", "decorated_pot[cracked=false,facing=south,waterlogged=false]", "Use the roasting pot", "On the counter, in the bakery.", "The chicken is roasted."),
         lay("chicken", "mat-1", "bone", "The chicken"),
         cook("stew", "cook-stew", "water_cauldron[level=3]", "Use the stew pot", "In the bakery, by the window.", "The turnips are stewed."),
@@ -274,13 +277,12 @@ def oil():
     lit = [clip("beam", "turn"), sound("block.iron_door.open", "lens", 1.5, 0.6), sound("block.beacon.activate", "lens", 3.0, 0.8), steps(
         (30, [say("The light sweeps over the roofs, over the harbour, and out to sea.")]))]
     return errand("the-oil", "Carry oil up to the lighthouse.", [
-        use("take-the-oil", "quay", "oil-can", "decorated_pot[cracked=false,facing=south,waterlogged=false]", "Take the oil can",
-            "On the quay. The label says: \"For the lighthouse. My knees are bad. Thank you.\"", "The oil has gone to the lighthouse.", "The party takes the lighthouse's oil.", "Oil for the lighthouse."),
+        use("take-the-oil", "quay", "oil-can", "decorated_pot[cracked=false,facing=south,waterlogged=false]", None, None, "The oil has gone to the lighthouse.", "The party takes the lighthouse's oil.", "Oil for the lighthouse.", look=HIDDEN),
         use("fill-the-lighthouse", "lighthouse", "lamp-room", "lantern[hanging=false,waterlogged=false]", "Use the oil can on the great lamp",
             "Hold the oil can. The lamp is at the very top of the lighthouse.", "The lamp is full.", "The lighthouse lamp is filled.", "The great lamp. There is no oil in it.", "bucket", "Hold the oil can in your hand to fill it."),
         use("turn-the-lens", "lighthouse", "lens", "grindstone[face=floor,facing=east]", "Use the lens crank", "Beside the lamp.",
             "Round and round it goes.", "The lighthouse shines out to sea.", "The crank that turns the lens.")],
-        "oil-carried", {"take-the-oil": [*takes("oil"), sound("item.bucket.fill", "oil-can", 1.0, 0.8)],
+        "oil-carried", {"take-the-oil": [*takes("oil"), sound("item.bucket.fill", "oil-can", 1.0, 0.8), say("The label says: \"For the lighthouse. My knees are bad. Thank you.\"")],
                         "fill-the-lighthouse": [lays("oil"), sound("item.bucket.empty_lava", "lamp-room", 1.2, 1.0), puff("flame", ("lamp-room", 0, 1, 0), 30, (0.3, 0.3, 0.3), 0.02)],
                         "turn-the-lens": [devices.up("oil"), *lit]})
 
@@ -293,7 +295,7 @@ def part():
         "quests": [
             lamp["quest"], street_lamps(), barrels(), blades["quest"], *bell(), dishes(), oil(),
             quest("the-feast", 1, "Sit down to supper.", [
-                task("talk-to", "sit-down", "square", "Talk to Maren", "At the long table, whenever you want supper to begin.",
+                task("talk-to", "sit-down", "square", "Talk to Maren", "At the long table, whenever you like. Supper ends the day: what isn't done by then stays undone.",
                      npc="npc/maren-at-table", told=beat("opens", "The party sits down to supper.")), *rest],
                 "first-lamp", opens=beat("opens", "Supper is whenever the party likes."),
                 after_each={"sit-down": [
@@ -304,40 +306,51 @@ def part():
                      condition="condition/cord-pulled", needs=["tied"],
                      told=beat("survives", "The lamp comes down, the ropes burn through, and the party is loose."))],
                 "the-feast", opens=beat("learns", "The whole town means to serve the party for dinner."),
-                done=[table.FREE, run("day/face-out"), spawn("maren-at-table"), *night.begins()])],
+                done=[table.FREE, run("day/face-out"), spawn("maren-by-night"), walks("maren-by-night", "anchor/maren-seat", speed=0.2), *night.begins()])],
         "people": [
             person("maren-at-table", "Maren", at("maren-seat"),
-                   ("the harbour mistress, who keeps the guest list", "seat every guest for supper",
-                    "brisk, kind, always counting heads"), {
-                "the-lamps": [stands(at("maren-seat"), "laying the long table", "maren-table")],
+                   MAREN, {
+                "first-lamp": [stands(at("maren-seat"), "laying the long table", ["The winch is right there, by the table. Round it goes, until the lamp's all the way up."], forbids=["cord-hangs"]),
+                               stands(at("maren-seat"), "laying the long table", ["Go on, give that cord a tug. We always test it."], ["cord-hangs"])],
                 "the-feast": [stands(at("maren-seat"), "laying the long table", "maren-table")],
-                "the-turn": GONE,  # she is there at its end; the cat's quests, next in the list, open by day
-                "the-cats-nap": [stands(at("maren-seat"), "laying the long table", "maren-table")],
-                "the-cats-word": GONE,
-                "the-street": [stands(at("maren-seat"), "sitting by with her guest list; nobody can fight her",
-                                    ["Don't mind me, dear."])]}, "hedda", "slim", later=True),
+                "the-turn": GONE}, "hedda", "slim", later=True),
+            # out of the church, once the lamp is down: nobody sees her begin
+            person("maren-by-night", "Maren", at("maren-comes"), MAREN, {
+                # she is there at its end; the cat's quests, next in the list, open by day
+                **{q: [stands(at("maren-seat"), "sitting by with her guest list; nobody can fight her", ["Don't mind me, dear."])] for q in ("the-cats-nap", "the-street")}, "the-cats-word": GONE},
+                   "hedda", "slim", later=True, stays=at("maren-seat")),
             helper("tove", "Tove", at("node-street-3", 2, 0, 0), "winding lamp cord",
-                   ("the lamplighter", "see every lamp lit by dark", "cheerful, out of breath"), "sanna", "slim"),
+                   ("the lamplighter", "see every lamp lit by dark", "cheerful, out of breath"),
+                   ("lamps-hung", "All five! Now nobody can miss the way up, not even from the sea!"), "sanna", "slim"),
             helper("hanne", "Hanne", at("node-street-5", 1, 0, 0), "leaning on a barrel, laughing",
                    ("the ferryman's widow, strong as a horse", "get the drink up the hill", "laughs at everything"),
+                   ("barrels-up", "And there they stay! Unless somebody pulls a wedge out. Don't you dare! Hahaha!"),
                    "elin", "slim"),
             helper("torvald", "Torvald", at("node-smithy"), "holding a blade up to the light",
-                   ("the smith", "a good show of old iron", "soft-spoken, proud of an edge"), "torvald"),
+                   ("the smith", "a good show of old iron", "soft-spoken, proud of an edge"),
+                   ("weapons-sharp", "Look at that. You could shave a cloud."), "torvald"),
             # two bodies of one man: he is looking for the rope, and then he is wearing it
             person("brann", "Brann", at("node-cathedral", 2, 0, 0), BRANN, {
                 "ashore": [stands(at("node-cathedral", 2, 0, 0), "looking for a bell rope", "brann-day")], "the-rope": GONE}, "vidar"),
             person("brann-belted", "Brann", at("node-cathedral", 2, 0, 0), BRANN, {
-                       "the-rope": [stands(at("node-cathedral", 2, 0, 0), "looking for a bell rope, wearing one", "brann-belt")],
+                       "the-rope": [stands(at("node-cathedral", 2, 0, 0), "looking for a bell rope, wearing one", "brann-belt", forbids=["bell-mended"]),
+                                    stands(at("node-cathedral", 2, 0, 0), "listening to it", ["One ring for dinner, one when it's over. Never the other way round!"], ["bell-mended"])],
                        "the-turn": GONE}, "vidar", later=True),
             helper("sigurd", "Sigurd", at("node-bakery"), "cooking for fifty",
-                   ("the cook", "see everybody eat", "\"Have some more!\""), "oskar")],
+                   ("the cook", "see everybody eat", "\"Have some more!\""),
+                   ("dishes-cooked", "Me? No, no, I'm saving room."), "oskar")],
         "dialogues": [
             talk("maren-at-table",
                  node("maren-table", "Sit down whenever you're ready! If there's something you'd still like to finish, off you go, I'll keep your "
                       "places. We have a guest of honour tonight, you know.",
-                      option("We're ready for supper.", "sit-down", "Once supper begins, the errands are over."),
+                      option("We're ready for supper.", next="maren-supper"), option("Where do I find everybody?", next="maren-list"),
                       option("A guest of honour?", next="maren-guest")),
+                 node("maren-supper", "All here? Then hear me first. Once we sit down, the day is over, and whatever isn't done by then stays undone.",
+                      option("Let's eat.", "sit-down", "Once supper begins, the errands are over."), option("Not yet.")),
+                 node("maren-list", "Sigurd is in the bakery, just below the square. Tove is further down the street, under her lamps. Half way down is the "
+                      "smithy: Torvald inside, Hanne outside with her barrels. Brann is at the cathedral. And the lighthouse has its oil can standing on the quay, by the wall."),
                  node("maren-guest", "Oh, look at you, blushing! Every year they ask, and every year they blush.")),
+            talk("maren-by-night", node("maren-night", "Don't mind me, dear.")),
             talk("tove", node("tove-day", "Are you the helpers? Oh, good! Five lamps, all the way down to the water! There's a "
                               "winch at every one. You wind, up it goes, and on to the next. I've only got the two legs!",
                               option("Leave them to us.", "ask-tove"))),
@@ -361,7 +374,9 @@ def part():
                  node("sigurd-fish", "Fish? ...Have some more!"))],
         "conditions": [{"id": "condition/" + f, "subject": "party", "test": [flag_set(f)]} for f in ("cord-tried", "cord-pulled")]
         + [blades["condition"], *lost, *evening["conditions"]],
-        "triggers": [lamp["trigger"], *blades["triggers"], *back],
+        "triggers": [lamp["trigger"], *blades["triggers"], *back,
+                     # what the day will move is set out as the party lands, up in the square and down the street
+                     {"id": "trigger/the-day-is-set-out", "at": "anchor/node-quay", "on": {"on": "approach", "range": 12}, "once": True, "effects": STANDS}],
         "plays": [blades["play"]],
         "actors": faces.actors("table"),
         "assemblies": [{"id": "assembly/" + n, "rig": "rig/%s-%s" % (NAME, rig), "at": where, "facing": "south", "initial": first,
@@ -372,4 +387,4 @@ def part():
         "shops": [night.guest_list("first-fire", "list-square", ["first-fire-lit"])]}
 
 
-STANDS = [built(n) for n in STATIONS]  # what the first beat sets standing in the town
+STANDS = [built(n) for n in STATIONS]
