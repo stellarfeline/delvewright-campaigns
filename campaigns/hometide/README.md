@@ -21,7 +21,7 @@ Kelderby is a harbour town with one main street. It climbs in steps from the qua
 
 ![Maren on the quay with her list, four guests walking up to her](media/quay.jpg)
 
-*Maren meets you with her guest list. You’re on it. So is the work.*
+*You're on the list. So is the work.*
 
 Maren meets you on the quay with her guest list and gives you a lamp to hang. After that the day is yours:
 
@@ -60,7 +60,7 @@ Do all of it, or some, or none, in any order. Then go and find Maren, and sit do
 
 ![The bay late in the day, lamps lit along the shore](media/evening.jpg)
 
-*The bay, late in the day. The lamps are up. You’ll know which ones are yours.*
+*The bay, late in the day. The lamps are up. You'll know which ones are yours.*
 
 One command and the town is up. Then, in the Minecraft Java client at the version named above: Multiplayer → Direct Connect → `localhost:25565`.
 
