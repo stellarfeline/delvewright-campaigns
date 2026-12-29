@@ -1,110 +1,110 @@
 # The edge of the ground it means.
-execute rotated ~ 0 positioned ^-4.4 ^1 ^1.83 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-3.81 ^1 ^1.77 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-3.25 ^1 ^1.58 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-2.74 ^1 ^1.29 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-2.3 ^1 ^0.89 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.95 ^1 ^0.41 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.71 ^1 ^-0.13 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.59 ^1 ^-0.7 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.59 ^1 ^-1.3 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.71 ^1 ^-1.87 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.95 ^1 ^-2.41 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-2.3 ^1 ^-2.89 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.5 ^1 ^-2.89 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.85 ^1 ^-2.41 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-7.09 ^1 ^-1.87 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-7.21 ^1 ^-1.3 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-7.21 ^1 ^-0.7 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-7.09 ^1 ^-0.13 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.85 ^1 ^0.41 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.5 ^1 ^0.89 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.06 ^1 ^1.29 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-5.55 ^1 ^1.58 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-4.99 ^1 ^1.77 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^4.4 ^1 ^1.83 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^4.99 ^1 ^1.77 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^5.55 ^1 ^1.58 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.06 ^1 ^1.29 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.5 ^1 ^0.89 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.85 ^1 ^0.41 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^7.09 ^1 ^-0.13 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^7.21 ^1 ^-0.7 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^7.21 ^1 ^-1.3 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^7.09 ^1 ^-1.87 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.85 ^1 ^-2.41 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.5 ^1 ^-2.89 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^2.3 ^1 ^-2.89 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.95 ^1 ^-2.41 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.71 ^1 ^-1.87 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.59 ^1 ^-1.3 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.59 ^1 ^-0.7 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.71 ^1 ^-0.13 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.95 ^1 ^0.41 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^2.3 ^1 ^0.89 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^2.74 ^1 ^1.29 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^3.25 ^1 ^1.58 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^3.81 ^1 ^1.77 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-2.03 ^1 ^-3.22 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.64 ^1 ^-3.68 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.34 ^1 ^-4.19 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.14 ^1 ^-4.76 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.06 ^1 ^-5.35 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.09 ^1 ^-5.95 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-3.31 ^1 ^-8.52 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-3.9 ^1 ^-8.63 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-4.5 ^1 ^-8.63 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-5.09 ^1 ^-8.52 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-5.64 ^1 ^-8.3 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.14 ^1 ^-7.97 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.58 ^1 ^-7.56 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.92 ^1 ^-7.07 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-7.17 ^1 ^-6.53 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-7.31 ^1 ^-5.95 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-7.34 ^1 ^-5.35 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-7.26 ^1 ^-4.76 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-7.06 ^1 ^-4.19 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.76 ^1 ^-3.68 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-6.37 ^1 ^-3.22 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.37 ^1 ^-3.22 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.76 ^1 ^-3.68 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^7.06 ^1 ^-4.19 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^7.26 ^1 ^-4.76 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^7.34 ^1 ^-5.35 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^7.31 ^1 ^-5.95 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^7.17 ^1 ^-6.53 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.92 ^1 ^-7.07 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.58 ^1 ^-7.56 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^6.14 ^1 ^-7.97 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^5.64 ^1 ^-8.3 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^5.09 ^1 ^-8.52 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^4.5 ^1 ^-8.63 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^3.9 ^1 ^-8.63 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^3.31 ^1 ^-8.52 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.09 ^1 ^-5.95 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.06 ^1 ^-5.35 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.14 ^1 ^-4.76 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.34 ^1 ^-4.19 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.64 ^1 ^-3.68 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^2.03 ^1 ^-3.22 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^0 ^1 ^-5.86 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^0.6 ^1 ^-5.91 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^3.14 ^1 ^-8.85 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^3.11 ^1 ^-9.45 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^2.97 ^1 ^-10.03 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^2.72 ^1 ^-10.57 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^2.38 ^1 ^-11.06 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.94 ^1 ^-11.47 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^1.44 ^1 ^-11.8 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^0.89 ^1 ^-12.02 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^0.3 ^1 ^-12.13 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-0.3 ^1 ^-12.13 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-0.89 ^1 ^-12.02 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.44 ^1 ^-11.8 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-1.94 ^1 ^-11.47 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-2.38 ^1 ^-11.06 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-2.72 ^1 ^-10.57 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-2.97 ^1 ^-10.03 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-3.11 ^1 ^-9.45 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-3.14 ^1 ^-8.85 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
-execute rotated ~ 0 positioned ^-0.6 ^1 ^-5.91 run particle minecraft:dust{color:[0.45,0.9,0.85],scale:1.8} ~ ~-0.8 ~ 0.04 0.02 0.04 0 2 force
+execute rotated ~ 0 positioned ^-4.4 ^ ^1.83 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-3.81 ^ ^1.77 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-3.25 ^ ^1.58 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-2.74 ^ ^1.29 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-2.3 ^ ^0.89 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.95 ^ ^0.41 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.71 ^ ^-0.13 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.59 ^ ^-0.7 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.59 ^ ^-1.3 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.71 ^ ^-1.87 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.95 ^ ^-2.41 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-2.3 ^ ^-2.89 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.5 ^ ^-2.89 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.85 ^ ^-2.41 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-7.09 ^ ^-1.87 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-7.21 ^ ^-1.3 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-7.21 ^ ^-0.7 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-7.09 ^ ^-0.13 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.85 ^ ^0.41 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.5 ^ ^0.89 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.06 ^ ^1.29 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-5.55 ^ ^1.58 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-4.99 ^ ^1.77 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^4.4 ^ ^1.83 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^4.99 ^ ^1.77 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^5.55 ^ ^1.58 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.06 ^ ^1.29 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.5 ^ ^0.89 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.85 ^ ^0.41 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^7.09 ^ ^-0.13 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^7.21 ^ ^-0.7 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^7.21 ^ ^-1.3 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^7.09 ^ ^-1.87 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.85 ^ ^-2.41 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.5 ^ ^-2.89 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^2.3 ^ ^-2.89 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.95 ^ ^-2.41 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.71 ^ ^-1.87 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.59 ^ ^-1.3 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.59 ^ ^-0.7 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.71 ^ ^-0.13 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.95 ^ ^0.41 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^2.3 ^ ^0.89 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^2.74 ^ ^1.29 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^3.25 ^ ^1.58 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^3.81 ^ ^1.77 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-2.03 ^ ^-3.22 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.64 ^ ^-3.68 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.34 ^ ^-4.19 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.14 ^ ^-4.76 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.06 ^ ^-5.35 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.09 ^ ^-5.95 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-3.31 ^ ^-8.52 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-3.9 ^ ^-8.63 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-4.5 ^ ^-8.63 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-5.09 ^ ^-8.52 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-5.64 ^ ^-8.3 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.14 ^ ^-7.97 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.58 ^ ^-7.56 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.92 ^ ^-7.07 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-7.17 ^ ^-6.53 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-7.31 ^ ^-5.95 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-7.34 ^ ^-5.35 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-7.26 ^ ^-4.76 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-7.06 ^ ^-4.19 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.76 ^ ^-3.68 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-6.37 ^ ^-3.22 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.37 ^ ^-3.22 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.76 ^ ^-3.68 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^7.06 ^ ^-4.19 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^7.26 ^ ^-4.76 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^7.34 ^ ^-5.35 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^7.31 ^ ^-5.95 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^7.17 ^ ^-6.53 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.92 ^ ^-7.07 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.58 ^ ^-7.56 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^6.14 ^ ^-7.97 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^5.64 ^ ^-8.3 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^5.09 ^ ^-8.52 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^4.5 ^ ^-8.63 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^3.9 ^ ^-8.63 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^3.31 ^ ^-8.52 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.09 ^ ^-5.95 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.06 ^ ^-5.35 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.14 ^ ^-4.76 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.34 ^ ^-4.19 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.64 ^ ^-3.68 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^2.03 ^ ^-3.22 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^0 ^ ^-5.86 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^0.6 ^ ^-5.91 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^3.14 ^ ^-8.85 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^3.11 ^ ^-9.45 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^2.97 ^ ^-10.03 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^2.72 ^ ^-10.57 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^2.38 ^ ^-11.06 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.94 ^ ^-11.47 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^1.44 ^ ^-11.8 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^0.89 ^ ^-12.02 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^0.3 ^ ^-12.13 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-0.3 ^ ^-12.13 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-0.89 ^ ^-12.02 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.44 ^ ^-11.8 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-1.94 ^ ^-11.47 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-2.38 ^ ^-11.06 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-2.72 ^ ^-10.57 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-2.97 ^ ^-10.03 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-3.11 ^ ^-9.45 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-3.14 ^ ^-8.85 run function {{own:night/guest/mark_at}}
+execute rotated ~ 0 positioned ^-0.6 ^ ^-5.91 run function {{own:night/guest/mark_at}}
