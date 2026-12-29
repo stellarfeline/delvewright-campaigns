@@ -525,7 +525,8 @@ jobs:
           # so a storybook a pull request admits is one this step accepts.
           python3 tools/release-notes.py render \
             --dir "$LEVEL_DIR" --image "$IMAGE" --version "$VERSION" \
-            --has-pack "$HAS_PACK" --prerelease "$PRERELEASE" > notes.md
+            --has-pack "$HAS_PACK" --prerelease "$PRERELEASE" \
+            --repository "$GITHUB_REPOSITORY" --tag "$TAG" > notes.md
           cat notes.md
           # The Release is named for the delve, not for its directory; a
           # reference level's title says so (`campaign_tags.py title`).
