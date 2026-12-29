@@ -71,7 +71,7 @@ The town on the day of the festival, from the boat to the table.
 
 ![Spoiler picture 5](media/spoilers/05.jpg)
 
-*Torvald, Hanne and the neighbours. They were all smiling this afternoon, too.*
+*Torvald, Hanne and the neighbours. You said hello to them this afternoon.*
 
 ![Spoiler picture 6](media/spoilers/06.jpg)
 
