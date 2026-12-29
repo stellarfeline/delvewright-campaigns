@@ -119,7 +119,7 @@ def first_lamp():
                  answers={"not_yet": "The winch of the lamp over the long table.", "done": "The lamp is up."},
                  told=beat("opens", "A lamp hangs over the long table, tied off by the party.")),
             task("when", "try-the-cord", "square", "Use the lamp cord", "It hangs over the middle of the long table.",
-                 condition="condition/cord-tried", after=["obj/hang-the-first-lamp"],
+                 condition="condition/cord-tried", where={"anchor": "anchor/table-cord"}, after=["obj/hang-the-first-lamp"],
                  told=beat("learns", "One pull of its cord brings the lamp down."))],
             "ashore", done=[flag("lamp-hung")], opens=beat("opens", "There is a lamp to hang."),
             after_each={"hang-the-first-lamp": [up]}),
@@ -199,13 +199,13 @@ def weapons():
     # is a button, pressed as it stands, and does the same. Either answers the party; the play works the treadle.
     turning = {"on": {"on": "use"}, "once": False, "audience": "presser", "answers": {"not_yet": "Torvald's grindstone."}, "effects": [dict(run("day/whet/press"), audience="actor")],
                **gate(["stone-turning"], ["blades-sharp", "feast-begun"])}
-    presses = [s for item in ("copper_spear", "copper_axe", "copper_sword", "copper_hoe") for s in ({"do": "hold", "item": "minecraft:" + item}, {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 52},
-                                             {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 14})]
+    # No item is named: a function hands them out, and what a play names is the story's own to give.
+    presses = [s for _ in range(4) for s in ({"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 52}, {"do": "use-block", "at": "anchor/treadle"}, {"do": "wait", "ticks": 14})]
     return {
         "quest": errand("the-weapons", "Sharpen the old weapons with Torvald.", [
             ask("torvald", "Torvald", "smithy"),
-            task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Hold one of the old blades and lay it on. Take it off while it sings. There are four.",
-                 condition="condition/four-edges", told=beat("opens", "The old weapons are sharp."), **BY_DAY),
+            task("when", "sharpen-the-weapons", "smithy", "Use the grindstone", "Lay one of the old blades on. Take it off while it sings. There are four.",
+                 condition="condition/four-edges", where={"anchor": "anchor/forge-anvil"}, told=beat("opens", "The old weapons are sharp."), **BY_DAY),
             task("talk-to", "hand-them-back", "smithy", "Give the blades back to Torvald", "He is there in the smithy, waiting to see them.", npc="npc/torvald",
                  told=beat("opens", "Torvald has his weapons back."), **BY_DAY)],
             "weapons-sharp", {"ask-torvald": [run("day/whet/out"), flag("stone-turning")], "sharpen-the-weapons": [flag("blades-sharp")], "hand-them-back": [
@@ -312,7 +312,7 @@ def part():
                     *(leave(h) for h in ("tove", "hanne", "torvald", "brann", "brann-belted", "sigurd")), *turn.supper()], **each}),
             quest("the-turn", 2, "Pull the cord, and get off the table.", [
                 task("when", "pull-the-cord", "square", "Use the lamp cord", "It hangs down right over your head.",
-                     condition="condition/cord-pulled", needs=["tied"],
+                     condition="condition/cord-pulled", where={"anchor": "anchor/table-cord"}, needs=["tied"],
                      told=beat("survives", "The lamp comes down, the ropes burn through, and the party is loose."))],
                 "the-feast", opens=beat("learns", "The whole town means to serve the party for dinner."),
                 done=[table.FREE, run("day/face-out"), *night.begins()])],
@@ -391,5 +391,5 @@ def part():
         "shops": [night.guest_list("first-fire", "list-square", ["first-fire-lit"])]}
 
 
-STANDS = [*(built(n) for n in STATIONS), *(run("night/wedge/out_%d" % n) for n in CASKS),
+STANDS = [*(built(n) for n in STATIONS), *(devices.no_wedge(n) for n in CASKS),
           *({"type": "set-block", "anchor": "anchor/mat-%d" % n, "block": "minecraft:air"} for n in (1, 2, 3))]

@@ -30,7 +30,7 @@ execute if entity @p[gamemode=adventure] run scoreboard players operation near h
 # Everybody is far off: now and then it runs.
 scoreboard players set rush ht_night 0
 scoreboard players add rushes ht_night 1
-execute if score rushes ht_night matches 7.. if score near ht_night matches 81..2500 if score hold ht_night matches ..0 run function {{own:night/guest/rushes}}
+execute if score rushes ht_night matches 7.. if score near ht_night matches 81..2500 unless score hold ht_night matches 1.. run function {{own:night/guest/rushes}}
 scoreboard players add lost ht_night 1
 execute if score near ht_night < was ht_night run scoreboard players set lost ht_night 0
 execute if entity @a[distance=..8,gamemode=adventure] run scoreboard players set lost ht_night 0

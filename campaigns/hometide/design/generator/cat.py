@@ -11,6 +11,7 @@ gives: her steps may be done in any order beside the day's and the night's, and 
 there are say how far she has got, for what she says to who asks her again."""
 import bisect, json, math, os
 import stagecraft as sc
+import tells
 from acts import *
 from catscene import scene as breakfast
 from catscene.lines import t
@@ -45,6 +46,7 @@ ANOTHER = t("(She looks over the edge at what fell, and pats the bench again.) N
 ONE_MORE = t("(Two things on the ground. She is looking at the bench, not at them.) One more, then. The cat has time.",
              "（地上两样了，她一眼也不看，只看凳子。）那就再来一样。猫有的是工夫。")
 YOU_DO_IT = t("(She scratches at the door, and looks round.) This door won't mind the cat. You do it.", "（她挠了两下门，回头看你。）这门不听猫的。你来。")
+TOO_SOON = t("The cat isn't here yet. Wait for her, then open it.", "猫还没到呢。等她来了再开。")
 DRAUGHT = t("(She considers the door.) Open, there is a draught. Shut, it is stuffy.", "（她琢磨着那扇门。）开着有风。关上又闷。")
 AGAIN = t("(She looks through the door, and past it.) Shut it and open it again. It may be better in there.", "（她朝门里看看，又看看别处。）关上，再开一回。兴许里头就不一样了。")
 NOT_YET = t("(The stone is warm. She has shut her eyes.) Not now. When it gets dark, and cold.", "（石头晒得正暖，她眯着眼。）这会儿不用。等天黑了，凉了再说。")
@@ -158,6 +160,7 @@ def functions():
             "execute %s run %s" % (score("wants", SUPPER), count("refused", 1)), count("bench", 0))
     push.save()
     sc.write("kelda/door", [count("door", 1, "add")])
+    sc.write("kelda/too_soon", [sc.placed(tells.cue("too-soon", TOO_SOON, sc.MARKS["cooper"]["cat-door"][0], 9), "cat-door")])
     cloth = [sc.placed("setblock ~%d ~ ~%d minecraft:red_carpet keep" % (x, z), "cat-blanket") for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z]
     sc.write("kelda/spread", ["# Two blocks and a half each way, and not a crease in it."] + cloth)
 
@@ -290,11 +293,15 @@ def door():
     shut = 'if block {{pos:anchor/cat-door}} minecraft:oak_door[open=%s]'
     wanted = score("wants", OPENING)
     return ([{"id": "condition/door-opened-for-her", "subject": "party", "test": [wanted, shut % "true"]},
+             {"id": "condition/door-opened-too-soon", "subject": "party", "test": [flag_set("sheet-down"), score("wants", OPENING).replace("if ", "unless ", 1), score("door", "3..").replace("if ", "unless ", 1), shut % "true"],
+              "note": "Whoever ran ahead of her: it does not count before she is there, and they are told so."},
              {"id": "condition/door-shut-on-her", "subject": "party", "test": [wanted, shut % "false", score("door", "1..")]},
              {"id": "condition/door-three-times", "subject": "party", "test": [score("door", "3..")],
               "note": "content/function/day/kelda/door counts it, each time the door opens."}],
             [{"id": "trigger/door-opened-for-her", "on": {"on": "when", "condition": "condition/door-opened-for-her"}, "once": False,
               "effects": [run("day/kelda/door"), face(("cat-door", 0, 0, -3)), steps((26, [face("watch")]), (50, [face(("cat-door", 5, 0, 5))]))]},
+             {"id": "trigger/door-opened-too-soon", "on": {"on": "when", "condition": "condition/door-opened-too-soon"}, "once": False,
+              "effects": [run("day/kelda/too_soon")]},
              {"id": "trigger/door-shut-on-her", "on": {"on": "when", "condition": "condition/door-shut-on-her"}, "once": False,
               "effects": [face(("cat-door",)), steps((14, [voice("stray_ambient", "cat-door")]))]}],
             {"id": "play/the-door-three-times", "given": gate(["sheet-down"]),

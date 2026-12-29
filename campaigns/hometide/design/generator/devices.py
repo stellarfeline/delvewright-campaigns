@@ -99,7 +99,11 @@ WEDGE = "spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false
 
 def wedge(n):
     """The barrel stands, and its wedge under it: by day as each is rolled up, by night whenever the party has rested."""
-    return run("night/wedge/in_%d" % n)
+    return {"type": "set-block", "anchor": "anchor/wedge-%d" % n, "block": "minecraft:" + WEDGE}
+
+
+def no_wedge(n):
+    return {"type": "set-block", "anchor": "anchor/wedge-%d" % n, "block": "minecraft:air"}
 
 
 def cask(n):
@@ -117,7 +121,7 @@ def cask(n):
     foot = "roll-%s-%d" % (side, len(ROLLS[side]) - 1)
     rows.append((rigs.TICKS[n]["roll"], [sound("entity.zombie.break_wooden_door", foot, 1.5, 0.9), run("night/staves_" + side),
                                          puff("splash", foot, 60, (1.5, 0.3, 1.0))]))
-    return device("let-go-" + a, "wedge-%d" % n, WEDGE, "That barrel is heavier than you are.", a, [run("night/wedge/out_%d" % n), steps(*rows)])
+    return device("let-go-" + a, "wedge-%d" % n, WEDGE, "That barrel is heavier than you are.", a, [no_wedge(n), steps(*rows)])
 
 
 DAZED = ["nave", "stair"]
@@ -156,9 +160,6 @@ def functions():
         write("up/" + k.replace("-", "_"), "scoreboard objectives add %s dummy" % S, "scoreboard players set up-%s %s 1" % (k, S))
     for n in LAMPS:
         write("lamps/out_%d" % n, "execute positioned {{pos:anchor/lamp-%d}} run setblock ~ ~4 ~ minecraft:air" % n)
-    for n in CASKS:
-        write("wedge/in_%d" % n, "execute positioned {{pos:anchor/wedge-%d}} run setblock ~ ~ ~ minecraft:%s" % (n, WEDGE))
-        write("wedge/out_%d" % n, "execute positioned {{pos:anchor/wedge-%d}} run setblock ~ ~ ~ minecraft:air" % n)
     for side, rows in ROLLS.items():
         write("staves_" + side, 'execute positioned {{pos:anchor/roll-%s-%d}} run particle minecraft:block{block_state:"minecraft:barrel"} '
               "~ ~ ~ 1.4 0.7 0.7 0.05 140 force" % (side, len(rows) - 1))

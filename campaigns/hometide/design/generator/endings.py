@@ -177,7 +177,8 @@ def part():
     return {
         "quests": [quest(FINALE, 3, "End the evening.", [
             task("when", "call-it-a-night", "quay", "Decide how the evening ends", "Three ways: board the boat, take the chairs on the quay, or do nothing until it gets up.",
-                 condition="condition/evening-over", needs=["may-end"], told=beat("survives", "The evening is over."))],
+                 condition="condition/evening-over",
+                 where=[{"when": gate(state=[eq("year-later", 1)]), "anchor": "anchor/later-guest"}, {"anchor": "anchor/guest-stand"}], needs=["may-end"], told=beat("survives", "The evening is over."))],
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
             done=[when(complete(n), [closes(n)]) for n in BAD])],
         "shops": [newcomer()],

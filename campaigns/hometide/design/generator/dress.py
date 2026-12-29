@@ -335,6 +335,10 @@ def harbour(t):
     for x, z, top in bar():
         for y in range(floor(t, x, z) + 1, min(top, SEA - 1) + 1):
             t.put(x, y, z, "sandstone" if y < top - 1 else silt(x, z))
+    # the deep corner east of the slip: sand has drifted up under the quay, so whoever goes over the edge stands where a hand still reaches them
+    for x in range(147, 151):
+        for y in range(floor(t, x, 474) + 1, 60):
+            t.put(x, y, 474, "sandstone" if y < 59 else silt(x, 474))
 
 
 def silt(x, z):

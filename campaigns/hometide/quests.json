@@ -1159,6 +1159,17 @@
         ]
       },
       {
+        "id": "condition/door-opened-too-soon",
+        "note": "Whoever ran ahead of her: it does not count before she is there, and they are told so.",
+        "subject": "party",
+        "test": [
+          "if score {{score:flag/sheet-down}} matches 1",
+          "unless score kelda-wants ht_day matches 1",
+          "unless score kelda-door ht_day matches 3..",
+          "if block {{pos:anchor/cat-door}} minecraft:oak_door[open=true]"
+        ]
+      },
+      {
         "id": "condition/door-shut-on-her",
         "subject": "party",
         "test": [
@@ -1273,24 +1284,156 @@
         ]
       },
       {
-        "id": "condition/rack-theirs",
+        "id": "condition/rack-theirs-1",
         "subject": "player",
         "test": [
-          "if score @s ht_rack matches 1"
+          "unless items entity @s container.* minecraft:iron_spear",
+          "unless items entity @s weapon.offhand minecraft:iron_spear",
+          "unless items entity @s player.cursor minecraft:iron_spear",
+          "unless entity @e[type=minecraft:item,tag=!dw_fixture,x=126,y=85,z=250,distance=..6,nbt={Item:{id:\"minecraft:iron_spear\"}}]"
         ]
       },
       {
-        "id": "condition/rack-taken",
+        "id": "condition/rack-lies-1",
         "subject": "player",
         "test": [
-          "if score @s ht_rack matches 0"
+          "unless items entity @s container.* minecraft:iron_spear",
+          "unless items entity @s weapon.offhand minecraft:iron_spear",
+          "unless items entity @s player.cursor minecraft:iron_spear",
+          "if entity @e[type=minecraft:item,tag=!dw_fixture,x=126,y=85,z=250,distance=..6,nbt={Item:{id:\"minecraft:iron_spear\"}}]"
         ]
       },
       {
-        "id": "condition/rack-short",
+        "id": "condition/rack-taken-1",
         "subject": "player",
         "test": [
-          "if score @s ht_rack matches 2"
+          "if items entity @s container.* minecraft:iron_spear"
+        ]
+      },
+      {
+        "id": "condition/rack-held-1",
+        "subject": "player",
+        "test": [
+          "if items entity @s weapon.offhand minecraft:iron_spear"
+        ]
+      },
+      {
+        "id": "condition/rack-theirs-2",
+        "subject": "player",
+        "test": [
+          "unless items entity @s container.* minecraft:iron_axe",
+          "unless items entity @s weapon.offhand minecraft:iron_axe",
+          "unless items entity @s player.cursor minecraft:iron_axe",
+          "unless entity @e[type=minecraft:item,tag=!dw_fixture,x=127,y=85,z=250,distance=..6,nbt={Item:{id:\"minecraft:iron_axe\"}}]"
+        ]
+      },
+      {
+        "id": "condition/rack-lies-2",
+        "subject": "player",
+        "test": [
+          "unless items entity @s container.* minecraft:iron_axe",
+          "unless items entity @s weapon.offhand minecraft:iron_axe",
+          "unless items entity @s player.cursor minecraft:iron_axe",
+          "if entity @e[type=minecraft:item,tag=!dw_fixture,x=127,y=85,z=250,distance=..6,nbt={Item:{id:\"minecraft:iron_axe\"}}]"
+        ]
+      },
+      {
+        "id": "condition/rack-taken-2",
+        "subject": "player",
+        "test": [
+          "if items entity @s container.* minecraft:iron_axe"
+        ]
+      },
+      {
+        "id": "condition/rack-held-2",
+        "subject": "player",
+        "test": [
+          "if items entity @s weapon.offhand minecraft:iron_axe"
+        ]
+      },
+      {
+        "id": "condition/rack-theirs-3",
+        "subject": "player",
+        "test": [
+          "unless items entity @s container.* minecraft:iron_sword",
+          "unless items entity @s weapon.offhand minecraft:iron_sword",
+          "unless items entity @s player.cursor minecraft:iron_sword",
+          "unless entity @e[type=minecraft:item,tag=!dw_fixture,x=128,y=85,z=250,distance=..6,nbt={Item:{id:\"minecraft:iron_sword\"}}]"
+        ]
+      },
+      {
+        "id": "condition/rack-lies-3",
+        "subject": "player",
+        "test": [
+          "unless items entity @s container.* minecraft:iron_sword",
+          "unless items entity @s weapon.offhand minecraft:iron_sword",
+          "unless items entity @s player.cursor minecraft:iron_sword",
+          "if entity @e[type=minecraft:item,tag=!dw_fixture,x=128,y=85,z=250,distance=..6,nbt={Item:{id:\"minecraft:iron_sword\"}}]"
+        ]
+      },
+      {
+        "id": "condition/rack-taken-3",
+        "subject": "player",
+        "test": [
+          "if items entity @s container.* minecraft:iron_sword"
+        ]
+      },
+      {
+        "id": "condition/rack-held-3",
+        "subject": "player",
+        "test": [
+          "if items entity @s weapon.offhand minecraft:iron_sword"
+        ]
+      },
+      {
+        "id": "condition/rack-theirs-4",
+        "subject": "player",
+        "test": [
+          "unless items entity @s container.* minecraft:crossbow",
+          "unless items entity @s weapon.offhand minecraft:crossbow",
+          "unless items entity @s player.cursor minecraft:crossbow",
+          "unless entity @e[type=minecraft:item,tag=!dw_fixture,x=129,y=85,z=250,distance=..6,nbt={Item:{id:\"minecraft:crossbow\"}}]"
+        ]
+      },
+      {
+        "id": "condition/rack-lies-4",
+        "subject": "player",
+        "test": [
+          "unless items entity @s container.* minecraft:crossbow",
+          "unless items entity @s weapon.offhand minecraft:crossbow",
+          "unless items entity @s player.cursor minecraft:crossbow",
+          "if entity @e[type=minecraft:item,tag=!dw_fixture,x=129,y=85,z=250,distance=..6,nbt={Item:{id:\"minecraft:crossbow\"}}]"
+        ]
+      },
+      {
+        "id": "condition/rack-taken-4",
+        "subject": "player",
+        "test": [
+          "if items entity @s container.* minecraft:crossbow"
+        ]
+      },
+      {
+        "id": "condition/rack-held-4",
+        "subject": "player",
+        "test": [
+          "if items entity @s weapon.offhand minecraft:crossbow"
+        ]
+      },
+      {
+        "id": "condition/rack-short-4",
+        "subject": "player",
+        "test": [
+          "if items entity @s container.* minecraft:crossbow",
+          "unless items entity @s container.* minecraft:arrow",
+          "unless items entity @s weapon.offhand minecraft:arrow"
+        ]
+      },
+      {
+        "id": "condition/rack-shortheld-4",
+        "subject": "player",
+        "test": [
+          "if items entity @s weapon.offhand minecraft:crossbow",
+          "unless items entity @s container.* minecraft:arrow"
         ]
       },
       {
@@ -1931,11 +2074,19 @@
         ]
       },
       {
-        "id": "condition/guest-braces",
+        "id": "condition/guest-braces-1",
         "subject": "party",
         "test": [
           "if score {{score:state/guest}} matches 3",
           "if score brace ht_night matches 1"
+        ]
+      },
+      {
+        "id": "condition/guest-braces-2",
+        "subject": "party",
+        "test": [
+          "if score {{score:state/guest}} matches 3",
+          "if score brace ht_night matches 2"
         ]
       },
       {
@@ -2218,11 +2369,11 @@
         ]
       },
       {
-        "id": "condition/tell-whet-hold",
-        "note": "Cued by content/function/tell/whet_hold.",
+        "id": "condition/tell-whet-none",
+        "note": "Cued by content/function/tell/whet_none.",
         "subject": "player",
         "test": [
-          "if score whet-hold ht_tell matches 1",
+          "if score whet-none ht_tell matches 1",
           "if entity @s[x=113,y=74,z=355,distance=..12]"
         ]
       },
@@ -2287,6 +2438,15 @@
         "test": [
           "if score whet-edge-4 ht_tell matches 1",
           "if entity @s[x=113,y=74,z=355,distance=..12]"
+        ]
+      },
+      {
+        "id": "condition/tell-too-soon",
+        "note": "Cued by content/function/tell/too_soon.",
+        "subject": "player",
+        "test": [
+          "if score too-soon ht_tell matches 1",
+          "if entity @s[x=144,y=72,z=380,distance=..9]"
         ]
       },
       {
@@ -2409,8 +2569,20 @@
         "note": "Four times: a blade on the stone, taken off while it sings (40 to 79 ticks after).",
         "steps": [
           {
-            "do": "hold",
-            "item": "minecraft:copper_spear"
+            "at": "anchor/treadle",
+            "do": "use-block"
+          },
+          {
+            "do": "wait",
+            "ticks": 52
+          },
+          {
+            "at": "anchor/treadle",
+            "do": "use-block"
+          },
+          {
+            "do": "wait",
+            "ticks": 14
           },
           {
             "at": "anchor/treadle",
@@ -2429,10 +2601,6 @@
             "ticks": 14
           },
           {
-            "do": "hold",
-            "item": "minecraft:copper_axe"
-          },
-          {
             "at": "anchor/treadle",
             "do": "use-block"
           },
@@ -2447,30 +2615,6 @@
           {
             "do": "wait",
             "ticks": 14
-          },
-          {
-            "do": "hold",
-            "item": "minecraft:copper_sword"
-          },
-          {
-            "at": "anchor/treadle",
-            "do": "use-block"
-          },
-          {
-            "do": "wait",
-            "ticks": 52
-          },
-          {
-            "at": "anchor/treadle",
-            "do": "use-block"
-          },
-          {
-            "do": "wait",
-            "ticks": 14
-          },
-          {
-            "do": "hold",
-            "item": "minecraft:copper_hoe"
           },
           {
             "at": "anchor/treadle",
@@ -3120,7 +3264,10 @@
             "hint": "It hangs over the middle of the long table.",
             "id": "obj/try-the-cord",
             "title": "Use the lamp cord",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/table-cord"
+            }
           }
         ],
         "on_complete": [
@@ -5768,8 +5915,9 @@
                       "type": "play-clip"
                     },
                     {
-                      "function": "night/wedge/in_2",
-                      "type": "run"
+                      "anchor": "anchor/wedge-2",
+                      "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                      "type": "set-block"
                     },
                     {
                       "at": {
@@ -5925,8 +6073,9 @@
                       "type": "play-clip"
                     },
                     {
-                      "function": "night/wedge/in_1",
-                      "type": "run"
+                      "anchor": "anchor/wedge-1",
+                      "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                      "type": "set-block"
                     },
                     {
                       "at": {
@@ -6094,8 +6243,9 @@
                       "type": "play-clip"
                     },
                     {
-                      "function": "night/wedge/in_3",
-                      "type": "run"
+                      "anchor": "anchor/wedge-3",
+                      "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                      "type": "set-block"
                     },
                     {
                       "at": {
@@ -6135,8 +6285,9 @@
                       "type": "play-clip"
                     },
                     {
-                      "function": "night/wedge/in_5",
-                      "type": "run"
+                      "anchor": "anchor/wedge-5",
+                      "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                      "type": "set-block"
                     },
                     {
                       "at": {
@@ -6356,8 +6507,9 @@
                       "type": "play-clip"
                     },
                     {
-                      "function": "night/wedge/in_4",
-                      "type": "run"
+                      "anchor": "anchor/wedge-4",
+                      "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                      "type": "set-block"
                     },
                     {
                       "at": {
@@ -6525,8 +6677,9 @@
                       "type": "play-clip"
                     },
                     {
-                      "function": "night/wedge/in_6",
-                      "type": "run"
+                      "anchor": "anchor/wedge-6",
+                      "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                      "type": "set-block"
                     },
                     {
                       "at": {
@@ -6654,10 +6807,13 @@
               "text": "The old weapons are sharp.",
               "verb": "opens"
             },
-            "hint": "Hold one of the old blades and lay it on. Take it off while it sings. There are four.",
+            "hint": "Lay one of the old blades on. Take it off while it sings. There are four.",
             "id": "obj/sharpen-the-weapons",
             "title": "Use the grindstone",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/forge-anvil"
+            }
           },
           {
             "after": [
@@ -8967,7 +9123,10 @@
               "flag/tied"
             ],
             "title": "Use the lamp cord",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/table-cord"
+            }
           }
         ],
         "on_complete": [
@@ -9155,8 +9314,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_1",
-                "type": "run",
+                "anchor": "anchor/wedge-1",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -9184,8 +9344,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_2",
-                "type": "run",
+                "anchor": "anchor/wedge-2",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -9213,8 +9374,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_3",
-                "type": "run",
+                "anchor": "anchor/wedge-3",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -9242,8 +9404,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_4",
-                "type": "run",
+                "anchor": "anchor/wedge-4",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -9271,8 +9434,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_5",
-                "type": "run",
+                "anchor": "anchor/wedge-5",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -9300,8 +9464,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_6",
-                "type": "run",
+                "anchor": "anchor/wedge-6",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -10262,8 +10427,9 @@
             }
           },
           {
-            "function": "night/wedge/in_1",
-            "type": "run",
+            "anchor": "anchor/wedge-1",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -10291,8 +10457,9 @@
             }
           },
           {
-            "function": "night/wedge/in_2",
-            "type": "run",
+            "anchor": "anchor/wedge-2",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -10320,8 +10487,9 @@
             }
           },
           {
-            "function": "night/wedge/in_3",
-            "type": "run",
+            "anchor": "anchor/wedge-3",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -10349,8 +10517,9 @@
             }
           },
           {
-            "function": "night/wedge/in_4",
-            "type": "run",
+            "anchor": "anchor/wedge-4",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -10378,8 +10547,9 @@
             }
           },
           {
-            "function": "night/wedge/in_5",
-            "type": "run",
+            "anchor": "anchor/wedge-5",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -10407,8 +10577,9 @@
             }
           },
           {
-            "function": "night/wedge/in_6",
-            "type": "run",
+            "anchor": "anchor/wedge-6",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -12343,8 +12514,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_1",
-                  "type": "run",
+                  "anchor": "anchor/wedge-1",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -12372,8 +12544,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_2",
-                  "type": "run",
+                  "anchor": "anchor/wedge-2",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -12401,8 +12574,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_3",
-                  "type": "run",
+                  "anchor": "anchor/wedge-3",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -12430,8 +12604,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_4",
-                  "type": "run",
+                  "anchor": "anchor/wedge-4",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -12459,8 +12634,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_5",
-                  "type": "run",
+                  "anchor": "anchor/wedge-5",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -12488,8 +12664,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_6",
-                  "type": "run",
+                  "anchor": "anchor/wedge-6",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -13439,8 +13616,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_1",
-                  "type": "run",
+                  "anchor": "anchor/wedge-1",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -13468,8 +13646,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_2",
-                  "type": "run",
+                  "anchor": "anchor/wedge-2",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -13497,8 +13676,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_3",
-                  "type": "run",
+                  "anchor": "anchor/wedge-3",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -13526,8 +13706,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_4",
-                  "type": "run",
+                  "anchor": "anchor/wedge-4",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -13555,8 +13736,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_5",
-                  "type": "run",
+                  "anchor": "anchor/wedge-5",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -13584,8 +13766,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_6",
-                  "type": "run",
+                  "anchor": "anchor/wedge-6",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -14646,8 +14829,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_1",
-                  "type": "run",
+                  "anchor": "anchor/wedge-1",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -14675,8 +14859,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_2",
-                  "type": "run",
+                  "anchor": "anchor/wedge-2",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -14704,8 +14889,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_3",
-                  "type": "run",
+                  "anchor": "anchor/wedge-3",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-low"
@@ -14733,8 +14919,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_4",
-                  "type": "run",
+                  "anchor": "anchor/wedge-4",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -14762,8 +14949,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_5",
-                  "type": "run",
+                  "anchor": "anchor/wedge-5",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -14791,8 +14979,9 @@
                   }
                 },
                 {
-                  "function": "night/wedge/in_6",
-                  "type": "run",
+                  "anchor": "anchor/wedge-6",
+                  "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                  "type": "set-block",
                   "when": {
                     "requires_conditions": [
                       "condition/up-casks-high"
@@ -16670,7 +16859,28 @@
             "hint": "They are all coming to the quay.",
             "id": "obj/the-last-of-them",
             "title": "Defeat the townsfolk still standing",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/fire-quay",
+              "waves": [
+                "wave/rush-west",
+                "wave/rush-east",
+                "wave/rush-town",
+                "wave/late-upstairs",
+                "wave/late-cooper",
+                "wave/late-netloft",
+                "wave/late-eaves",
+                "wave/late-road",
+                "wave/late-road-high",
+                "wave/late-nave",
+                "wave/late-stair",
+                "wave/late-gate",
+                "wave/late-tower",
+                "wave/late-yard",
+                "wave/late-home",
+                "wave/late-mud"
+              ]
+            }
           }
         ],
         "on_complete": [
@@ -16854,8 +17064,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_1",
-                "type": "run",
+                "anchor": "anchor/wedge-1",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -16883,8 +17094,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_2",
-                "type": "run",
+                "anchor": "anchor/wedge-2",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -16912,8 +17124,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_3",
-                "type": "run",
+                "anchor": "anchor/wedge-3",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -16941,8 +17154,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_4",
-                "type": "run",
+                "anchor": "anchor/wedge-4",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -16970,8 +17184,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_5",
-                "type": "run",
+                "anchor": "anchor/wedge-5",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -16999,8 +17214,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_6",
-                "type": "run",
+                "anchor": "anchor/wedge-6",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -17630,7 +17846,10 @@
             "hint": "It stands in the harbour, and waits until you do.",
             "id": "obj/wake-it",
             "title": "Strike the Guest of Honour",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/guest-stand"
+            }
           },
           {
             "after": [
@@ -17645,7 +17864,11 @@
             "hint": "It is quicker than it looks. Everything you set up by day works on it too.",
             "id": "obj/bring-it-down",
             "title": "Bring the Guest of Honour down",
-            "type": "when"
+            "type": "when",
+            "where": {
+              "anchor": "anchor/guest-stand",
+              "wave": "wave/guest"
+            }
           }
         ],
         "on_complete": [
@@ -19016,7 +19239,24 @@
               "flag/may-end"
             ],
             "title": "Decide how the evening ends",
-            "type": "when"
+            "type": "when",
+            "where": [
+              {
+                "anchor": "anchor/later-guest",
+                "when": {
+                  "requires_state": [
+                    {
+                      "op": "equals",
+                      "state": "state/year-later",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "anchor": "anchor/guest-stand"
+              }
+            ]
           }
         ],
         "on_complete": [
@@ -21111,8 +21351,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_1",
-                "type": "run",
+                "anchor": "anchor/wedge-1",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -21170,8 +21411,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_2",
-                "type": "run",
+                "anchor": "anchor/wedge-2",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -21229,8 +21471,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_3",
-                "type": "run",
+                "anchor": "anchor/wedge-3",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -21288,8 +21531,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_4",
-                "type": "run",
+                "anchor": "anchor/wedge-4",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -21347,8 +21591,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_5",
-                "type": "run",
+                "anchor": "anchor/wedge-5",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -21406,8 +21651,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_6",
-                "type": "run",
+                "anchor": "anchor/wedge-6",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -23427,28 +23673,34 @@
             "type": "spawn-assembly"
           },
           {
-            "function": "night/wedge/out_1",
-            "type": "run"
+            "anchor": "anchor/wedge-1",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
-            "function": "night/wedge/out_2",
-            "type": "run"
+            "anchor": "anchor/wedge-2",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
-            "function": "night/wedge/out_3",
-            "type": "run"
+            "anchor": "anchor/wedge-3",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
-            "function": "night/wedge/out_4",
-            "type": "run"
+            "anchor": "anchor/wedge-4",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
-            "function": "night/wedge/out_5",
-            "type": "run"
+            "anchor": "anchor/wedge-5",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
-            "function": "night/wedge/out_6",
-            "type": "run"
+            "anchor": "anchor/wedge-6",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
             "anchor": "anchor/mat-1",
@@ -23609,6 +23861,20 @@
         "id": "trigger/door-opened-for-her",
         "on": {
           "condition": "condition/door-opened-for-her",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "function": "day/kelda/too_soon",
+            "type": "run"
+          }
+        ],
+        "id": "trigger/door-opened-too-soon",
+        "on": {
+          "condition": "condition/door-opened-too-soon",
           "on": "when"
         },
         "once": false
@@ -24503,11 +24769,6 @@
         "audience": "presser",
         "effects": [
           {
-            "audience": "actor",
-            "function": "night/rack/ask_1",
-            "type": "run"
-          },
-          {
             "carrier": "one",
             "components": {
               "minecraft:unbreakable": {}
@@ -24520,7 +24781,7 @@
                 "flag/weapons-sharp"
               ],
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-1"
               ]
             }
           },
@@ -24538,7 +24799,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-1"
               ],
               "requires_flags": [
                 "flag/weapons-sharp"
@@ -24551,7 +24812,7 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-1"
               ]
             }
           },
@@ -24561,7 +24822,27 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-taken"
+                "condition/rack-taken-1"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-held-1"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "Your bag is full. It is lying right here.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-lies-1"
               ]
             }
           }
@@ -24589,11 +24870,6 @@
         "audience": "presser",
         "effects": [
           {
-            "audience": "actor",
-            "function": "night/rack/ask_2",
-            "type": "run"
-          },
-          {
             "carrier": "one",
             "components": {
               "minecraft:unbreakable": {}
@@ -24606,7 +24882,7 @@
                 "flag/weapons-sharp"
               ],
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-2"
               ]
             }
           },
@@ -24624,7 +24900,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-2"
               ],
               "requires_flags": [
                 "flag/weapons-sharp"
@@ -24637,7 +24913,7 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-2"
               ]
             }
           },
@@ -24647,7 +24923,27 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-taken"
+                "condition/rack-taken-2"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-held-2"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "Your bag is full. It is lying right here.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-lies-2"
               ]
             }
           }
@@ -24675,11 +24971,6 @@
         "audience": "presser",
         "effects": [
           {
-            "audience": "actor",
-            "function": "night/rack/ask_3",
-            "type": "run"
-          },
-          {
             "carrier": "one",
             "components": {
               "minecraft:unbreakable": {}
@@ -24692,7 +24983,7 @@
                 "flag/weapons-sharp"
               ],
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-3"
               ]
             }
           },
@@ -24710,7 +25001,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-3"
               ],
               "requires_flags": [
                 "flag/weapons-sharp"
@@ -24728,7 +25019,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-3"
               ]
             }
           },
@@ -24738,7 +25029,7 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-3"
               ]
             }
           },
@@ -24748,7 +25039,27 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-taken"
+                "condition/rack-taken-3"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-held-3"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "Your bag is full. It is lying right here.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-lies-3"
               ]
             }
           }
@@ -24776,11 +25087,6 @@
         "audience": "presser",
         "effects": [
           {
-            "audience": "actor",
-            "function": "night/rack/ask_4",
-            "type": "run"
-          },
-          {
             "carrier": "one",
             "components": {
               "minecraft:unbreakable": {}
@@ -24793,7 +25099,7 @@
                 "flag/weapons-sharp"
               ],
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ]
             }
           },
@@ -24811,7 +25117,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ],
               "requires_flags": [
                 "flag/weapons-sharp"
@@ -24825,7 +25131,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ]
             }
           },
@@ -24836,7 +25142,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ]
             }
           },
@@ -24847,7 +25153,7 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-short"
+                "condition/rack-short-4"
               ]
             }
           },
@@ -24858,7 +25164,29 @@
             "type": "give-item",
             "when": {
               "requires_conditions": [
-                "condition/rack-short"
+                "condition/rack-shortheld-4"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "count": 64,
+            "item": "minecraft:arrow",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-short-4"
+              ]
+            }
+          },
+          {
+            "carrier": "one",
+            "count": 64,
+            "item": "minecraft:arrow",
+            "type": "give-item",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-shortheld-4"
               ]
             }
           },
@@ -24868,7 +25196,7 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-theirs"
+                "condition/rack-theirs-4"
               ]
             }
           },
@@ -24878,7 +25206,27 @@
             "type": "narrate",
             "when": {
               "requires_conditions": [
-                "condition/rack-taken"
+                "condition/rack-taken-4"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "You have that one already.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-held-4"
+              ]
+            }
+          },
+          {
+            "style": "actionbar",
+            "text": "Your bag is full. It is lying right here.",
+            "type": "narrate",
+            "when": {
+              "requires_conditions": [
+                "condition/rack-lies-4"
               ]
             }
           }
@@ -40902,8 +41250,9 @@
             "value": 1
           },
           {
-            "function": "night/wedge/out_1",
-            "type": "run"
+            "anchor": "anchor/wedge-1",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
             "steps": [
@@ -45459,8 +45808,9 @@
             "value": 1
           },
           {
-            "function": "night/wedge/out_2",
-            "type": "run"
+            "anchor": "anchor/wedge-2",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
             "steps": [
@@ -50016,8 +50366,9 @@
             "value": 1
           },
           {
-            "function": "night/wedge/out_3",
-            "type": "run"
+            "anchor": "anchor/wedge-3",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
             "steps": [
@@ -54573,8 +54924,9 @@
             "value": 1
           },
           {
-            "function": "night/wedge/out_4",
-            "type": "run"
+            "anchor": "anchor/wedge-4",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
             "steps": [
@@ -59130,8 +59482,9 @@
             "value": 1
           },
           {
-            "function": "night/wedge/out_5",
-            "type": "run"
+            "anchor": "anchor/wedge-5",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
             "steps": [
@@ -63687,8 +64040,9 @@
             "value": 1
           },
           {
-            "function": "night/wedge/out_6",
-            "type": "run"
+            "anchor": "anchor/wedge-6",
+            "block": "minecraft:air",
+            "type": "set-block"
           },
           {
             "steps": [
@@ -72666,9 +73020,29 @@
             "type": "give-effect"
           }
         ],
-        "id": "trigger/guest-braces",
+        "id": "trigger/guest-braces-1",
         "on": {
-          "condition": "condition/guest-braces",
+          "condition": "condition/guest-braces-1",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "effects": [
+          {
+            "amplifier": 6,
+            "audience": {
+              "wave": "wave/guest"
+            },
+            "effect": "minecraft:slowness",
+            "hide_particles": true,
+            "seconds": 1,
+            "type": "give-effect"
+          }
+        ],
+        "id": "trigger/guest-braces-2",
+        "on": {
+          "condition": "condition/guest-braces-2",
           "on": "when"
         },
         "once": false
@@ -74024,8 +74398,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_1",
-                "type": "run",
+                "anchor": "anchor/wedge-1",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -74053,8 +74428,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_2",
-                "type": "run",
+                "anchor": "anchor/wedge-2",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -74082,8 +74458,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_3",
-                "type": "run",
+                "anchor": "anchor/wedge-3",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -74111,8 +74488,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_4",
-                "type": "run",
+                "anchor": "anchor/wedge-4",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -74140,8 +74518,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_5",
-                "type": "run",
+                "anchor": "anchor/wedge-5",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -74169,8 +74548,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_6",
-                "type": "run",
+                "anchor": "anchor/wedge-6",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -74773,8 +75153,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_1",
-                "type": "run",
+                "anchor": "anchor/wedge-1",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -74802,8 +75183,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_2",
-                "type": "run",
+                "anchor": "anchor/wedge-2",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -74831,8 +75213,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_3",
-                "type": "run",
+                "anchor": "anchor/wedge-3",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -74860,8 +75243,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_4",
-                "type": "run",
+                "anchor": "anchor/wedge-4",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -74889,8 +75273,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_5",
-                "type": "run",
+                "anchor": "anchor/wedge-5",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -74918,8 +75303,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_6",
-                "type": "run",
+                "anchor": "anchor/wedge-6",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -75605,8 +75991,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_1",
-                "type": "run",
+                "anchor": "anchor/wedge-1",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -75634,8 +76021,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_2",
-                "type": "run",
+                "anchor": "anchor/wedge-2",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -75663,8 +76051,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_3",
-                "type": "run",
+                "anchor": "anchor/wedge-3",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-low"
@@ -75692,8 +76081,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_4",
-                "type": "run",
+                "anchor": "anchor/wedge-4",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -75721,8 +76111,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_5",
-                "type": "run",
+                "anchor": "anchor/wedge-5",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -75750,8 +76141,9 @@
                 }
               },
               {
-                "function": "night/wedge/in_6",
-                "type": "run",
+                "anchor": "anchor/wedge-6",
+                "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+                "type": "set-block",
                 "when": {
                   "requires_conditions": [
                     "condition/up-casks-high"
@@ -77416,8 +77808,9 @@
             }
           },
           {
-            "function": "night/wedge/in_1",
-            "type": "run",
+            "anchor": "anchor/wedge-1",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -77445,8 +77838,9 @@
             }
           },
           {
-            "function": "night/wedge/in_2",
-            "type": "run",
+            "anchor": "anchor/wedge-2",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -77474,8 +77868,9 @@
             }
           },
           {
-            "function": "night/wedge/in_3",
-            "type": "run",
+            "anchor": "anchor/wedge-3",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -77503,8 +77898,9 @@
             }
           },
           {
-            "function": "night/wedge/in_4",
-            "type": "run",
+            "anchor": "anchor/wedge-4",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -77532,8 +77928,9 @@
             }
           },
           {
-            "function": "night/wedge/in_5",
-            "type": "run",
+            "anchor": "anchor/wedge-5",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -77561,8 +77958,9 @@
             }
           },
           {
-            "function": "night/wedge/in_6",
-            "type": "run",
+            "anchor": "anchor/wedge-6",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -77975,8 +78373,9 @@
             }
           },
           {
-            "function": "night/wedge/in_1",
-            "type": "run",
+            "anchor": "anchor/wedge-1",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -78004,8 +78403,9 @@
             }
           },
           {
-            "function": "night/wedge/in_2",
-            "type": "run",
+            "anchor": "anchor/wedge-2",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -78033,8 +78433,9 @@
             }
           },
           {
-            "function": "night/wedge/in_3",
-            "type": "run",
+            "anchor": "anchor/wedge-3",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-low"
@@ -78062,8 +78463,9 @@
             }
           },
           {
-            "function": "night/wedge/in_4",
-            "type": "run",
+            "anchor": "anchor/wedge-4",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -78091,8 +78493,9 @@
             }
           },
           {
-            "function": "night/wedge/in_5",
-            "type": "run",
+            "anchor": "anchor/wedge-5",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -78120,8 +78523,9 @@
             }
           },
           {
-            "function": "night/wedge/in_6",
-            "type": "run",
+            "anchor": "anchor/wedge-6",
+            "block": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]",
+            "type": "set-block",
             "when": {
               "requires_conditions": [
                 "condition/up-casks-high"
@@ -82465,13 +82869,13 @@
         "effects": [
           {
             "style": "actionbar",
-            "text": "Hold one of Torvald's old blades, and lay it on the stone.",
+            "text": "You have no dull one left. Ask the others.",
             "type": "narrate"
           }
         ],
-        "id": "trigger/tell-whet-hold",
+        "id": "trigger/tell-whet-none",
         "on": {
-          "condition": "condition/tell-whet-hold",
+          "condition": "condition/tell-whet-none",
           "on": "when"
         },
         "once": false
@@ -82584,6 +82988,22 @@
         "id": "trigger/tell-whet-edge-4",
         "on": {
           "condition": "condition/tell-whet-edge-4",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "style": "actionbar",
+            "text": "The cat isn't here yet. Wait for her, then open it.",
+            "type": "narrate"
+          }
+        ],
+        "id": "trigger/tell-too-soon",
+        "on": {
+          "condition": "condition/tell-too-soon",
           "on": "when"
         },
         "once": false

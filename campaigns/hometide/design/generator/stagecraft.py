@@ -219,7 +219,7 @@ SLOTS = ("container.*", "weapon.offhand", "player.cursor", "player.crafting.*")
 
 
 def whet():
-    """Four old blades in the party's hands, one stone. Hold a dull one and press: it goes on the stone; press while it sings and it comes off
+    """Four old blades in the party's hands, one stone. Press it with a dull one about you, in the hand or the bag: it goes on the stone; press while it sings and it comes off
     sharp, to whoever took it. `blade-N`: 0 not given yet, 1 dull and out, 2 on the stone, 3 sharp and out, 4 handed back.
 
     Each looks like its twin on the rack and is another item, one nothing else in the story hands out: so all can be taken again, and none is lost,
@@ -233,11 +233,11 @@ def whet():
     give = lambda n, it, shine: "give @a[scores={ht_has=2}] %s[minecraft:item_model=\"minecraft:%s\",minecraft:item_name={translate:\"item.minecraft.%s\"}%s]" % (
         it, BLADES[n - 1], BLADES[n - 1], ",minecraft:enchantment_glint_override=true" if shine else "")
     singing = score("heat", "%d.." % SINGS)
-    write("whet/out", ["# Torvald gives them out: one each round the party, and round again.", "scoreboard objectives add %s dummy" % S, "scoreboard objectives add ht_has dummy"]
-          + [set_("on", 0), set_("blades", 0), "scoreboard players set @a ht_has 0"]
+    write("whet/out", ["# Torvald gives them out: one each round the party, and round again. `ht_has`: 3 waits for one, 2 is being given one, 1 has one.", "scoreboard objectives add %s dummy" % S, "scoreboard objectives add ht_has dummy"]
+          + [set_("on", 0), set_("blades", 0), "scoreboard players set @a ht_has 3"]
           + [c for n, _, b in each for c in (
-              set_(b, 1), "execute unless entity @a[gamemode=adventure,scores={ht_has=0}] run scoreboard players set @a ht_has 0",
-              around + "execute as @a[gamemode=adventure,scores={ht_has=0},sort=nearest,limit=1] run function " + own("whet/for_%d" % n))]
+              set_(b, 1), "execute unless entity @a[gamemode=adventure,scores={ht_has=3}] run scoreboard players set @a ht_has 3",
+              around + "execute as @a[gamemode=adventure,scores={ht_has=3},sort=nearest,limit=1] run function " + own("whet/for_%d" % n))]
           + ["schedule function %s 40t" % own("whet/kept")])
     for n, it, b in each:
         write("whet/for_%d" % n, ["# As the one who is to have it.", "scoreboard players set @s ht_has 2", "execute if %s run %s" % (score(b, 1), give(n, it, False)),
@@ -257,8 +257,10 @@ def whet():
                          around + say("on", "Wait for it to sing..."), "function " + own("whet/tick")])
     write("whet/press", ["# As whoever pressed the grindstone or its treadle: a blade goes on, or comes off. One ground too long lies there, and is begun again.",
                          "execute if %s run return run function %s" % (score("on", 1), own("whet/off")), "execute if %s run return run function %s" % (score("on", 2), own("whet/start"))]
-          + ["execute if %s if items entity @s weapon.mainhand %s run return run function %s" % (score(b, 1), it, own("whet/on_%d" % n)) for n, it, b in each]
-          + [around + say("hold", "Hold one of Torvald's old blades, and lay it on the stone.")])
+          + ["# None given out yet: here they are.", "execute unless %s run function %s" % (score("blade-1", "1.."), own("whet/out"))]
+          + ["execute if %s if items entity @s %s %s run return run function %s" % (score(b, 1), slot, it, own("whet/on_%d" % n))
+             for slot in ("weapon.mainhand", "container.*", "weapon.offhand") for n, it, b in each]
+          + [around + say("none", "You have no dull one left. Ask the others.")])
     t = ["execute unless %s run return 0" % score("on", 1), "scoreboard players add heat %s 1" % S]
     for k in range(1, SPOILT, 8):
         t.append("execute if %s positioned {{pos:anchor/%s}} run playsound minecraft:block.grindstone.use block @a ~ ~ ~ 0.8 %.2f"
