@@ -1,1 +1,2 @@
-execute positioned {{pos:anchor/roll-low-8}} positioned ~-2 ~-2 ~-1 as {{body:wave/guest}} if entity @s[dx=4,dy=4,dz=2] at @s run function {{own:night/guest/floored}}
+function {{own:night/guest/row_low_8}}
+execute if score in-roll-low-8 ht_night matches 1 as {{body:wave/guest}} at @s run function {{own:night/guest/floored}}

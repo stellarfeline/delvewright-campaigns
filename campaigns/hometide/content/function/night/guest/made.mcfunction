@@ -177,3 +177,4 @@ execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ 
 execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:["ht_guest_sea","ht_guest_wave"]}
 execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:["ht_guest_sea","ht_guest_line"]}
 execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:["ht_guest_sea","ht_guest_aim"]}
+function {{own:night/guest/hull}}

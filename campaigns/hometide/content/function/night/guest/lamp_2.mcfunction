@@ -1,1 +1,2 @@
-execute positioned {{pos:anchor/lamp-2}} positioned ~-4 ~-3 ~-4 as {{body:wave/guest}} if entity @s[dx=8,dy=6,dz=8] at @s run function {{own:night/guest/burnt}}
+function {{own:night/guest/light_2}}
+execute if score in-lamp-2 ht_night matches 1 as {{body:wave/guest}} at @s run function {{own:night/guest/burnt}}

@@ -350,7 +350,7 @@ def part():
                       option("We're ready for supper.", next="maren-supper"), option("Where do I find everybody?", next="maren-list"),
                       option("A guest of honour?", next="maren-guest")),
                  node("maren-supper", "All here? Then hear me first. Once we sit down, the day is over, and whatever isn't done by then stays undone.",
-                      option("Let's eat.", "sit-down", "Once supper begins, the errands are over."), option("Not yet.")),
+                      asked(option("Let's eat.", "sit-down", "Once supper begins, the errands are over."), "supper"), option("Not yet.")),
                  node("maren-list", "Sigurd is in the bakery, just below the square. Tove is further down the street, under her lamps. Half way down is the "
                       "smithy: Torvald inside, Hanne outside with her barrels. Brann is at the cathedral. And the lighthouse has its oil can standing on the quay, by the wall."),
                  node("maren-guest", "Oh, look at you, blushing! Every year they ask, and every year they blush.")),
@@ -382,6 +382,7 @@ def part():
                      # what the day will move is set out as the party lands, up in the square and down the street
                      {"id": "trigger/the-day-is-set-out", "at": "anchor/node-quay", "on": {"on": "approach", "range": 12}, "once": True, "effects": STANDS}],
         "plays": [blades["play"]],
+        "confirms": [confirm("supper", "Is everybody ready to sit down to supper?", "Let's eat!", "Not yet.")],
         "actors": faces.actors("table"),
         "assemblies": [{"id": "assembly/" + n, "rig": "rig/%s-%s" % (NAME, rig), "at": where, "facing": "south", "initial": first,
                         "seen_from": 160 if n == "beam" else 96} for n, (where, rig, first) in STATIONS.items()],

@@ -82,7 +82,7 @@ def guest_list(id, anchor, needs):
     """The prop beside a night fire. It shows one line, for the ending the party saw last; before any, whose list it is."""
     return {"id": "shop/" + id, "anchor": "anchor/" + anchor, "title": "Maren's Guest List",
             "prop": prop("oak_sign[rotation=0,waterlogged=false]"),
-            "offers": [{"label": "Call it a night", **gate([*needs, sees(n)], state=[eq("last-seen", n)]),
+            "offers": [{"label": "Call it a night", "confirm": "confirm/call-it-a-night", **gate([*needs, sees(n)], state=[eq("last-seen", n)]),
                         "tooltip": "The evening ends here, on \"%s\". To play on, put the list down." % TITLES[n],
                         "effects": call_it(n, needs)} for n in BAD]}
 
@@ -146,14 +146,14 @@ def chosen(where):
 
 
 def slipping_away():
-    return shown(1, chosen("aboard"), scenes.slipping_away("whole", after(1)), scenes.slipping_away("short", after(1)))
+    return shown(1, asked(chosen("aboard"), "cast-off"), scenes.slipping_away("whole", after(1)), scenes.slipping_away("short", after(1)))
 
 
 def a_chair():
     """A year later the party stands on the quay itself. The only thing to do there is to greet the first of the new guests,
     and there is one thing to say. After the first time it is said in a shot."""
     lands = [carry("later-stand"), say("Go and say hello.", "actionbar"), flag(sees(3)), run("day/end/greets")]
-    return shown(3, chosen("in-the-chairs"), [*town.later_year(), flag("took-a-chair"), put("year-later", 1), *scenes.the_quay("whole", lands)],
+    return shown(3, asked(chosen("in-the-chairs"), "stay"), [*town.later_year(), flag("took-a-chair"), put("year-later", 1), *scenes.the_quay("whole", lands)],
                  [*town.later_year(), *scenes.the_quay("short", after(3))])
 
 
@@ -182,6 +182,9 @@ def part():
             "the-turn", ["the-turn", "the-guest"], opens=beat("opens", "The night has no end but the party's own."),
             done=[when(complete(n), [closes(n)]) for n in BAD])],
         "shops": [newcomer()],
+        "confirms": [confirm("call-it-a-night", "Is this where the evening ends?", "Call it a night", "Not yet."),
+                     confirm("cast-off", "Is everybody ready to cast off?", "Cast off.", "Not yet."),
+                     confirm("stay", "Is everybody staying?", "We're staying.", "Not yet.")],
         "actors": scenes.actors(),
         "assemblies": scenes.assemblies(),
         "state": [{"id": "state/last-seen", "scope": "party", "initial": 0, "note": "The bad ending seen last."},

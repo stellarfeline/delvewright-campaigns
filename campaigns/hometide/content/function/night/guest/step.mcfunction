@@ -2,6 +2,7 @@
 execute unless score {{score:state/guest}} matches 2..3 run return run function {{own:night/guest/topples}}
 schedule function {{own:night/guest/step}} 2t
 scoreboard players set @a ht_bitten 0
+function {{own:night/guest/felt}}
 function {{own:night/guest/tallies}}
 execute unless entity {{body:wave/guest}} run return 0
 scoreboard players add gait ht_night 1
