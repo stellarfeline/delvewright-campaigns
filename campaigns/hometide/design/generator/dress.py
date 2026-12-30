@@ -427,6 +427,7 @@ def floors(town, c):
     c.fill(185, 160, 111, 196, 162, 121, "stone")  # the vault under the yard, filled
     c.fill(193, 163, 115, 195, 163, 117, "cobblestone")
     c.fill(193, 162, 115, 195, 162, 117, "dirt")
+    c.fill(253, 162, 77, 255, 162, 79, "stone")  # under the grate by the gate: a body slips between its bars, and one block down is a jump out
     for (x, y, z), stands in (((133, 82, 271), "dried_kelp_block"), ((135, 80, 289), "brown_wool"), ((79, 70, 385), "hay_block[axis=z]")):
         town.put(x, y, z, stands)
         town.put(x, y - 1, z, "spruce_planks")
@@ -438,6 +439,14 @@ def grounds(town, c):
     town.again(127, 79, 284, 154, 79, 297)
     town.again(75, 69, 382, 94, 69, 399)
     c.again(167, 164, 75, 168, 169, 110)
+
+
+def pen(town):
+    """The post beside the pen's gate, half way down the street, stands unjoined on the gate's side: joined, it left a gap
+    between the posts that a body stepping off their tops dropped into and could not leave."""
+    joined = town.get(131, 74, 351)
+    assert "west=true" in joined, joined
+    town.put(131, 74, 351, joined.replace("west=true", "west=false"))
 
 
 def stowed(town):
@@ -452,6 +461,7 @@ def day(town, castle_box):
     floors(town, castle_box)
     tower(town)
     streets(town)
+    pen(town)
     stowed(town)
     square(town)
     nave(town)
