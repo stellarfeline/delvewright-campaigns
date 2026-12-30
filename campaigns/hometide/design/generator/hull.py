@@ -74,7 +74,7 @@ def functions():
           "execute unless score lost %s matches 1.. run return 0" % S, "execute if score has %s matches ..%d run scoreboard players set hurt %s 1" % (S, WHOLE, S),
           "execute store result score now %s run time query gametime" % S, "scoreboard players operation since %s = now %s" % (S, S),
           "# In a wall the game takes 1 from it twice a second, and that is nobody's blow: the time anybody last struck it has not moved.",
-          "execute store result score stamp %s run data get entity @s HurtByTimestamp" % S,
+          "execute store result score stamp %s run data get entity @s HurtByTimestamp" % S, "scoreboard players add @s ht_by 0",
           "execute if score stamp %s = @s ht_by run return run scoreboard players operation @s ht_wall = now %s" % (S, S),
           "scoreboard players operation @s ht_by = stamp %s" % S,
           "scoreboard players set two %s 2" % S, "scoreboard players operation lost %s /= two %s" % (S, S),

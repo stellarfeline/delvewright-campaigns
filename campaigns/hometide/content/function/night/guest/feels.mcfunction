@@ -9,6 +9,7 @@ execute store result score now ht_night run time query gametime
 scoreboard players operation since ht_night = now ht_night
 # In a wall the game takes 1 from it twice a second, and that is nobody's blow: the time anybody last struck it has not moved.
 execute store result score stamp ht_night run data get entity @s HurtByTimestamp
+scoreboard players add @s ht_by 0
 execute if score stamp ht_night = @s ht_by run return run scoreboard players operation @s ht_wall = now ht_night
 scoreboard players operation @s ht_by = stamp ht_night
 scoreboard players set two ht_night 2
