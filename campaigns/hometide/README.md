@@ -2,7 +2,7 @@
 
 ![Hometide: Kelderby from the water, its castle on the mountain and its lighthouse on the point](media/banner.jpg)
 
-> **Requires delve engine 0.96.0 or newer** — last verified with delvec 1.20.0 on Minecraft Java 1.21.11.
+> **Requires delve engine 0.96.0 or newer** — last verified with delvec 1.21.0 on Minecraft Java 1.21.11.
 
 Kelderby keeps Hometide once a year, and this year it's short of hands, so you've come at the right moment. Hang the lamps, haul the wine, put an edge on the old weapons, and when you're done, come up to the long table. The whole town is waiting for you to start. There are a lot of dishes. The main course comes last.
 
@@ -68,10 +68,10 @@ One command and the town is up. Then, in the Minecraft Java client at the versio
 
 ```sh
 docker run -d --name delve -p 25565:25565 -v delve-data:/data \
-  -e EULA=TRUE ghcr.io/stellarfeline/delve-hometide:<version>
+  -e EULA=TRUE ghcr.io/stellarfeline/delve-hometide:latest
 ```
 
-This is a pre-release, put out for testing before the release proper. Put the version you want in place of `<version>`: the [releases page](https://github.com/stellarfeline/delvewright-campaigns/releases) names every one, each with a command ready to copy. When you join, your client offers a resource pack; accept it, because it holds the townsfolk's faces and the Chinese text. To start over, run `docker rm -f delve && docker volume rm delve-data`, then the same command again.
+When you join, your client offers a resource pack; accept it, because it holds the townsfolk's faces and the Chinese text. To start over, run `docker rm -f delve && docker volume rm delve-data`, then the same command again.
 
 ---
 
