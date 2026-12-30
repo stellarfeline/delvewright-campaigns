@@ -47,10 +47,19 @@ def box(anchor, *half):
     return {"anchor": "anchor/" + anchor, "extent": list(half)}
 
 
-def strike(waves, amount, kind, where):
+def strike(waves, amount, kind, where=None):
     """A blow credited to whoever let the thing go, on every body in the box."""
     return [{"type": "damage", "amount": amount, "damage_type": kind, "by": "actor",
-             "audience": {"wave": "wave/" + w}, "in": where} for w in waves]
+             "audience": {"wave": "wave/" + w}, **({"in": where} if where else {})} for w in waves]
+
+
+FALLS = ["lamp-%d" % n for n in LAMPS] + ["roll-%s-%d" % (side, k) for side, rows in ROLLS.items() for k in range(len(rows))]
+
+
+def on_the_guest(mark, *effects):
+    """What falls at `mark` falls on whatever is seen of the Guest there, wider than its own body: `night/guest/` has just
+    looked, and a condition is read once a tick, so these come two ticks later."""
+    return [dict(e, when={"requires_conditions": ["condition/guest-in-" + mark]}) for e in effects]
 
 
 def lay(waves, effect, seconds, amplifier, where=None):
@@ -84,13 +93,14 @@ def lamp(n):
     where = box(a, *HALF)
     fire = [puff("flame", a, 90, (2.2, 0.3, 2.2), 0.03), puff("lava", a, 12, (2.0, 0.2, 2.0)),
             puff("large_smoke", a, 16, (1.8, 0.6, 1.8), 0.02)]
-    burning = [(rigs.FALL + 20 * k, fire + [sound("block.fire.ambient", a, 1.5)] + strike([*WALKS, "guest"], SMOULDER, "fire", where))
-               for k in range(1, 5)]
+    burning = [row for k in range(1, 5) for row in (
+        (rigs.FALL + 20 * k, fire + [sound("block.fire.ambient", a, 1.5), run("night/guest/light_%d" % n)] + strike(WALKS, SMOULDER, "fire", where)),
+        (rigs.FALL + 20 * k + 2, on_the_guest(a, *strike(["guest"], SMOULDER, "fire"))))]
     return device("pull-lamp-%d" % n, "cord-%d" % n, "iron_chain[axis=y,waterlogged=false]", "The cord of a street lamp.", a, [steps(
         (0, [clip(a, "fall"), sound("block.chain.break", a, 2.0, 0.7)]),
         (rigs.FALL, [sound("block.glass.break", a, 2.0, 0.6), sound("entity.generic.explode", a, 1.2, 1.3),
-                     puff("explosion", a, 4, (1.5, 0.5, 1.5)), *fire, *strike([*WALKS, "guest"], BURN, "fire", where),
-                     *strike(["guest"], GUEST_LAMP, "generic", where), *lay(["guest"], "slowness", 3, 6, where), run("night/guest/lamp_%d" % n)]),
+                     puff("explosion", a, 4, (1.5, 0.5, 1.5)), *fire, *strike(WALKS, BURN, "fire", where), run("night/guest/lamp_%d" % n)]),
+        (rigs.FALL + 2, on_the_guest(a, *strike(["guest"], GUEST_LAMP, "generic"), *lay(["guest"], "slowness", 3, 6))),
         *burning, (100, [run("night/lamps/out_%d" % n)]))])
 
 
@@ -110,14 +120,12 @@ def cask(n):
     a, side = "cask-%d" % n, rigs.run_of(n)
     rows = [(0, [clip(a, "roll"), sound("block.wood.break", a, 2.0, 0.7)])]
     for tick, mark in rigs.blows(n):
-        high = box(mark, 2, 2, 1)
-        thing = [*strike(["guest"], GUEST_CASK, "generic", high), *lay(["guest"], "slowness", 4, 6, high), *lay(["guest"], "weakness", 4, 5, high),
-                 run("night/guest/cask_" + mark[len("roll-"):].replace("-", "_"))]
         where = box(mark, 2, 1, 1)
         # Nothing the game deals throws a body back: what lives is tossed off its feet instead, and lands slow.
         rows.append((tick, [sound("block.barrel.close", mark, 2.0, 0.55), puff("dust_plume", mark, 8, (1.0, 0.1, 0.3)),
                             *strike(STREET, CASK, "generic", where), *lay(STREET, "levitation", 1, 3, where),
-                            *lay(STREET, "slowness", 4, 6, where), *thing]))
+                            *lay(STREET, "slowness", 4, 6, where), run("night/guest/cask_" + mark[len("roll-"):].replace("-", "_"))]))
+        rows.append((tick + 2, on_the_guest(mark, *strike(["guest"], GUEST_CASK, "generic"), *lay(["guest"], "slowness", 4, 6), *lay(["guest"], "weakness", 4, 5))))
     foot = "roll-%s-%d" % (side, len(ROLLS[side]) - 1)
     rows.append((rigs.TICKS[n]["roll"], [sound("entity.zombie.break_wooden_door", foot, 1.5, 0.9), run("night/staves_" + side),
                                          puff("splash", foot, 60, (1.5, 0.3, 1.0))]))

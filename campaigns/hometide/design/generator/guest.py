@@ -16,6 +16,7 @@ import angler
 import devices
 import endings
 import hides
+import hull
 import tells
 from acts import *
 from devices import S, box, lay, write
@@ -115,6 +116,7 @@ def made():
     for n in (1, 2, 3):
         out.append("execute unless %s run kill @e[type=minecraft:block_display,tag=ht_guest_coat-%d]" % (on("coats", "%d.." % n), n))
     out += ["execute positioned {{pos:anchor/guest-shore}} run summon minecraft:marker ~ ~ ~ {Tags:[\"ht_guest_sea\",\"ht_guest_%s\"]}" % k for k in ("ring", "wave", "line", "aim")]
+    out.append("function " + fn("hull"))
     guest("made", *out)
 
 
@@ -208,11 +210,12 @@ def blows():
 
 def functions():
     made()
+    hull.functions()
     mouth = "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth,limit=100] run data modify entity @s transformation set from entity @s data.%s"
     for name, ticks in (("open", 8), ("shut", 3)):
         guest("mouth_" + name, mouth % name, "execute as @e[type=minecraft:block_display,tag=ht_guest_mouth,limit=100] run "
               "data merge entity @s {start_interpolation:0,interpolation_duration:%d}" % ticks)
-    guest("gone", "kill @e[type=minecraft:block_display,tag=ht_guest]", "kill @e[type=minecraft:marker,tag=ht_guest_sea]")
+    guest("gone", "kill @e[type=minecraft:block_display,tag=ht_guest]", "kill @e[type=minecraft:marker,tag=ht_guest_sea]", "function " + fn("hull_gone"))
     guest("fresh", "# Whole again: every coat on, and nothing of the last fight kept.", "scoreboard objectives add %s dummy" % S,
           score("ashore", 0), score("coats", 3), score("owed", 0), score("down", 0), score("met", 0), score("beaten", 0))
     guest("comes", "# It is ashore: what it looks like, and the clock of the fight.", "scoreboard objectives add %s dummy" % S,
@@ -225,7 +228,7 @@ def functions():
           "execute at %s run %s" % (BODY, heard("entity.elder_guardian.curse", 2, 0.6)),
           "schedule function %s 2t" % fn("step"))
     guest("step", "# Two ticks of the fight.", "execute unless %s run return run function %s" % (STATE % "2..3", fn("topples")),
-          "schedule function %s 2t" % fn("step"), "scoreboard players set @a ht_bitten 0", "function " + fn("tallies"), "execute unless entity %s run return 0" % BODY,
+          "schedule function %s 2t" % fn("step"), "scoreboard players set @a ht_bitten 0", "function " + fn("felt"), "function " + fn("tallies"), "execute unless entity %s run return 0" % BODY,
           "scoreboard players add gait %s 1" % S, "scoreboard players add beam %s 2" % S,
           "execute if %s run %s" % (on("beam", "160.."), score("beam", 0)),
           "execute if %s run scoreboard players remove hold %s 2" % (on("hold", "1.."), S),
@@ -237,6 +240,7 @@ def functions():
           "execute if %s as %s at @s run function %s" % (on("gait", "10.."), BODY, fn("heeds")))
     # who has lost to it: everybody present has died in this fight within the last LATELY, however soon each came back
     guest("nobody_lost", "# A new fight: nobody has died in it.", "scoreboard objectives add ht_died deathCount", "scoreboard objectives add ht_lost dummy", "scoreboard objectives add ht_bitten dummy",
+          *hull.OWN,
           "scoreboard players set @a ht_died 0", "scoreboard players reset * ht_lost", score("beaten", 0), score("all-back", 0))
     guest("tallies", "# `ht_lost`: for how long yet a death of this player's in this fight still counts, in steps of the fight.",
           "scoreboard players remove @a[scores={ht_lost=1..}] ht_lost 1", "scoreboard players add @a ht_lost 0",
@@ -249,7 +253,7 @@ def functions():
           "execute if %s if entity %s if entity @a[gamemode=!spectator] run %s" % (on("all-back", "3.."), BODY, score("beaten", 1)),
           "execute as @a[gamemode=!spectator] unless score @s ht_lost matches 1.. run " + score("beaten", 0))
     # how it goes: a waddle on its fins, and what each thing that holds it does to it, by the turn and height of the whole
-    put_on = lambda yaw, pitch, up: "rotated ~%s %g positioned ~ ~%g ~ run tp %s ~ ~ ~ ~ ~" % ("%g" % yaw if yaw else "", pitch, up, PARTS)
+    put_on = lambda yaw, pitch, up: "rotated ~%s %g positioned ~ ~%g ~ run function %s" % ("%g" % yaw if yaw else "", pitch, up, fn("carried"))
     sway = [(0, -2, 0), (4, -1, 0.25), (6, 1, 0.45), (4, 2, 0.25), (0, 2, 0), (-4, 1, 0.25), (-6, -1, 0.45), (-4, -2, 0.25), (-2, -2, 0.1), (0, -2, 0)]
     blows()
     guest("walks", "# As the body, where it stands.", *("scoreboard players add %s %s 0" % (n, S) for n in ("gait", "held")),
@@ -326,11 +330,18 @@ def functions():
     guest("listens", *held(DAZED, 200), tells.cue("dazed", "It thinks dinner is over."))
     inside = lambda mark, x, y, z: "execute positioned {{pos:anchor/%s}} positioned ~%d ~%d ~%d as %s if entity @s[dx=%d,dy=%d,dz=%d] at @s run " % (
         mark, -x, -y, -z, BODY, 2 * x, 2 * y, 2 * z)
+    # what falls on it falls on what is seen of it: `in-…` is read two ticks later by the blow (`devices.on_the_guest`)
+    def catches(name, mark, x, y, z):
+        here = "execute positioned {{pos:anchor/%s}} positioned ~%d ~%d ~%d if entity @e[%%s,dx=%d,dy=%d,dz=%d,limit=1] run %s" % (mark, -x, -y, -z, 2 * x, 2 * y, 2 * z, score("in-" + mark, 1))
+        guest(name, score("in-" + mark, 0), here % "type=minecraft:bat,tag=ht_hull", inside(mark, x, y, z) + score("in-" + mark, 1))
+    then = lambda mark, name: "execute if %s as %s at @s run function %s" % (on("in-" + mark, "1"), BODY, fn(name))
     for n in devices.LAMPS:
-        guest("lamp_%d" % n, inside("lamp-%d" % n, *devices.HALF) + "function " + fn("burnt"))
+        catches("light_%d" % n, "lamp-%d" % n, *devices.HALF)
+        guest("lamp_%d" % n, "function " + fn("light_%d" % n), then("lamp-%d" % n, "burnt"))
     for side, rows in devices.ROLLS.items():
         for k in range(len(rows)):
-            guest("cask_%s_%d" % (side, k), inside("roll-%s-%d" % (side, k), 2, 2, 1) + "function " + fn("floored"))
+            catches("row_%s_%d" % (side, k), "roll-%s-%d" % (side, k), 2, 2, 1)
+            guest("cask_%s_%d" % (side, k), "function " + fn("row_%s_%d" % (side, k)), then("roll-%s-%d" % (side, k), "floored"))
     # a dish: it waits on the ground until the Guest comes by, and then the Guest waits
     for n, d in DISHES.items():
         guest("dish_%d" % n, score("dish-%d" % n, 300), "schedule function %s 5t" % fn("smells_%d" % n))
@@ -350,7 +361,7 @@ def functions():
     for v in OWES:
         guest("owes_%d" % v, score("pays-%d" % v, 0), "execute unless %s run return 0" % on("owed", "%d.." % v),
               "scoreboard players remove owed %s %d" % (S, v), score("pays-%d" % v, 1))
-    guest("topples", "# It has fallen: what walked goes over on its back, and is water.",
+    guest("topples", "# It has fallen: what walked goes over on its back, and is water.", "function " + fn("hull_gone"),
           "execute as %s at @s rotated ~ -78 positioned ~ ~1.6 ~ run tp @s ~ ~ ~ ~ ~" % PARTS,
           "execute as @e[type=minecraft:block_display,tag=ht_guest,limit=1] at @s run function " + fn("breaks"), "schedule function %s 16t" % fn("runs_off"))
     guest("breaks", here("entity.warden.death", 2, 0.6), "particle minecraft:falling_water ~ ~3 ~ 3 2 3 0 200 force")
@@ -451,6 +462,7 @@ def part():
         (6, [only(clip("guest", "wait"), "guest-far"), only(put("guest", 1), "guest-far"),
              only(say("It has gone back into the harbour. It is waiting.", "actionbar"), "guest-far")]),
         *((t, [only(e, "guest-close") for e in es]) for t, es in ashore(40)))]
+    wakes = [flag("guest-struck"), when(steps(*struck()), state=[eq("guest", 1)])]
     return {
         "quests": [quest("the-guest", 3, "Bring the Guest of Honour down.", [
             task("when", "wake-it", "bay", "Strike the Guest of Honour", "It stands in the harbour, and waits until you do.",
@@ -478,6 +490,9 @@ def part():
             cond("lost-to-the-guest", STATE % "2..3", on("beaten", "1"), note="Everybody present has died in this fight within a minute: guest/tallies."),
             cond("guest-falls", STATE % "3", "score {{score:state/up-guest}} matches 0"),
             *(cond("guest-coat-%d" % n, STATE % "3", on("beat", "1"), on("coats", str(n)), on("settled", "4..")) for n in (3, 2, 1)),
+            *(cond("guest-is-struck-%d" % n, STATE % "2..3", "score @s ht_blow matches %d" % n, subject="player", note="This player has struck it where it is seen: guest/felt.") for n in range(1, hull.MOST + 1)),
+            cond("guest-waits", STATE % "1"), cond("guest-is-woken", STATE % "1", on("woken", "1"), note="Struck where it is seen, in the harbour: guest/waits."),
+            *(cond("guest-in-" + m, on("in-" + m, "1"), note="What falls there falls on it: guest/light, guest/row.") for m in devices.FALLS),
             *(cond("guest-hurts-%d" % n, STATE % "2..3", "score @s ht_bitten matches %d" % k, subject="player", note="A blow of its has caught this player: guest/strikes, guest/ring, guest/wave.") for k, n in HURTS.items()),
             *(cond("guest-braces-%d" % k, STATE % "3", on("brace", str(k))) for k in (1, 2)), cond("guest-rushes", STATE % "3", on("rush", "1")),
             cond("guest-mild", STATE % "2..3", on("mild", "1"), note="Its body's own blows take nothing: the bite is guest/bites. The score goes 1, 2, 1, so that this comes true again every four ticks."),
@@ -496,7 +511,10 @@ def part():
                "initial": "gone", "seen_from": 96} for n, d in DISHES.items())],
         "triggers": [
             {"id": "trigger/strike-the-guest", "on": {"on": "strike-assembly", "assembly": "assembly/guest"}, "once": False, "answers": {"not_yet": "Like hitting the sea."},
-             **gate(["quay-fire-lit"]), "effects": [flag("guest-struck"), when(steps(*struck()), state=[eq("guest", 1)])]},
+             **gate(["quay-fire-lit"]), "effects": wakes},
+            always("guest-waits", [run("night/guest/moors")]), always("guest-is-woken", wakes, ["quay-fire-lit"]),
+            *(dict(always("guest-is-struck-%d" % n, [{"type": "damage", "amount": n, "damage_type": "generic", "by": "actor", "audience": {"wave": "wave/guest"}}]), audience="presser")
+              for n in range(1, hull.MOST + 1)),
             always("guest-ashore", [put("guest", 3)]), always("guest-falls", falls),
             *coats, always("guest-mild", lay(["guest"], "weakness", 1, 5)), always("guest-dines", slow(2)),
             always("guest-glares", lay(["guest"], "slowness", 3, 4)),
