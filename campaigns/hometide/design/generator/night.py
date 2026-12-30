@@ -286,10 +286,10 @@ def lock():
               beat("arrives", "The party walks where the sea was."), 4, needs=["have-the-key", "have-the-sail"]),
         task("when", "the-sail-is-there", "bay", "Bring the sail to the boat", "The boat goes nowhere without it. Whoever carries the sail, down the slip and across the mud.",
              condition="condition/the-sail-is-by-the-boat", needs=["have-the-sail"], after=["obj/onto-the-mud"]),
-        task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain, by the boat. You have the key. Bring the sail along.",
+        asked(task("interact", "undo-the-lock", "bay", "Use the lock", "On the chain, by the boat. You have the key. Bring the sail along.",
              anchor="anchor/lock", prop=prop("iron_block"), needs=["have-the-key", "have-the-sail"], after=["obj/the-sail-is-there"],
              answers={"not_yet": "The lock needs its key, and the boat needs its sail.", "done": "The lock is off."},
-             told=beat("opens", "The lock is off the boat."))],
+             told=beat("opens", "The lock is off the boat.")), "the-lock")],
         "the-key", ["the-key", "the-sail"], opens=beat("opens", "The anchor chain leads into the dark."),
         after_each={"onto-the-mud": [say("Tove, far off, with a lantern: Is somebody down there? Don't move! I'll bring you a light!")],
                     # and she does, once there is something to bring it to: nobody is set upon with a sail on their shoulders
@@ -485,5 +485,6 @@ def part():
                 devices.if_up(say("There is a mat before the gate. A dish on it would keep them busy."), "dish")]),
             waits("the-way-home", "walk-1", 7, ["home"], ["have-the-sail"], [say("More of them are coming up the street. They have seen the sail.")]),
             waits("on-the-tower", "wall-walk", 5, ["tower"], ["street-won"])],
+        "confirms": [confirm("the-lock", "Is everybody ready to undo the lock?", "Undo it.", "Not yet.")],
         "shops": [*(guest_list(f, "list-" + f, ["street-won"]) for f in ("street", "road", "castle")),
                   endings.guest_list("quay-fire", "list-quay", ["quay-fire-lit"])]}

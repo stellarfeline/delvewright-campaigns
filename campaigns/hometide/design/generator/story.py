@@ -9,6 +9,7 @@ WORLD = {
     "premise": "Come by boat for the Hometide festival, lend a hand with the lamps and the barrels, and stay to supper.",
     "time": {"daytime": 1000}, "weather": "clear",
     "horizon": {"base": "ocean", "attributes": {"audio/background_music": {}}}, "boundary": {"margin": 8},
+    "respawn_wait": {"seconds": 20, "when": gate(["first-fire-lit"])},  # by night, with others still standing; by day a fall costs nothing
     "view_distance": 30}
 
 # One class: by day nobody is armed, and by night the weapons are on the rack.

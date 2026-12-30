@@ -2,7 +2,7 @@
 
 ![Hometide: Kelderby from the water, its castle on the mountain and its lighthouse on the point](media/banner.jpg)
 
-> **Requires delve engine 0.95.0 or newer** — last verified with delvec 1.20.0 on Minecraft Java 1.21.11.
+> **Requires delve engine 0.96.0 or newer** — last verified with delvec 1.20.0 on Minecraft Java 1.21.11.
 
 Kelderby keeps Hometide once a year, and this year it's short of hands, so you've come at the right moment. Hang the lamps, haul the wine, put an edge on the old weapons, and when you're done, come up to the long table. The whole town is waiting for you to start. There are a lot of dishes. The main course comes last.
 
@@ -53,6 +53,8 @@ Do all of it, or some, or none, in any order. Then go and find Maren, and sit do
 **Finding your way.** Your compass points to what you're doing, and your book of Notes for Our Guests lists everything you've taken on. If you're lost, remember that the square is up and the quay is down.
 
 **Supper ends the errands.** Once you've sat down, the day's work is over, so finish what you want to finish first.
+
+**Everybody gets a say.** Before supper, and before anything else you can't go back on, the whole party is asked, and nothing happens until everybody has said yes.
 
 **Bring nothing.** You have bread, and some Hometide Cordial for bumps and bruises.
 

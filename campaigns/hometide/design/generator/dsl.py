@@ -6,7 +6,7 @@ CAMPAIGN = os.path.dirname(os.path.dirname(HERE))
 REPO = os.path.dirname(os.path.dirname(CAMPAIGN))
 PREFABS = os.path.join(REPO, "prefabs")
 NAME = "hometide"
-DSL = "0.95.0"
+DSL = "0.96.0"
 
 
 def save(name, stage, content):
@@ -176,6 +176,16 @@ def option(label, completes=None, tooltip=None, next=None):
     if next:
         o["next"] = "dlg/" + next
     return o
+
+
+def confirm(id, question, yes, no):
+    """What the game asks everybody present before a choice that closes something for good (`asked`)."""
+    return {"id": "confirm/" + id, "question": question, "yes": yes, "no": no}
+
+
+def asked(act, id):
+    """The act, done once everybody has said yes to it."""
+    return dict(act, confirm="confirm/" + id)
 
 
 def gated(row, needs=(), forbids=(), state=()):
