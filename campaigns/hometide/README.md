@@ -66,10 +66,10 @@ One command and the town is up. Then, in the Minecraft Java client at the versio
 
 ```sh
 docker run -d --name delve -p 25565:25565 -v delve-data:/data \
-  -e EULA=TRUE ghcr.io/stellarfeline/delve-hometide:v1.0.0-beta.1
+  -e EULA=TRUE ghcr.io/stellarfeline/delve-hometide:<version>
 ```
 
-This is a pre-release, put out for testing before the release proper. Newer versions are on the [releases page](https://github.com/stellarfeline/delvewright-campaigns/releases); put the version you want after the colon. When you join, your client offers a resource pack; accept it, because it holds the townsfolk's faces and the Chinese text. To start over, run `docker rm -f delve && docker volume rm delve-data`, then the same command again.
+This is a pre-release, put out for testing before the release proper. Put the version you want in place of `<version>`: the [releases page](https://github.com/stellarfeline/delvewright-campaigns/releases) names every one, each with a command ready to copy. When you join, your client offers a resource pack; accept it, because it holds the townsfolk's faces and the Chinese text. To start over, run `docker rm -f delve && docker volume rm delve-data`, then the same command again.
 
 ---
 
