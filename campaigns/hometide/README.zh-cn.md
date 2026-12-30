@@ -1,9 +1,11 @@
 # 归潮节
 
-> **Requires delve engine 0.95.0 or newer**, on Minecraft Java 1.21.11. Not released yet.
-> （上一行是版本说明，保留英文：需要 0.95.0 或更新的引擎，对应 Minecraft Java 1.21.11，还没有正式发布。）
+![归潮节：从海上看窖湾，山上是古堡，海角上是灯塔](media/banner.zh-cn.jpg)
 
-你们坐船来窖湾过归潮节。来得正好，镇上正缺人手。
+> **Requires delve engine 0.95.0 or newer** — last verified with delvec 1.20.0 on Minecraft Java 1.21.11.
+> （上一行是版本说明，保留英文：需要 0.95.0 或更新的引擎格式，最近一次验证用的是 delvec 1.20.0，对应 Minecraft Java 1.21.11。）
+
+窖湾一年一度的归潮节，今年正缺人手，你们来得正好。挂灯，运酒，磨兵器，忙完了上长桌，全镇就等你们开席。菜很多，主菜最后上。
 
 | | |
 |---|---|
@@ -18,6 +20,10 @@
 
 窖湾是个海港小镇，只有一条大街，一段台阶接一段台阶，从码头一路爬到大教堂前的广场。镇子背后的山上有座古堡，海角上有座灯塔。今晚全镇人要在广场上摆一张长桌，一块儿吃饭。开席之前，要干的活儿可不少。
 
+![玛伦拿着名单站在码头上，四位客人朝她走来](media/quay.jpg)
+
+*名单上有你们，活儿也给你们留好了。*
+
 玛伦拿着宾客名单在码头上接你们，先派你们去挂一盏灯。挂完了，这一天随你们安排：
 
 - **托韦**要赶在天黑前挂好五盏路灯，可她就两条腿，跑不过来。
@@ -29,7 +35,17 @@
 
 全干完、挑几样、一样不干，都行；先干哪样也随你们。忙够了去找玛伦，坐下吃饭。
 
+![烛光下的长桌，客人和镇上的人坐在两边](media/long-table.jpg)
+
+*长桌摆好了，还空着几个座。你们不来，没人动筷子。*
+
+[图集](GALLERY.zh-cn.md)
+
 ## 几句提醒
+
+![两位客人顺着大街往上走，镇上的人迎面下来](media/main-street.jpg)
+
+*大街上只有两种人：正在爬坡的，和爬完了站在上头看你们爬的。*
 
 **说话**：右键点镇上的人，再选一句回答。
 
@@ -43,16 +59,20 @@
 
 ## 开玩
 
+![傍晚的海湾，岸边亮着灯](media/evening.jpg)
+
+*傍晚的海湾。灯都亮了，哪几盏是你们挂的，自己认。*
+
 一条命令，镇子就开门了：
 
 ```sh
 docker run -d --name delve -p 25565:25565 -v delve-data:/data \
-  -e EULA=TRUE ghcr.io/stellarfeline/delve-hometide:latest
+  -e EULA=TRUE ghcr.io/stellarfeline/delve-hometide:v1.0.0-beta.1
 ```
 
 然后打开 Minecraft Java 版（版本见页首）：多人游戏 → 直接连接 → `localhost:25565`。
 
-想固定在某个版本，就用发布页上的 `:vX.Y.Z` 标签。进服时客户端会问要不要装资源包，请选“是”：镇上人的长相和中文都在里头。想从头再来，先运行 `docker rm -f delve && docker volume rm delve-data`，再运行一次上面那条命令。
+现在是预发布版，正式发布前先拿出来试玩。新版本都在[发布页](https://github.com/stellarfeline/delvewright-campaigns/releases)上，把冒号后面的版本号换成你要的就行。进服时客户端会问要不要装资源包，请选“是”：镇上人的长相和中文都在里头。想从头再来，先运行 `docker rm -f delve && docker volume rm delve-data`，再运行一次上面那条命令。
 
 ---
 

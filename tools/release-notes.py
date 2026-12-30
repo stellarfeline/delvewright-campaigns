@@ -31,7 +31,12 @@ What `judge()` refuses, per level directory:
 * no `README.md` — the notes are rendered from the storybook (spec-0007);
 * a missing **Players**, **Playtime** or **Languages** header row;
 * a Playtime row whose minutes disagree with `world.json` `target_minutes`;
-* no blurb paragraph between the epigraph and the header table.
+* no blurb paragraph between the epigraph and the header table;
+* a picture above the header table whose file is not in the level's directory.
+
+The storybook's first picture above its header table stands on the release page
+too, and a level with a `GALLERY.md` has it linked there. Both are addressed at
+the release's own tag, so the page keeps showing what was released.
 
 `check` states its binding with its denominator: changed level directories
 judged, of the level directories in git's index under `campaigns/` and
@@ -68,6 +73,9 @@ class Facts:
     playtime: str
     languages: str
     blurb: str
+    # The storybook's own first picture above its header table: words, path.
+    picture: tuple[str, str] | None
+    gallery: bool
 
 
 def judge(root: pathlib.Path, camp: str) -> Facts:
@@ -141,11 +149,29 @@ def judge(root: pathlib.Path, camp: str) -> Facts:
             f"header table — a release with no description is a defect, not a "
             f"shorter release."
         )
-    return Facts(content, title, players, playtime, languages, blurb)
+
+    picture = None
+    if m := re.search(r"^!\[([^\]]*)\]\(([^)\s]+)\)\s*$", head, re.M):
+        picture = (m.group(1), m.group(2))
+        file = (base / picture[1]).resolve()
+        if not (file.is_file() and file.is_relative_to(base.resolve())):
+            raise Refused(
+                f"{camp}/README.md opens with the picture {picture[1]!r}, which is not "
+                f"a file in {camp}/ — the release page shows the same picture, so it "
+                f"would be a broken one there too."
+            )
+    return Facts(content, title, players, playtime, languages, blurb, picture,
+                 (base / "GALLERY.md").is_file())
 
 
-def render(facts: Facts, image: str, version: str, has_pack: bool, prerelease: bool) -> str:
+def render(facts: Facts, image: str, version: str, has_pack: bool, prerelease: bool,
+           files: str) -> str:
+    """`files` is the web address of the level's directory at the release's tag,
+    with `{view}` where GitHub takes `raw` for a file and `blob` for its page."""
     out: list[str] = [f"## {facts.title}\n"]
+    if facts.picture:
+        words, path = facts.picture
+        out.append(f"![{words}]({files.format(view='raw')}/{path})\n")
     if prerelease:
         out.append(
             f"> **Pre-release.** v{version} is published for testing ahead of a "
@@ -154,6 +180,8 @@ def render(facts: Facts, image: str, version: str, has_pack: bool, prerelease: b
     out.append(facts.blurb + "\n")
     noun = "player" if facts.players.strip() == "1" else "players"
     out.append(f"For {facts.players} {noun}, {facts.playtime}.\n")
+    if facts.gallery:
+        out.append(f"[Gallery]({files.format(view='blob')}/GALLERY.md)\n")
     out.append("### Host it\n")
     out.append("```")
     out.append(f"docker run -it -p 25565:25565 -e EULA=TRUE {image}:v{version}")
@@ -275,6 +303,8 @@ def main() -> int:
                    help="the level's directory, relative to the repo root (campaigns/<id> or references/<id>)")
     r.add_argument("--image", required=True)
     r.add_argument("--version", required=True)
+    r.add_argument("--repository", required=True, help="owner/name, for the links")
+    r.add_argument("--tag", required=True, help="the release's tag, for the links")
     r.add_argument("--has-pack", choices=["true", "false"], required=True)
     r.add_argument("--prerelease", choices=["true", "false"], required=True)
     args = ap.parse_args()
@@ -288,7 +318,8 @@ def main() -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     sys.stdout.write(render(facts, args.image, args.version,
-                            args.has_pack == "true", args.prerelease == "true"))
+                            args.has_pack == "true", args.prerelease == "true",
+                            f"https://github.com/{args.repository}/{{view}}/{args.tag}/{args.dir}"))
     return 0
 
 

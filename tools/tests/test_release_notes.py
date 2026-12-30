@@ -80,6 +80,8 @@ def run(root: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 GOOD = BOOK.format(playtime="~20 minutes")
+AT = ("--repository", "someone/delves", "--tag", "prerelease/a-camp/v1.0.0")
+PICTURED = GOOD.replace("A short walk", "![The camp by day](media/camp.jpg)\n\nA short walk")
 
 
 class ReleaseNotes(unittest.TestCase):
@@ -166,18 +168,44 @@ class ReleaseNotes(unittest.TestCase):
     def test_render_refuses_what_check_refuses(self) -> None:
         write_camp(self.root, "a-camp", BOOK.format(playtime="15–30 minutes"))
         res = run(self.root, "render", "--dir", "campaigns/a-camp", "--image", "img",
-                  "--version", "1.0.0", "--has-pack", "false", "--prerelease", "false")
+                  "--version", "1.0.0", "--has-pack", "false", "--prerelease", "false", *AT)
         self.assertEqual(res.returncode, 1)
         self.assertIn("target_minutes=20", res.stderr)
 
     def test_render_prints_the_notes(self) -> None:
         write_camp(self.root, "a-camp", GOOD)
         res = run(self.root, "render", "--dir", "campaigns/a-camp", "--image", "img",
-                  "--version", "1.0.0", "--has-pack", "true", "--prerelease", "false")
+                  "--version", "1.0.0", "--has-pack", "true", "--prerelease", "false", *AT)
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertTrue(res.stdout.startswith("## A Camp\n\nA short walk among the trees.\n"))
         self.assertIn("For 1–4 players, ~20 minutes.", res.stdout)
         self.assertIn("img:v1.0.0", res.stdout)
+
+    def test_the_first_picture_and_the_gallery_stand_on_the_page_at_the_tag(self) -> None:
+        write_camp(self.root, "a-camp", PICTURED + "\n![Later](media/later.jpg)\n")
+        base = self.root / "campaigns" / "a-camp"
+        (base / "media").mkdir()
+        (base / "media" / "camp.jpg").write_bytes(b"jpg")
+        (base / "GALLERY.md").write_text("# Pictures\n", encoding="utf-8")
+        res = run(self.root, "render", "--dir", "campaigns/a-camp", "--image", "img",
+                  "--version", "1.0.0", "--has-pack", "true", "--prerelease", "false", *AT)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        at = "prerelease/a-camp/v1.0.0/campaigns/a-camp"
+        self.assertTrue(res.stdout.startswith(
+            f"## A Camp\n\n![The camp by day](https://github.com/someone/delves/raw/{at}"
+            f"/media/camp.jpg)\n\nA short walk among the trees.\n"), res.stdout)
+        self.assertIn(f"\n[Gallery](https://github.com/someone/delves/blob/{at}/GALLERY.md)\n", res.stdout)
+        self.assertNotIn("later.jpg", res.stdout)
+
+    def test_a_picture_that_is_not_there_reds(self) -> None:
+        self.assertRefused(self.change(PICTURED), "media/camp.jpg")
+
+    def test_a_level_without_a_gallery_links_none(self) -> None:
+        write_camp(self.root, "a-camp", GOOD)
+        res = run(self.root, "render", "--dir", "campaigns/a-camp", "--image", "img",
+                  "--version", "1.0.0", "--has-pack", "true", "--prerelease", "false", *AT)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertNotIn("GALLERY", res.stdout)
 
     def test_changed_reference_level_is_judged_like_a_campaign(self) -> None:
         write_camp(self.root, "a-ref", None, home="references")
@@ -201,7 +229,7 @@ class ReleaseNotes(unittest.TestCase):
     def test_render_reads_a_reference_level(self) -> None:
         write_camp(self.root, "a-ref", GOOD, home="references")
         res = run(self.root, "render", "--dir", "references/a-ref", "--image", "img",
-                  "--version", "1.0.0", "--has-pack", "false", "--prerelease", "false")
+                  "--version", "1.0.0", "--has-pack", "false", "--prerelease", "false", *AT)
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertTrue(res.stdout.startswith("## A Camp\n"))
 
