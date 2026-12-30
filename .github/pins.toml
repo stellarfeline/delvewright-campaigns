@@ -125,7 +125,7 @@ and this paragraph is what says so.
 
 [[pin]]
 id = "engine-release"
-value = "delvec--v1.19.2"
+value = "delvec--v1.20.0"
 sites = ["versions.toml"]
 repo = "stellarfeline/delvewright"
 policy = "release"
@@ -149,6 +149,25 @@ carries whose commit's tree states that same version; and `check-engine-pin.py`
 additionally holds it to the `delvec` line, the only line whose release carries
 the binary. A commit somebody merely
 stopped looking at cannot supply that, and neither can a hand-written tag.
+
+WHAT THIS VALUE IS, AND WHAT WAS RUN. `delvec--v1.20.0` (engine commit
+`c0e97ac3a`, `delvec 1.20.0, dsl 0.95.0, mc 1.21.11`). Hometide is written in
+dsl 0.95.0, which the 1.19.2 release (dsl 0.94.0) refuses (`DW0100`). Every figure below
+is of a `delvec` built from source for `x86_64-unknown-linux-gnu`, at an engine
+commit whose later changes, up to this release's, are one shared constant and
+tests; the engine's own gallery builds to the same files with both.
+`delvec --prefabs prefabs build campaigns/hometide`, exit 0, twice: 8,985 files,
+the same byte for byte, on 14 CPUs in 3,607 s with 23.3 GB resident at the
+peak, and on 4 CPUs held to 15 GB of memory in 4,372 s with 12.74 GB resident
+and at most 0.8 GB swapped. The build writes 34.0 GB of scratch. On the pinned
+server: 839 of 839 PackTests, twice, in two different orders; ten plays' trials
+of ten. The bot's walks were made on an earlier build, whose files for the
+player equal this one's byte for byte.
+TO FILL, once the release is public, from its own archive: the `SHA256SUMS` row
+of `x86_64-unknown-linux-gnu`, and that its binary builds Hometide to the same
+files.
+The campaigns on this tree in older dsl versions are released versions built by
+their own pinned engines and stay as they are.
 
 WHY IT NAMES A TAG AND NOT A COMMIT. The value used to be `70eea629`, the commit
 `v1.5.0` points at. That is no longer a value this policy accepts, and it is not
