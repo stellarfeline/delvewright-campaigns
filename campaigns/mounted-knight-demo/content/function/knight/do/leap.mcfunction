@@ -76,7 +76,9 @@ execute if score #t kd matches 59 run execute at @e[type=minecraft:marker,tag=kd
 execute if score #t kd matches 60 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/leap_60}}
 execute if score #t kd matches 61 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/leap_61}}
 execute if score #t kd matches 62 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/leap_62}}
+execute if score #t kd matches 63 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/leap_63}}
+execute if score #t kd matches 64 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/leap_64}}
 execute if score #t kd matches 19 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.player.attack.sweep hostile @a ~ ~1 ~ 1.5 0.5
-execute if score #t kd matches 30 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.generic.explode hostile @a ~ ~1 ~ 0.7 0.9
-execute if score #t kd matches 30 run execute at @e[type=minecraft:marker,tag=kd_mark,limit=1,sort=arbitrary] run function {{own:knight/leap_lands}}
-execute if score #t kd matches 62 run function {{own:knight/go/walk}}
+execute if score #t kd matches 32 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.generic.explode hostile @a ~ ~1 ~ 0.7 0.9
+execute if score #t kd matches 32 run execute at @e[type=minecraft:marker,tag=kd_mark,limit=1,sort=arbitrary] run function {{own:knight/leap_lands}}
+execute if score #t kd matches 64 run function {{own:knight/go/walk}}

@@ -10,16 +10,19 @@ import shutil
 
 import fk
 import knight_numbers as N
-from documents import ARENA, FIRE, NAME, ROOT
+from documents import ARENA, CAMP, CAMPED, FIELD, NAME, NOOK, ROOT
 
 OUT = os.path.join(ROOT, "content", "function", "knight")
 FILES = {}
 WOUNDS = set()
 ONE = ",limit=1,sort=arbitrary]"
 E = {"root": "@e[type=minecraft:marker,tag=kd_root" + ONE, "beat": "@e[type=minecraft:marker,tag=kd_beat" + ONE, "aim": "@e[type=minecraft:marker,tag=kd_aim" + ONE,
-     "mark": "@e[type=minecraft:marker,tag=kd_mark" + ONE, "rider": "@e[type=minecraft:armor_stand,tag=kd_rider" + ONE, "horse": "@e[type=minecraft:horse,tag=kd_horse" + ONE,
+     "mark": "@e[type=minecraft:marker,tag=kd_mark" + ONE, "rider": "@e[type=minecraft:armor_stand,tag=kd_rider" + ONE, "horse": "@e[type=minecraft:horse,tag=kd_horse" + ONE, "rearer": "@e[type=minecraft:horse,tag=kd_rearer" + ONE,
      "weapon": "@e[type=minecraft:item_display,tag=kd_weapon" + ONE, "flesh": "@e[tag=kd_flesh,type=!minecraft:player]", "live": "@a[tag=kd_live]", "prey": "@a[tag=kd_prey,limit=1]"}
 SEEN = "@e[type=minecraft:marker,tag=kd_seen%d" % N.SEEN_LATE + ONE if N.SEEN_LATE else E["root"]
+
+
+PARK = "execute positioned {{pos:" + ARENA + "}} run tp @e[tag=%s,type=!minecraft:player] ~ ~-30 ~"   # out of sight under the field; nothing of his is ever killed, since a killed body falls over and smokes
 
 
 def f(x):
@@ -261,9 +264,18 @@ def hooves(every, volume, pitch):
             "execute if score #c kd matches 0 run " + sound("entity.horse.gallop", volume, pitch)]
 
 
-def rear_up():
-    """The horse goes up. Nothing in the game asks it to but pain, and only one hurt in three, so it gets many that do not count, in one tick."""
-    return fn("horse_up", *(["damage %s %s minecraft:generic" % (E["horse"], f(0.01 + i * 0.01)) for i in range(24)] if "horse_up" not in FILES else []))
+def rear_up(who, base=2.0):
+    """The horse goes up. Nothing in the game asks it to but pain, and only one hurt in three, so it gets many, each a hair worse than the last, in one tick."""
+    name = "up/%s_%d" % (who, base * 10)
+    if name not in FILES:
+        fn(name, ["damage %s %s minecraft:generic" % (E[who], f(base + 0.01 + i * 0.01)) for i in range(24)])
+    return call(name)
+
+
+def swap(rearing):
+    """A first hurt paints a horse red, the ones after it do not. So a second horse, tiny inside the first, takes the first hurt, and the two change sizes."""
+    big, small = ("rearer", "horse") if rearing else ("horse", "rearer")
+    return ["attribute %s minecraft:scale base set %s" % (E[big], f(N.HORSE_SIZE)), "attribute %s minecraft:scale base set 0.0625" % E[small]]
 
 
 def mounted():
@@ -350,8 +362,8 @@ def mounted():
           at_t(end + N.CLEAVE_REST, enter("ride")))
 
     # the horse rears; its hooves send a ring out
-    up_for = N.REAR_TIME - 5
-    keys = [(0, carry, "lin"), (5, pose((40, 5), (15, 70), left=(5, -20), lift=UP + 0.45, ahead=-0.75), "out"), (up_for, pose((40, 12), (15, 74), left=(5, -20), lift=UP + 0.5, ahead=-0.8), "lin"),
+    gather, up_for = 10, N.REAR_TIME - 4
+    keys = [(0, carry, "lin"), (gather, pose((32, -30), (12, 74), left=(10, -20), head=(-6, 0)), "soft"), (gather + 6, pose((40, 5), (15, 70), left=(5, -20), lift=UP + 0.45, ahead=-0.75), "out"), (up_for, pose((40, 12), (15, 74), left=(5, -20), lift=UP + 0.5, ahead=-0.8), "lin"),
             (N.REAR_TIME, pose((25, -40), (10, 70), head=(10, 0)), "in"), (N.REAR_TIME + N.RING_REST, carry, "soft")]
     low = on_the_ground("ring", blow("ring", N.RING_DAMAGE, THROUGH))
     out, r, t = [], N.RING_START, N.REAR_TIME
@@ -363,7 +375,7 @@ def mounted():
            "execute as @a[tag=kd_live,tag=!kd_hit,distance=%s..%s] run %s" % (f(0 if t == N.REAR_TIME else max(0, r1 - 1.5 * N.RING_SPEED)), f(r1), low))
         out += at_t(t, centre + call("ring/go_%d" % t))
         r, t = r + N.RING_SPEED, t + 1
-    state("rear", at_t(1, sound("entity.horse.angry", 2, 0.7)), *[at_t(k, rear_up()) for k in sorted({1, max(1, up_for - 19)})],
+    state("rear", at_t(1, sound("entity.horse.breathe", 2, 0.6)), at_t(1, "damage %s 2 minecraft:generic" % E["rearer"]), at_t(gather, rear_up("rearer"), swap(True), sound("entity.horse.angry", 2, 0.7)), [at_t(k, rear_up("rearer")) for k in range(N.REAR_TIME - 24, gather, -19)], at_t(N.REAR_TIME + N.RING_REST - 2, swap(False)),
           *[at_t(k, centre + call("ring/reach")) for k in range(2, N.REAR_TIME + 1, 3)], poses("rear", keys, 1, N.REAR_TIME + N.RING_REST),
           at_t(N.REAR_TIME, sound("entity.generic.explode", 0.7, 0.7), sound("entity.horse.land", 2, 0.5)), out, at_t(N.REAR_TIME + N.RING_REST, enter("ride")))
     return carry
@@ -381,7 +393,7 @@ def footed():
     flail = pose((80, 60), (60, 70), left=(-80, 60), head=(-20, 0), lift=UP + 1.3, legs=(-60, 15, -20, -15))
     knee = P((25, -35), (10, 80), legs=(72, 6, 72, -6), lift=-0.72 * N.RIDER_SIZE + 0.2, head=(28, 0), left=(-20, -70))
     keys = [(0, pose((40, 12), (15, 74), lift=UP + 0.5), "lin"), (air // 2, flail, "out"), (air, dict(knee, lift=-0.7), "in"), (air + 4, knee, "out"), (down, dict(knee, head=(20, 0)), "lin"), (down + N.RISE_TIME, guard, "soft")]
-    state("thrown", at_t(1, sound("entity.horse.death", 1.6, 0.8), rear_up(), sound("item.armor.equip_netherite", 2, 0.5)),
+    state("thrown", at_t(1, sound("entity.horse.death", 1.6, 0.8), rear_up("horse"), sound("item.armor.equip_netherite", 2, 0.5)),
           at_t((1, air), go(-N.THROWN_FAR / air)), poses("thrown", keys, 1, down + N.RISE_TIME),
           at_t(air, sound("entity.generic.big_fall", 2, 0.6), sound("block.anvil.land", 0.7, 0.8),
                "execute at %s run particle minecraft:block{block_state:\"minecraft:dirt\"} ~ ~0.1 ~ 0.8 0.1 0.8 0.1 60" % E["root"]),
@@ -439,10 +451,11 @@ def footed():
 
     # the leap
     J, L = N.LEAP_WIND, N.LEAP_WIND + N.LEAP_TIME
+    S = L + N.SEEN_LATE   # he is seen to land this much after the marker does, and the blow falls when he is seen to
     crouch = P((60, -10), (150, 20), lift=-0.3, legs=(40, 6, -50, -6), head=(10, 0))
     keys = [(0, guard, "lin"), (J - 6, crouch, "out"), (J, dict(crouch, lift=-0.36), "lin")]
     fly = [P((20, 75), (185, 50), legs=(35, 6, 35, -6)), P((8, -10), (4, -50), legs=(35, 6, -40, -6), lift=-0.1, head=(20, 0))]
-    leap_keys = keys + [(J + 4, dict(fly[0], lift=0.0), "out"), (L - 3, dict(fly[0], lift=0.0), "lin"), (L - 3, dict(fly[0], wpn=(5, 130), lift=0.0), "lin"), (L, fly[1], "in"), (L + 12, fly[1], "lin"), (L + N.LEAP_REST, guard, "soft")]
+    leap_keys = keys + [(J + 4, dict(fly[0], lift=0.0), "out"), (S - 3, dict(fly[0], lift=0.0), "lin"), (S - 3, dict(fly[0], wpn=(5, 130), lift=0.0), "lin"), (S, fly[1], "in"), (S + 12, fly[1], "lin"), (S + N.LEAP_REST, guard, "soft")]
 
     def leaping(t):
         p = play(leap_keys, t)
@@ -451,7 +464,7 @@ def footed():
             p = dict(p, lift=4 * N.LEAP_HIGH * u * (1 - u))
         return p
     shown = []
-    for t in range(1, L + N.LEAP_REST + 1):
+    for t in range(1, S + N.LEAP_REST + 1):
         show("pose/leap_%d" % t, leaping(t))
         shown += at_t(t, showing("pose/leap_%d" % t))
     fn("ring/leap", ring_of(N.LEAP_REACH, 40, REACH))
@@ -460,18 +473,18 @@ def footed():
     step = fn("leap_step", ["execute if score #step kd matches %d run return run %s" % (i, go(max(0, (a + b) / 2 - 1.2) / N.LEAP_TIME)) for i, (a, b) in enumerate(bins)])
     leap = on_the_ground("leap", blow("leap", N.LEAP_DAMAGE, THROUGH))
     state("leap", clink, at_t((1, J - N.LEAP_LOCK), turn(N.FOOT_TURN + 3), "execute at %s run tp %s ~ ~ ~" % (E["prey"], E["mark"]), "execute at %s run tp %s ~ {{ground}} ~" % (E["mark"], E["mark"])),
-          at_t(J - N.LEAP_LOCK, measure), *[at_t(t, "execute at %s rotated 0 0 run %s" % (E["mark"], call("ring/leap"))) for t in range(3, L + 1, 3)],
+          at_t(J - N.LEAP_LOCK, measure), *[at_t(t, "execute at %s rotated 0 0 run %s" % (E["mark"], call("ring/leap"))) for t in range(3, S + 1, 3)],
           at_t((J + 1, L), step), shown, at_t(J + 1, sound("entity.player.attack.sweep", 1.5, 0.5)),
-          at_t(L, sound("entity.generic.explode", 0.7, 0.9), "execute at %s run %s" % (E["mark"], fn("leap_lands",
+          at_t(S, sound("entity.generic.explode", 0.7, 0.9), "execute at %s run %s" % (E["mark"], fn("leap_lands",
               *[ring_of(r, int(r * 10), "minecraft:block{block_state:\"minecraft:dirt\"}", 0.2) for r in (1, N.LEAP_REACH * 0.6, N.LEAP_REACH)],
               "execute as @a[tag=kd_live,tag=!kd_hit,distance=..%s] run %s" % (f(N.LEAP_REACH), leap)))),
-          at_t(L + N.LEAP_REST, enter("walk")))
+          at_t(S + N.LEAP_REST, enter("walk")))
 
     # the end of him
     keys = [(0, guard, "lin"), (10, knee, "soft"), (40, dict(knee, head=(40, 0)), "lin")]
     state("dead", poses("dead", keys, 1, 40), at_t(1, sound("entity.iron_golem.death", 1.5, 0.6)), at_t(10, sound("block.anvil.land", 0.6, 0.5)),
           at_t(50, sound("entity.warden.sonic_charge", 0.5, 1.4), "execute at %s run particle minecraft:cloud ~ ~1 ~ 0.4 0.6 0.4 0.03 60" % E["root"],
-               "kill %s" % E["weapon"], "kill %s" % E["rider"], "kill @e[tag=kd_flesh,type=!minecraft:player]", "bossbar set %s:knight visible false" % NAME))
+               PARK % "kd_rider", PARK % "kd_flesh", "bossbar set %s:knight visible false" % NAME))
     return guard
 
 
@@ -491,28 +504,33 @@ def body(tag, kind, size):
 
 
 def armour(piece, trim=True):
-    t = ",\"minecraft:trim\":{pattern:\"minecraft:%s\",material:\"minecraft:gold\"}" % {"helmet": "silence", "chestplate": "silence", "leggings": "ward", "boots": "ward"}[piece]
+    t = ",\"minecraft:trim\":{pattern:\"minecraft:%s\",material:\"minecraft:gold\"}" % {"helmet": "host", "chestplate": "coast", "leggings": "ward", "boots": "ward"}[piece]
     return "{id:\"minecraft:netherite_%s\",count:1,components:{\"minecraft:attribute_modifiers\":[]%s}}" % (piece, t if trim else "")
 
 
 def frame():
     marks = ["root", "beat", "aim", "mark"] + ["seen%d" % i for i in range(1, N.SEEN_LATE + 1)]
     here = "execute positioned {{pos:%s}} run " % ARENA
-    fn("fresh",
-       "scoreboard objectives add kd dummy", "scoreboard objectives add kd_wound dummy", "scoreboard objectives add kd_high dummy", "scoreboard objectives add kd_guard dummy", "scoreboard objectives add kd_slot dummy", "scoreboard objectives add kd_ask dummy",
-       "scoreboard players set #3600 kd 3600",
-       "scoreboard players add #fresh kd 1",
+    lawn = lambda anchor, wide: "execute positioned {{pos:%s}} run fill ~-%d ~-1 ~-%d ~%d ~-1 ~%d minecraft:grass_block" % (anchor, (wide - 1) // 2, (wide - 1) // 2, wide // 2, wide // 2)
+    fn("lawn", "scoreboard players set #lawn kd 1", lawn(ARENA, FIELD), lawn(CAMPED, CAMP), lawn("anchor/node-fire", NOOK), lawn("anchor/node-bell", NOOK))
+    fn("make",
        "kill @e[tag=kd,type=!minecraft:player]",
        [here + "summon minecraft:marker ~ ~ ~ {Tags:[\"kd\",\"kd_%s\"]}" % m for m in marks],
-       here + "summon minecraft:horse ~ ~ ~ {Tags:[\"kd\",\"kd_horse\"],NoAI:1b,Silent:1b,Tame:1b,PersistenceRequired:1b,Variant:4,Health:1024f,attributes:[{id:\"minecraft:max_health\",base:1024},{id:\"minecraft:scale\",base:%s},{id:\"minecraft:knockback_resistance\",base:1}],"
-              "equipment:{body:{id:\"minecraft:netherite_horse_armor\",count:1,components:{\"minecraft:attribute_modifiers\":[]}},saddle:{id:\"minecraft:saddle\",count:1}}}" % f(N.HORSE_SIZE),
+       [here + "summon minecraft:horse ~ ~ ~ {Tags:[\"kd\",\"kd_%s\"],NoAI:1b,Silent:1b,Tame:1b,PersistenceRequired:1b,Variant:4,Health:1024f,attributes:[{id:\"minecraft:max_health\",base:1024},{id:\"minecraft:scale\",base:%s},{id:\"minecraft:knockback_resistance\",base:1}],"
+              "equipment:{body:{id:\"minecraft:netherite_horse_armor\",count:1,components:{\"minecraft:attribute_modifiers\":[]}},saddle:{id:\"minecraft:saddle\",count:1}}}" % (h, f(N.HORSE_SIZE)) for h in ("horse", "rearer")],
        here + "summon minecraft:armor_stand ~ ~ ~ {Tags:[\"kd\",\"kd_rider\"],Marker:1b,NoGravity:1b,NoBasePlate:1b,ShowArms:1b,Silent:1b,Invulnerable:1b,DisabledSlots:4144959,attributes:[{id:\"minecraft:scale\",base:%s}],"
               "equipment:{head:%s,chest:%s,legs:%s,feet:%s}}" % (
                   f(N.RIDER_SIZE), armour("helmet"), armour("chestplate"), armour("leggings"), armour("boots")),
-       here + "summon minecraft:item_display ~ ~ ~ {Tags:[\"kd\",\"kd_weapon\"],item:{id:\"minecraft:netherite_spear\",count:1},item_display:\"none\",teleport_duration:3,view_range:3f}",
+       here + "summon minecraft:item_display ~ ~ ~ {Tags:[\"kd\",\"kd_weapon\"],item:{id:\"minecraft:netherite_spear\",count:1},item_display:\"none\",teleport_duration:3,view_range:3f,brightness:{sky:15,block:0}}",
        "ride %s mount %s" % (E["weapon"], E["rider"]),
-       [here + "summon minecraft:%s ~ ~ ~ %s" % (kind, body(tag, kind, size)) for tag, kind, size, _, _ in FLESH],
-       "execute positioned {{pos:%s}} run tp %s ~ ~ ~-%s 0 0" % (FIRE, E["beat"], f(N.BEAT_FROM_FIRE)),
+       [here + "summon minecraft:%s ~ ~ ~ %s" % (kind, body(tag, kind, size)) for tag, kind, size, _, _ in FLESH])
+    fn("fresh",
+       "scoreboard objectives add kd dummy", "scoreboard objectives add kd_wound dummy", "scoreboard objectives add kd_high dummy", "scoreboard objectives add kd_guard dummy", "scoreboard objectives add kd_slot dummy", "scoreboard objectives add kd_ask dummy",
+       "scoreboard players set #3600 kd 3600",
+       "scoreboard players add #fresh kd 1", "execute unless score #lawn kd matches 1 run " + call("lawn"),
+       "execute store result score #n kd if entity @e[tag=kd,type=!minecraft:player]", "execute unless score #n kd matches %d run %s" % (len(marks) + 4 + len(FLESH), call("make")),
+       swap(False),
+       "execute positioned {{pos:%s}} run tp %s ~ ~ ~-%s 0 0" % (CAMPED, E["beat"], f(N.BEAT_FROM_FIRE)),
        "execute at %s run tp %s ~%s ~ ~ 0 0" % (E["beat"], E["root"], f(N.BEAT_RADIUS)),
        ["tp %s %s" % ("@e[type=minecraft:marker,tag=kd_seen%d" % i + ONE, E["root"]) for i in range(1, N.SEEN_LATE + 1)],
        "tag @a remove kd_hit", "tag @a remove kd_prey", "tag @a remove kd_live", "scoreboard players set @a kd_wound 0",
@@ -531,7 +549,7 @@ def frame():
        # who is in the fight
        "tag @a remove kd_live",
        "execute at %s run tag @a[gamemode=adventure,distance=..%s] add kd_live" % (E["beat"], f(N.LEASH)),
-       "execute positioned {{pos:%s}} run tag @a[distance=..%s] remove kd_live" % (FIRE, f(N.SAFE_BY_FIRE)),
+       "execute positioned {{pos:%s}} run tag @a[distance=..%s] remove kd_live" % (CAMPED, f(N.SAFE_BY_FIRE)),
        "execute as @a[tag=kd_live] if data entity @s {Health:0.0f} run tag @s remove kd_live",
        "execute as @a[tag=kd_live] store result score @s kd_high run data get entity @s Pos[1] 100",
        "scoreboard players remove @a[tag=kd_live] kd_high {{ground100}}",
@@ -561,7 +579,7 @@ def frame():
            "execute at %s run particle minecraft:crit ~ ~%s ~ 0.4 0.6 0.4 0.4 14" % (E["rider"], f(1.2 * N.RIDER_SIZE)),
            "execute if score #thrown kd matches 0 if score #hp kd matches ..%d run return run %s" % (N.UNHORSED_AT * 10, fn("unhorse",
                "scoreboard players set #thrown kd 1", "scoreboard players add #thrown_ever kd 1", "scoreboard players set #loose kd 1",
-               *["kill @e[tag=kd_%s,type=!minecraft:player]" % tag for tag, _, _, _, horse in FLESH if horse], enter("thrown"))),
+               *swap(False), PARK % "kd_rearer", *[PARK % ("kd_" + tag) for tag, _, _, _, horse in FLESH if horse], enter("thrown"))),
            "execute if score #hp kd matches ..0 run " + enter("dead", "bossbar set %s:knight value 0" % NAME,
                "tellraw @a {\"text\":\"The knight is down. Rest at the fire and he rides again.\",\"color\":\"gold\"}")))
 
@@ -570,14 +588,15 @@ def frame():
     fn("place",
        "execute if score #state kd matches 1..%d run bossbar set %s:knight visible true" % (NUM["dead"] - 1, NAME),
        "execute if score #thrown kd matches 0 at %s run tp %s ~ ~ ~ ~ 0" % (E["root"], E["horse"]),
-       "execute if score #thrown kd matches 0 run data modify entity %s Motion set value [0.0d,0.0d,0.0d]" % E["horse"],
+       "execute if score #thrown kd matches 0 at %s run tp %s ~ ~ ~ ~ 0" % (E["root"], E["rearer"]),
+       ["execute if score #thrown kd matches 0 run data modify entity %s Health set value 1024f" % E[h] for h in ("horse", "rearer")],
        "execute if score #loose kd matches 1.. run " + fn("horse_loose",
            "scoreboard players add #loose kd 1",
            "execute if score #loose kd matches 18..30 as %s at @s run tp @s ^ ^ ^0.35 ~11 0" % E["horse"], "execute if score #loose kd matches 31..95 as %s at @s run tp @s ^ ^ ^0.6" % E["horse"],
            "execute if score #loose kd matches 18..95 run data modify entity %s Motion set value [0.0d,0.0d,0.0d]" % E["horse"],
            ["execute if score #loose kd matches %d at %s run playsound minecraft:entity.horse.gallop hostile @a ~ ~ ~ 1.2 1.1" % (k, E["horse"]) for k in range(20, 95, 5)],
            "execute if score #loose kd matches 96.. at %s run particle minecraft:poof ~ ~1 ~ 0.6 0.6 0.6 0.02 30" % E["horse"],
-           "execute if score #loose kd matches 96.. run kill %s" % E["horse"], "execute if score #loose kd matches 96.. run scoreboard players set #loose kd 0"),
+           "execute if score #loose kd matches 96.. run " + PARK % "kd_horse", "execute if score #loose kd matches 96.. run scoreboard players set #loose kd 0"),
        ["execute %sat %s run tp @e[tag=kd_%s,type=!minecraft:player%s ^%s ^%s ^%s ~ 0" % ("" if horse else "if score #thrown kd matches 0 ", E["root"], tag, ONE, *map(f, off)) for tag, _, _, off, horse in FLESH],
        "execute if score #thrown kd matches 1 at %s run tp @e[tag=kd_man,type=!minecraft:player%s ~ ~ ~ ~ 0" % (E["rider"], ONE),
        ["tp %s %s" % ("@e[type=minecraft:marker,tag=kd_seen%d" % i + ONE, "@e[type=minecraft:marker,tag=kd_seen%d" % (i - 1) + ONE if i > 1 else E["root"]) for i in range(N.SEEN_LATE, 0, -1)])

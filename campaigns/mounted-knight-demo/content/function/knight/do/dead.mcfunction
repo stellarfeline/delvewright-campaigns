@@ -42,7 +42,6 @@ execute if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_
 execute if score #t kd matches 10 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:block.anvil.land hostile @a ~ ~1 ~ 0.6 0.5
 execute if score #t kd matches 50 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.warden.sonic_charge hostile @a ~ ~1 ~ 0.5 1.4
 execute if score #t kd matches 50 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run particle minecraft:cloud ~ ~1 ~ 0.4 0.6 0.4 0.03 60
-execute if score #t kd matches 50 run kill @e[type=minecraft:item_display,tag=kd_weapon,limit=1,sort=arbitrary]
-execute if score #t kd matches 50 run kill @e[type=minecraft:armor_stand,tag=kd_rider,limit=1,sort=arbitrary]
-execute if score #t kd matches 50 run kill @e[tag=kd_flesh,type=!minecraft:player]
+execute if score #t kd matches 50 run execute positioned {{pos:anchor/node-field}} run tp @e[tag=kd_rider,type=!minecraft:player] ~ ~-30 ~
+execute if score #t kd matches 50 run execute positioned {{pos:anchor/node-field}} run tp @e[tag=kd_flesh,type=!minecraft:player] ~ ~-30 ~
 execute if score #t kd matches 50 run bossbar set mounted-knight-demo:knight visible false

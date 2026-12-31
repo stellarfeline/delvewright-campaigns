@@ -18,5 +18,5 @@ execute if score #loose kd matches 80 at @e[type=minecraft:horse,tag=kd_horse,li
 execute if score #loose kd matches 85 at @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary] run playsound minecraft:entity.horse.gallop hostile @a ~ ~ ~ 1.2 1.1
 execute if score #loose kd matches 90 at @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary] run playsound minecraft:entity.horse.gallop hostile @a ~ ~ ~ 1.2 1.1
 execute if score #loose kd matches 96.. at @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary] run particle minecraft:poof ~ ~1 ~ 0.6 0.6 0.6 0.02 30
-execute if score #loose kd matches 96.. run kill @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary]
+execute if score #loose kd matches 96.. run execute positioned {{pos:anchor/node-field}} run tp @e[tag=kd_horse,type=!minecraft:player] ~ ~-30 ~
 execute if score #loose kd matches 96.. run scoreboard players set #loose kd 0

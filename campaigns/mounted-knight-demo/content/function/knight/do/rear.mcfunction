@@ -1,6 +1,11 @@
-execute if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.horse.angry hostile @a ~ ~1 ~ 2 0.7
-execute if score #t kd matches 1 run function {{own:knight/horse_up}}
-execute if score #t kd matches 4 run function {{own:knight/horse_up}}
+execute if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.horse.breathe hostile @a ~ ~1 ~ 2 0.6
+execute if score #t kd matches 1 run damage @e[type=minecraft:horse,tag=kd_rearer,limit=1,sort=arbitrary] 2 minecraft:generic
+execute if score #t kd matches 10 run function {{own:knight/up/rearer_20}}
+execute if score #t kd matches 10 run attribute @e[type=minecraft:horse,tag=kd_rearer,limit=1,sort=arbitrary] minecraft:scale base set 1.3
+execute if score #t kd matches 10 run attribute @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary] minecraft:scale base set 0.0625
+execute if score #t kd matches 10 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.horse.angry hostile @a ~ ~1 ~ 2 0.7
+execute if score #t kd matches 58 run attribute @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary] minecraft:scale base set 1.3
+execute if score #t kd matches 58 run attribute @e[type=minecraft:horse,tag=kd_rearer,limit=1,sort=arbitrary] minecraft:scale base set 0.0625
 execute if score #t kd matches 2 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/reach}}
 execute if score #t kd matches 5 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/reach}}
 execute if score #t kd matches 8 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/reach}}
@@ -10,6 +15,8 @@ execute if score #t kd matches 17 run execute at @e[type=minecraft:marker,tag=kd
 execute if score #t kd matches 20 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/reach}}
 execute if score #t kd matches 23 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/reach}}
 execute if score #t kd matches 26 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/reach}}
+execute if score #t kd matches 29 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/reach}}
+execute if score #t kd matches 32 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/reach}}
 execute if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_1}}
 execute if score #t kd matches 2 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_2}}
 execute if score #t kd matches 3 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_3}}
@@ -64,17 +71,23 @@ execute if score #t kd matches 51 run execute at @e[type=minecraft:marker,tag=kd
 execute if score #t kd matches 52 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_52}}
 execute if score #t kd matches 53 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_53}}
 execute if score #t kd matches 54 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_54}}
-execute if score #t kd matches 28 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.generic.explode hostile @a ~ ~1 ~ 0.7 0.7
-execute if score #t kd matches 28 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.horse.land hostile @a ~ ~1 ~ 2 0.5
-execute if score #t kd matches 28 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_28}}
-execute if score #t kd matches 29 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_29}}
-execute if score #t kd matches 30 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_30}}
-execute if score #t kd matches 31 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_31}}
-execute if score #t kd matches 32 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_32}}
-execute if score #t kd matches 33 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_33}}
+execute if score #t kd matches 55 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_55}}
+execute if score #t kd matches 56 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_56}}
+execute if score #t kd matches 57 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_57}}
+execute if score #t kd matches 58 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_58}}
+execute if score #t kd matches 59 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_59}}
+execute if score #t kd matches 60 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/rear_60}}
+execute if score #t kd matches 34 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.generic.explode hostile @a ~ ~1 ~ 0.7 0.7
+execute if score #t kd matches 34 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.horse.land hostile @a ~ ~1 ~ 2 0.5
 execute if score #t kd matches 34 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_34}}
 execute if score #t kd matches 35 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_35}}
 execute if score #t kd matches 36 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_36}}
 execute if score #t kd matches 37 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_37}}
 execute if score #t kd matches 38 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_38}}
-execute if score #t kd matches 54 run function {{own:knight/go/ride}}
+execute if score #t kd matches 39 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_39}}
+execute if score #t kd matches 40 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_40}}
+execute if score #t kd matches 41 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_41}}
+execute if score #t kd matches 42 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_42}}
+execute if score #t kd matches 43 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_43}}
+execute if score #t kd matches 44 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] positioned ^ ^ ^1.2 rotated 0 0 run function {{own:knight/ring/go_44}}
+execute if score #t kd matches 60 run function {{own:knight/go/ride}}

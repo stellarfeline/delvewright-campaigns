@@ -1,5 +1,5 @@
 execute if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.horse.death hostile @a ~ ~1 ~ 1.6 0.8
-execute if score #t kd matches 1 run function {{own:knight/horse_up}}
+execute if score #t kd matches 1 run function {{own:knight/up/horse_20}}
 execute if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:item.armor.equip_netherite hostile @a ~ ~1 ~ 2 0.5
 execute if score #t kd matches 1..16 run execute as @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] at @s run tp @s ^ ^ ^-0.2188
 execute if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_1}}

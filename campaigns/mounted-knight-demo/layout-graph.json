@@ -3,13 +3,14 @@
   "content": {
     "beats": [
       {
-        "node": "node/camp",
+        "node": "node/bell",
         "objective": "obj/enough",
         "quest": "quest/the-field"
       }
     ],
     "critical_path": [
-      "node/camp"
+      "node/camp",
+      "node/bell"
     ],
     "edges": [
       {
@@ -17,22 +18,37 @@
         "b": "node/field",
         "class": "walk",
         "id": "edge/onto-the-field"
+      },
+      {
+        "a": "node/camp",
+        "b": "node/fire",
+        "class": "walk",
+        "id": "edge/to-the-fire"
+      },
+      {
+        "a": "node/camp",
+        "b": "node/bell",
+        "class": "walk",
+        "id": "edge/to-the-bell"
       }
     ],
     "entry": "node/camp",
-    "goal": "node/camp",
+    "goal": "node/bell",
     "nodes": [
       {
         "id": "node/camp",
         "intent": "rest",
-        "note": "A fire on the grass, and a bell to leave by.",
-        "stations": [
-          {
-            "anchor": "anchor/bell",
-            "kind": "point",
-            "note": "The bell that ends the visit."
-          }
-        ]
+        "note": "Trodden grass between a fire and a bell."
+      },
+      {
+        "id": "node/fire",
+        "intent": "rest",
+        "note": "The fire."
+      },
+      {
+        "id": "node/bell",
+        "intent": "leave",
+        "note": "The bell that ends the visit."
       },
       {
         "id": "node/field",

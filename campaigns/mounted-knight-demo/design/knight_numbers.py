@@ -63,7 +63,7 @@ CLEAVE_DAMAGE = 11
 CLEAVE_REST = 32           # what he needs after it: your opening
 
 # --- the horse rears and strikes the ground
-REAR_TIME = 28             # from the horse going up to the hooves coming down
+REAR_TIME = 34             # from him gathering the reins (10) and the horse going up to the hooves coming down
 RING_START = 1.5           # the ring's first radius
 RING_REACH = 6.5           # its last radius; the circle on the ground shows it from the start
 RING_SPEED = 0.5           # how fast it goes out

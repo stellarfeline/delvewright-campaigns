@@ -4,10 +4,12 @@ import os
 
 NAME = "mounted-knight-demo"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIELD, CAMP = 120, 20          # blocks across, each square; the camp lies against the field's south side
+FIELD, CAMP, NOOK = 120, 9, 5   # blocks across, each square; the camp lies against the field's south side, the fire and the bell each in a nook beside it
 MARGIN = 72                    # ground laid beyond them, to be seen and not reached
 ARENA = "anchor/node-field"
-FIRE = "anchor/node-camp"
+CAMPED = "anchor/node-camp"
+FIRE = "anchor/node-fire"
+BELL = "anchor/node-bell"
 
 
 def write(name, content):
@@ -44,13 +46,16 @@ def documents(n, wounds, textures):
     write("classes", {"classes": [{"id": "class/fighter", "name": "Fighter", "blurb": "A sword, a shield, a bow, and something for the pain.", "kit": n.KIT}]})
     write("geometry-brief", {"facts": [{"id": "fact/across", "note": "Ground laid, west to east.", "unit": "blocks", "value": side}]})
     write("layout-graph", {
-        "entry": "node/camp", "goal": "node/camp", "critical_path": ["node/camp"],
-        "beats": [{"node": "node/camp", "objective": "obj/enough", "quest": "quest/the-field"}],
+        "entry": "node/camp", "goal": "node/bell", "critical_path": ["node/camp", "node/bell"],
+        "beats": [{"node": "node/bell", "objective": "obj/enough", "quest": "quest/the-field"}],
         "nodes": [
-            {"id": "node/camp", "intent": "rest", "note": "A fire on the grass, and a bell to leave by.",
-             "stations": [{"anchor": "anchor/bell", "kind": "point", "note": "The bell that ends the visit."}]},
+            {"id": "node/camp", "intent": "rest", "note": "Trodden grass between a fire and a bell."},
+            {"id": "node/fire", "intent": "rest", "note": "The fire."},
+            {"id": "node/bell", "intent": "leave", "note": "The bell that ends the visit."},
             {"id": "node/field", "intent": "arena", "note": "Wide, flat, empty grass, ridden by one knight."}],
-        "edges": [{"id": "edge/onto-the-field", "a": "node/camp", "b": "node/field", "class": "walk"}]})
+        "edges": [{"id": "edge/onto-the-field", "a": "node/camp", "b": "node/field", "class": "walk"},
+                  {"id": "edge/to-the-fire", "a": "node/camp", "b": "node/fire", "class": "walk"},
+                  {"id": "edge/to-the-bell", "a": "node/camp", "b": "node/bell", "class": "walk"}]})
     write("site-plan", {
         "region": {"min": [0, 60, 0], "extent": [side, 40, deep]},
         "datums": [{"id": "datum/grass", "y": 64, "note": "What everybody stands on."}],
@@ -59,8 +64,11 @@ def documents(n, wounds, textures):
                             {"when": {"patch": {"scale": 9, "min": 690, "salt": 8}}, "surface": "minecraft:moss_block", "below": "minecraft:dirt"}]},
         "boxes": [
             {"node": "node/field", "extent": [FIELD, FIELD], "min": [MARGIN, MARGIN], "floor": {"datum": "datum/grass"}, "ceiling": {"open": 12}},
-            {"node": "node/camp", "extent": [CAMP, CAMP], "floor": {"datum": "datum/grass"}, "ceiling": {"open": 12}}],
-        "seams": [{"edge": "edge/onto-the-field", "face": "north", "form": "open grass", "contact": {}, "at": 0, "meets": (FIELD - CAMP) // 2}],
+            {"node": "node/camp", "extent": [CAMP, CAMP], "floor": {"datum": "datum/grass"}, "ceiling": {"open": 12}},
+            *({"node": n, "extent": [NOOK, NOOK], "floor": {"datum": "datum/grass"}, "ceiling": {"open": 12}} for n in ("node/fire", "node/bell"))],
+        "seams": [{"edge": "edge/onto-the-field", "face": "north", "form": "open grass", "contact": {}, "at": 0, "meets": (FIELD - CAMP) // 2},
+                  {"edge": "edge/to-the-fire", "face": "west", "form": "open grass", "contact": {}, "at": 2, "meets": 0},
+                  {"edge": "edge/to-the-bell", "face": "east", "form": "open grass", "contact": {}, "at": 2, "meets": 0}],
         "identities": [{"fact": "fact/across", "cmp": "eq", "measure": {"of": "region-extent", "axis": "x"}}],
         "lighting": {"fixture": "torch", "min_light": 1}, "sightlines": [], "views": [], "volumes": []})
     write("quest-plan", {"finale": "quest/the-field", "quests": [
@@ -70,11 +78,11 @@ def documents(n, wounds, textures):
         "quests": [{
             "id": "quest/the-field", "trigger": {"type": "campaign-start"}, "cast": {},
             "happening": {"verb": "arrives", "text": "Somebody sits down by the fire at the edge of the field."},
-            "objectives": [{"id": "obj/enough", "type": "interact", "anchor": "anchor/bell", "title": "The Mounted Knight",
+            "objectives": [{"id": "obj/enough", "type": "interact", "anchor": BELL, "title": "The Mounted Knight",
                             "hint": "He rides the field. The fire makes you, and him, whole again. The bell ends the visit.",
                             "prop": {"block": "minecraft:bell[attachment=floor,facing=east,powered=false]"},
                             "answers": {"done": "It has been rung.", "not_yet": "Not yet."},
-                            "happening": {"verb": "opens", "subject": "anchor/bell", "text": "Somebody rings the bell and leaves the field."}}],
+                            "happening": {"verb": "opens", "subject": BELL, "text": "Somebody rings the bell and leaves the field."}}],
             "on_complete": [{"type": "campaign-complete", "happening": {"verb": "departs", "text": "Somebody leaves the field to its knight."}}]}],
         "conditions": [
             {"id": "condition/somebody-is-here", "subject": "party", "test": ["if entity @a[gamemode=adventure]"]},
