@@ -180,4 +180,6 @@ not linked to this repository, so the workflow cannot push to it afterwards.
 + multi-arch image build, and skips every publishing step. For a campaign a
 version with a `-<suffix>` simulates a pre-release and one without simulates a
 release; a reference level takes a version without one. Use it to check a campaign is releasable
-without minting anything.
+without minting anything. A tag pushed on a commit whose dry run ended green, within
+30 days and with the same engine pin, publishes that run's build without climbing the ladder
+again.

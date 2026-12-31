@@ -34,6 +34,16 @@ name: release
 # `workflow_dispatch` is a DRY RUN: it exercises the whole build + ladder + image
 # build path and skips every publishing step, so this workflow can be tested
 # without minting a release.
+#
+# ONE TREE IS PROVEN ONCE. Every run that climbs the ladder records the question
+# it asked of this content tree (`tools/ladder-question.py`: the level, the engine
+# release, the rig's images) and keeps its build. A tag whose question a green run
+# of the same tree and the same workflow file already answered takes that run's
+# build, checked by its sha256, and goes straight to publishing. The records are
+# written and read by the engine release's own `tools/lib/tree_proof.py`. A
+# missing, expired, cancelled, red or unreadable record, an engine release that
+# carries no such tool, or a build that cannot be fetched whole: the ladder runs
+# in full. A dry run always climbs it.
 
 on:
   push:
@@ -82,6 +92,7 @@ jobs:
     permissions:
       contents: write # create the GitHub Release + upload the resource pack
       packages: write # push the delve image to GHCR
+      actions: read # read earlier runs' records, how they ended, and their build
     env:
       # Accepting Mojang's EULA (https://aka.ms/MinecraftEULA) is the standing
       # action of whoever operates this repository, for their own release
@@ -282,6 +293,74 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           "${BASH_REMATCH[5]}" --version
 
+      # ---- 2b. has a green run already answered this? -----------------------
+      - name: name this ladder's question, and look for a green answer
+        id: proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEVEL: ${{ steps.rel.outputs.category }}/${{ steps.rel.outputs.campaign }}
+          ENGINE_TAG: ${{ steps.engine.outputs.tag }}
+          ARCHIVE_SHA256: ${{ steps.delvec.outputs.archive_sha256 }}
+          DRY_RUN: ${{ steps.rel.outputs.dry_run }}
+        run: |
+          set -euo pipefail
+          tool=engine/tools/lib/tree_proof.py
+          if [ ! -f "$tool" ]; then
+            echo "engine release $ENGINE_TAG carries no tree_proof.py: the ladder runs in full and records nothing"
+            exit 0
+          fi
+          if ! python3 tools/ladder-question.py --level "$LEVEL" --engine engine \
+                 --engine-tag "$ENGINE_TAG" --archive-sha256 "$ARCHIVE_SHA256" > question.txt; then
+            echo "::warning::this ladder's inputs cannot all be named: it runs in full and records nothing"
+            exit 0
+          fi
+          cat question.txt
+          echo "named=true" >> "$GITHUB_OUTPUT"
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "a dry run climbs the ladder"
+            exit 0
+          fi
+          python3 "$tool" ask --workflow .github/workflows/release.yml --out proven.json
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, pathlib, re
+          question = pathlib.Path("question.txt").read_text(encoding="utf-8").strip()
+          proof = json.loads(pathlib.Path("proven.json").read_text(encoding="utf-8")).get(question)
+          sha = (proof or {}).get("carries", {}).get("build_sha256", "")
+          if proof and re.fullmatch(r"[0-9a-f]{64}", sha):
+              print(f"run={proof['run']}\nurl={proof['url']}\nbuild_sha256={sha}")
+          PY
+
+      - name: fetch the proven run's build
+        if: steps.proof.outputs.run != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: delve-build
+          path: proven-build
+          run-id: ${{ steps.proof.outputs.run }}
+          github-token: ${{ github.token }}
+
+      - name: take that build, or climb the ladder
+        id: take
+        env:
+          RUN_URL: ${{ steps.proof.outputs.url }}
+          WANT: ${{ steps.proof.outputs.build_sha256 }}
+        run: |
+          set -euo pipefail
+          tar=proven-build/delve-output.tar
+          if [ -z "$WANT" ]; then
+            echo "no green run has answered this question for this tree: the ladder runs in full"
+          elif [ ! -f "$tar" ] || ! echo "$WANT  $tar" | sha256sum -c -; then
+            echo "::warning::the build of $RUN_URL cannot be fetched whole: the ladder runs in full"
+          else
+            rm -rf engine/validation/delve-output
+            tar -xf "$tar" -C engine/validation
+            echo "taken=true" >> "$GITHUB_OUTPUT"
+            echo "this tree's ladder is green in $RUN_URL; its build is published"
+            echo "The ladder was climbed in $RUN_URL; this run publishes that build." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          rm -rf proven-build
+
       # The pin is the one input to a release that nothing else reads, so nothing
       # else can notice it going stale. It sat 75 commits behind for the whole of
       # the island's development — still naming the spec-0024 docs PR that first
@@ -307,6 +386,7 @@ jobs:
       # dev tree per the script's docstring) neither blocks this release nor is
       # silently exempted from it.
       - name: the release refuses a storybook its own check refuses
+        if: steps.take.outputs.taken != 'true'
         env:
           CAMPAIGN: ${{ steps.rel.outputs.campaign }}
           LEVEL_DIR: ${{ steps.rel.outputs.dir }}
@@ -336,6 +416,7 @@ jobs:
       # audit, which reds on a missing `zones.json`, an unmapped program, a
       # failing gate, or an empty directory.
       - name: the release refuses zone programs its own audit refuses
+        if: steps.take.outputs.taken != 'true'
         working-directory: engine
         env:
           CAMPAIGN: ${{ steps.rel.outputs.campaign }}
@@ -369,6 +450,7 @@ jobs:
       # runs. The swap file takes the first; both are printed before and after,
       # so what a build needs is read off the runner it ran on.
       - name: add swap for the build, and state the memory and the disk
+        if: steps.take.outputs.taken != 'true'
         run: |
           set -euo pipefail
           swap=/dw-build-swap
@@ -384,6 +466,7 @@ jobs:
       # shared library `prefabs/`, a reference level with its own
       # `references/<id>/prefabs/` (`campaign_tags.py` decides it).
       - name: build the delve (implies validate + analyze — the static ladder)
+        if: steps.take.outputs.taken != 'true'
         working-directory: engine
         env:
           LEVEL_DIR: ${{ steps.rel.outputs.dir }}
@@ -400,7 +483,7 @@ jobs:
       # The rig below runs in the runner's own memory: the swap goes with the
       # build it was added for.
       - name: state the memory and the disk, and take the swap away
-        if: always()
+        if: always() && steps.take.outputs.taken != 'true'
         run: |
           set -euo pipefail
           free -m
@@ -465,6 +548,38 @@ jobs:
           PY
           cat "$GITHUB_OUTPUT"
 
+      # Written after the build and BEFORE the ladder: the record says what this
+      # run asks, and how the run ends is what answers it, so a red ladder
+      # withdraws an older green one.
+      - name: keep the build for the run that may publish it
+        id: keep
+        if: steps.proof.outputs.named == 'true' && steps.take.outputs.taken != 'true'
+        run: |
+          set -euo pipefail
+          tar -cf delve-output.tar -C engine/validation delve-output
+          sha=$(sha256sum delve-output.tar | cut -d' ' -f1)
+          python3 engine/tools/lib/tree_proof.py record --workflow .github/workflows/release.yml \
+            --asked-file question.txt --carry "build_sha256=$sha" --out tree-proof.json
+          echo "name=$(python3 engine/tools/lib/tree_proof.py name)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.keep.outcome == 'success'
+        with:
+          name: delve-build
+          path: delve-output.tar
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        if: steps.keep.outcome == 'success'
+        with:
+          name: ${{ steps.keep.outputs.name }}
+          path: tree-proof.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
       # ---- 4. the release-tier ladder (the gate) ---------------------------
       # Tier order is cheapest-failure-first: the generated PackTest suite, then
       # the complete bot playthrough against the SHIPPED image.
@@ -473,6 +588,7 @@ jobs:
       # bot run per narrative branch. When it lands, the extra runs belong here,
       # between these two legs — nothing else in this workflow changes.
       - name: PackTest suite (headless; exit code = failed tests)
+        if: steps.take.outputs.taken != 'true'
         env:
           PACKTEST_CONTAINER: ${{ env.COMPOSE_PROJECT }}-packtest
         run: |
@@ -480,7 +596,7 @@ jobs:
             --profile packtest up --abort-on-container-exit --exit-code-from packtest
 
       - name: tear down (packtest)
-        if: always()
+        if: always() && steps.take.outputs.taken != 'true'
         env:
           PACKTEST_CONTAINER: ${{ env.COMPOSE_PROJECT }}-packtest
         run: |
@@ -495,6 +611,7 @@ jobs:
       # plus the owner's one hand-join at first release (spec-0024 criterion 2),
       # never by this rig.
       - name: bot completes the critical path against the shipped delve image
+        if: steps.take.outputs.taken != 'true'
         run: |
           mkdir -p engine/validation/run-out
           docker compose -p "$COMPOSE_PROJECT" -f engine/validation/compose.yaml \
@@ -504,7 +621,7 @@ jobs:
       # a delve that boots with server-side ERROR lines is not releasable even if
       # the bot finished. Captured before teardown, asserted after.
       - name: the shipped server logged ZERO errors
-        if: always()
+        if: always() && steps.take.outputs.taken != 'true'
         run: |
           set -uo pipefail
           docker compose -p "$COMPOSE_PROJECT" -f engine/validation/compose.yaml \
@@ -518,13 +635,13 @@ jobs:
           echo "shipped server log is error-free."
 
       - name: tear down (validate)
-        if: always()
+        if: always() && steps.take.outputs.taken != 'true'
         run: |
           docker compose -p "$COMPOSE_PROJECT" -f engine/validation/compose.yaml \
             --profile validate down -v --remove-orphans || true
 
       - name: keep the run evidence
-        if: always()
+        if: always() && steps.take.outputs.taken != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ladder-${{ github.run_id }}
