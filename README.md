@@ -15,9 +15,17 @@ Want to write one instead of play one? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [![Hometide: Kelderby from the water, its castle on the mountain and its lighthouse on the point](campaigns/hometide/media/banner.jpg)](campaigns/hometide/README.md)
 
-**[Hometide](campaigns/hometide/README.md)** is the flagship: a harbour town keeps its yearly festival and is short of hands. One to four guests, two to three hours, from the quay to the long table. **[See the town](campaigns/hometide/GALLERY.md)**; what would spoil it is folded away at the end.
+**[Hometide](campaigns/hometide/README.md)** is the flagship: two to three hours for one to four guests in a harbour town on the day of its festival. The town is short of hands. Hang the lamps, haul the wine, and when you're done, come up to the long table. The main course comes last. **[See the town](campaigns/hometide/GALLERY.md)**; what would spoil it is folded away at the end.
 
-The other campaigns — Vesperhold, The Treehouse Camp and Doune Castle — are **[here, a picture and a few lines each](https://github.com/stellarfeline/delvewright/blob/main/docs/media/README.md)**.
+The other campaigns:
+
+- **[Vesperhold](campaigns/vesperhold/README.md)** — a souls-like castle for one to four hired blades, about an hour, from a fire at the foot of the causeway to the throne.
+- **[The Hush Garden](campaigns/the-hush-garden/README.md)** — a hedge maze after closing time for one or two players, about 25 minutes: one runs the lanes, one calls the way from the watchtower.
+- **[The Treehouse Camp](campaigns/the-treehouse-camp/README.md)** — a gentle climb through a forest clan's treehouses for one to four guests, about 20 minutes, no combat.
+- **[Doune Castle: A Guided Tour](campaigns/doune-castle-tour/README.md)** — a real fourteenth-century Scottish castle with a guide who knows it, for one to four visitors, about 35 minutes, no combat.
+- **[Nobody's Isle](campaigns/nobodys-cave-island/README.md)** — an island and a cave after Book 9 of the *Odyssey*, for one player, about 20 minutes.
+
+**[Walk through some of them in pictures](https://github.com/stellarfeline/delvewright/blob/main/docs/media/README.md)**.
 
 ## Reference levels
 
