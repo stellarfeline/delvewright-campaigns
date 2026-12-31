@@ -1,8 +1,9 @@
 # Delvewright Campaigns
 
 **Delves** are self-contained Minecraft adventure maps: story-driven RPG
-dungeons with quests and NPCs, a set of classes with the gear already in your
-hands, and two or three hours of co-op for one to four players. No mining, no
+dungeons with quests and NPCs, the gear already in your hands. The short ones
+take twenty minutes and the longest up to three hours, and most are co-op for
+up to four players. No mining, no
 grinding, no building a base — you arrive equipped and you leave when the story
 is done.
 
@@ -13,9 +14,9 @@ join.
 
 Want to write one instead of play one? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[![Hometide: Kelderby from the water, its castle on the mountain and its lighthouse on the point](campaigns/hometide/media/banner.jpg)](campaigns/hometide/README.md)
+[![Hometide: Kelderby from the water, its castle on the mountain and its lighthouse on the point](https://github.com/stellarfeline/delvewright-campaigns/raw/release/hometide/v1.0.0/campaigns/hometide/media/banner.jpg)](https://github.com/stellarfeline/delvewright-campaigns/blob/release/hometide/v1.0.0/campaigns/hometide/README.md)
 
-**[Hometide](campaigns/hometide/README.md)** is the flagship: two to three hours for one to four guests in a harbour town on the day of its festival. The town is short of hands. Hang the lamps, haul the wine, and when you're done, come up to the long table. The main course comes last.
+**[Hometide](https://github.com/stellarfeline/delvewright-campaigns/blob/release/hometide/v1.0.0/campaigns/hometide/README.md)** is the flagship: two to three hours for one to four guests in a harbour town on the day of its festival. The town is short of hands. Hang the lamps, haul the wine, and when you're done, come up to the long table. The main course comes last. **[See the town](https://github.com/stellarfeline/delvewright-campaigns/blob/release/hometide/v1.0.0/campaigns/hometide/GALLERY.md)**; what would spoil it is folded away at the end.
 
 The other campaigns:
 
