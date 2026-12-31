@@ -158,9 +158,12 @@ Hometide is written in dsl 0.96.0, which the 1.20.0 release (dsl 0.95.0) refuses
 10.6 GB resident at the peak on 32 CPUs. An earlier commit of that branch built the
 same files byte for byte on a second machine. On the pinned server: 952 of 952
 PackTests; ten plays' trials of ten; the bot's walk alone, 39 steps.
-TO FILL, once the release is public, from its own archive: the engine commit, the
-`SHA256SUMS` row of `x86_64-unknown-linux-gnu`, and that its binary builds Hometide
-to the same files.
+The release's own binary was then run. The tag points at
+`5fc0fd35e45caa28d8b1a001486b85df2e6197c8`; the `x86_64-unknown-linux-gnu` archive is
+`962878858036e133312ee3564456574aaadddf28df73cf94b4a69e07ce8c2bed` in the release's
+`SHA256SUMS` and on disk. It builds Hometide from this tree (1,924 files of the
+campaign and the piece library, each compared by sha256) to the same files, byte for
+byte, as the last build from source: `diff -r` over the two whole outputs is empty.
 The campaigns on this tree in older dsl versions are released versions built by
 their own pinned engines and stay as they are.
 
