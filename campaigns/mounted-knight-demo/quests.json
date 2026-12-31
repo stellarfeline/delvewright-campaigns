@@ -1,0 +1,277 @@
+{
+  "campaign_id": "mounted-knight-demo",
+  "content": {
+    "conditions": [
+      {
+        "id": "condition/somebody-is-here",
+        "subject": "party",
+        "test": [
+          "if entity @a[gamemode=adventure]"
+        ]
+      },
+      {
+        "id": "condition/wound-4",
+        "note": "A blow of the knight's has just reached this player.",
+        "subject": "player",
+        "test": [
+          "if score @s kd_wound matches 4"
+        ]
+      },
+      {
+        "id": "condition/wound-5",
+        "note": "A blow of the knight's has just reached this player.",
+        "subject": "player",
+        "test": [
+          "if score @s kd_wound matches 5"
+        ]
+      },
+      {
+        "id": "condition/wound-6",
+        "note": "A blow of the knight's has just reached this player.",
+        "subject": "player",
+        "test": [
+          "if score @s kd_wound matches 6"
+        ]
+      },
+      {
+        "id": "condition/wound-9",
+        "note": "A blow of the knight's has just reached this player.",
+        "subject": "player",
+        "test": [
+          "if score @s kd_wound matches 9"
+        ]
+      },
+      {
+        "id": "condition/wound-10",
+        "note": "A blow of the knight's has just reached this player.",
+        "subject": "player",
+        "test": [
+          "if score @s kd_wound matches 10"
+        ]
+      },
+      {
+        "id": "condition/wound-11",
+        "note": "A blow of the knight's has just reached this player.",
+        "subject": "player",
+        "test": [
+          "if score @s kd_wound matches 11"
+        ]
+      },
+      {
+        "id": "condition/wound-12",
+        "note": "A blow of the knight's has just reached this player.",
+        "subject": "player",
+        "test": [
+          "if score @s kd_wound matches 12"
+        ]
+      }
+    ],
+    "quests": [
+      {
+        "cast": {},
+        "happening": {
+          "text": "Somebody sits down by the fire at the edge of the field.",
+          "verb": "arrives"
+        },
+        "id": "quest/the-field",
+        "objectives": [
+          {
+            "anchor": "anchor/bell",
+            "answers": {
+              "done": "It has been rung.",
+              "not_yet": "Not yet."
+            },
+            "happening": {
+              "subject": "anchor/bell",
+              "text": "Somebody rings the bell and leaves the field.",
+              "verb": "opens"
+            },
+            "hint": "He rides the field. The fire makes you, and him, whole again. The bell ends the visit.",
+            "id": "obj/enough",
+            "prop": {
+              "block": "minecraft:bell[attachment=floor,facing=east,powered=false]"
+            },
+            "title": "The Mounted Knight",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "happening": {
+              "text": "Somebody leaves the field to its knight.",
+              "verb": "departs"
+            },
+            "type": "campaign-complete"
+          }
+        ],
+        "trigger": {
+          "type": "campaign-start"
+        }
+      }
+    ],
+    "triggers": [
+      {
+        "effects": [
+          {
+            "anchor": "anchor/node-camp",
+            "answers": {
+              "not_yet": "The fire is still catching."
+            },
+            "on_rest": [
+              {
+                "function": "knight/fresh",
+                "type": "run"
+              }
+            ],
+            "prompt": "Rest",
+            "prop": {
+              "block": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]"
+            },
+            "rest_label": "Rest",
+            "rest_tooltip": "You are whole again, your flask is full, and he is back at his beat.",
+            "save_label": "Leave it",
+            "save_tooltip": "Nothing changes.",
+            "type": "bonfire"
+          },
+          {
+            "function": "knight/fresh",
+            "type": "run"
+          }
+        ],
+        "id": "trigger/somebody-is-here",
+        "on": {
+          "condition": "condition/somebody-is-here",
+          "on": "when"
+        },
+        "once": true
+      },
+      {
+        "effects": [
+          {
+            "function": "knight/fresh",
+            "type": "run"
+          }
+        ],
+        "id": "trigger/everybody-fell",
+        "on": {
+          "on": "wipe"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "amount": 4,
+            "damage_type": "generic",
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/wound-4",
+        "on": {
+          "condition": "condition/wound-4",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "amount": 5,
+            "damage_type": "generic",
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/wound-5",
+        "on": {
+          "condition": "condition/wound-5",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "amount": 6,
+            "damage_type": "generic",
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/wound-6",
+        "on": {
+          "condition": "condition/wound-6",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "amount": 9,
+            "damage_type": "generic",
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/wound-9",
+        "on": {
+          "condition": "condition/wound-9",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "amount": 10,
+            "damage_type": "generic",
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/wound-10",
+        "on": {
+          "condition": "condition/wound-10",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "amount": 11,
+            "damage_type": "generic",
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/wound-11",
+        "on": {
+          "condition": "condition/wound-11",
+          "on": "when"
+        },
+        "once": false
+      },
+      {
+        "audience": "presser",
+        "effects": [
+          {
+            "amount": 12,
+            "damage_type": "generic",
+            "type": "damage"
+          }
+        ],
+        "id": "trigger/wound-12",
+        "on": {
+          "condition": "condition/wound-12",
+          "on": "when"
+        },
+        "once": false
+      }
+    ]
+  },
+  "dsl_version": "0.96.0",
+  "stage": "quests"
+}
