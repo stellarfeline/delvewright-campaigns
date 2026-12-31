@@ -11,7 +11,8 @@ NOTICE_DISTANCE = 22       # he sees a player who comes this near; an arrow that
 NOTICE_TIME = 24           # from seeing you to doing anything about it
 LEASH = 50                 # a player farther than this from the middle of his beat has left the fight
 SAFE_BY_FIRE = 11          # a player this near the fire is not in the fight
-FORGET_TIME = 30           # nobody left in the fight for this long: he is whole again and back at his beat
+FORGET_TIME = 100          # everybody has walked out of the fight for this long: he is whole again and back at his beat
+FALLEN_TIME = 20           # everybody in the fight has fallen: he is whole again this soon
 
 # --- his body
 HEALTH = 160               # the whole of it; an iron sword's full blow takes 6
@@ -34,6 +35,9 @@ BLOWS_BEFORE_RIDING_OFF = 3  # near blows he gives before he rides off to charge
 RIDE_OFF_TIME = 46         # how long he rides off
 RIDE_OFF_SPEED = 0.4       # how fast
 RIDE_OFF_TURN = 5          # degrees a tick
+COME_ROUND_TIME = 28       # then he comes round to face you, and charges
+COME_ROUND_TURN = 7        # degrees a tick
+CHARGE_AFTER_FROM = 5      # nearer than this when he has come round, he does not charge but closes in
 CHANCE_SWEEP = 42          # of a hundred near blows, how many are the quick sweep
 CHANCE_CLEAVE = 36         # how many are the delayed cleave; the rest are the rearing horse
 

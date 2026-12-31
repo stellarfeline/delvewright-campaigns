@@ -3,4 +3,4 @@ execute if score @s kd_guard matches 1 at @s rotated ~ 0 positioned ^ ^ ^64 if e
 scoreboard players add #hits kd 1
 scoreboard players set @s kd_wound 10
 execute at @s run playsound minecraft:entity.player.attack.crit hostile @a ~ ~1 ~ 1 0.8
-execute at @s run particle minecraft:damage_indicator ~ ~1 ~ 0.2 0.3 0.2 0.1 5
+execute at @s run particle minecraft:crit ~ ~0.8 ~ 0.3 0.3 0.3 0.4 10

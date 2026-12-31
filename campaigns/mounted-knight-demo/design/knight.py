@@ -147,7 +147,7 @@ def blow(name, damage, kind):
         "execute at @s rotated ~ 0 run particle minecraft:crit ^ ^1.2 ^0.6 0.2 0.3 0.2 0.3 %d" % (12 if held else 6)))]
     return fn("blow/" + name, "tag @s add kd_hit", front, "scoreboard players add #hits kd 1", "scoreboard players set @s kd_wound %d" % damage,
               "execute at @s run playsound minecraft:entity.player.attack.%s hostile @a ~ ~1 ~ 1 0.8" % ("crit" if damage >= 9 else "strong"),
-              "execute at @s run particle minecraft:damage_indicator ~ ~1 ~ 0.2 0.3 0.2 0.1 %d" % (damage // 2))
+              "execute at @s run particle minecraft:crit ~ ~0.8 ~ 0.3 0.3 0.3 0.4 %d" % damage)
 
 
 def on_the_ground(name, then):
@@ -334,7 +334,10 @@ def mounted():
     state("wheel", at_t((1, 6), go(N.CHARGE_SPEED * 0.5)), at_t((7, 999), go(N.WHEEL_SPEED), turn(N.WHEEL_TURN)),
           poses("wheel", [(0, couched, "lin"), (18, carry, "soft")], 1, 18), at_t((19, 999), amble), hooves(12, 0.6, 0.7),
           at_t(N.WHEEL_TIME, enter("ride")))
-    state("ride_off", turn(N.RIDE_OFF_TURN, 180), go(N.RIDE_OFF_SPEED), canter, hooves(5, 1.0, 1.05), at_t(N.RIDE_OFF_TIME, enter("ride")))
+    away, back = N.RIDE_OFF_TIME, N.RIDE_OFF_TIME + N.COME_ROUND_TIME
+    state("ride_off", at_t((1, away), turn(N.RIDE_OFF_TURN, 180), go(N.RIDE_OFF_SPEED)), at_t((away + 1, back), turn(N.COME_ROUND_TURN), go(N.WHEEL_SPEED)), canter, hooves(5, 1.0, 1.05),
+          "execute if score #t kd matches %d.. at %s if entity %s run return run %s" % (back, E["root"], E["prey"][:-1] + ",distance=..%s]" % f(N.CHARGE_AFTER_FROM), enter("ride")),
+          at_t(back, enter("charge_wind")))
 
     # one wind-up, two endings
     raised = pose((75, 42), (135, 32), head=(4, 14))
@@ -511,8 +514,9 @@ def armour(piece, trim=True):
 def frame():
     marks = ["root", "beat", "aim", "mark"] + ["seen%d" % i for i in range(1, N.SEEN_LATE + 1)]
     here = "execute positioned {{pos:%s}} run " % ARENA
-    lawn = lambda anchor, wide: "execute positioned {{pos:%s}} run fill ~-%d ~-1 ~-%d ~%d ~-1 ~%d minecraft:grass_block" % (anchor, (wide - 1) // 2, (wide - 1) // 2, wide // 2, wide // 2)
-    fn("lawn", "scoreboard players set #lawn kd 1", lawn(ARENA, FIELD), lawn(CAMPED, CAMP), lawn("anchor/node-fire", NOOK), lawn("anchor/node-bell", NOOK))
+    lawn = lambda anchor, wide, deep: "execute positioned {{pos:%s}} run fill ~-%d ~-1 ~-%d ~%d ~-1 ~%d minecraft:grass_block" % (anchor, wide, deep, wide, deep)
+    # the floors the engine lays where no piece is given are bare and edged; one row over each edge, all of it is grass
+    fn("lawn", "scoreboard players set #lawn kd 1", lawn(ARENA, FIELD // 2 + 1, FIELD // 2 + 1), lawn(CAMPED, CAMP // 2 + NOOK + 3, CAMP // 2 + 2))
     fn("make",
        "kill @e[tag=kd,type=!minecraft:player]",
        [here + "summon minecraft:marker ~ ~ ~ {Tags:[\"kd\",\"kd_%s\"]}" % m for m in marks],
@@ -530,11 +534,11 @@ def frame():
        "scoreboard players add #fresh kd 1", "execute unless score #lawn kd matches 1 run " + call("lawn"),
        "execute store result score #n kd if entity @e[tag=kd,type=!minecraft:player]", "execute unless score #n kd matches %d run %s" % (len(marks) + 4 + len(FLESH), call("make")),
        swap(False),
-       "execute positioned {{pos:%s}} run tp %s ~ ~ ~-%s 0 0" % (CAMPED, E["beat"], f(N.BEAT_FROM_FIRE)),
+       "execute positioned {{pos:%s}} run tp %s ~ ~ ~%s 0 0" % (CAMPED, E["beat"], f(N.BEAT_FROM_FIRE)),
        "execute at %s run tp %s ~%s ~ ~ 0 0" % (E["beat"], E["root"], f(N.BEAT_RADIUS)),
        ["tp %s %s" % ("@e[type=minecraft:marker,tag=kd_seen%d" % i + ONE, E["root"]) for i in range(1, N.SEEN_LATE + 1)],
        "tag @a remove kd_hit", "tag @a remove kd_prey", "tag @a remove kd_live", "scoreboard players set @a kd_wound 0",
-       ["scoreboard players set #%s kd 0" % s for s in ("state", "t", "blows", "again", "leapt", "lost", "thrown", "loose", "wound", "off", "far")],
+       ["scoreboard players set #%s kd 0" % s for s in ("state", "t", "blows", "again", "leapt", "lost", "fell", "thrown", "loose", "wound", "off", "far")],
        "scoreboard players set #hp kd %d" % (N.HEALTH * 10),
        "bossbar add %s:knight \"The Mounted Knight\"" % NAME, "bossbar set %s:knight max %d" % (NAME, N.HEALTH * 10), "bossbar set %s:knight value %d" % (NAME, N.HEALTH * 10),
        "bossbar set %s:knight color red" % NAME, "bossbar set %s:knight visible false" % NAME,
@@ -550,11 +554,13 @@ def frame():
        "tag @a remove kd_live",
        "execute at %s run tag @a[gamemode=adventure,distance=..%s] add kd_live" % (E["beat"], f(N.LEASH)),
        "execute positioned {{pos:%s}} run tag @a[distance=..%s] remove kd_live" % (CAMPED, f(N.SAFE_BY_FIRE)),
-       "execute as @a[tag=kd_live] if data entity @s {Health:0.0f} run tag @s remove kd_live",
+       "execute as @a[tag=kd_live] if data entity @s {Health:0.0f} run scoreboard players set #fell kd 1",
+       "execute as @a[tag=kd_live] if data entity @s {Health:0.0f} run tag @s remove kd_live", "execute if entity @a[tag=kd_live] run scoreboard players set #fell kd 0",
        "execute as @a[tag=kd_live] store result score @s kd_high run data get entity @s Pos[1] 100",
        "scoreboard players remove @a[tag=kd_live] kd_high {{ground100}}",
        "execute if entity @a[tag=kd_live] run scoreboard players set #lost kd 0", "execute unless entity @a[tag=kd_live] run scoreboard players add #lost kd 1",
        "execute if score #state kd matches 1..%d if score #lost kd matches %d.. run return run %s" % (NUM["dead"] - 1, N.FORGET_TIME, call("fresh")),
+       "execute if score #state kd matches 1..%d if score #fell kd matches 1 if score #lost kd matches %d.. run return run %s" % (NUM["dead"] - 1, N.FALLEN_TIME, call("fresh")),
        "tag @a[tag=kd_prey,tag=!kd_live] remove kd_prey",
        "execute if score #state kd matches %d run tag @a remove kd_prey" % NUM["ride"], "execute if score #state kd matches %d run tag @a remove kd_prey" % NUM["walk"],
        "execute unless entity @a[tag=kd_prey] at %s run tag @a[tag=kd_live,limit=1,sort=nearest] add kd_prey" % E["root"],

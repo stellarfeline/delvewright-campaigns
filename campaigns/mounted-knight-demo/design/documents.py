@@ -4,7 +4,7 @@ import os
 
 NAME = "mounted-knight-demo"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIELD, CAMP, NOOK = 120, 9, 5   # blocks across, each square; the camp lies against the field's south side, the fire and the bell each in a nook beside it
+FIELD, CAMP, NOOK = 120, 9, 5   # blocks across, each square; the camp lies against the field's north side, since a player who joins looks south, the fire and the bell each in a nook beside it
 MARGIN = 72                    # ground laid beyond them, to be seen and not reached
 ARENA = "anchor/node-field"
 CAMPED = "anchor/node-camp"
@@ -66,7 +66,7 @@ def documents(n, wounds, textures):
             {"node": "node/field", "extent": [FIELD, FIELD], "min": [MARGIN, MARGIN], "floor": {"datum": "datum/grass"}, "ceiling": {"open": 12}},
             {"node": "node/camp", "extent": [CAMP, CAMP], "floor": {"datum": "datum/grass"}, "ceiling": {"open": 12}},
             *({"node": n, "extent": [NOOK, NOOK], "floor": {"datum": "datum/grass"}, "ceiling": {"open": 12}} for n in ("node/fire", "node/bell"))],
-        "seams": [{"edge": "edge/onto-the-field", "face": "north", "form": "open grass", "contact": {}, "at": 0, "meets": (FIELD - CAMP) // 2},
+        "seams": [{"edge": "edge/onto-the-field", "face": "south", "form": "open grass", "contact": {}, "at": 0, "meets": (FIELD - CAMP) // 2},
                   {"edge": "edge/to-the-fire", "face": "west", "form": "open grass", "contact": {}, "at": 2, "meets": 0},
                   {"edge": "edge/to-the-bell", "face": "east", "form": "open grass", "contact": {}, "at": 2, "meets": 0}],
         "identities": [{"fact": "fact/across", "cmp": "eq", "measure": {"of": "region-extent", "axis": "x"}}],
