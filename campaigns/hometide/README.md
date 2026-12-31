@@ -2,7 +2,7 @@
 
 ![Hometide: Kelderby from the water, its castle on the mountain and its lighthouse on the point](media/banner.jpg)
 
-> **Requires delve engine 0.96.0 or newer** — last verified with delvec 1.21.0 on Minecraft Java 1.21.11.
+> **Requires delve engine 0.96.0 or newer** — last verified with delvec 1.21.1 on Minecraft Java 1.21.11.
 
 Kelderby keeps Hometide once a year, and this year it's short of hands, so you've come at the right moment. Hang the lamps, haul the wine, put an edge on the old weapons, and when you're done, come up to the long table. The whole town is waiting for you to start. There are a lot of dishes. The main course comes last.
 

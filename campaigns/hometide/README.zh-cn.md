@@ -2,7 +2,7 @@
 
 ![归潮节：从海上看窖湾，山上是古堡，海角上是灯塔](media/banner.zh-cn.jpg)
 
-> **Requires delve engine 0.96.0 or newer** — last verified with delvec 1.21.0 on Minecraft Java 1.21.11.
+> **Requires delve engine 0.96.0 or newer** — last verified with delvec 1.21.1 on Minecraft Java 1.21.11.
 > （上一行是版本说明，保留英文。最后那个数字，就是你要装的 Minecraft Java 版本。）
 
 窖湾一年一度的归潮节，今年正缺人手，你们来得正好。挂灯，运酒，磨兵器，忙完了上长桌，全镇就等你们开席。菜很多，主菜最后上。
