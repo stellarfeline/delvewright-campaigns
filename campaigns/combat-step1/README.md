@@ -13,6 +13,8 @@ roll work, at once. It is the first step of the fighting system and is not a rel
 - The third step is needed because the engine refuses what the trial is made of, in a look build too: wounds and throws dealt to a player by content, a change of a player's
   attributes, items or view, and item models of the campaign's own. No check has read those files; `<out>/laid-over.json` lists them. Without the step the field is empty.
 - `measure/` is how it was measured: `wire.py` writes down what passes at the client's end of a door, `client.sh` runs the real client unseen, `drive.py` holds its keys.
+- Two ways to roll are on together at first: sneak with a direction, and a direction tapped twice. `25567:100:30` in place of `25567:100` makes that door unsteady by up to
+  30 ms as well. `measure/taps.py` counts what is asked for and what rolls.
 - What is on is each player's own; the lit blocks at the camp show whoever pressed last, and the line over the hotbar shows your own.
 - A tool that runs `delvec build` itself takes `design/delvec-with-the-fight.sh` in its place, which does the second and the third step:
 
