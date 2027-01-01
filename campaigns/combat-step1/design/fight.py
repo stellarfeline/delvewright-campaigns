@@ -119,9 +119,12 @@ def compiled(a):
         on, off = a["windows"]["invulnerable"]
         at(on, "scoreboard players set %s 1" % S("safe"))
         at(off + 1, "scoreboard players set %s 0" % S("safe"))
+    if a["kind"] == "roll":
+        for t in (1, 3, 5):
+            at(t, "execute at @s run particle minecraft:dust_plume ~ ~0.1 ~ 0.25 0.02 0.25 0.02 8")
     if a.get("duck", (1,))[0] != 1:
         size, on, off = a["duck"]
-        at(on, *modifier(DUCK, size), "execute at @s run particle minecraft:dust_plume ~ ~0.1 ~ 0.25 0.02 0.25 0.02 8")
+        at(on, *modifier(DUCK, size))
         at(off, "attribute @s %s modifier remove %s:act" % (DUCK, NAME))
     for own in (0, 1) if a.get("chain") == "first" else (None,):
         for t, frame in look.track(a, bool(own)):

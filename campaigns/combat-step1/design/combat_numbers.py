@@ -38,7 +38,7 @@ LEAP_HOP = 0.25            # the third style, with the jump key only: your own g
 LEAPS = {"roll": {HEAVY: (0.37, -0.20), LIGHT: (0.53, -0.20)}, "step_back": {HEAVY: (0.17, -0.20), LIGHT: (0.21, -0.20)}}   # its throw, along and up; less than the first style's, since in the air nothing slows you
 ROLL_COST = 20
 STEP_BACK_COST = 12
-ROLL_DUCK = 0.62           # your body's size in the roll's middle; the view goes down with it. 1 is off
+ROLL_DUCK = 1              # your body's size in the roll's middle; the view goes down with it. 1 is off: a smaller body near a wall is pulled back when it grows again
 DOUBLE_TAP = 6             # the longest time between two taps of one direction
 
 # --- stamina
