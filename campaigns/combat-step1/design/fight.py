@@ -16,7 +16,7 @@ PUSHED = "@e[type=minecraft:marker,tag=cs_push,limit=1,sort=arbitrary]"
 STEP = 0.01   # blocks a tick for each level of a throwing enchantment
 AXES = {"left": (1, 0, 0), "right": (-1, 0, 0), "up": (0, 1, 0), "down": (0, -1, 0), "ahead": (0, 0, 1), "back": (0, 0, -1)}
 CHOICES = ("blow", "key", "style", "weight", "far")
-PLAYER = ["act", "t", "chain", "kind", "open_b", "open_r", "want", "want_t", "want_d", "safe", "hold", "steady", "landed", "wind", "stam", "idle", "dir", "down", "worn", "rf", "rb", "rl", "rr", "rf_t", "rb_t", "rl_t", "rr_t", "any_t", "keys_was", "fast", "gap", "quiet", "sneak_t", "sneak_used", "jump_was", "run", "runkey", "braked", "pend", "pend_k",
+PLAYER = ["act", "t", "chain", "kind", "open_b", "open_r", "want", "want_t", "want_d", "safe", "hold", "steady", "landed", "wind", "stam", "idle", "dir", "down", "worn", "rf", "rb", "rl", "rr", "rf_t", "rb_t", "rl_t", "rr_t", "any_t", "keys_was", "fast", "gap", "turned", "quiet", "sneak_t", "sneak_used", "jump_was", "run", "runkey", "braked", "pend", "pend_k",
           "frame", "frame_shown", "mode", "mode_shown", "sips", "sips_t", "blow", "key", "style", "weight", "far", "say", "clicks", "rolls", "dodged", "wounds", "went", "bar", "own", "lift"]
 
 
@@ -175,6 +175,7 @@ def read_keys(keys, held):
     for k, v, other in zip(K, V, (1, 0, 3, 2)):
         tap.append("execute if score #%s cs matches 1 if score %s matches 0 run %s" % (k, S(k), fn("tap_" + k,
             "scoreboard players set %s 99" % S(K[other] + "_t"),      # the other way between two taps of this one: walking back and forth
+            "execute if score %s matches 4.. run scoreboard players set %s 3" % (S("fast"), S("turned")),      # pressed on the move: for three ticks the old way is still being lost, and slower means nothing
             "scoreboard players operation #since cs = %s" % S(k + "_t"), "execute if score %s < #since cs run scoreboard players operation #since cs = %s" % (S("any_t"), S("any_t")), "scoreboard players set %s 99" % S("any_t"),
             "execute if score #since cs matches ..%d run return run %s" % (later, fn("tapped_" + k, asked(v))), "scoreboard players set %s 0" % S(k + "_t"))))
     latest = [x for k, v in zip(K, V) for x in ("execute if score %s < #since cs run scoreboard players set #tapped cs %d" % (S(k + "_t"), v), "execute if score %s < #since cs run scoreboard players operation #since cs = %s" % (S(k + "_t"), S(k + "_t")))]
@@ -189,7 +190,7 @@ def read_keys(keys, held):
        "scoreboard players operation #hold cs = %s" % S("fast"), "scoreboard players operation #hold cs *= #546 cs", "scoreboard players operation #hold cs /= #1000 cs", "scoreboard players add #hold cs 18",
        "execute if score %s matches 1 unless score #v cs = %s run %s" % (S("gap"), S("fast"), fn("gap_sure", "scoreboard players set %s 0" % S("gap"),
            newest, "execute if score #keys cs = %s if score #v cs < #hold cs run return 0" % S("keys_was"), "execute if score #tapped cs matches 1.. run " + wish)),
-       "execute if score %s matches 0 if score %s matches 0 if score #ground cs matches 1 if score #keys cs matches 1.. if score #keys cs = %s unless score #v cs = %s if score #v cs matches 15.. if score #v cs < #hold cs run scoreboard players set %s 1" % (S("act"), S("worn"), S("keys_was"), S("fast"), S("gap")),
+       "execute if score %s matches 0 if score %s matches 0 if score #ground cs matches 1 if score %s matches 0 if score #keys cs matches 1.. if score #keys cs = %s unless score #v cs = %s if score #v cs matches 15.. if score #v cs < #hold cs run scoreboard players set %s 1" % (S("act"), S("worn"), S("turned"), S("keys_was"), S("fast"), S("gap")),
        # forward twice: the player's own game counts that itself and begins to sprint, and no sprint key is down
        "execute if score #run cs matches 1 if score %s matches 0 if score #runkey cs matches 0 if score %s matches 0 run %s" % (S("run"), S("runkey"), call("tapped_rf")),
        "scoreboard players operation %s = #v cs" % S("fast"))
@@ -206,7 +207,7 @@ def read_keys(keys, held):
        [x for k, r, v in zip(keys, K, V) for x in ("execute store result score #%s cs if predicate %s:fight/%s" % (r, NAME, k), "execute if score #%s cs matches 1 run scoreboard players add %s %d" % (r, S("dir"), v))],
        "scoreboard players operation #keys cs = %s" % S("dir"),
        ["execute if score %s matches %d run scoreboard players set %s %d" % (S("dir"), a, S("dir"), b) for a, b in ((3, 0), (7, 4), (11, 8), (12, 0), (13, 1), (14, 2), (15, 0))],
-       ["scoreboard players add %s 1" % S(k) for k in ("rf_t", "rb_t", "rl_t", "rr_t", "any_t", "sneak_t")], "execute if score %s matches 1.. run scoreboard players remove %s 1" % (S("quiet"), S("quiet")),
+       ["scoreboard players add %s 1" % S(k) for k in ("rf_t", "rb_t", "rl_t", "rr_t", "any_t", "sneak_t")], ["execute if score %s matches 1.. run scoreboard players remove %s 1" % (S(k), S(k)) for k in ("quiet", "turned")],
        "execute store result score #jump cs if predicate %s:fight/jump" % NAME, "execute store result score #sneak cs if predicate %s:fight/sneak" % NAME,
        "execute store result score #run cs if predicate %s:fight/running" % NAME, "execute store result score #runkey cs if predicate %s:fight/sprint" % NAME, "scoreboard players set #tapped cs 0",
        "execute if score %s matches 0 if score #jump cs matches 1 if score %s matches 0 run %s" % (S("key"), S("jump_was"), wish),

@@ -29,6 +29,7 @@ scoreboard players add @s cs_any_t 0
 scoreboard players add @s cs_keys_was 0
 scoreboard players add @s cs_fast 0
 scoreboard players add @s cs_gap 0
+scoreboard players add @s cs_turned 0
 scoreboard players add @s cs_quiet 0
 scoreboard players add @s cs_sneak_t 0
 scoreboard players add @s cs_sneak_used 0

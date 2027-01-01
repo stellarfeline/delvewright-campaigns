@@ -22,6 +22,7 @@ scoreboard players add @s cs_rr_t 1
 scoreboard players add @s cs_any_t 1
 scoreboard players add @s cs_sneak_t 1
 execute if score @s cs_quiet matches 1.. run scoreboard players remove @s cs_quiet 1
+execute if score @s cs_turned matches 1.. run scoreboard players remove @s cs_turned 1
 execute store result score #jump cs if predicate combat-step1:fight/jump
 execute store result score #sneak cs if predicate combat-step1:fight/sneak
 execute store result score #run cs if predicate combat-step1:fight/running

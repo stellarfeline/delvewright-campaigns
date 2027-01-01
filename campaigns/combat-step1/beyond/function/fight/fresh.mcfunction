@@ -30,6 +30,7 @@ scoreboard objectives add cs_any_t dummy
 scoreboard objectives add cs_keys_was dummy
 scoreboard objectives add cs_fast dummy
 scoreboard objectives add cs_gap dummy
+scoreboard objectives add cs_turned dummy
 scoreboard objectives add cs_quiet dummy
 scoreboard objectives add cs_sneak_t dummy
 scoreboard objectives add cs_sneak_used dummy
