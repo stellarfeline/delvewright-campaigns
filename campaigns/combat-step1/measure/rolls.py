@@ -78,8 +78,10 @@ for _ in range(3):
 at = spots(W.read())
 print("jump key with nothing left: highest %.3f over the ground" % (max(p[2] for p in at) - 64 if at else 0))
 # steps and edges
-for name, place, k in (("up the steps", "105.5 64 74.6 0 0", "w"), ("off the edge", "105.5 67 82.3 -90 0", "w"), ("down the far side", "105.5 67 82 0 0", "w"), ("into the fence", "83.5 64 79.5 0 0", "w"), ("into the wall of the steps", "103 64 81 -90 0", "w")):
-    ev = roll(tuple(k), place=place, after=1.2)
+for style, name, place, k in [(y, *x) for y in (0, 2) for x in (("up the steps", "109.5 64 74.9 0 0", "w"), ("off the edge", "111.2 67 80.5 -90 0", "w"), ("down the far side", "109.5 67 81.2 0 0", "w"), ("into the post", "83.5 64 80 0 0", "w"),
+                                                       ("into the wall of the steps", "106.8 64 80.5 -90 0", "w"))]:
+    R.choose(style=style, weight=1)
+    ev = roll(tuple(k), place=place, after=1.4)
     at = spots(ev)
-    print("%-26s from %.2f %.2f %.2f to %.2f %.2f %.2f, pulled back %d times" % (name, *at[0][1:4], *at[-1][1:4], sum(1 for _, w, n, _ in ev if n == "teleport") - 0))
+    print(("thrown", "burst", "leap")[style], "%-26s from %.2f %.2f %.2f to %.2f %.2f %.2f, pulled back %d times" % (name, *at[0][1:4], *at[-1][1:4], sum(1 for _, w, n, _ in ev if n == "teleport")))
 R("scoreboard players set #still cs 0")

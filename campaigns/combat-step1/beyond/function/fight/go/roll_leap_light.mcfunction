@@ -1,4 +1,4 @@
-scoreboard players set #along cs 430
+scoreboard players set #along cs 530
 scoreboard players set #up cs -200
 execute if score @s cs_went matches 1 at @s rotated ~0 0 run return run function combat-step1:fight/throw
 execute if score @s cs_went matches 9 at @s rotated ~45 0 run return run function combat-step1:fight/throw
