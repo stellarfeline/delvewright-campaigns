@@ -4,8 +4,9 @@ import os
 
 NAME = "mounted-knight-demo"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIELD, CAMP, NOOK = 120, 9, 5   # blocks across, each square; the camp lies against the field's north side, since a player who joins looks south, the fire and the bell each in a nook beside it
-MARGIN = 72                    # ground laid beyond them, to be seen and not reached
+FIELD, CAMP, NOOK = 220, 9, 5   # blocks across, each square; the camp lies against the field's north side, since a player who joins looks south, the fire and the bell each in a nook beside it
+BEYOND = 64                    # ground past the field that is ridden and fought on too
+MARGIN = BEYOND + 64           # ground laid beyond the boxes; what is past BEYOND is seen and not reached
 ARENA = "anchor/node-field"
 CAMPED = "anchor/node-camp"
 FIRE = "anchor/node-fire"
@@ -30,8 +31,8 @@ def flat(w, d):
     return [w, d]
 
 
-def documents(n, wounds, textures):
-    """`n` is the table of numbers; `wounds` every size of wound the knight deals."""
+def documents(n, textures):
+    """`n` is the table of numbers."""
     side = FIELD + 2 * MARGIN
     deep = FIELD + 1 + CAMP + 2 * MARGIN
     write("world", {
@@ -39,7 +40,7 @@ def documents(n, wounds, textures):
         "premise": "A knight rides an empty field. There is a fire, a sword, and as many tries as you like.",
         "outro": "You leave him the field.", "seed": 20261231, "target_minutes": 10, "areas": [], "test_level": True, "languages": [],
         "time": "day", "weather": "clear", "difficulty": "normal", "horizon": {"base": "void", "attributes": {"audio/background_music": {}}},
-        "boundary": {"margin": 2, "message": "There is nothing out there. The field is behind you."}, "view_distance": 10, "require_resource_pack": False,
+        "boundary": {"margin": BEYOND, "message": "There is nothing out there. The field is behind you."}, "view_distance": 10, "require_resource_pack": False,
         "textures": textures})
     write("npcs", {"npcs": []})
     write("dialogue", {"dialogues": []})
@@ -85,9 +86,7 @@ def documents(n, wounds, textures):
                             "happening": {"verb": "opens", "subject": BELL, "text": "Somebody rings the bell and leaves the field."}}],
             "on_complete": [{"type": "campaign-complete", "happening": {"verb": "departs", "text": "Somebody leaves the field to its knight."}}]}],
         "conditions": [
-            {"id": "condition/somebody-is-here", "subject": "party", "test": ["if entity @a[gamemode=adventure]"]},
-            *({"id": "condition/wound-%d" % i, "subject": "player", "test": ["if score @s kd_wound matches %d" % i],
-               "note": "A blow of the knight's has just reached this player."} for i in wounds if i)],
+            {"id": "condition/somebody-is-here", "subject": "party", "test": ["if entity @a[gamemode=adventure]"]}],
         "triggers": [
             {**when("somebody-is-here", [
                 {"type": "bonfire", "anchor": FIRE, "prompt": "Rest", "rest_label": "Rest", "save_label": "Leave it",
@@ -95,5 +94,4 @@ def documents(n, wounds, textures):
                  "prop": {"block": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]"},
                  "answers": {"not_yet": "The fire is still catching."}, "on_rest": [run("knight/fresh")]},
                 run("knight/fresh")]), "once": True},
-            {"id": "trigger/everybody-fell", "on": {"on": "wipe"}, "once": False, "effects": [run("knight/fresh")]},
-            *(when("wound-%d" % i, [{"type": "damage", "amount": i, "damage_type": "generic"}], audience="presser") for i in wounds if i)]})
+            {"id": "trigger/everybody-fell", "on": {"on": "wipe"}, "once": False, "effects": [run("knight/fresh")]}]})

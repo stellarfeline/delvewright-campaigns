@@ -1,0 +1,8 @@
+scoreboard players add #held_charge kd 1
+scoreboard players set @s kd_tired 0
+execute at @s rotated ~ 0 run particle minecraft:crit ^ ^1.2 ^0.6 0.2 0.3 0.2 0.3 12
+scoreboard players set #stagger kd 8
+execute if score #through kd matches 1 unless score @s kd_stag matches ..-1 unless score @s kd_stag matches 1.. run function {{own:knight/stagger}}
+scoreboard players set #along kd 420
+scoreboard players set #up kd 48
+execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] positioned ^ ^ ^-6 run function {{own:knight/throw}}

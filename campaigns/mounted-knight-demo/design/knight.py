@@ -9,16 +9,17 @@ import os
 import shutil
 
 import fk
+import hits
 import knight_numbers as N
+from hits import FIST, HEAVY, LIGHT, UNDER
 from documents import ARENA, CAMP, CAMPED, FIELD, NAME, NOOK, ROOT
 
-OUT = os.path.join(ROOT, "content", "function", "knight")
+OUT = os.path.join(ROOT, "beyond", "function", "knight")
 FILES = {}
-WOUNDS = set()
 ONE = ",limit=1,sort=arbitrary]"
 E = {"root": "@e[type=minecraft:marker,tag=kd_root" + ONE, "beat": "@e[type=minecraft:marker,tag=kd_beat" + ONE, "aim": "@e[type=minecraft:marker,tag=kd_aim" + ONE,
      "mark": "@e[type=minecraft:marker,tag=kd_mark" + ONE, "rider": "@e[type=minecraft:armor_stand,tag=kd_rider" + ONE, "horse": "@e[type=minecraft:horse,tag=kd_horse" + ONE, "rearer": "@e[type=minecraft:horse,tag=kd_rearer" + ONE,
-     "weapon": "@e[type=minecraft:item_display,tag=kd_weapon" + ONE, "flesh": "@e[tag=kd_flesh,type=!minecraft:player]", "live": "@a[tag=kd_live]", "prey": "@a[tag=kd_prey,limit=1]"}
+     "weapon": "@e[type=minecraft:item_display,tag=kd_weapon" + ONE, "flesh": "@e[tag=kd_flesh,type=!minecraft:player]", "live": "@a[tag=kd_live]", "prey": "@a[tag=kd_prey,limit=1]", "ghosts": "@e[tag=kd_ghost,type=!minecraft:player]"}
 SEEN = "@e[type=minecraft:marker,tag=kd_seen%d" % N.SEEN_LATE + ONE if N.SEEN_LATE else E["root"]
 
 
@@ -134,44 +135,13 @@ def touch(point, half, then):
         f(x), f(y), f(z), f(a), f(a), f(a), f(b), f(b), f(b), then)
 
 
-LIGHT, HEAVY, THROUGH = "light", "heavy", "through"   # what a raised shield does to a blow: stops it whole, stops a share of it, nothing
-
-
-def blow(name, damage, kind):
-    """What a player the blow touches gets, once a blow; a raised shield does its part when he who holds it is turned to the knight."""
-    held = 0 if kind == LIGHT else max(1, round(damage * (1 - N.SHIELD_STOPS_HEAVY)))
-    WOUNDS.update((damage, held) if kind != THROUGH else (damage,))
-    front = [] if kind == THROUGH else ["execute if score @s kd_guard matches 1 at @s rotated ~ 0 positioned ^ ^ ^64 if entity %s run return run %s" % (SEEN[:-1] + ",distance=..64]", fn(
-        "blow/%s_held" % name, "scoreboard players set @s kd_wound %d" % held, "scoreboard players add #held kd 1",
-        "execute at @s run playsound minecraft:item.shield.block player @a ~ ~1 ~ 1 %s" % ("0.7" if held else "1"),
-        "execute at @s rotated ~ 0 run particle minecraft:crit ^ ^1.2 ^0.6 0.2 0.3 0.2 0.3 %d" % (12 if held else 6)))]
-    return fn("blow/" + name, "tag @s add kd_hit", front, "scoreboard players add #hits kd 1", "scoreboard players set @s kd_wound %d" % damage,
-              "execute at @s run playsound minecraft:entity.player.attack.%s hostile @a ~ ~1 ~ 1 0.8" % ("crit" if damage >= 9 else "strong"),
-              "execute at @s run particle minecraft:crit ~ ~0.8 ~ 0.3 0.3 0.3 0.4 %d" % damage)
+def blow(name, kind, damage, source=None, **more):
+    return hits.blow(fn, call, f, name, damage, kind, source or "at " + SEEN, **more)
 
 
 def on_the_ground(name, then):
     """`then` for a player whose feet are no higher than `RING_JUMP`."""
     return fn("low/" + name, "scoreboard players add @s kd_high 0", "execute if score @s kd_high matches ..%d run %s" % (round(N.RING_JUMP * 100), then))
-
-
-def ask():
-    """Begins to watch whether a shield goes up; what is seen holds until the next blow asks."""
-    return call("ask")
-
-
-def shields():
-    """The game tells a pack that a shield is up through an advancement, and an advancement tells a thing once; so there are many, and each question uses the next."""
-    fn("ask", "scoreboard players set @a[tag=kd_live] kd_guard 0", "scoreboard players add @a[tag=kd_live] kd_slot 0",
-       "execute as @a[tag=kd_live] run scoreboard players operation @s kd_ask = @s kd_slot")
-    fn("shield", "scoreboard players set @s kd_guard 1", "scoreboard players add @s kd_slot 1", "scoreboard players set @s kd_ask -1")
-    for k in range(N.SHIELD_COUNT):
-        path = os.path.join(ROOT, "content", "advancement", "knight", "shield_%d.json" % k)
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w") as h:
-            json.dump({"criteria": {"up": {"trigger": "minecraft:using_item", "conditions": {"item": {"items": "minecraft:shield"}, "player": [
-                {"condition": "minecraft:entity_scores", "entity": "this", "scores": {"kd_ask": k}}]}}}, "rewards": {"function": "{{own:knight/shield}}"}}, h)
-            h.write("\n")
 
 
 def strike(clip, t, points, half, hurts):
@@ -225,7 +195,7 @@ REACH = "minecraft:dust{color:[1.0,0.35,0.1],scale:1.6}"
 
 # ---------------------------------------------------------------- states
 
-STATES = ["patrol", "notice", "ride", "charge_wind", "charge_run", "charge_past", "wheel", "sweep", "cleave", "rear", "ride_off",
+STATES = ["patrol", "notice", "ride", "charge_wind", "charge_run", "charge_past", "wheel", "sweep", "cleave", "rear", "ride_off", "kick",
           "thrown", "walk", "chain", "heavy", "leap", "dead"]
 NUM = {s: i for i, s in enumerate(STATES)}
 
@@ -233,7 +203,7 @@ NUM = {s: i for i, s in enumerate(STATES)}
 def enter(state, *more):
     name = "go/" + state
     if name not in FILES:
-        fn(name, "scoreboard players set #state kd %d" % NUM[state], "scoreboard players set #t kd 0", "tag @a remove kd_hit", *more)
+        fn(name, "scoreboard players set #state kd %d" % NUM[state], "scoreboard players set #t kd 0", "tag @a remove kd_hit", "scoreboard players set #early kd 0", *more)
     return call(name)
 
 
@@ -259,6 +229,12 @@ def loop(name, frames):
     return fn("loop/" + name, lines)
 
 
+def turned_early(into, chance):
+    """At the end of a wind-up two blows share: if he was struck during it, he goes on, `chance` times of a hundred, as the other one."""
+    return "execute if score #early kd matches 1 run " + fn("early_" + into, "execute store result score #r kd run random value 1..100",
+                                                            "execute if score #r kd matches ..%d run scoreboard players set #state kd %d" % (chance, NUM[into]))
+
+
 def hooves(every, volume, pitch):
     return ["scoreboard players operation #c kd = #t kd", "scoreboard players set #n kd %d" % every, "scoreboard players operation #c kd %= #n kd",
             "execute if score #c kd matches 0 run " + sound("entity.horse.gallop", volume, pitch)]
@@ -276,6 +252,32 @@ def swap(rearing):
     """A first hurt paints a horse red, the ones after it do not. So a second horse, tiny inside the first, takes the first hurt, and the two change sizes."""
     big, small = ("rearer", "horse") if rearing else ("horse", "rearer")
     return ["attribute %s minecraft:scale base set %s" % (E[big], f(N.HORSE_SIZE)), "attribute %s minecraft:scale base set 0.0625" % E[small]]
+
+
+LANES = [(s * (k + 1) * N.GHOST_APART, (k + 1) * N.GHOST_BEHIND) for k in range(N.GHOSTS) for s in (1, -1)]   # left of him, and behind him
+GHOST = [{k: "@e[tag=kd_ghost_%s_%d,type=!minecraft:player%s" % (k, i, ONE) for k in ("horse", "rider", "weapon")} for i in range(len(LANES))]
+
+
+def ghosts_part():
+    """The phantoms: they stand where he does, unseen; they are given their shapes, and go out to either side; in the run they hold their places."""
+    def put(name, share):
+        return fn(name, ["execute at %s run tp %s ^%s ^ ^%s ~ 0" % (E["root"], g["horse"], f(x * share), f(-z * share)) for g, (x, z) in zip(GHOST, LANES)],
+                  ["execute at %s run tp %s ^ ^%s ^ ~ 0" % (g["horse"], g["rider"], f(UP)) for g in GHOST],
+                  ["rotate %s ~ 0" % g["weapon"] for g in GHOST] and ["execute rotated as %s run rotate %s ~ 0" % (g["rider"], g["weapon"]) for g in GHOST],
+                  ["data modify entity %s Pose set from entity %s Pose" % (g["rider"], E["rider"]) for g in GHOST],
+                  ["data modify entity %s transformation set from entity %s transformation" % (g["weapon"], E["weapon"]) for g in GHOST])
+    put("ghost/home", 0), put("ghost/ride", 1)
+    gold = lambda piece: "minecraft:golden_%s" % piece
+    fn("ghost/seen", ["item replace entity %s armor.body with %s" % (g["horse"], gold("horse_armor")) for g in GHOST],
+       ["item replace entity %s armor.%s with %s" % (g["rider"], slot, gold(piece)) for g in GHOST for slot, piece in (("head", "helmet"), ("chest", "chestplate"), ("legs", "leggings"), ("feet", "boots"))],
+       ["item replace entity %s contents with %s" % (g["weapon"], gold("spear")) for g in GHOST],
+       sound("entity.illusioner.prepare_mirror", 1.6, 0.8), ["execute at %s run particle minecraft:end_rod ~ ~1.4 ~ 0.5 0.8 0.5 0.03 12" % g["horse"] for g in GHOST])
+    fn("ghost/gone", ["execute at %s run particle minecraft:end_rod ~ ~1.4 ~ 0.6 0.8 0.6 0.05 16" % g["horse"] for g in GHOST],
+       ["item replace entity %s armor.body with minecraft:air" % g["horse"] for g in GHOST],
+       ["item replace entity %s armor.%s with minecraft:air" % (g["rider"], slot) for g in GHOST for slot in ("head", "chest", "legs", "feet")],
+       ["item replace entity %s contents with minecraft:air" % g["weapon"] for g in GHOST], "scoreboard players set #ghosts kd 3")
+    steps = [at_t(t, put("ghost/part_%d" % (t - N.GHOST_AT), min(1, EASE["soft"](min(1, (t - N.GHOST_AT) / N.GHOST_PART_TIME))))) for t in range(N.GHOST_AT, N.GHOST_AT + N.GHOST_PART_TIME + 1)]
+    return [at_t((1, N.GHOST_AT - 1), call("ghost/home")), at_t(N.GHOST_AT, call("ghost/seen")), steps, at_t((N.GHOST_AT + N.GHOST_PART_TIME + 1, 999), call("ghost/ride"))]
 
 
 def mounted():
@@ -303,53 +305,62 @@ def mounted():
           "execute if score #far kd matches 1 run " + turn(N.RIDE_TURN), "execute if score #far kd matches 0 run " + turn(N.RIDE_TURN, -N.ASIDE),
           "execute at %s unless entity %s run %s" % (E["root"], E["prey"][:-1] + ",distance=..%s]" % f(N.TOO_NEAR), go(N.RIDE_SPEED)),
           canter, hooves(7, 0.8, 0.95),
+          "execute at %s rotated ~180 0 positioned ^ ^ ^%s if entity %s run return run %s" % (
+              E["root"], f(0.55 * N.KICK_NEAR), E["prey"][:-1] + ",distance=..%s]" % f(0.5 * N.KICK_NEAR), enter("kick")),
+          "execute if score #drink kd matches 1 if score #off kd matches -600..600 at %s if entity %s run return run %s" % (
+              E["root"], E["prey"][:-1] + ",distance=%s..]" % f(N.CHARGE_AT_DRINK), enter("charge_wind")),
           "execute if score #blows kd matches %d.. run return run %s" % (N.BLOWS_BEFORE_RIDING_OFF, enter("ride_off", "scoreboard players set #blows kd 0", "scoreboard players set #again kd 0")),
           "execute if score #again kd matches ..0 if score #off kd matches -500..500 at %s unless entity %s run return run %s" % (
-              E["root"], E["prey"][:-1] + ",distance=..%s]" % f(N.CHARGE_FROM), enter("charge_wind", "scoreboard players set #again kd %d" % (N.CHARGE_AGAIN + N.CHARGE_WIND))),
+              E["root"], E["prey"][:-1] + ",distance=..%s]" % f(N.CHARGE_FROM), enter("charge_wind")),
           near,
-          "execute unless score #off kd matches -1100..1100 at %s if entity %s run %s" % (E["root"], E["prey"][:-1] + ",distance=..3]", fn("behind", "scoreboard players add #blows kd 1", enter("rear"))))
+          )
 
     # the charge
+    FILES["go/charge_wind"].extend(["scoreboard players set #again kd %d" % (N.CHARGE_AGAIN + N.CHARGE_WIND), "tag @a remove kd_ghosted", call("ghost/home")])
     couched = pose((20, -48), (-8, -11), left=(5, -30), head=(8, 0))
     wind = [(0, carry, "lin"), (6, pose((35, -20), (8, 100), head=(-6, 0)), "out"), (N.CHARGE_WIND - 8, couched, "soft"), (N.CHARGE_WIND, couched, "lin")]
     state("charge_wind", at_t((1, N.CHARGE_WIND - N.CHARGE_LOCK), turn(N.CHARGE_TURN)), poses("charge_wind", wind, 1, N.CHARGE_WIND),
-          at_t(1, sound("entity.horse.angry", 1.6, 1.0)), at_t(8, sound("entity.horse.breathe", 1.6, 0.7)),
+          at_t(1, sound("entity.horse.angry", 1.6, 1.0)), ghosts_part(), at_t(8, sound("entity.horse.breathe", 1.6, 0.7)),
           *[at_t(t, sound("entity.horse.step", 1.4, 0.6), "execute at %s run particle minecraft:block{block_state:\"minecraft:dirt\"} ^ ^0.1 ^1.2 0.3 0.05 0.3 0 12" % E["root"]) for t in (12, 17, 22)],
           at_t(N.CHARGE_WIND - N.CHARGE_LOCK, "execute at %s run tp %s ~ ~ ~" % (E["prey"], E["mark"])),
-          at_t(N.CHARGE_WIND, ask(), enter("charge_run", sound("entity.horse.gallop", 1.6, 1.2))))
+          at_t(N.CHARGE_WIND, enter("charge_run", sound("entity.horse.gallop", 1.6, 1.2))))
     lance = [on_weapon(couched, s) for s in [0.8 + 0.55 * i for i in range(20)] if s <= N.WEAPON_LENGTH - N.WEAPON_GRIP]
     lance.append(on_weapon(couched, N.WEAPON_LENGTH - N.WEAPON_GRIP))
     chest = [(0, y, z) for z in (1.35, 0.6, -0.2, -1.0) for y in (0.45, 1.3)]
-    charge_hit = blow("charge", N.CHARGE_DAMAGE, HEAVY)
+    charge_hit = blow("charge", HEAVY, N.CHARGE_DAMAGE, "at %s positioned ^ ^ ^-6" % SEEN)
     fn("hurt/charge", [touch(p, N.BLADE_THICK, charge_hit) for p in lance], [touch(p, 0.42, charge_hit) for p in chest],
        [touch((x, y, z + N.CHARGE_SPEED / 2), N.BLADE_THICK, charge_hit) for x, y, z in lance[-3:]])
     run = loop("charge", [dict(couched, lift=UP + 0.06 * math.sin(2 * math.pi * i / 6)) for i in range(6)])
-    running = [go(N.CHARGE_SPEED), run, hooves(3, 1.3, 1.2), "execute at %s as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function %s" % (SEEN, own("hurt/charge")),
+    ghost_hit = blow("ghost", LIGHT, N.GHOST_DAMAGE, "at %s positioned ^ ^ ^-6" % SEEN, touched="kd_ghosted")
+    fn("hurt/ghost", [touch(p, N.BLADE_THICK, ghost_hit) for p in lance], [touch(p, 0.42, ghost_hit) for p in chest], [touch((x, y, z + N.CHARGE_SPEED / 2), N.BLADE_THICK, ghost_hit) for x, y, z in lance[-3:]])
+    running = [go(N.CHARGE_SPEED), run, call("ghost/ride"),
+               ["execute at %s positioned ^%s ^ ^%s as @a[tag=kd_live,tag=!kd_ghosted,distance=..9] run function %s" % (SEEN, f(x), f(-z), own("hurt/ghost")) for x, z in LANES], hooves(3, 1.3, 1.2), "execute at %s as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function %s" % (SEEN, own("hurt/charge")),
                "execute at %s run particle minecraft:block{block_state:\"minecraft:grass_block\"} ^ ^0.1 ^-1 0.4 0.05 0.4 0 6" % E["root"]]
     state("charge_run", running,
           "execute at %s positioned ^ ^ ^-60 if entity %s run return run %s" % (E["root"], E["mark"][:-1] + ",distance=..60]", fn("run_past", "scoreboard players set #state kd %d" % NUM["charge_past"], "scoreboard players set #t kd 0")),
           at_t(60, call("run_past")))
     past = max(1, round(N.CHARGE_PAST / N.CHARGE_SPEED))
-    state("charge_past", running, at_t(past, enter("wheel", sound("entity.horse.breathe", 1.5, 0.8))))
+    state("charge_past", running, at_t(past, call("ghost/gone"), enter("wheel", sound("entity.horse.breathe", 1.5, 0.8))))
     state("wheel", at_t((1, 6), go(N.CHARGE_SPEED * 0.5)), at_t((7, 999), go(N.WHEEL_SPEED), turn(N.WHEEL_TURN)),
           poses("wheel", [(0, couched, "lin"), (18, carry, "soft")], 1, 18), at_t((19, 999), amble), hooves(12, 0.6, 0.7),
+          "execute if score #t kd matches %d.. if score #drink kd matches 1 run return run %s" % (N.WHEEL_LEAST, enter("ride")),
           at_t(N.WHEEL_TIME, enter("ride")))
     away, back = N.RIDE_OFF_TIME, N.RIDE_OFF_TIME + N.COME_ROUND_TIME
-    state("ride_off", at_t((1, away), turn(N.RIDE_OFF_TURN, 180), go(N.RIDE_OFF_SPEED)), at_t((away + 1, back), turn(N.COME_ROUND_TURN), go(N.WHEEL_SPEED)), canter, hooves(5, 1.0, 1.05),
+    state("ride_off", "execute if score #t kd matches 12..%d if score #drink kd matches 1 run scoreboard players set #t kd %d" % (away - 1, away), at_t((1, away), turn(N.RIDE_OFF_TURN, 180), go(N.RIDE_OFF_SPEED)), at_t((away + 1, back), turn(N.COME_ROUND_TURN), go(N.WHEEL_SPEED)), canter, hooves(5, 1.0, 1.05),
           "execute if score #t kd matches %d.. at %s if entity %s run return run %s" % (back, E["root"], E["prey"][:-1] + ",distance=..%s]" % f(N.CHARGE_AFTER_FROM), enter("ride")),
           at_t(back, enter("charge_wind")))
 
-    # one wind-up, two endings
+    # one wind-up, two endings; a player who strikes into it is more often answered with the one that waits
     raised = pose((75, 42), (135, 32), head=(4, 14))
     raised_set = pose((78, 45), (140, 34), head=(4, 16))
     opening = [(0, carry, "lin"), (N.WIND - 5, raised, "out"), (N.WIND, raised_set, "lin")]
     follow = lambda to: at_t((1, to - N.WIND_LOCK), turn(N.WIND_TURN, -N.ASIDE))
     heard = at_t(1, sound("entity.horse.breathe", 1.2, 0.9), sound("item.armor.equip_netherite", 1.2, 0.7))
     end = N.WIND + N.SWEEP_TIME
-    keys = opening + [(N.WIND + N.SWEEP_TIME * 0.35, pose((85, -5), (95, -20), head=(6, 14)), "in"), (end, pose((5, -22), (-4, -25), head=(8, -4)), "lin"),
-                      (end + 4, pose((-10, 5), (-15, 25), head=(4, -6)), "out"), (end + N.SWEEP_REST, carry, "soft")]
-    hit = blow("sweep", N.SWEEP_DAMAGE, LIGHT)
-    state("sweep", at_t(N.WIND + 1 - N.SHIELD_ASKED, ask()), follow(N.WIND), heard, poses("sweep", keys, 1, end + N.SWEEP_REST), at_t(N.WIND + 1, sound("entity.player.attack.sweep", 1.6, 0.6)),
+    keys = opening + [(N.WIND + N.SWEEP_TIME * 0.35, pose((85, -5), (95, -20), head=(6, 14)), "in"), (end, pose((-25, -22), (-42, -25), head=(8, -14)), "lin"),
+                      (end + 4, pose((-30, 0), (-55, 15), head=(4, -16)), "out"), (end + N.SWEEP_REST, carry, "soft")]
+    hit = blow("sweep", LIGHT, N.SWEEP_DAMAGE)
+    state("sweep", follow(N.WIND), heard, poses("sweep", keys, 1, end + N.SWEEP_REST), at_t(N.WIND, turned_early("cleave", N.CHANCE_CLEAVE_EARLY)), at_t(N.WIND + 1, sound("entity.player.attack.sweep", 1.6, 0.6)),
           *[strike("sweep", t, swept(keys, t, 4, N.WEAPON_GRIP), N.BLADE_THICK, hit) for t in range(N.WIND + 2, end + 1)], at_t(end + N.SWEEP_REST, enter("ride")))
     falls = N.WIND + N.CLEAVE_HANG
     end = falls + N.CLEAVE_TIME
@@ -357,18 +368,33 @@ def mounted():
     keys = opening + [(N.WIND + 6, hang, "out"), (falls, dict(hang, wpn=(N.ASIDE + 180, 49)), "lin"), (falls, dict(hang, wpn=(N.ASIDE, 131)), "lin"),
                       (end, pose((N.ASIDE, -18), (N.ASIDE, -39), head=(18, 14)), "in"), (end + 12, pose((N.ASIDE, -18), (N.ASIDE, -38), head=(18, 14)), "lin"),
                       (end + N.CLEAVE_REST, carry, "soft")]
-    hit = blow("cleave", N.CLEAVE_DAMAGE, HEAVY)
+    hit = blow("cleave", HEAVY, N.CLEAVE_DAMAGE)
     tip = on_weapon(play(keys, end), N.WEAPON_LENGTH - N.WEAPON_GRIP)
-    state("cleave", at_t(falls + 1 - N.SHIELD_ASKED, ask()), follow(falls), heard, poses("cleave", keys, 1, end + N.CLEAVE_REST), at_t(falls + 1, sound("entity.player.attack.sweep", 1.8, 0.45)),
+    state("cleave", follow(falls), heard, poses("cleave", keys, 1, end + N.CLEAVE_REST), at_t(falls + 1, sound("entity.player.attack.sweep", 1.8, 0.45)),
           *[strike("cleave", t, swept(keys, t, 7, N.WEAPON_GRIP), N.BLADE_THICK, hit) for t in range(falls + 1, end + 1)],
           at_t(end, sound("block.anvil.land", 0.6, 0.6), "execute at %s positioned ^%s ^ ^%s run particle minecraft:block{block_state:\"minecraft:dirt\"} ~ ~0.1 ~ 0.4 0.1 0.4 0.1 40" % (SEEN, f(tip[0]), f(tip[2]))),
           at_t(end + N.CLEAVE_REST, enter("ride")))
+
+    # the horse kicks at what is behind it: its head goes down, it stamps, and its quarters come up
+    K, end = N.KICK_WIND, N.KICK_WIND + N.KICK_TIME
+    keys = [(0, carry, "lin"), (K - 3, pose((25, -30), (10, 84), left=(10, -25), head=(6, 30)), "out"), (K, pose((25, -30), (10, 86), left=(10, -25), head=(6, 34)), "lin"),
+            (end, pose((25, -45), (10, 64), lift=UP + 0.3, ahead=0.2, head=(20, 20)), "out"), (end + N.KICK_REST, carry, "soft")]
+    hit = blow("kick", HEAVY, N.KICK_DAMAGE)
+    side = [-N.KICK_HALF + 0.4 + i * (2 * N.KICK_HALF - 0.8) / 2 for i in range(3)]
+    along = [N.KICK_FROM + 0.4 + i * (N.KICK_TO - N.KICK_FROM - 0.8) / 3 for i in range(4)]
+    behind = "execute at %s run particle minecraft:%s" % (SEEN, "%s")
+    state("kick", at_t(1, sound("entity.horse.angry", 1.6, 1.3), "data modify entity %s EatingHaystack set value 1b" % E["horse"]), poses("kick", keys, 1, end + N.KICK_REST),
+          *[at_t(t, sound("entity.horse.step_wood", 1.6, 0.6), *[behind % "block{block_state:\"minecraft:dirt\"}" + " ^%s ^0.1 ^-%s 0.2 0.05 0.2 0 10" % (x, f(N.KICK_FROM)) for x in ("0.4", "-0.4")]) for t in (3, 7, 11)],
+          at_t(K, "data modify entity %s EatingHaystack set value 0b" % E["horse"], sound("entity.player.attack.sweep", 1.6, 0.5)),
+          *[strike("kick", t, [(x, y, -z) for z in along for x in side for y in (0.5, 1.3)], 0.4, hit) for t in range(K + 1, end + 1)],
+          at_t(K + 2, [behind % "sweep_attack" + " ^%s ^%s ^-%s 0 0 0 0 1" % (x, y, z) for x in ("0.5", "-0.5") for y, z in (("0.7", "2.2"), ("1.2", "3.3"))], sound("entity.horse.gallop", 2, 0.6)),
+          at_t(end + N.KICK_REST, enter("ride")))
 
     # the horse rears; its hooves send a ring out
     gather, up_for = 10, N.REAR_TIME - 4
     keys = [(0, carry, "lin"), (gather, pose((32, -30), (12, 74), left=(10, -20), head=(-6, 0)), "soft"), (gather + 6, pose((40, 5), (15, 70), left=(5, -20), lift=UP + 0.45, ahead=-0.75), "out"), (up_for, pose((40, 12), (15, 74), left=(5, -20), lift=UP + 0.5, ahead=-0.8), "lin"),
             (N.REAR_TIME, pose((25, -40), (10, 70), head=(10, 0)), "in"), (N.REAR_TIME + N.RING_REST, carry, "soft")]
-    low = on_the_ground("ring", blow("ring", N.RING_DAMAGE, THROUGH))
+    low = on_the_ground("ring", blow("ring", UNDER, N.RING_DAMAGE, "at %s positioned ^ ^ ^1.2" % E["root"]))
     out, r, t = [], N.RING_START, N.REAR_TIME
     centre = "execute at %s positioned ^ ^ ^1.2 rotated 0 0 run " % E["root"]
     fn("ring/reach", ring_of(N.RING_REACH, 56, REACH))
@@ -413,6 +439,7 @@ def footed():
           "execute at %s unless entity %s run %s" % (E["root"], prey("%s.." % f(N.RUN_FROM)), walking),
           "scoreboard players operation #c kd = #t kd", "scoreboard players set #n kd 10", "scoreboard players operation #c kd %= #n kd",
           "execute if score #c kd matches 0 run " + sound("item.armor.equip_chain", 0.8, 0.7),
+          "execute if score #drink kd matches 1 run scoreboard players set #leapt kd 0",
           "execute if score #leapt kd matches ..0 if score #off kd matches -300..300 at %s if entity %s run return run %s" % (
               E["root"], prey("%s..%s" % (f(N.LEAP_FROM), f(N.LEAP_TO))), enter("leap", "scoreboard players set #leapt kd %d" % N.LEAP_AGAIN)),
           "execute if score #off kd matches -400..400 at %s if entity %s run %s" % (E["root"], prey("..%s" % f(N.FOOT_NEAR)), fn("pick_foot",
@@ -436,20 +463,20 @@ def footed():
     chain = opening + [(A + 1.4, P((80, -2), (85, -6), twist=20, legs=lunge), "in"), (B, left_end, "lin"), (B + 5, dict(left_end, wpn=(-105, 8), arm=(-45, 5)), "out"), (C, dict(left_end, wpn=(-115, 14), arm=(-50, 12), twist=-38.0), "lin"),
                        (C + 1.4, P((-20, -4), (-55, -6), twist=-22, legs=back), "in"), (D, right_end, "lin"), (D + 7, over, "out"), (H, dict(over, wpn=(185, 45)), "lin"), (H, dict(over_b, wpn=(5, 135)), "lin"),
                        (X, struck, "in"), (X + 10, struck, "lin"), (X + N.FOOT_REST, guard, "soft")]
-    slash, heavy = blow("slash", N.FOOT_SLASH_DAMAGE, LIGHT), blow("heavy", N.FOOT_HEAVY_DAMAGE, HEAVY)
+    slash, back_slash, heavy = blow("slash", LIGHT, N.FOOT_SLASH_DAMAGE), blow("backslash", LIGHT, N.FOOT_SLASH_DAMAGE), blow("heavy", HEAVY, N.FOOT_HEAVY_DAMAGE)
     follow = lambda a, b: at_t((a, b - N.FOOT_LOCK), turn(N.FOOT_TURN))
-    hits = lambda clip, keys, a, b, n, h: [strike(clip, t, swept(keys, t, n, N.FOOT_GRIP), N.BLADE_THICK, h) for t in range(a + 1, b + 1)]
+    struck_at = lambda clip, keys, a, b, n, h: [strike(clip, t, swept(keys, t, n, N.FOOT_GRIP), N.BLADE_THICK, h) for t in range(a + 1, b + 1)]
     fresh_blow = lambda t: at_t(t, "tag @a remove kd_hit")
     woosh = lambda t, p: at_t(t, sound("entity.player.attack.sweep", 1.5, p))
     thud = lambda t: at_t(t, sound("block.anvil.land", 0.5, 0.8), "execute at %s run particle minecraft:block{block_state:\"minecraft:dirt\"} ^ ^0.1 ^3.6 0.4 0.1 0.4 0.1 30" % SEEN)
     clink = at_t(1, sound("item.armor.equip_netherite", 1.3, 0.9))
-    state("chain", *[at_t(k + 1 - N.SHIELD_ASKED, ask()) for k in (A, C, H)], clink, follow(1, A), follow(B + 1, C), follow(D + 1, H), at_t((A - 3, B), go(N.FOOT_STEP)), at_t((C - 3, D), go(N.FOOT_STEP)), at_t((H - 3, X), go(N.FOOT_STEP)),
-          poses("chain", chain, 1, X + N.FOOT_REST), hits("chain", chain, A, B, 4, slash), fresh_blow(B + 1), hits("chain", chain, C, D, 4, slash), fresh_blow(D + 1), hits("chain", chain, H, X, 6, heavy),
+    state("chain", clink, at_t(A - 1, turned_early("heavy", 100 - N.CHANCE_CHAIN_EARLY)), follow(1, A), follow(B + 1, C), follow(D + 1, H), at_t((A - 3, B), go(N.FOOT_STEP)), at_t((C - 3, D), go(N.FOOT_STEP)), at_t((H - 3, X), go(N.FOOT_STEP)),
+          poses("chain", chain, 1, X + N.FOOT_REST), struck_at("chain", chain, A, B, 4, slash), fresh_blow(B + 1), struck_at("chain", chain, C, D, 4, back_slash), fresh_blow(D + 1), struck_at("chain", chain, H, X, 6, heavy),
           woosh(A + 1, 0.9), woosh(C + 1, 1.0), woosh(H + 1, 0.6), thud(X), at_t(X + N.FOOT_REST, enter("walk")))
     H = A + N.FOOT_HANG
     X = H + N.FOOT_HEAVY_TIME
     alone = opening + [(A + 6, over, "out"), (H, dict(over, wpn=(185, 45)), "lin"), (H, dict(over_b, wpn=(5, 135)), "lin"), (X, struck, "in"), (X + 10, struck, "lin"), (X + N.FOOT_SHORT_REST, guard, "soft")]
-    state("heavy", at_t(H + 1 - N.SHIELD_ASKED, ask()), clink, follow(1, H), at_t((H - 4, X), go(N.FOOT_STEP)), poses("heavy", alone, 1, X + N.FOOT_SHORT_REST), hits("heavy", alone, H, X, 6, heavy), woosh(H + 1, 0.6), thud(X),
+    state("heavy", clink, follow(1, H), at_t((H - 4, X), go(N.FOOT_STEP)), poses("heavy", alone, 1, X + N.FOOT_SHORT_REST), struck_at("heavy", alone, H, X, 6, heavy), woosh(H + 1, 0.6), thud(X),
           at_t(X + N.FOOT_SHORT_REST, enter("walk")))
 
     # the leap
@@ -474,7 +501,7 @@ def footed():
     bins = [(i * 0.5, (i + 1) * 0.5) for i in range(int(2 * N.LEAP_TO) + 8)]
     measure = fn("leap_far", "scoreboard players set #step kd 0", ["execute at %s if entity %s run scoreboard players set #step kd %d" % (E["root"], E["mark"][:-1] + ",distance=%s..%s]" % (f(a), f(b)), i) for i, (a, b) in enumerate(bins)])
     step = fn("leap_step", ["execute if score #step kd matches %d run return run %s" % (i, go(max(0, (a + b) / 2 - 1.2) / N.LEAP_TIME)) for i, (a, b) in enumerate(bins)])
-    leap = on_the_ground("leap", blow("leap", N.LEAP_DAMAGE, THROUGH))
+    leap = on_the_ground("leap", blow("leap", HEAVY, N.LEAP_DAMAGE, "at " + E["mark"]))
     state("leap", clink, at_t((1, J - N.LEAP_LOCK), turn(N.FOOT_TURN + 3), "execute at %s run tp %s ~ ~ ~" % (E["prey"], E["mark"]), "execute at %s run tp %s ~ {{ground}} ~" % (E["mark"], E["mark"])),
           at_t(J - N.LEAP_LOCK, measure), *[at_t(t, "execute at %s rotated 0 0 run %s" % (E["mark"], call("ring/leap"))) for t in range(3, S + 1, 3)],
           at_t((J + 1, L), step), shown, at_t(J + 1, sound("entity.player.attack.sweep", 1.5, 0.5)),
@@ -512,13 +539,22 @@ def armour(piece, trim=True):
 
 
 def frame():
-    marks = ["root", "beat", "aim", "mark"] + ["seen%d" % i for i in range(1, N.SEEN_LATE + 1)]
+    marks = ["root", "beat", "aim", "mark", "push"] + ["seen%d" % i for i in range(1, N.SEEN_LATE + 1)]
     here = "execute positioned {{pos:%s}} run " % ARENA
     lawn = lambda anchor, wide, deep: "execute positioned {{pos:%s}} run fill ~-%d ~-1 ~-%d ~%d ~-1 ~%d minecraft:grass_block" % (anchor, wide, deep, wide, deep)
-    # the floors the engine lays where no piece is given are bare and edged; one row over each edge, all of it is grass
-    fn("lawn", "scoreboard players set #lawn kd 1", lawn(ARENA, FIELD // 2 + 1, FIELD // 2 + 1), lawn(CAMPED, CAMP // 2 + NOOK + 3, CAMP // 2 + 2))
+    # the floors the engine lays where no piece is given are bare and edged; one row over each edge, all of it is grass. The field is laid strip by strip, as soon as somebody is near enough for the ground to be there
+    half, strips = FIELD // 2 + 1, range(0, FIELD + 3, 16)
+    fn("lawn", "execute if score #lawn kd matches %d run return 0" % (2 ** len(strips) - 1), lawn(CAMPED, CAMP // 2 + NOOK + 3, CAMP // 2 + 2),
+       ["execute unless score #lawn_%d kd matches 1 positioned {{pos:%s}} store success score #lawn_%d kd run fill ~-%d ~-1 ~%d ~%d ~-1 ~%d minecraft:grass_block strict" % (i, ARENA, i, half, z - half, half, min(z + 15, FIELD + 2) - half) for i, z in enumerate(strips)],
+       "scoreboard players set #lawn kd 0", ["execute if score #lawn_%d kd matches 1 run scoreboard players add #lawn kd %d" % (i, 2 ** i) for i, _ in enumerate(strips)])
     fn("make",
        "kill @e[tag=kd,type=!minecraft:player]",
+       here + "summon minecraft:armor_stand ~ ~-20 ~ {Tags:[\"kd\",\"kd_fist\"],Marker:1b,Invisible:1b,NoGravity:1b,Silent:1b,Invulnerable:1b,CustomName:\"The Mounted Knight\"}",
+       [here + x for i in range(len(LANES)) for x in (
+           "summon minecraft:horse ~ ~-30 ~ {Tags:[\"kd\",\"kd_ghost\",\"kd_ghost_horse_%d\"],NoAI:1b,Silent:1b,Tame:1b,Invulnerable:1b,NoGravity:1b,PersistenceRequired:1b,attributes:[{id:\"minecraft:scale\",base:%s}],active_effects:[{id:\"minecraft:invisibility\",amplifier:0b,duration:-1,show_particles:0b}]}" % (i, f(N.HORSE_SIZE)),
+           "summon minecraft:armor_stand ~ ~-30 ~ {Tags:[\"kd\",\"kd_ghost\",\"kd_ghost_rider_%d\"],Marker:1b,Invisible:1b,NoGravity:1b,ShowArms:1b,Silent:1b,Invulnerable:1b,attributes:[{id:\"minecraft:scale\",base:%s}]}" % (i, f(N.RIDER_SIZE)),
+           "summon minecraft:item_display ~ ~-30 ~ {Tags:[\"kd\",\"kd_ghost_weapon_%d\"],item_display:\"none\",teleport_duration:3,view_range:3f,brightness:{sky:15,block:15}}" % i)],
+       ["ride %s mount %s" % (g["weapon"], g["rider"]) for g in GHOST],
        [here + "summon minecraft:marker ~ ~ ~ {Tags:[\"kd\",\"kd_%s\"]}" % m for m in marks],
        [here + "summon minecraft:horse ~ ~ ~ {Tags:[\"kd\",\"kd_%s\"],NoAI:1b,Silent:1b,Tame:1b,PersistenceRequired:1b,Variant:4,Health:1024f,attributes:[{id:\"minecraft:max_health\",base:1024},{id:\"minecraft:scale\",base:%s},{id:\"minecraft:knockback_resistance\",base:1}],"
               "equipment:{body:{id:\"minecraft:netherite_horse_armor\",count:1,components:{\"minecraft:attribute_modifiers\":[]}},saddle:{id:\"minecraft:saddle\",count:1}}}" % (h, f(N.HORSE_SIZE)) for h in ("horse", "rearer")],
@@ -529,16 +565,16 @@ def frame():
        "ride %s mount %s" % (E["weapon"], E["rider"]),
        [here + "summon minecraft:%s ~ ~ ~ %s" % (kind, body(tag, kind, size)) for tag, kind, size, _, _ in FLESH])
     fn("fresh",
-       "scoreboard objectives add kd dummy", "scoreboard objectives add kd_wound dummy", "scoreboard objectives add kd_high dummy", "scoreboard objectives add kd_guard dummy", "scoreboard objectives add kd_slot dummy", "scoreboard objectives add kd_ask dummy",
-       "scoreboard players set #3600 kd 3600",
-       "scoreboard players add #fresh kd 1", "execute unless score #lawn kd matches 1 run " + call("lawn"),
-       "execute store result score #n kd if entity @e[tag=kd,type=!minecraft:player]", "execute unless score #n kd matches %d run %s" % (len(marks) + 4 + len(FLESH), call("make")),
+       ["scoreboard objectives add kd%s dummy" % o for o in ("", "_high", "_stag", "_thrown", "_drink", "_tired", "_set")], "scoreboard objectives add kd_block minecraft.custom:minecraft.damage_blocked_by_shield",
+       "scoreboard players set #3600 kd 3600", "scoreboard players set #1000 kd 1000", "scoreboard players set #-1 kd -1", "scoreboard players set #drag kd 546", "scoreboard players set #step kd %d" % round(hits.STEP * 1000000),
+       "scoreboard players add #fresh kd 1", "scoreboard players add #lawn kd 0", call("lawn"), call("camp"),
+       "execute store result score #n kd if entity @e[tag=kd,type=!minecraft:player]", "execute unless score #n kd matches %d run %s" % (len(marks) + 5 + 3 * len(LANES) + len(FLESH), call("make")),
        swap(False),
        "execute positioned {{pos:%s}} run tp %s ~ ~ ~%s 0 0" % (CAMPED, E["beat"], f(N.BEAT_FROM_FIRE)),
        "execute at %s run tp %s ~%s ~ ~ 0 0" % (E["beat"], E["root"], f(N.BEAT_RADIUS)),
        ["tp %s %s" % ("@e[type=minecraft:marker,tag=kd_seen%d" % i + ONE, E["root"]) for i in range(1, N.SEEN_LATE + 1)],
-       "tag @a remove kd_hit", "tag @a remove kd_prey", "tag @a remove kd_live", "scoreboard players set @a kd_wound 0",
-       ["scoreboard players set #%s kd 0" % s for s in ("state", "t", "blows", "again", "leapt", "lost", "fell", "thrown", "loose", "wound", "off", "far")],
+       "tag @a remove kd_hit", "tag @a remove kd_prey", "tag @a remove kd_live", "tag @a remove kd_ghosted", PARK % "kd_ghost", call("ghost/gone"),
+       ["scoreboard players set #%s kd 0" % s for s in ("state", "t", "blows", "again", "leapt", "lost", "fell", "early", "drink", "gone", "ghosts", "thrown", "loose", "wound", "off", "far")],
        "scoreboard players set #hp kd %d" % (N.HEALTH * 10),
        "bossbar add %s:knight \"The Mounted Knight\"" % NAME, "bossbar set %s:knight max %d" % (NAME, N.HEALTH * 10), "bossbar set %s:knight value %d" % (NAME, N.HEALTH * 10),
        "bossbar set %s:knight color red" % NAME, "bossbar set %s:knight visible false" % NAME,
@@ -549,10 +585,11 @@ def frame():
        "schedule function %s 1t" % own("tick"),
        "execute unless entity %s run return 0" % E["root"],
        "scoreboard players add #tick kd 1",
-       "scoreboard players set @a kd_wound 0", "scoreboard players add @a kd_high 0", "scoreboard players add @a kd_guard 0",
+       "scoreboard players add @a kd_high 0", call("players"), call("camp_clicks"),
+       "scoreboard players operation #c kd = #tick kd", "scoreboard players set #n kd 40", "scoreboard players operation #c kd %= #n kd", "execute if score #c kd matches 0 run " + call("lawn"),
        # who is in the fight
        "tag @a remove kd_live",
-       "execute at %s run tag @a[gamemode=adventure,distance=..%s] add kd_live" % (E["beat"], f(N.LEASH)),
+       "tag @a[gamemode=adventure] add kd_live",
        "execute positioned {{pos:%s}} run tag @a[distance=..%s] remove kd_live" % (CAMPED, f(N.SAFE_BY_FIRE)),
        "execute as @a[tag=kd_live] if data entity @s {Health:0.0f} run scoreboard players set #fell kd 1",
        "execute as @a[tag=kd_live] if data entity @s {Health:0.0f} run tag @s remove kd_live", "execute if entity @a[tag=kd_live] run scoreboard players set #fell kd 0",
@@ -561,10 +598,14 @@ def frame():
        "execute if entity @a[tag=kd_live] run scoreboard players set #lost kd 0", "execute unless entity @a[tag=kd_live] run scoreboard players add #lost kd 1",
        "execute if score #state kd matches 1..%d if score #lost kd matches %d.. run return run %s" % (NUM["dead"] - 1, N.FORGET_TIME, call("fresh")),
        "execute if score #state kd matches 1..%d if score #fell kd matches 1 if score #lost kd matches %d.. run return run %s" % (NUM["dead"] - 1, N.FALLEN_TIME, call("fresh")),
+       "scoreboard players add #gone kd 1", "execute at %s if entity @a[tag=kd_live,distance=..%s] run scoreboard players set #gone kd 0" % (E["root"], f(N.LEASH)),
+       "execute if score #state kd matches 1..%d if score #gone kd matches %d.. run return run %s" % (NUM["dead"] - 1, N.LONG_GONE, call("fresh")),
        "tag @a[tag=kd_prey,tag=!kd_live] remove kd_prey",
        "execute if score #state kd matches %d run tag @a remove kd_prey" % NUM["ride"], "execute if score #state kd matches %d run tag @a remove kd_prey" % NUM["walk"],
        "execute unless entity @a[tag=kd_prey] at %s run tag @a[tag=kd_live,limit=1,sort=nearest] add kd_prey" % E["root"],
        "execute if score #state kd matches 0..%d run %s" % (NUM["dead"] - 1, call("wounds")),
+       "scoreboard players set #drink kd 0", "execute if entity @a[tag=kd_prey,scores={kd_drink=1..}] run scoreboard players set #drink kd 1",
+       "execute if score #ghosts kd matches 1.. run " + fn("ghosts_leave", "scoreboard players remove #ghosts kd 1", "execute if score #ghosts kd matches 0 run " + PARK % "kd_ghost"),
        "scoreboard players remove #again kd 1", "scoreboard players remove #leapt kd 1", "scoreboard players add #t kd 1",
        call("act"),
        call("place"),
@@ -578,14 +619,14 @@ def frame():
        "execute if score #wound kd matches 1.. run " + fn("wounded",
            "execute as %s run data modify entity @s Health set value 1024f" % E["flesh"],
            "execute if score #state kd matches 0 unless entity @a[tag=kd_live] run return 0",
-           "scoreboard players operation #hp kd -= #wound kd",
+           "scoreboard players operation #hp kd -= #wound kd", "scoreboard players set #early kd 1",
            "execute if score #thrown kd matches 0 if score #hp kd matches ..%d run scoreboard players set #hp kd %d" % (N.UNHORSED_AT * 10 - 1, N.UNHORSED_AT * 10),
            "execute store result bossbar %s:knight value run scoreboard players get #hp kd" % NAME,
            sound("entity.iron_golem.hurt", 0.9, 1.5), sound("block.anvil.hit", 0.25, 1.6),
            "execute at %s run particle minecraft:crit ~ ~%s ~ 0.4 0.6 0.4 0.4 14" % (E["rider"], f(1.2 * N.RIDER_SIZE)),
            "execute if score #thrown kd matches 0 if score #hp kd matches ..%d run return run %s" % (N.UNHORSED_AT * 10, fn("unhorse",
                "scoreboard players set #thrown kd 1", "scoreboard players add #thrown_ever kd 1", "scoreboard players set #loose kd 1",
-               *swap(False), PARK % "kd_rearer", *[PARK % ("kd_" + tag) for tag, _, _, _, horse in FLESH if horse], enter("thrown"))),
+               *swap(False), call("ghost/gone"), PARK % "kd_rearer", *[PARK % ("kd_" + tag) for tag, _, _, _, horse in FLESH if horse], enter("thrown"))),
            "execute if score #hp kd matches ..0 run " + enter("dead", "bossbar set %s:knight value 0" % NAME,
                "tellraw @a {\"text\":\"The knight is down. Rest at the fire and he rides again.\",\"color\":\"gold\"}")))
 
@@ -608,15 +649,47 @@ def frame():
        ["tp %s %s" % ("@e[type=minecraft:marker,tag=kd_seen%d" % i + ONE, "@e[type=minecraft:marker,tag=kd_seen%d" % (i - 1) + ONE if i > 1 else E["root"]) for i in range(N.SEEN_LATE, 0, -1)])
 
 
+SETS = [("bare", "No armour", None), ("iron", "Iron", "iron"), ("diamond", "Diamond", "diamond"), ("netherite", "Netherite", "netherite")]
+PIECES = (("head", "helmet"), ("chest", "chestplate"), ("legs", "leggings"), ("feet", "boots"))
+
+
+def camp():
+    """Four stands beside the camp, each with a set of armour on it; a click on one is a change into it."""
+    places = [(-5, 3.5, -60), (-5, 1.5, -80), (5, 1.5, 80), (5, 3.5, 60)]
+    count = 3 * len(SETS)
+    lines = []
+    for (key, label, metal), (x, z, yaw) in zip(SETS, places):
+        at = "execute positioned {{pos:%s}} run summon minecraft:%s ~%s ~%s ~%s " % (CAMPED, "%s", f(x), "%s", f(z))
+        worn = ",".join("%s:{id:\"minecraft:%s_%s\",count:1}" % (slot, metal, piece) for slot, piece in PIECES) if metal else ""
+        lines += [at % ("armor_stand", "") + "{Tags:[\"kd_camp\"],Invulnerable:1b,NoGravity:1b,ShowArms:1b,DisabledSlots:4144959,Rotation:[%sf,0f],equipment:{%s}}" % (f(yaw), worn),
+                  at % ("interaction", "") + "{Tags:[\"kd_camp\",\"kd_set\",\"kd_set_%s\"],width:1.3f,height:2.2f,response:1b}" % key,
+                  at % ("text_display", "2.3") + "{Tags:[\"kd_camp\"],text:\"%s\",billboard:\"center\"}" % label]
+        fn("wear/" + key, ["item replace entity @s armor.%s with minecraft:%s" % (slot, "%s_%s" % (metal, piece) if metal else "air") for slot, piece in PIECES],
+           "execute at @s run playsound minecraft:item.armor.equip_%s player @a ~ ~ ~ 1 1" % (metal or "leather"), "title @s actionbar \"%s\"" % label)
+    fn("camp", "execute store result score #n kd if entity @e[tag=kd_camp]", "execute if score #n kd matches %d run return 0" % count, "kill @e[tag=kd_camp]", lines)
+    fn("camp_clicks", ["execute as @e[type=minecraft:interaction,tag=kd_set_%s] if data entity @s %s on %s run %s" % (key, what, who, call("wear/" + key)) for key, _, _ in SETS for what, who in (("interaction", "target"), ("attack", "attacker"))],
+       ["execute as @e[type=minecraft:interaction,tag=kd_set] run data remove entity @s %s" % what for what in ("interaction", "attack")])
+
+
 def write(ground):
+    for d in ("content", "beyond"):
+        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
     mounted()
     footed()
     frame()
-    shutil.rmtree(os.path.join(ROOT, "content"), ignore_errors=True)
-    shields()
+    camp()
+    hits.write(fn, call, own, f)
     for name, lines in FILES.items():
         path = os.path.join(OUT, name + ".mcfunction")
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as h:
-            h.write("\n".join(lines).replace("{{ground100}}", str(ground * 100)).replace("{{ground}}", str(ground)) + "\n")
+            h.write("\n".join(lines).replace("{{ground100}}", str(ground * 100)).replace("{{ground}}", str(ground)).replace("{{ns}}", NAME) + "\n")
+    # what the engine is given to read: the one function its documents run, which the laying-over replaces, and the places the others name
+    doors = {"fresh": ["scoreboard objectives add kd dummy", "scoreboard players set #door kd 1"],
+             "places": ["scoreboard objectives add kd dummy"] + ["execute positioned {{pos:%s}} run scoreboard players set #place kd 0" % a for a in (ARENA, CAMPED)]}
+    for name, lines in doors.items():
+        path = os.path.join(ROOT, "content", "function", "knight", name + ".mcfunction")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as h:
+            h.write("\n".join(lines) + "\n")
     return len(FILES), sum(map(len, FILES.values()))
