@@ -1,0 +1,1 @@
+execute if items entity @s hotbar.1 minecraft:potion run item modify entity @s hotbar.1 [{"function":"minecraft:set_item","item":"minecraft:glass_bottle"},{"function":"minecraft:set_components","components":{"minecraft:item_model":"minecraft:potion"}}]
