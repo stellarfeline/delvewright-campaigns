@@ -11,3 +11,8 @@ a player's attributes, items or view, and a shield with a set delay. `beyond/` h
 lists them, and a build made so is a look and never a release. Without the third step the field is empty.
 
 The image is built with `DELVE_LOOK=1`, as any look is.
+
+A tool that runs `delvec build` itself takes `design/delvec-with-the-fight.sh` in its place, which does the second and the third step:
+
+    KNIGHT_DELVEC=<delvec> playtest-server.sh up <this directory> --prefabs <dir> --delvec design/delvec-with-the-fight.sh --stage-anyway "<reason>"
+

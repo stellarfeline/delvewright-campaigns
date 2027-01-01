@@ -94,7 +94,6 @@ RING_DAMAGE = 12           # a shield does not help
 RING_REST = 24             # what he needs after it
 
 # --- the horse kicks at what is behind it
-KICK_WIDE = 70             # a body within so many degrees of straight behind him
 KICK_NEAR = 3.6            # and this near
 KICK_WIND = 13             # the horse drops its head and stamps
 KICK_FROM, KICK_TO = 1.5, 3.9  # where behind him the hooves strike

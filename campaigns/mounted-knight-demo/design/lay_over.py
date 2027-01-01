@@ -34,6 +34,16 @@ def main(out):
     print("laid over: %d files the engine has not read" % len(laid))
     with open(os.path.join(out, "laid-over.json"), "w") as h:
         json.dump({"look_only": True, "unread_by_the_engine": laid}, h, indent=1, sort_keys=True)
+    # an image is kept under its manifest's hash, so the manifest says which fight this is
+    with open(os.path.join(out, "laid-over.json"), "rb") as h:
+        which = hashlib.sha256(h.read()).hexdigest()
+    path = os.path.join(out, "manifest.json")
+    with open(path) as h:
+        text = h.read()
+    mark = '"look_only": true'
+    assert text.count(mark) == 1, "the fight is laid over a look build only"
+    with open(path, "w") as h:
+        h.write(text.replace(mark, '"laid_over": "%s",\n  %s' % (which, mark)))
 
 
 main(sys.argv[1])
