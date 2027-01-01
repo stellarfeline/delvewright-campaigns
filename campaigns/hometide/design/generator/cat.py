@@ -66,8 +66,11 @@ PERSONA = ("a large grey cat", "a warm place and no conversation", "short, in th
 SPOT = at("cat-spot")
 RUNS = 0.45  # blocks a tick: a player at a run does 0.28
 OPENING, FISHING, SUPPER, SPREADING = 1, 2, 3, 4
-# By night she leads: from the castle to the pond by the road, the square and the street, and at every bend she sits and waits.
-LEADS, HEARS = 0.27, 9  # blocks a tick, as fast as a player at a run; how near one is when she goes on
+# By night she walks home, from the castle to the pond by the road, the square and the street, and waits for nobody.
+LEADS = 0.27  # blocks a tick, as fast as a player at a run
+# Somebody this near the pond would be there before her, unless they are this near her, and so come with her: then she runs, so many times as fast.
+AHEAD, WITH_HER, HASTE = 64, 24, 3
+SEEN = 48  # nobody farther off than this sees a cat: a client draws one up to 41 blocks away
 WAY = [("stop-courtyard", (215, 164, 103)), ("castle-gate", (246, 164, 80)), ("bridge", (246, 164, 52)), ("node-road-top", (184, 164, 29)),
        ("node-road-45", (123, 164, 38)), ("node-road-42", (108, 156, 59)), ("node-road-36", (54, 148, 62)), ("node-road-33", (54, 140, 102)),
        ("node-road-28", (95, 132, 107)), ("node-road-24", (123, 124, 126)), ("node-road-20", (108, 116, 155)), ("node-road-15", (61, 108, 155)),
@@ -166,7 +169,9 @@ def functions():
 
 
 def way_home():
-    """She goes home ahead of the party: a body of the town's own from the blanket to the bench, walked leg by leg by functions.
+    """She walks home: a body of the town's own from the blanket to the bench, all the way in one go, by functions.
+    `kelda-road` is the tick of her walk she is at, and no state of the players stops it. Whoever makes for the pond without her
+    finds her there: she runs the rest of the way before their eyes who see her, and as soon as nobody does, she is at home.
     What she leaves on the ground is a wet print every three blocks, which gleams and stays till she has had her supper.
     The story learns one thing of it, that she is there: a step of a quest at each bend is a choice the build has to search."""
     count = lambda name, v, how="set": "scoreboard players %s kelda-%s %s %d" % (how, name, sc.S, v)
@@ -190,22 +195,23 @@ def way_home():
         i = min((i for i in range(len(route)) if far[i] > ends[-1]), key=lambda i: math.dist(route[i], (x + 0.5, y, z + 0.5)))
         assert math.dist(route[i], (x + 0.5, y, z + 0.5)) < 4, (x, y, z)
         ends.append(far[i])
-    printed = 0
+    there = math.ceil(ends[-1] / LEADS)
+    home = there + 26  # she has sat down as she of the bench will be made, and has done turning when that one takes her place
+    until = [0] + [int(e / LEADS) for e in ends[1:-1]] + [home]  # the last tick of each part of the road
+    rows, laid, printed = {}, [], 0
+    def on(t, *lines):
+        rows.setdefault(t, []).extend(lines)
     for k, (anchor, (ax, ay, az)) in enumerate(WAY):
-        put = lambda d, yaw: sc.placed("tp %s %s %.0f 0" % (she, off(d, (ax, ay, az)), yaw), anchor)
-        length = ends[k + 1] - ends[k]
-        ticks = math.ceil(length / LEADS)
-        home = k == len(WAY) - 1
-        there = ticks + (26 if home else 2)
-        path = sc.Timeline("kelda/leads_%d" % k, there)
-        path.on(0, count("lead", 0), count("near", 0), "data modify entity %s Sitting set value 0b" % she)
-        for t in range(2, ticks + 2, 2):
-            d = min(ends[k] + t * LEADS, ends[k + 1])
-            path.on(t, put(d, heading(d)))
+        for t in range(until[k] + 1, min(until[k + 1], there) + 1):
+            if t % 2 == 0 or t == there:
+                d = min(t * LEADS, ends[-1])
+                on(t, sc.placed("tp %s %s %.0f 0" % (she, off(d, (ax, ay, az)), heading(d)), anchor))
         four, lines = 0, []
         def lay():
             sc.write("kelda/prints_%d_%d" % (k, four), lines)
-            path.on(min(ticks, int((printed * 3 - ends[k]) / LEADS) + 4), "function " + sc.own("kelda/prints_%d_%d" % (k, four)))
+            t, call = min(there, int(printed * 3 / LEADS) + 4), "function " + sc.own("kelda/prints_%d_%d" % (k, four))
+            on(t, call)
+            laid.append("execute %s run %s" % (score("road", "..%d" % (t - 1)), call))
         while printed * 3 < ends[k + 1]:
             d = printed * 3 + 1.5
             (x, y, z), a = spot_at(d), math.radians(-heading(d) + 180) / 2
@@ -223,26 +229,29 @@ def way_home():
                 four, lines = four + 1, []
         if lines:
             lay()
-        # At home she sits as she of the bench will be made, to the north, and has done turning when that one takes her place.
-        path.on(ticks + 2, "data modify entity %s Sitting set value 1b" % she, *(["rotate %s 180 0" % she] if home else []))
-        path.on(there, count("lead", k + 1), count("near", 0), count("call", 0),
-                *(["schedule function %s 10t" % sc.own("kelda/listens")] if k < len(WAY) - 1 else []))
-        path.save()
+    on(there + 2, "data modify entity %s Sitting set value 1b" % she, "rotate %s 180 0" % she)
+    for k in range(len(WAY)):
+        sc.write("kelda/leads_%d" % k, ["# Her way home, part %d of %d: one tick of it." % (k + 1, len(WAY))] + [
+            "execute %s run %s" % (score("road", str(t)), line) for t in sorted(rows) if until[k] < t <= until[k + 1] for line in rows[t]])
+    sc.write("kelda/step", ["# One tick of her walk.", count("road", 1, "add")] + [
+        "execute %s run return run function %s" % (score("road", "%d..%d" % (until[k] + 1, until[k + 1])), sc.own("kelda/leads_%d" % k)) for k in range(len(WAY))])
+    step, ahead = "function " + sc.own("kelda/step"), score("ahead", "1")
+    sc.write("kelda/road", ["# Every tick while she is on the road. Is anybody making for the pond without her?", count("ahead", 0),
+                            "execute positioned {{pos:anchor/cat-spot}} as @a[gamemode=adventure,distance=..%d] at @s unless entity %s run %s"
+                            % (AHEAD, she.replace("limit=1", "limit=1,distance=..%d" % WITH_HER), count("ahead", 1)),
+                            "# Then she is there, as soon as nobody sees her go; until then she runs.",
+                            "execute %s at %s unless entity @a[distance=..%d] run return run function %s" % (ahead, she, SEEN, sc.own("kelda/unseen")), step]
+             + ["execute %s run %s" % (ahead, step)] * (HASTE - 1)
+             + ["execute %s run schedule function %s 1t" % (score("road", "..%d" % (home - 1)), sc.own("kelda/road"))])
+    sc.write("kelda/unseen", ["# She is at home, and her prints lie all the way."] + laid + [count("road", home)])
     sc.write("kelda/goes_home", ["# In the place of her who sat by the blanket, in the same tick."] + [
         sc.placed("summon minecraft:cat ~ ~ ~ {variant:\"minecraft:british_shorthair\",NoAI:1b,Silent:1b,Invulnerable:1b,NoGravity:1b,PersistenceRequired:1b,Sitting:0b,Tags:[\"%s\",\"%s_leader\"]}" % (sc.BODY, sc.S), WAY[0][0]),
         sc.placed("tp %s %s %.0f 0" % (she, off(0, WAY[0][1]), heading(0)), WAY[0][0]),
-        "function " + sc.own("kelda/leads_0")])
-    sc.write("kelda/is_home", ["# She of the bench takes the place of her who led, in the same tick."] + sc.away(she))
-    waiting = range(1, len(WAY))
-    sc.write("kelda/listens", ["# Twice a second while she waits at a bend: is anybody near, here or farther on? She looks round for them, and calls every four seconds.",
-                               "execute unless %s run return 0" % score("lead", "1..").removeprefix("if "), count("call", 1, "add"),
-                               "execute as %s at @s run rotate @s facing entity @p[gamemode=adventure] eyes" % she]
-             + ["execute %s positioned {{pos:anchor/%s}} if entity @a[gamemode=adventure,distance=..%d] run %s" % (score("lead", "1..%d" % (k + 1)), a, HEARS, count("near", 1))
-                for k, (a, _) in enumerate(WAY)]
-             + ["execute %s run execute at %s run playsound minecraft:entity.cat.stray_ambient neutral @a ~ ~ ~ 3 0.8" % (score("call", "8"), she),
-                "execute %s run %s" % (score("call", "8.."), count("call", 0))]
-             + ["execute %s %s run return run function %s" % (score("lead", str(k)), score("near", "1"), sc.own("kelda/leads_%d" % k)) for k in waiting]
-             + ["schedule function %s 10t" % sc.own("kelda/listens")])
+        "scoreboard objectives add %s dummy" % sc.S, count("road", 0), "function " + sc.own("kelda/road")])
+    sc.write("kelda/is_home", ["# She of the bench takes the place of her who walked, in the same tick."] + sc.away(she)
+             + ["# If the server stopped at this very moment, her who walked is not back yet: once more, then.", "schedule function %s 200t" % sc.own("kelda/is_gone")])
+    sc.write("kelda/is_gone", sc.away(she))
+    return home
 
 
 def asks(id, *test):
@@ -318,7 +327,7 @@ def door():
 
 def part():
     functions()
-    way_home()
+    home = way_home()
     sc.write("kelda/dries", ["kill @e[type=minecraft:block_display,tag=ht_print]"])
     n = len(LINES)
     # what she does once you have walked away
@@ -328,7 +337,7 @@ def part():
     lies = [{"at": HER_PLACE, "doing": "unchanged", "dialogue": "unchanged"}]  # she may still be at the pond: she answers as she did
     conditions, triggers, play = door()
     she_asks, acts = asking()
-    followed = [counts("she-is-home", score("lead", str(len(WAY)))), {"id": "condition/she-goes-home", "subject": "party", "test": [flag_set("she-goes-home")]},
+    followed = [counts("she-is-home", score("road", "%d.." % home)), {"id": "condition/she-goes-home", "subject": "party", "test": [flag_set("she-goes-home")]},
                 {"id": "condition/she-is-on-the-road", "subject": "party", "test": [flag_set("she-is-on-the-road")]}]
     so_far = [counts(f, score(*test)) for f, test in SO_FAR.items()]
     purrs = [stands(SPOT, "only a cat, once supper is served", [LINES[0]], ["feast-begun"])]
@@ -364,7 +373,7 @@ def part():
                     wants(0), run("day/kelda/spread"), sound("block.wool.place", "cat-blanket", 1.4, 0.7), face(("cat-blanket",), "kelda-yard"),
                     steps((30, [face("watch", "kelda-yard"), voice("purr", "cat-slab", 1.0, 0.9)]),
                           (500, [party(say(GOES)), leave("kelda-yard"), flag("she-goes-home")]))]),
-            quest("the-cats-way", 2, "She goes back to the pond, and waits at every bend.", [
+            quest("the-cats-way", 2, "She goes back to the pond, all the way in one go.", [
                 hidden("when", "she-is-home", "pond", ["the-town-is-a-ruin"], condition="condition/she-is-home")],
                 "the-cats-blanket", optional=True, done=[run("day/kelda/is_home"), *comes("kelda-hungry")]),
             quest("the-cats-supper", 2, "A dish that is not it.", [
@@ -412,8 +421,8 @@ def part():
         "triggers": [bench(), *triggers, *acts, {"id": "trigger/she-goes-home", "on": {"on": "when", "condition": "condition/she-goes-home"}, "once": True, "effects": [run("day/kelda/goes_home")]},
                      *({"id": "trigger/" + f, "on": {"on": "when", "condition": "condition/" + f}, "once": True, "effects": [flag(f)]} for f in SO_FAR),
                      {"id": "trigger/the-cat-is-there", "on": {"on": "when", "condition": "condition/the-cat-is-there"}, "once": True, "effects": [pose("sitting", "cat"), built("sheet")]}],
-        "plays": [play, {"id": "play/she-is-home", "given": gate(["she-goes-home", "the-town-is-a-ruin"]), "steps": [{"do": "go", "to": "anchor/cat-spot"}, {"do": "wait", "ticks": 4000}],
-                          "then": {"condition": "condition/she-is-home"}, "within": 1500, "note": "Somebody stands at the pond already: she does not wait for them at the bends."}, *({"id": "play/" + id, "given": gate(needs), "steps": [{"do": "go", "to": "anchor/cat-bench"}, *({"do": d, **w} for _ in range(times) for d, w in (
+        "plays": [play, {"id": "play/she-is-home", "given": gate(["she-goes-home", "the-town-is-a-ruin"]), "steps": [{"do": "go", "to": "anchor/cat-spot"}, {"do": "wait", "ticks": 200}],
+                          "then": {"condition": "condition/she-is-home"}, "within": 60, "note": "Somebody stands at the pond already: they do not wait for her."}, *({"id": "play/" + id, "given": gate(needs), "steps": [{"do": "go", "to": "anchor/cat-bench"}, *({"do": d, **w} for _ in range(times) for d, w in (
             ("use-block", {"at": "anchor/cat-bench"}), ("wait", {"ticks": LANDS + 34})))], "then": {"condition": "condition/" + id}, "within": 40, "note": note}
             for id, needs, times, note in (("three-not-fish", ["sheet-down"], 3, "Whatever is in the hand, three times."),
                                            ("not-the-main-course", ["the-town-is-a-ruin"], 1, "Whatever is in the hand, once.")))],

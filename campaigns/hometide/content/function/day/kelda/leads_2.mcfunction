@@ -1,4 +1,56 @@
-# kelda/leads_2: from its first tick.
-scoreboard objectives add ht_day dummy
-scoreboard players set kelda/leads_2_t ht_day -1
-function {{own:day/kelda/leads_2_tick}}
+# Her way home, part 3 of 20: one tick of it.
+execute if score kelda-road ht_day matches 230 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~27.77 -180 0
+execute if score kelda-road ht_day matches 232 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~27.23 -180 0
+execute if score kelda-road ht_day matches 234 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~26.69 -180 0
+execute if score kelda-road ht_day matches 236 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~26.15 -180 0
+execute if score kelda-road ht_day matches 237 run function {{own:day/kelda/prints_1_3}}
+execute if score kelda-road ht_day matches 238 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~25.61 -180 0
+execute if score kelda-road ht_day matches 240 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~25.07 -180 0
+execute if score kelda-road ht_day matches 242 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~24.53 -180 0
+execute if score kelda-road ht_day matches 244 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~23.99 -180 0
+execute if score kelda-road ht_day matches 246 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~23.45 -180 0
+execute if score kelda-road ht_day matches 248 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~22.91 -180 0
+execute if score kelda-road ht_day matches 250 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~22.37 -180 0
+execute if score kelda-road ht_day matches 252 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~21.83 -180 0
+execute if score kelda-road ht_day matches 254 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~21.29 -180 0
+execute if score kelda-road ht_day matches 256 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~20.75 -180 0
+execute if score kelda-road ht_day matches 258 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~20.21 -180 0
+execute if score kelda-road ht_day matches 260 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~19.67 -180 0
+execute if score kelda-road ht_day matches 262 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~19.13 -180 0
+execute if score kelda-road ht_day matches 264 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~18.59 -180 0
+execute if score kelda-road ht_day matches 266 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~18.05 -180 0
+execute if score kelda-road ht_day matches 268 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~17.51 -180 0
+execute if score kelda-road ht_day matches 270 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~16.97 -180 0
+execute if score kelda-road ht_day matches 272 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~16.43 -180 0
+execute if score kelda-road ht_day matches 274 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~15.89 -180 0
+execute if score kelda-road ht_day matches 276 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~15.35 -180 0
+execute if score kelda-road ht_day matches 278 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~14.81 -180 0
+execute if score kelda-road ht_day matches 280 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~14.27 -180 0
+execute if score kelda-road ht_day matches 281 run function {{own:day/kelda/prints_2_0}}
+execute if score kelda-road ht_day matches 282 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~13.73 -180 0
+execute if score kelda-road ht_day matches 284 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~13.19 -180 0
+execute if score kelda-road ht_day matches 286 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~12.65 -180 0
+execute if score kelda-road ht_day matches 288 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~12.11 -180 0
+execute if score kelda-road ht_day matches 290 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~11.57 -180 0
+execute if score kelda-road ht_day matches 292 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~11.03 -180 0
+execute if score kelda-road ht_day matches 294 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~10.49 -180 0
+execute if score kelda-road ht_day matches 296 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~9.95 -180 0
+execute if score kelda-road ht_day matches 298 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~9.41 -180 0
+execute if score kelda-road ht_day matches 300 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~8.87 -180 0
+execute if score kelda-road ht_day matches 302 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~8.33 -180 0
+execute if score kelda-road ht_day matches 304 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~7.79 -180 0
+execute if score kelda-road ht_day matches 306 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~7.25 -180 0
+execute if score kelda-road ht_day matches 308 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~6.71 -180 0
+execute if score kelda-road ht_day matches 310 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~6.17 -180 0
+execute if score kelda-road ht_day matches 312 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~5.63 -180 0
+execute if score kelda-road ht_day matches 314 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~5.09 -180 0
+execute if score kelda-road ht_day matches 316 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~4.55 -180 0
+execute if score kelda-road ht_day matches 318 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~4.01 -180 0
+execute if score kelda-road ht_day matches 320 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~3.47 -180 0
+execute if score kelda-road ht_day matches 322 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~2.93 -180 0
+execute if score kelda-road ht_day matches 324 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~2.39 -180 0
+execute if score kelda-road ht_day matches 326 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~1.85 -180 0
+execute if score kelda-road ht_day matches 326 run function {{own:day/kelda/prints_2_1}}
+execute if score kelda-road ht_day matches 328 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~1.31 -180 0
+execute if score kelda-road ht_day matches 330 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~0.77 -180 0
+execute if score kelda-road ht_day matches 332 run execute positioned {{pos:anchor/bridge}} run tp @e[type=minecraft:cat,tag=ht_day_leader,limit=1] ~-1.00 ~0.00 ~0.23 -180 0

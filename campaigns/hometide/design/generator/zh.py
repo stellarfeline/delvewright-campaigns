@@ -493,7 +493,7 @@ says({
     "She runs on, up to the castle.": "猫一路往城堡跑去。",
     "The red blanket, spread in the castle's highest yard.": "红毯子，铺到古堡最高的院子里。",
     "A dish that is not it.": "一盘不对的菜。",
-    "She goes back to the pond, and waits at every bend.": "她往池塘边走，每到一个拐弯都停下来等人。",
+    "She goes back to the pond, all the way in one go.": "她一口气走回池塘边。",
     "She is at the last fire before the party is.": "她先到了最后一堆火边。",
     "The cat comes to dinner.": "猫来赴宴。",
     "Her place at the last fire.": "她在最后一堆火边的位子。",
