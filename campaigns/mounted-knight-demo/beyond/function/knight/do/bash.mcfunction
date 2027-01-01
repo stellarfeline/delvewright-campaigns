@@ -1,28 +1,30 @@
-execute if score #t kd matches 5 if score #wait kd matches 1.. run function {{own:knight/light/wait_6}}
-execute if score #t kd matches 1..5 run function {{own:knight/turn_13_0}}
-execute if score #t kd matches 2..6 run execute as @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] at @s run tp @s ^ ^ ^-0.05
-execute if score #t kd matches 7..10 run execute as @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] at @s run tp @s ^ ^ ^0.36
+execute if score #t kd matches 6 if score #wait kd matches 1.. run function {{own:knight/light/wait_7}}
+execute if score #t kd matches 1..6 run function {{own:knight/turn_13_0}}
+execute if score #t kd matches 2..7 run execute as @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] at @s run tp @s ^ ^ ^-0.05
+execute if score #t kd matches 8..11 run execute as @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] at @s run tp @s ^ ^ ^0.36
 execute if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:item.armor.equip_netherite hostile @a ~ ~1 ~ 1.4 1.5
-execute if score #t kd matches 7 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.player.attack.knockback hostile @a ~ ~1 ~ 1.4 0.9
+execute if score #t kd matches 8 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.player.attack.knockback hostile @a ~ ~1 ~ 1.4 0.9
 execute if score #from kd matches 0 if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from0_1}}
 execute if score #from kd matches 0 if score #t kd matches 2 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from0_2}}
 execute if score #from kd matches 0 if score #t kd matches 3 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from0_3}}
 execute if score #from kd matches 0 if score #t kd matches 4 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from0_4}}
 execute if score #from kd matches 0 if score #t kd matches 5 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from0_5}}
 execute if score #from kd matches 0 if score #t kd matches 6 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from0_6}}
+execute if score #from kd matches 0 if score #t kd matches 7 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from0_7}}
 execute if score #from kd matches 1 if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from1_1}}
 execute if score #from kd matches 1 if score #t kd matches 2 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from1_2}}
 execute if score #from kd matches 1 if score #t kd matches 3 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from1_3}}
 execute if score #from kd matches 1 if score #t kd matches 4 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from1_4}}
 execute if score #from kd matches 1 if score #t kd matches 5 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from1_5}}
 execute if score #from kd matches 1 if score #t kd matches 6 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from1_6}}
+execute if score #from kd matches 1 if score #t kd matches 7 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from1_7}}
 execute if score #from kd matches 2 if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from2_1}}
 execute if score #from kd matches 2 if score #t kd matches 2 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from2_2}}
 execute if score #from kd matches 2 if score #t kd matches 3 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from2_3}}
 execute if score #from kd matches 2 if score #t kd matches 4 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from2_4}}
 execute if score #from kd matches 2 if score #t kd matches 5 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from2_5}}
 execute if score #from kd matches 2 if score #t kd matches 6 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from2_6}}
-execute if score #t kd matches 7 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_7}}
+execute if score #from kd matches 2 if score #t kd matches 7 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_from2_7}}
 execute if score #t kd matches 8 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_8}}
 execute if score #t kd matches 9 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_9}}
 execute if score #t kd matches 10 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_10}}
@@ -45,13 +47,14 @@ execute if score #t kd matches 26 run execute at @e[type=minecraft:marker,tag=kd
 execute if score #t kd matches 27 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_27}}
 execute if score #t kd matches 28 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_28}}
 execute if score #t kd matches 29 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_29}}
-execute if score #t kd matches 7 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/bash_7}}
+execute if score #t kd matches 30 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/bash_30}}
 execute if score #t kd matches 8 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/bash_8}}
 execute if score #t kd matches 9 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/bash_9}}
 execute if score #t kd matches 10 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/bash_10}}
 execute if score #t kd matches 11 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/bash_11}}
-execute if score #t kd matches 12 run scoreboard players set #from kd 0
-execute if score #t kd matches 12 run execute if score #more kd matches 1.. at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] if entity @a[tag=kd_prey,limit=1,distance=..4.6] run return run function {{own:knight/light/foot_next}}
-execute if score #links kd matches 0 if score #t kd matches 20 run return run function {{own:knight/go/walk}}
-execute if score #t kd matches 29 run function {{own:knight/go/walk}}
-execute if score #links kd matches 1.. if score #t kd matches 13 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:item.armor.equip_netherite hostile @a ~ ~1 ~ 1.3 0.6
+execute if score #t kd matches 12 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/bash_12}}
+execute if score #t kd matches 13 run scoreboard players set #from kd 0
+execute if score #t kd matches 13 run execute if score #more kd matches 1.. at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] if entity @a[tag=kd_prey,limit=1,distance=..4.6] run return run function {{own:knight/light/foot_next}}
+execute if score #links kd matches 0 if score #t kd matches 21 run return run function {{own:knight/go/walk}}
+execute if score #t kd matches 30 run function {{own:knight/go/walk}}
+execute if score #links kd matches 1.. if score #t kd matches 14 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:item.armor.equip_netherite hostile @a ~ ~1 ~ 1.3 0.6

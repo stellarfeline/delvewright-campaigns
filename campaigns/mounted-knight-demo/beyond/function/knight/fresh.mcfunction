@@ -50,10 +50,10 @@ scoreboard players set #loose kd 0
 scoreboard players set #wound kd 0
 scoreboard players set #off kd 0
 scoreboard players set #far kd 0
-scoreboard players set #hp kd 3200
+scoreboard players set #hp kd 2500
 bossbar add mounted-knight-demo:knight "The Mounted Knight"
-bossbar set mounted-knight-demo:knight max 3200
-bossbar set mounted-knight-demo:knight value 3200
+bossbar set mounted-knight-demo:knight max 2500
+bossbar set mounted-knight-demo:knight value 2500
 bossbar set mounted-knight-demo:knight color red
 bossbar set mounted-knight-demo:knight visible false
 function {{own:knight/place}}

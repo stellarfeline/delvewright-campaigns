@@ -428,14 +428,14 @@ def foot_lights(P, guard):
     fn("light/foot_cut", "execute if score #from kd matches 1 run return run " + enter("foot_backcut"), "execute if score #from kd matches 2 run return run " + enter("foot_cut"),
        "execute if score #side kd matches ..-300 run return run " + enter("foot_backcut"), enter("foot_cut"))
 
-    W, X = N.WHIRL_WIND, N.WHIRL_WIND + N.WHIRL_TIME
+    W, X = N.WHIRL_WIND, N.WHIRL_WIND + N.WHIRL_TIME   # his whole turning is drawn a moment late, so the blade hurts a tick after the pose
     coil = L((60, -25), (80, -8), twist=60, head=(14, -40), legs=(40, 8, -30, -8), lift=-0.28)
     spun = dict(coil, twist=-300, lift=-0.05, head=(6, 0), legs=lunge)
     keys = [(W - 3, coil, "out"), (W, coil, "lin"), (X, spun, "lin"), (X, dict(spun, twist=60), "lin"), (X + 3, dict(spun, twist=45), "lin"), (X + one, spent, "soft"), (X + chain - 4, spent, "lin"), (X + chain, guard, "soft")]
     hit = blow("whirl", LIGHT, N.WHIRL_DAMAGE, quick=True)
     enter("whirl", call("light/hold"))
     state("whirl", held_back(W), at_t(1, sound("item.armor.equip_chain", 1.5, 1.1), sound("entity.player.attack.nodamage", 1.4, 0.7)), at_t(W + 1, sound("entity.player.attack.sweep", 1.5, 1.1)), at_t(W + 3, sound("entity.player.attack.sweep", 1.2, 1.3)),
-          begun("whirl", starts, keys, W, X + chain), *[strike("whirl", t, swept(keys[:3], t, 8, N.FOOT_CUT_GRIP, QUICK), N.BLADE_THICK, hit) for t in range(W + 1, X + 1)], linked(X + 1, 2, then="light/foot_next"), rests(X, one, chain, "walk"))
+          begun("whirl", starts, keys, W, X + chain), *[strike("whirl", t + 1, swept(keys[:3], t, 8, N.FOOT_CUT_GRIP, QUICK), N.BLADE_THICK, hit) for t in range(W + 1, X + 1)], linked(X + 2, 2, then="light/foot_next"), rests(X, one, chain, "walk"))
     fn("light/foot_whirl", enter("whirl"))
 
     W, X = N.BASH_WIND, N.BASH_WIND + N.BASH_TIME

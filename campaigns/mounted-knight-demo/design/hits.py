@@ -13,8 +13,9 @@ FIST = "@e[type=minecraft:armor_stand,tag=kd_fist,limit=1,sort=arbitrary]"
 PUSHED = "@e[type=minecraft:marker,tag=kd_push,limit=1,sort=arbitrary]"
 STEP = 0.02   # blocks a tick for each level of a throwing enchantment
 WAYS = {"left": (1, 0, 0), "right": (-1, 0, 0), "up": (0, 1, 0), "down": (0, -1, 0), "ahead": (0, 0, 1), "back": (0, 0, -1)}
+# it never wears out: a game's own shield is worn through by some forty of his light blows, which is one or two fights
 SHIELD = {"block_delay_seconds": N.SHIELD_RAISE, "block_sound": "minecraft:item.shield.block", "disabled_sound": "minecraft:item.shield.break",
-          "item_damage": {"threshold": 3, "base": 1, "factor": 1},
+          "item_damage": {"threshold": 0, "base": 0, "factor": 0},
           "damage_reductions": [{"type": KIND[LIGHT], "base": 0, "factor": 1}, {"type": KIND[HEAVY], "base": 0, "factor": N.SHIELD_STOPS_HEAVY},
                                 {"type": "#minecraft:is_projectile", "base": 0, "factor": 1}]}
 # what in the hand can be used, what it is while its holder is staggered (the same to look at, and no use), and its look
