@@ -5,4 +5,4 @@ scoreboard players set #stagger kd 8
 execute if score #through kd matches 1 unless score @s kd_stag matches ..-1 unless score @s kd_stag matches 1.. run function {{own:knight/stagger}}
 scoreboard players set #along kd 200
 scoreboard players set #up kd 40
-execute at @e[type=minecraft:marker,tag=kd_mark,limit=1,sort=arbitrary] facing entity @s feet run function {{own:knight/throw}}
+execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] facing entity @s feet run function {{own:knight/throw}}

@@ -64,14 +64,8 @@ execute if score #t kd matches 59 run execute at @e[type=minecraft:marker,tag=kd
 execute if score #t kd matches 60 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_60}}
 execute if score #t kd matches 61 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_61}}
 execute if score #t kd matches 62 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_62}}
-execute if score #t kd matches 63 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_63}}
-execute if score #t kd matches 64 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_64}}
-execute if score #t kd matches 65 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_65}}
-execute if score #t kd matches 66 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_66}}
-execute if score #t kd matches 67 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_67}}
-execute if score #t kd matches 68 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/thrown_68}}
 execute if score #t kd matches 16 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:entity.generic.big_fall hostile @a ~ ~1 ~ 2 0.6
 execute if score #t kd matches 16 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:block.anvil.land hostile @a ~ ~1 ~ 0.7 0.8
 execute if score #t kd matches 16 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run particle minecraft:block{block_state:"minecraft:dirt"} ~ ~0.1 ~ 0.8 0.1 0.8 0.1 60
-execute if score #t kd matches 50 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:item.armor.equip_netherite hostile @a ~ ~1 ~ 1.6 0.8
-execute if score #t kd matches 68 run function {{own:knight/go/walk}}
+execute if score #t kd matches 44 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:item.armor.equip_netherite hostile @a ~ ~1 ~ 1.6 0.8
+execute if score #t kd matches 62 run function {{own:knight/go/walk}}

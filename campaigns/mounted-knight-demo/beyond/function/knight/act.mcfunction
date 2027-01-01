@@ -10,9 +10,10 @@ execute if score #state kd matches 8 run return run function {{own:knight/do/cle
 execute if score #state kd matches 9 run return run function {{own:knight/do/rear}}
 execute if score #state kd matches 10 run return run function {{own:knight/do/ride_off}}
 execute if score #state kd matches 11 run return run function {{own:knight/do/kick}}
-execute if score #state kd matches 12 run return run function {{own:knight/do/thrown}}
-execute if score #state kd matches 13 run return run function {{own:knight/do/walk}}
-execute if score #state kd matches 14 run return run function {{own:knight/do/chain}}
-execute if score #state kd matches 15 run return run function {{own:knight/do/heavy}}
-execute if score #state kd matches 16 run return run function {{own:knight/do/leap}}
-execute if score #state kd matches 17 run return run function {{own:knight/do/dead}}
+execute if score #state kd matches 12 run return run function {{own:knight/do/back}}
+execute if score #state kd matches 13 run return run function {{own:knight/do/thrown}}
+execute if score #state kd matches 14 run return run function {{own:knight/do/walk}}
+execute if score #state kd matches 15 run return run function {{own:knight/do/chain}}
+execute if score #state kd matches 16 run return run function {{own:knight/do/heavy}}
+execute if score #state kd matches 17 run return run function {{own:knight/do/leap}}
+execute if score #state kd matches 18 run return run function {{own:knight/do/dead}}

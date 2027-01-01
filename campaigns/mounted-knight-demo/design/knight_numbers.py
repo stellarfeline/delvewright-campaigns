@@ -16,8 +16,8 @@ LONG_GONE = 500            # everybody has been out of his reach for this long: 
 FALLEN_TIME = 20           # everybody in the fight has fallen: he is whole again this soon
 
 # --- his body
-HEALTH = 240               # the whole of it; an iron sword's full blow takes 6
-UNHORSED_AT = 120          # he is thrown when he has this much left
+HEALTH = 320               # the whole of it; an iron sword's full blow takes 6
+UNHORSED_AT = 160          # he is thrown when he has this much left
 HORSE_SIZE = 1.3           # against an ordinary horse
 RIDER_SIZE = 1.3           # against an ordinary armour stand, which is a player's height
 WEAPON_LENGTH = 5.4        # butt to point
@@ -38,7 +38,7 @@ RIDE_OFF_SPEED = 0.4       # how fast
 RIDE_OFF_TURN = 5          # degrees a tick
 COME_ROUND_TIME = 28       # then he comes round to face you, and charges
 COME_ROUND_TURN = 9        # degrees a tick
-CHARGE_AFTER_FROM = 5      # nearer than this when he has come round, he does not charge but closes in
+CHARGE_AFTER_FROM = 12     # nearer than this when he has come round, he does not charge but closes in
 CHANCE_SWEEP = 40          # of a hundred near blows, how many are the quick sweep
 CHANCE_CLEAVE = 40         # how many are the delayed cleave; the rest are the rearing horse
 CHANCE_CLEAVE_EARLY = 75   # strike him during the wind-up, before he has struck, and of a hundred of his two weapon blows so many become the delayed one
@@ -50,14 +50,16 @@ WHEEL_LEAST = 16           # even for that he first rides out this much of the t
 CHARGE_FROM = 13           # he charges only from at least this far
 CHARGE_AGAIN = 90          # at least this long between two charges
 CHARGE_WIND = 28           # the lance comes down, before the run starts
-CHARGE_LOCK = 9            # this long before the run he stops following you: the line is fixed
+CHARGE_LOCK = 9            # this long before the run he stops following you
 CHARGE_TURN = 7            # degrees a tick he can follow you with before that
+CHARGE_STEER = 0.6         # in the run he still bends toward you by this many degrees a tick
+CHARGE_FIXED = 16          # until he is this near; from there the line is straight
 CHARGE_SPEED = 0.85        # of the run
 CHARGE_PAST = 8            # how far he runs on past where you stood
 CHARGE_DAMAGE = 20         # his own lance or his horse, once a charge
 GHOSTS = 2                 # phantoms on each side of him
-GHOST_APART = 2.6          # from him to the first, and from each to the next
-GHOST_BEHIND = 1.5         # each rides this much farther back than the one inside it
+GHOST_APART = 3.0          # from him to the first, and from each to the next
+GHOST_BEHIND = 2.2         # each rides this much farther back than the one inside it
 GHOST_AT = 5               # into the wind-up: they part from him
 GHOST_PART_TIME = 9        # and take this long to reach their places
 GHOST_DAMAGE = 9           # once a charge, however many of them touch you
@@ -70,8 +72,11 @@ WIND = 16                  # the wind-up both share; 16 is 0.8 s, and nothing he
 WIND_TURN = 8              # degrees a tick he follows you with while he winds up
 WIND_LOCK = 3              # this long before a blow falls he stops following you
 SWEEP_TIME = 5             # the quick sweep, right side round to the left
-SWEEP_DAMAGE = 11
+SWEEP_DAMAGE = 10
 SWEEP_REST = 17            # what he needs after it: your opening
+BACK_NEAR = 4.2            # whoever is still this near when the sweep has passed gets it a second time, from the left
+BACK_WIND = 11             # which he shows this long
+BACK_REST = 20
 CLEAVE_HANG = 15           # how long the cleave hangs in the air after the shared wind-up
 CLEAVE_TIME = 3            # its fall
 CLEAVE_DAMAGE = 18
@@ -99,7 +104,7 @@ KICK_REST = 14
 # --- thrown from the horse
 THROWN_TIME = 16           # in the air
 THROWN_FAR = 3.5           # how far he is thrown
-DOWN_TIME = 34             # on one knee: a free opening
+DOWN_TIME = 28             # on one knee: a free opening
 RISE_TIME = 18             # getting up
 
 # --- on foot
@@ -112,7 +117,7 @@ FOOT_WIND = 15             # the opening all his standing blows share; 0.75 s
 FOOT_TURN = 9              # degrees a tick he follows you with while he winds up
 FOOT_LOCK = 3              # this long before a blow falls he stops following you
 FOOT_SLASH_TIME = 4        # a quick slash
-FOOT_SLASH_DAMAGE = 10
+FOOT_SLASH_DAMAGE = 9
 FOOT_BETWEEN = 12          # from the first slash to the second
 FOOT_HANG = 16             # how long the heavy blow hangs before it falls
 FOOT_HEAVY_TIME = 3
@@ -139,6 +144,7 @@ PUSH = {
     "charge": (1.05, 0.12, 0),
     "ghost": (0.3, 0.0, 0),
     "sweep": (0.65, 0.0, -100),
+    "backsweep": (0.65, 0.0, 100),
     "cleave": (0.05, -0.3, 0),
     "ring": (0.75, 0.5, "out"),
     "kick": (0.6, 0.05, 180),
@@ -150,7 +156,7 @@ PUSH = {
 PUSH_HELD = 0.4            # the share of it that reaches you through a shield
 
 # --- being hit
-STAGGER = {"ghost": 9, "sweep": 11, "slash": 8, "backslash": 8, "ring": 13, "kick": 14, "cleave": 18, "heavy": 17, "leap": 17, "charge": 18}  # how long you are beside yourself
+STAGGER = {"ghost": 9, "sweep": 11, "backsweep": 11, "slash": 8, "backslash": 8, "ring": 13, "kick": 14, "cleave": 18, "heavy": 17, "leap": 17, "charge": 18}  # how long you are beside yourself
 STAGGER_HELD = 8           # the same when a blow breaks through your shield
 STAGGER_FREE = 18          # after it, nothing can stagger you again for this long
 STAGGER_SPEED = 0.35       # the share of your speed you have meanwhile

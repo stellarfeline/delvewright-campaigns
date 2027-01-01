@@ -1,7 +1,7 @@
 tag @s add kd_hit
 scoreboard players set @s kd_block 0
 scoreboard players operation #tired kd = @s kd_tired
-execute at @e[type=minecraft:marker,tag=kd_mark,limit=1,sort=arbitrary] run tp @e[type=minecraft:armor_stand,tag=kd_fist,limit=1,sort=arbitrary] ~ ~-20 ~
+execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] run tp @e[type=minecraft:armor_stand,tag=kd_fist,limit=1,sort=arbitrary] ~ ~-20 ~
 item replace entity @e[type=minecraft:armor_stand,tag=kd_fist,limit=1,sort=arbitrary] weapon.mainhand with minecraft:stick[minecraft:weapon={disable_blocking_for_seconds:5}]
 execute store success score #through kd run damage @s 16 minecraft:mob_attack_no_aggro by @e[type=minecraft:armor_stand,tag=kd_fist,limit=1,sort=arbitrary]
 execute if score @s kd_block matches 1.. run return run function {{own:knight/blow/leap_held}}
@@ -14,4 +14,4 @@ scoreboard players set #stagger kd 17
 execute unless score @s kd_stag matches ..-1 unless score @s kd_stag matches 1.. run function {{own:knight/stagger}}
 scoreboard players set #along kd 500
 scoreboard players set #up kd 100
-execute at @e[type=minecraft:marker,tag=kd_mark,limit=1,sort=arbitrary] facing entity @s feet run function {{own:knight/throw}}
+execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] facing entity @s feet run function {{own:knight/throw}}

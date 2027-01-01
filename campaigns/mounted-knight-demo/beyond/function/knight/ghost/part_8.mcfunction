@@ -1,7 +1,7 @@
-execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_horse_0,type=!minecraft:player,limit=1,sort=arbitrary] ^2.5108 ^ ^-1.4486 ~ 0
-execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_horse_1,type=!minecraft:player,limit=1,sort=arbitrary] ^-2.5108 ^ ^-1.4486 ~ 0
-execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_horse_2,type=!minecraft:player,limit=1,sort=arbitrary] ^5.0217 ^ ^-2.8971 ~ 0
-execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_horse_3,type=!minecraft:player,limit=1,sort=arbitrary] ^-5.0217 ^ ^-2.8971 ~ 0
+execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_horse_0,type=!minecraft:player,limit=1,sort=arbitrary] ^2.8971 ^ ^-2.1246 ~ 0
+execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_horse_1,type=!minecraft:player,limit=1,sort=arbitrary] ^-2.8971 ^ ^-2.1246 ~ 0
+execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_horse_2,type=!minecraft:player,limit=1,sort=arbitrary] ^5.7942 ^ ^-4.2491 ~ 0
+execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_horse_3,type=!minecraft:player,limit=1,sort=arbitrary] ^-5.7942 ^ ^-4.2491 ~ 0
 execute at @e[tag=kd_ghost_horse_0,type=!minecraft:player,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_rider_0,type=!minecraft:player,limit=1,sort=arbitrary] ^ ^1.054 ^ ~ 0
 execute at @e[tag=kd_ghost_horse_1,type=!minecraft:player,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_rider_1,type=!minecraft:player,limit=1,sort=arbitrary] ^ ^1.054 ^ ~ 0
 execute at @e[tag=kd_ghost_horse_2,type=!minecraft:player,limit=1,sort=arbitrary] run tp @e[tag=kd_ghost_rider_2,type=!minecraft:player,limit=1,sort=arbitrary] ^ ^1.054 ^ ~ 0

@@ -1,10 +1,10 @@
 execute as @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] at @s run tp @s ^ ^ ^0.85
 function {{own:knight/loop/charge}}
 function {{own:knight/ghost/ride}}
-execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] positioned ^2.6 ^ ^-1.5 as @a[tag=kd_live,tag=!kd_ghosted,distance=..9] run function {{own:knight/hurt/ghost}}
-execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] positioned ^-2.6 ^ ^-1.5 as @a[tag=kd_live,tag=!kd_ghosted,distance=..9] run function {{own:knight/hurt/ghost}}
-execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] positioned ^5.2 ^ ^-3 as @a[tag=kd_live,tag=!kd_ghosted,distance=..9] run function {{own:knight/hurt/ghost}}
-execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] positioned ^-5.2 ^ ^-3 as @a[tag=kd_live,tag=!kd_ghosted,distance=..9] run function {{own:knight/hurt/ghost}}
+execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] positioned ^3 ^ ^-2.2 as @a[tag=kd_live,tag=!kd_ghosted,distance=..9] run function {{own:knight/hurt/ghost}}
+execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] positioned ^-3 ^ ^-2.2 as @a[tag=kd_live,tag=!kd_ghosted,distance=..9] run function {{own:knight/hurt/ghost}}
+execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] positioned ^6 ^ ^-4.4 as @a[tag=kd_live,tag=!kd_ghosted,distance=..9] run function {{own:knight/hurt/ghost}}
+execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] positioned ^-6 ^ ^-4.4 as @a[tag=kd_live,tag=!kd_ghosted,distance=..9] run function {{own:knight/hurt/ghost}}
 scoreboard players operation #c kd = #t kd
 scoreboard players set #n kd 3
 scoreboard players operation #c kd %= #n kd

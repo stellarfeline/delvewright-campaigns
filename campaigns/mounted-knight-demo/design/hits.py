@@ -82,8 +82,8 @@ def write(fn, call, own, f):
        "execute if score #stagger kd matches 13.. rotated as @s run rotate @s ~ ~%d" % N.STAGGER_NOD["heavy"])
     fn("steady", "scoreboard players set @s kd_stag %d" % -N.STAGGER_FREE,
        ["attribute @s %s modifier remove {{ns}}:stagger_%s" % (a, n) for n, a, _ in SLOWED],
-       ["execute if items entity @s %s %s run item modify entity @s %s [{\"function\":\"minecraft:set_item\",\"item\":\"%s\"},{\"function\":\"minecraft:set_components\",\"components\":{\"!minecraft:item_model\":{}}}]" % (
-           s, useless, s, real) for s in SLOTS for real, useless, look in TAKEN])
+       ["execute if items entity @s %s %s run item modify entity @s %s [{\"function\":\"minecraft:set_item\",\"item\":\"%s\"},{\"function\":\"minecraft:set_components\",\"components\":{\"minecraft:item_model\":\"%s\"}}]" % (
+           s, useless, s, real, look) for s in SLOTS for real, useless, look in TAKEN])
     fn("players",   # each tick, whether there is a fight or not, so that nobody is left with any of it
        "scoreboard players add @a kd_thrown 0", "scoreboard players add @a kd_stag 0", "scoreboard players add @a kd_drink 0", "scoreboard players add @a kd_tired 0",
        "scoreboard players remove @a[scores={kd_thrown=1..}] kd_thrown 1", "execute as @a[scores={kd_thrown=1}] run item replace entity @s saddle with minecraft:air",

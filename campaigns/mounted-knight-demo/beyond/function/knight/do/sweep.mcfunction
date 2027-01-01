@@ -45,4 +45,5 @@ execute if score #t kd matches 18 run execute at @e[type=minecraft:marker,tag=kd
 execute if score #t kd matches 19 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/sweep_19}}
 execute if score #t kd matches 20 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/sweep_20}}
 execute if score #t kd matches 21 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/sweep_21}}
+execute if score #t kd matches 22 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] if entity @a[tag=kd_prey,limit=1,distance=..4.2] run return run function {{own:knight/go/back}}
 execute if score #t kd matches 38 run function {{own:knight/go/ride}}
