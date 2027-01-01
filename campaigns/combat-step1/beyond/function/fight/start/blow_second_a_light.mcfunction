@@ -1,4 +1,5 @@
 function combat-step1:fight/drop
+scoreboard players set @s cs_own 0
 scoreboard players set @s cs_act 4
 scoreboard players set @s cs_t 0
 scoreboard players set @s cs_hold 0
@@ -12,4 +13,4 @@ scoreboard players set @s cs_wind 1
 scoreboard players remove @s cs_stam 16
 execute if score @s cs_stam matches ..0 run scoreboard players set @s cs_stam 0
 scoreboard players set @s cs_idle 0
-scoreboard players set @s cs_frame 19
+scoreboard players set @s cs_frame 57

@@ -113,10 +113,10 @@ GROUPS = {   # score, its heading, and its choices: (on the block, in the line)
     "blow": ("你的出手  YOUR BLOW", [("A  先举起，再落下\nraise it, then it falls", "出手A 先举后落 raise first"), ("B  一点就落下\nfalls on the click", "出手B 一点就落 on the click"), ("C  短短一举就落下\na short draw, then it falls", "出手C 短举 short draw")]),
     "weight": ("轻重  WEIGHT", [("重  heavy", "重 heavy"), ("轻  light", "轻 light")]),
     "key": ("翻滚的按键  KEY FOR THE ROLL", [("跳跃键\njump key", "跳跃键 jump key"), ("潜行键 + 方向\nsneak + a direction", "潜行+方向 sneak+direction"), ("同一方向连点两下\ntap a direction twice", "双击方向 double tap")]),
-    "style": ("翻滚的样子  KIND OF ROLL", [("被甩出去\nyou are thrown", "甩出 thrown"), ("自己猛冲一段\na burst of your own speed", "猛冲 burst")]),
+    "style": ("翻滚的样子  KIND OF ROLL", [("被甩出去\nyou are thrown", "甩出 thrown"), ("自己猛冲一段\na burst of your own speed", "猛冲 burst"), ("按下就离地，再被甩出去（只配跳跃键）\nyour feet leave at once, then you are thrown (jump key only)", "先离地再甩出 leap")]),
     "far": ("网络远时放宽  KINDER WHEN FAR AWAY", [("不放宽  off", "不放宽 strict"), ("放宽：晚一点的翻滚也算\na roll a little late still counts", "放宽 kinder")]),
 }
-ROWS = [("blow", 3.6, 5), ("weight", 3.6, 11), ("key", -3.6, 5), ("style", -3.6, 11), ("far", -3.6, 15.5)]
+ROWS = [("blow", 3.6, 5), ("weight", 3.6, 11), ("key", -3.6, 5), ("style", -3.6, 11), ("far", -3.6, 17.2)]
 APART = 1.7
 
 
@@ -150,7 +150,7 @@ def camp():
     jump = "execute if score %s matches 0 run attribute @s minecraft:%s base set %s"
     fn("settled", "attribute @s minecraft:jump_strength base set 0.42", "attribute @s minecraft:step_height base set 0.6", "attribute @s minecraft:sneaking_speed base set 0.3",
        jump % (S("key"), "jump_strength", "0"), jump % (S("key"), "step_height", "1.05"), "execute if score %s matches 1 run attribute @s minecraft:sneaking_speed base set 1" % S("key"),
-       "scoreboard players set %s 0" % S("say"), "scoreboard players set %s -1" % S("mode_shown"))
+       "scoreboard players set %s 0" % S("say"), "scoreboard players set %s -1" % S("mode_shown"), "scoreboard players set %s 0" % S("lift"))
     fn("status", "scoreboard players set %s 30" % S("say"),
        ["execute if score %s matches %d run data modify storage %s:say %s set value %s" % (S(g), i, NAME, g, json.dumps(short, ensure_ascii=False)) for g in GROUPS for i, (_, short) in enumerate(GROUPS[g][1])],
        "title @s actionbar [%s]" % ",{\"text\":\"  |  \",\"color\":\"dark_gray\"},".join('{"storage":"%s:say","nbt":"%s","color":"white"}' % (NAME, g) for g in ("blow", "weight", "key", "style", "far")))
@@ -170,10 +170,11 @@ def outfit():
        "execute unless score #n cs = %s run scoreboard players set %s 0" % (S("sips"), S("sips_t")), "scoreboard players operation %s = #n cs" % S("sips"),
        "execute if score %s matches ..%d run scoreboard players add %s 1" % (S("sips"), N.SIPS - 1, S("sips_t")),
        "execute if score %s matches %d.. if score %s matches 0 run %s" % (S("sips_t"), N.SIPS_BACK, S("act"), fill),
-       "execute if score #second cs matches 0 positioned %s if entity @s[distance=..9] run %s" % (CAMP, fn("at_camp", "execute if score %s matches ..%d if score %s matches 0 run %s" % (S("sips"), N.SIPS - 1, S("act"), fill), "effect give @s minecraft:instant_health 1 1 true")))
+       "execute if score #second cs matches 0 positioned %s if entity @s[distance=..9] run %s" % (CAMP, fn("at_camp", "execute if score %s matches ..%d if score %s matches 0 run %s" % (S("sips"), N.SIPS - 1, S("act"), fill), "effect give @s minecraft:instant_health 1 1 true")),
+       "execute if score #second cs matches 1 run clear @s minecraft:iron_sword[!minecraft:custom_data~{cs_sword:1b}]")
     swap = lambda to, model: "item modify entity @s hotbar.1 [{\"function\":\"minecraft:set_item\",\"item\":\"minecraft:%s\"},{\"function\":\"minecraft:set_components\",\"components\":{%s}}]" % (to, model)
     fn("sip_stopped", "execute if items entity @s hotbar.1 minecraft:potion run " + swap("glass_bottle", '"minecraft:item_model":"minecraft:potion"'))
-    fn("sip_allowed", "execute if items entity @s hotbar.1 minecraft:glass_bottle run " + swap("potion", '"!minecraft:item_model":{}'))
+    fn("sip_allowed", "execute if items entity @s hotbar.1 minecraft:glass_bottle run " + swap("potion", '"minecraft:item_model":"minecraft:potion"'))
 
 
 # ---------------------------------------------------------------- the frame

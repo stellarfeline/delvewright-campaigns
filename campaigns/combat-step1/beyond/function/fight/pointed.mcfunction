@@ -9,5 +9,6 @@ execute if entity @s[tag=cs_key_1] as @a[tag=cs_me,limit=1] run return run funct
 execute if entity @s[tag=cs_key_2] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/key_2
 execute if entity @s[tag=cs_style_0] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/style_0
 execute if entity @s[tag=cs_style_1] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/style_1
+execute if entity @s[tag=cs_style_2] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/style_2
 execute if entity @s[tag=cs_far_0] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/far_0
 execute if entity @s[tag=cs_far_1] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/far_1

@@ -40,6 +40,8 @@ scoreboard players add @s cs_dodged 0
 scoreboard players add @s cs_wounds 0
 scoreboard players add @s cs_went 0
 scoreboard players add @s cs_bar 0
+scoreboard players add @s cs_own 0
+scoreboard players add @s cs_lift 0
 execute unless entity @s[tag=cs_met] run function combat-step1:fight/met
 execute unless entity @s[tag=cs_live] run return run function combat-step1:fight/fallen
 execute unless items entity @s hotbar.0 *[minecraft:custom_data~{cs_sword:1b}] run function combat-step1:fight/outfit
@@ -59,5 +61,10 @@ execute if score @s cs_stam matches 100.. run scoreboard players set @s cs_stam 
 function combat-step1:fight/bar
 function combat-step1:fight/hand
 function combat-step1:fight/sips
+scoreboard players set #lift cs 0
+execute if score @s cs_key matches 0 if score @s cs_style matches 2 if score @s cs_open_r matches 1 if score @s cs_stam matches 1.. run scoreboard players set #lift cs 1
+execute if predicate combat-step1:fight/jump run scoreboard players set #lift cs 0
+execute if score @s cs_key matches 0 unless score #lift cs = @s cs_lift run function combat-step1:fight/lift
+scoreboard players operation @s cs_lift = #lift cs
 scoreboard players remove @s cs_say 1
 execute if score @s cs_say matches ..0 run function combat-step1:fight/status

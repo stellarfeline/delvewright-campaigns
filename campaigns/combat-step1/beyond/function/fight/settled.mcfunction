@@ -6,3 +6,4 @@ execute if score @s cs_key matches 0 run attribute @s minecraft:step_height base
 execute if score @s cs_key matches 1 run attribute @s minecraft:sneaking_speed base set 1
 scoreboard players set @s cs_say 0
 scoreboard players set @s cs_mode_shown -1
+scoreboard players set @s cs_lift 0

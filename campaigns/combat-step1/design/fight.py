@@ -17,7 +17,7 @@ STEP = 0.01   # blocks a tick for each level of a throwing enchantment
 AXES = {"left": (1, 0, 0), "right": (-1, 0, 0), "up": (0, 1, 0), "down": (0, -1, 0), "ahead": (0, 0, 1), "back": (0, 0, -1)}
 CHOICES = ("blow", "key", "style", "weight", "far")
 PLAYER = ["act", "t", "chain", "kind", "open_b", "open_r", "want", "want_t", "want_d", "safe", "hold", "steady", "landed", "wind", "stam", "idle", "dir", "dir_was", "down", "tap_d", "tap_t", "worn", "pend", "pend_k",
-          "frame", "frame_shown", "mode", "mode_shown", "sips", "sips_t", "blow", "key", "style", "weight", "far", "say", "clicks", "rolls", "dodged", "wounds", "went", "bar"]
+          "frame", "frame_shown", "mode", "mode_shown", "sips", "sips_t", "blow", "key", "style", "weight", "far", "say", "clicks", "rolls", "dodged", "wounds", "went", "bar", "own", "lift"]
 
 
 def throw():
@@ -86,7 +86,8 @@ def compiled(a):
     """One action: how it starts, and every tick of it."""
     name, end, lines = a["name"], last(a), []
     at = lambda t, *c: lines.extend(at_t("@s cs_t", t, *c))
-    start = [call("drop"), "scoreboard players set %s %d" % (S("act"), a["id"]), ["scoreboard players set %s %d" % (S(k), v) for k, v in (
+    # `own`: the client began this blow with a swing of its own, which it does only for a click that found the arm at rest
+    start = [call("drop"), "scoreboard players set %s 0" % S("own"), "execute if score #direct cs matches 1 if score %s matches 0 run scoreboard players set %s 1" % (S("chain"), S("own")) if a.get("chain") == "first" else [], "scoreboard players set %s %d" % (S("act"), a["id"]), ["scoreboard players set %s %d" % (S(k), v) for k, v in (
         ("t", 0), ("hold", 0), ("open_b", 0), ("open_r", 0), ("landed", 0), ("want", 0), ("kind", {"blow": 1, "roll": 2, "reaction": 3}[a["kind"]]), ("chain", {"first": 1, "second": 2}.get(a.get("chain"), 0)),
         ("wind", 1 if a["kind"] == "blow" and a["startup"] else 0))]]
     if a["cost"]:
@@ -122,9 +123,10 @@ def compiled(a):
         size, on, off = a["duck"]
         at(on, *modifier(DUCK, size), "execute at @s run particle minecraft:dust_plume ~ ~0.1 ~ 0.25 0.02 0.25 0.02 8")
         at(off, "attribute @s %s modifier remove %s:act" % (DUCK, NAME))
-    for t, frame in look.track(a):
-        put = "scoreboard players set %s %d" % (S("frame"), frame)
-        start.append(put) if t == 0 else at(t, put)
+    for own in (0, 1) if a.get("chain") == "first" else (None,):
+        for t, frame in look.track(a, bool(own)):
+            put = "%sscoreboard players set %s %d" % ("" if own is None else "execute if score %s matches %d run " % (S("own"), own), S("frame"), frame)
+            start.append(put) if t == 0 else at(t, put)
     for c in a["cancels"]:
         at(c["from"], "scoreboard players set %s 1" % S({"blow": "open_b", "roll": "open_r"}[c["into"]]))
     at((end + 1, None), *(["scoreboard players set %s %d" % (S("steady"), a["steady"])] if "steady" in a else []), call("free"))
@@ -141,10 +143,10 @@ def pick(kind, **also):
         tests = {"weight": a["when"]["weight"]}
         if kind == "blow":
             tests["blow"] = "ABC".index(a["when"]["blow"])
-        elif a["form"] == "roll":
-            tests["style"] = ("thrown", "burst").index(a["when"]["style"])
+        else:
+            tests.update({"thrown": {}, "burst": {"style": 1}, "leap": {"lift": 1}}[a["when"]["style"]])     # the leap only where the key has lifted the body; the throw is what is left
         out.append("execute %s run return run %s" % (" ".join("if score %s matches %d" % (S(k), v) for k, v in sorted(tests.items())), call("start/" + a["name"])))
-    return out
+    return sorted(out, key=lambda line: -line.count("if score"))     # the narrower first
 
 
 def player():
@@ -162,7 +164,7 @@ def player():
         "effects": {"minecraft:post_piercing_attack": [{"effect": {"type": "minecraft:run_function", "function": NAME + ":fight/click"}}]}})
     fn("click", "execute if entity @s[gamemode=!adventure] run return 0", "scoreboard players add %s 1" % S("clicks"), "scoreboard players set #pressed cs 0", "execute at @s run " + call("point_at"),
        "execute if score #pressed cs matches 1 run return 0",
-       "scoreboard players set %s 1" % S("want"), "scoreboard players set %s %d" % (S("want_t"), N.REMEMBERED + 1), call("intent"))
+       "scoreboard players set %s 1" % S("want"), "scoreboard players set %s %d" % (S("want_t"), N.REMEMBERED + 1), "scoreboard players set #direct cs 1", call("intent"), "scoreboard players set #direct cs 0")
     spent = lambda more: fn("spent_" + more[0], "scoreboard players set %s 0" % S("want"), more[1], say("没力气了  out of breath", "gray"))
     fn("intent", "execute if score %s matches 1 if score %s matches 1 run return run %s" % (S("want"), S("open_b"), fn("begin_blow",
            "execute if score %s matches ..0 run return run %s" % (S("stam"), spent(("blow", []))),
@@ -210,6 +212,10 @@ def player():
        "scoreboard players add %s 1" % S("idle"), "execute if score %s matches %d.. if score %s matches ..%d run scoreboard players add %s %d" % (S("idle"), N.STAMINA_WAIT, S("stam"), N.STAMINA - 1, S("stam"), N.STAMINA_BACK),
        "execute if score %s matches %d.. run scoreboard players set %s %d" % (S("stam"), N.STAMINA, S("stam"), N.STAMINA),
        call("bar"), look.hand(S), call("sips"),
+       # the third style of roll: the jump key lifts the body by itself, but only while a roll would follow
+       "scoreboard players set #lift cs 0", "execute if score %s matches 0 if score %s matches 2 if score %s matches 1 if score %s matches 1.. run scoreboard players set #lift cs 1" % (S("key"), S("style"), S("open_r"), S("stam")), held("jump") + "scoreboard players set #lift cs 0",
+       "execute if score %s matches 0 unless score #lift cs = %s run %s" % (S("key"), S("lift"), fn("lift", "attribute @s minecraft:jump_strength base set 0", "execute if score #lift cs matches 1 run attribute @s minecraft:jump_strength base set %s" % f(N.LEAP_HOP))),
+       "scoreboard players operation %s = #lift cs" % S("lift"),
        "scoreboard players remove %s 1" % S("say"), "execute if score %s matches ..0 run %s" % (S("say"), call("status")))
     # the bar: a full level is 1002 points at level 129, and the level's number goes when it is set back to 0, while the bar stays
     fn("bar", "execute if score %s = %s run return 0" % (S("stam"), S("bar")), "scoreboard players operation %s = %s" % (S("bar"), S("stam")), "xp set @s 129 levels",

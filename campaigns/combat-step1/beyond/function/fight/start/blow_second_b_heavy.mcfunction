@@ -1,4 +1,5 @@
 function combat-step1:fight/drop
+scoreboard players set @s cs_own 0
 scoreboard players set @s cs_act 6
 scoreboard players set @s cs_t 0
 scoreboard players set @s cs_hold 0
@@ -16,4 +17,4 @@ scoreboard players set @s cs_wind 0
 execute at @s run playsound minecraft:entity.player.attack.sweep player @a ~ ~1 ~ 0.8 1.2
 execute at @s run function combat-step1:fight/arc/blow_second_b_heavy
 function combat-step1:fight/strike/blow_second_b_heavy
-scoreboard players set @s cs_frame 26
+scoreboard players set @s cs_frame 34

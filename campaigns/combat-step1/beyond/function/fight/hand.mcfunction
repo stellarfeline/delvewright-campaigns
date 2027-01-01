@@ -3,5 +3,6 @@ scoreboard players operation #mode cs += #mode cs
 scoreboard players operation #mode cs += @s cs_weight
 execute if score @s cs_act matches 0 if score @s cs_stam matches ..0 run scoreboard players set #mode cs 6
 execute if score @s cs_kind matches 3 run scoreboard players set #mode cs 7
+execute if score @s cs_kind matches 1 if score @s cs_own matches 0 run scoreboard players set #mode cs 8
 execute unless score #mode cs = @s cs_mode_shown run function combat-step1:fight/hand_mode
 execute unless score @s cs_frame = @s cs_frame_shown run function combat-step1:fight/hand_frame

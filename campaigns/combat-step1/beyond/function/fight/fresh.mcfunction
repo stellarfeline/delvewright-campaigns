@@ -41,6 +41,8 @@ scoreboard objectives add cs_dodged dummy
 scoreboard objectives add cs_wounds dummy
 scoreboard objectives add cs_went dummy
 scoreboard objectives add cs_bar dummy
+scoreboard objectives add cs_own dummy
+scoreboard objectives add cs_lift dummy
 gamerule minecraft:locator_bar false
 gamerule minecraft:natural_health_regeneration false
 scoreboard players set #3600 cs 3600

@@ -18,7 +18,7 @@ def blows():
                 end = p["wind"] + p["cut"] - 1 + p["rest"]
                 action("blow_%s_%s_%s" % (place, way.lower(), weight), kind="blow", chain=place, when={"blow": way, "weight": w},
                        startup=p["wind"], active=p["cut"], recovery=p["rest"], cost={"stamina": N.BLOW_COST[place]},
-                       shape={"kind": "arc", "degrees": N.BLOW_WIDE, "reach": N.BLOW_REACH, "slant": N.BLOW_SLANT, "from": "right" if place == "first" else "left", "high": 1.25, "thick": N.BLOW_THICK},
+                       shape={"kind": "arc", "degrees": N.BLOW_WIDE, "reach": N.BLOW_REACH, "slant": N.BLOW_SLANT, "from": "right" if place == "first" else "left", "high": N.BLOW_HIGH, "thick": N.BLOW_THICK},
                        hit={"damage": N.BLOW_DAMAGE[place], "reaction": "recoil", "stop": N.BLOW_STOP},
                        cancels=[{"into": "blow", "from": end - p["next"] + 1}, {"into": "roll", "from": end - p["away"] + 1}],
                        sound={"active": ("entity.player.attack.sweep", 0.8, 1.05 if place == "first" else 1.2)})
@@ -27,10 +27,10 @@ def blows():
 def rolls():
     for weight, w in WEIGHTS.items():
         for name, p, cost in (("roll", N.ROLLS[w], N.ROLL_COST), ("step_back", N.STEP_BACK[w], N.STEP_BACK_COST)):
-            for style in ("thrown", "burst"):
+            for style in ("thrown", "burst", "leap"):
                 if name == "step_back" and style == "burst":
-                    continue   # nobody holds a direction, so there is no speed of one's own to make more of: the step back is thrown in both styles
-                motion = [{"at": 1, "impulse": (p["throw"], p["hop"]), "along": "held"}] if style == "thrown" else [{"at": 1, "until": 1 + N.BURSTS[w]["lasts"], "speed": N.BURSTS[w]["speed"]}]
+                    continue   # nobody holds a direction, so there is no speed of one's own to make more of: the step back is thrown instead
+                motion = [{"at": 1, "impulse": (p["throw"], p["hop"]) if style == "thrown" else N.LEAPS[name][w], "along": "held"}] if style != "burst" else [{"at": 1, "until": 1 + N.BURSTS[w]["lasts"], "speed": N.BURSTS[w]["speed"]}]
                 action("%s_%s_%s" % (name, style, weight), kind="roll", form=name, when={"style": style, "weight": w},
                        startup=0, active=0, recovery=p["whole"], cost={"stamina": cost}, motion=motion, windows={"invulnerable": p["safe"]},
                        cancels=[{"into": "blow", "from": p["whole"] - p["next"] + 1}],

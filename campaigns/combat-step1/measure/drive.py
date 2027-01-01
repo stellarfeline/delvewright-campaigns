@@ -94,3 +94,22 @@ class Wire:
                 if len(p) >= 4:
                     out.append((float(p[0]), p[2], p[3], p[4] if len(p) > 4 else ""))
             return out
+
+
+def film(h, name, seconds, before=None):
+    """Takes the screen as often as it can for so long while `before` runs, and returns [(time, file)]."""
+    d = "/k/shots/%s" % name
+    s = subprocess.Popen(["docker", "exec", h.cid, "bash", "-c", "export DISPLAY=:7; rm -rf %s; mkdir -p %s; e=$(($(date +%%s%%N)+%d)); i=100; while [ $(date +%%s%%N) -lt $e ]; do xwd -root -silent > %s/$i.xwd; cat /proc/uptime > %s/$i.t; i=$((i+1)); done" % (
+        d, d, int(seconds * 1e9), d, d)])
+    time.sleep(0.25)
+    if before:
+        before()
+    s.wait()
+    at = HOME + "/shots/%s/" % name
+    return sorted((float(open(at + f).read().split()[0]), at + f[:-2] + ".xwd") for f in os.listdir(at) if f.endswith(".t"))
+
+
+def sheet(h, files, out, tile="4x", crop="854x480+0+0", size="420x"):
+    """A sheet of the named pictures, in order."""
+    names = " ".join(f.replace(HOME, "/k") for f in files)
+    h.sh("montage %s -crop %s +repage -tile %s -geometry %s+2+2 /k/shots/%s.jpg" % (names, crop, tile, size, out))

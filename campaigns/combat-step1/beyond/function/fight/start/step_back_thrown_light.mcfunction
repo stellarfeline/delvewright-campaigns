@@ -1,5 +1,6 @@
 function combat-step1:fight/drop
-scoreboard players set @s cs_act 18
+scoreboard players set @s cs_own 0
+scoreboard players set @s cs_act 21
 scoreboard players set @s cs_t 0
 scoreboard players set @s cs_hold 0
 scoreboard players set @s cs_open_b 0
@@ -14,4 +15,4 @@ execute if score @s cs_stam matches ..0 run scoreboard players set @s cs_stam 0
 scoreboard players set @s cs_idle 0
 execute at @s run playsound minecraft:entity.goat.step player @a ~ ~1 ~ 0.5 1.5
 function combat-step1:fight/sip_stopped
-scoreboard players set @s cs_frame 37
+scoreboard players set @s cs_frame 138

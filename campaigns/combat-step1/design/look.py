@@ -43,76 +43,93 @@ def display(grip, blade, flat):
 
 # grip, blade, flat; the eye is at 0, 0, 0 and looks along -z
 REST = ((0.60, -0.55, -0.72), (-0.05, 0.94, -0.30), (-1, 0, 0))
+POSES = {
+    "first": {"raised": ((0.50, -0.27, -0.76), (0.34, 0.90, -0.05), (-0.75, 0.3, 0.6)),     # up over the right shoulder
+              "falling": ((0.36, -0.28, -0.86), (0.45, 0.30, -0.85), (-0.35, 0.9, 0.1)),
+              "across": ((-0.02, -0.38, -0.92), (-0.45, 0.02, -0.90), (-0.15, 1, 0)),
+              "done": ((-0.36, -0.46, -0.78), (-0.95, -0.12, -0.35), (-0.1, 1, 0))},         # out to the left
+    "second": {"raised": ((-0.30, -0.30, -0.70), (-0.72, 0.66, 0.05), (0.5, 0.6, 0.6)),     # back over the left shoulder
+               "falling": ((-0.14, -0.32, -0.88), (-0.62, 0.20, -0.80), (0.3, 0.95, 0.1)),
+               "across": ((0.22, -0.40, -0.92), (0.30, 0.02, -0.95), (0.15, 1, 0)),
+               "done": ((0.62, -0.48, -0.80), (0.97, -0.08, -0.40), (0.1, 1, 0))},            # out to the right
+}
+TUCK = ((0.42, -0.62, -0.60), (-0.85, 0.45, -0.1), (0, 0.3, 1))
+REEL = ((0.66, -0.72, -0.70), (0.55, 0.45, -0.60), (-1, 0, 0.3))
+SEEN = 2       # ticks from the server's picture to the client's, over the swing the client began on its own at the click
+FRAMES = []    # every picture of the sword, by number
 
 
 def between(a, b, u):
     return tuple(tuple(x + (y - x) * u for x, y in zip(p, q)) for p, q in zip(a, b))
 
 
-def along(keys, n):
-    """`n` poses evenly along keys [(share of the way, pose)]."""
+def frame(pose):
+    d = display(*pose)
+    if d not in FRAMES:
+        FRAMES.append(d)
+    return FRAMES.index(d)
+
+
+def swing_length(a):
+    """How long the client draws the arm's swing for: twice the time to where the next blow may begin, since a click starts the swing anew only past its middle."""
+    return 2 * next(c["from"] for c in a["cancels"] if c["into"] == "blow")
+
+
+def turned(axis, degrees, v):
+    """The vector turned about an axis of the eye, as the game turns it."""
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    x, y, z = v
+    return {"x": (x, y * c - z * s, y * s + z * c), "y": (x * c + z * s, y, z * c - x * s), "z": (x * c - y * s, x * s + y * c, z)}[axis]
+
+
+def under_swing(pose, share):
+    """The pose that, under the client's own swing at this share of its length, comes out as `pose`."""
+    share = max(0.0, min(1.0, share))
+    s, slow = math.sin(math.sqrt(share) * math.pi), math.sin(share * share * math.pi)
+    moved = (-0.4 * s, 0.2 * math.sin(math.sqrt(share) * 2 * math.pi), -0.2 * math.sin(share * math.pi))
+
+    def undo(v):
+        for axis, degrees in (("y", 45 - 20 * slow), ("z", -20 * s), ("x", -80 * s), ("y", -45)):   # the game's order, undone from the outside in
+            v = turned(axis, -degrees, v)
+        return v
+    grip = undo(tuple(pose[0][i] - ARM[i] - moved[i] for i in range(3)))
+    return tuple(g + o for g, o in zip(grip, ARM)), undo(pose[1]), undo(pose[2])
+
+
+def track(a, own=False):
+    """[(tick, number of the picture)] of an action, only where it changes. `own`: the client is drawing its own swing meanwhile, begun at the click."""
     out = []
-    for i in range(n):
-        u = i / (n - 1)
-        for (u0, a), (u1, b) in zip(keys, keys[1:]):
-            if u0 <= u <= u1:
-                out.append(between(a, b, (u - u0) / (u1 - u0)))
-                break
-    return out
-
-
-P = {
-    "raised": ((0.62, -0.28, -0.62), (0.75, 0.62, 0.35), (-0.3, 0.6, 0.5)),       # back over the right shoulder
-    "mid": ((0.30, -0.36, -0.95), (0.25, 0.10, -1.0), (0, 1, 0.1)),
-    "swept": ((-0.25, -0.50, -0.80), (-1.0, -0.15, -0.45), (0, 1, 0)),             # out to the left
-    "left": ((-0.30, -0.32, -0.66), (-0.85, 0.55, 0.15), (0.2, 0.7, 0.4)),         # back over the left shoulder
-    "returned": ((0.70, -0.52, -0.80), (1.0, -0.15, -0.45), (0, 1, 0)),            # out to the right
-    "tuck": ((0.42, -0.62, -0.60), (-0.85, 0.45, -0.1), (0, 0.3, 1)),
-    "reel": ((0.66, -0.72, -0.70), (0.55, 0.45, -0.60), (-1, 0, 0.3)),
-}
-RAISE, CUT, BACK = 6, 4, 8
-FRAMES = [REST]
-SETS = {}
-
-
-def frames(name, poses):
-    SETS[name] = (len(FRAMES), len(poses))
-    FRAMES.extend(poses)
-
-
-frames("first_raise", along([(0, between(REST, P["raised"], 0.45)), (0.7, P["raised"]), (1, P["raised"])], RAISE))
-frames("first_cut", along([(0, P["mid"]), (1, P["swept"])], CUT))
-frames("first_back", along([(0, P["swept"]), (0.35, P["swept"]), (1, REST)], BACK))
-frames("second_raise", along([(0, between(P["swept"], P["left"], 0.5)), (0.6, P["left"]), (1, P["left"])], RAISE))
-frames("second_cut", along([(0, between(P["mid"], P["swept"], 0.3)), (1, P["returned"])], CUT))
-frames("second_back", along([(0, P["returned"]), (0.35, P["returned"]), (1, REST)], BACK))
-frames("tuck", [between(REST, P["tuck"], 0.6), P["tuck"]])
-frames("reel", [P["reel"]])
-
-
-def one(name, share):
-    first, n = SETS[name]
-    return first + min(n - 1, max(0, round(share * (n - 1))))
-
-
-def track(a):
-    """[(tick, frame)] of an action, only where the frame changes."""
-    out = []
-    for t in range(0, last(a) + 1):
+    end = last(a)
+    for t in range(0, end + 1):
         if a["kind"] == "reaction":
-            k = one("reel", 0)
+            pose = REEL
         elif a["kind"] == "roll":
-            k = one("tuck", t / 2) if t < last(a) - 2 else 0
-        elif t < a["startup"]:
-            k = one(a["chain"] + "_raise", t / max(1, a["startup"] - 1))
-        elif t < a["startup"] + 3:
-            k = one(a["chain"] + "_cut", (t - a["startup"] + 1) / 3)
+            pose = between(REST, TUCK, min(1, (t + 1) / 2)) if t < end - 2 else REST
         else:
-            b = a["startup"] + 3
-            k = one(a["chain"] + "_back", (t - b) / max(1, last(a) - b))
+            p, S, over = POSES[a["chain"]], a["startup"], a["startup"] + 3
+            if t < S:
+                u = (t + 1) / S
+                start = REST if a["chain"] == "first" else between(REST, POSES["first"]["done"], 0.6)
+                pose = between(start, p["raised"], min(1, 1.5 * u))
+            elif t < over:
+                pose = (p["falling"], p["across"], p["done"])[t - S]
+            elif t <= over + 2:
+                pose = between(p["done"], REST, 0.03 * (t - over))
+            else:
+                pose = None
+            if own and pose:
+                pose = under_swing(pose, (t + SEEN) / swing_length(a))
+            if pose is None:
+                held = under_swing(p["done"], (over + 2 + SEEN) / swing_length(a)) if own else p["done"]
+                u = (t - over - 2) / max(1, end - over - 2)
+                pose = between(held, REST, u * u * (3 - 2 * u))
+        k = frame(pose)
         if not out or out[-1][1] != k:
             out.append((t, k))
     return out
+
+
+frame(REST)
 
 
 def arc(a):
@@ -139,14 +156,16 @@ MODES = []
 
 def hand(S):
     """The stack in the first slot is given the number of its picture, and what the client does by itself on a click: the swing's length and its first sound."""
-    for w, way in enumerate("ABC"):
-        for weight in (N.HEAVY, N.LIGHT):
-            MODES.append({"swing": N.SWING_SHOWN[way][weight], "type": "whack", "sound": "minecraft:entity.player.attack.nodamage" if way != "B" else None})
+    for way in "abc":
+        for weight in ("heavy", "light"):
+            MODES.append({"swing": swing_length(ACTIONS["blow_first_%s_%s" % (way, weight)]), "type": "whack", "sound": "minecraft:entity.player.attack.nodamage" if way != "b" else None})
     MODES.append({"swing": 6, "type": "none", "sound": "minecraft:block.dispenser.fail"})     # nothing left to strike with
     MODES.append({"swing": 6, "type": "none", "sound": None})                                 # beside yourself
+    MODES.append({"swing": 1, "type": "whack", "sound": None})                                # a blow the client did not begin with a swing of its own: the pictures alone carry it
     return fn("hand",
               "scoreboard players operation #mode cs = %s" % S("blow"), "scoreboard players operation #mode cs += #mode cs", "scoreboard players operation #mode cs += %s" % S("weight"),
               "execute if score %s matches 0 if score %s matches ..0 run scoreboard players set #mode cs 6" % (S("act"), S("stam")), "execute if score %s matches 3 run scoreboard players set #mode cs 7" % S("kind"),
+              "execute if score %s matches 1 if score %s matches 0 run scoreboard players set #mode cs 8" % (S("kind"), S("own")),
               "execute unless score #mode cs = %s run %s" % (S("mode_shown"), fn("hand_mode", "scoreboard players operation %s = #mode cs" % S("mode_shown"),
                   ["execute if score #mode cs matches %d run item modify entity @s hotbar.0 {\"function\":\"minecraft:set_components\",\"components\":{%s}}" % (i, components(m)) for i, m in enumerate(MODES)])),
               "execute unless score %s = %s run %s" % (S("frame"), S("frame_shown"), fn("hand_frame", "scoreboard players operation %s = %s" % (S("frame_shown"), S("frame")),
@@ -177,7 +196,7 @@ def crescent(step, side, size=64):
         u = ((half - a) if side == "right" else (half + a)) / (2 * half)   # 0 where the cut begins, 1 where it ends
         if not 0 <= u <= 1:
             return 0, 0, 0, 0
-        inner = 1 - 0.42 * math.sin(math.pi * u) - 0.06
+        inner = 1 - 0.55 * math.sin(math.pi * u) - 0.08
         if not inner <= r <= 1:
             return 0, 0, 0, 0
         edge = (r - inner) / (1 - inner)
@@ -186,7 +205,7 @@ def crescent(step, side, size=64):
         if not tail <= u <= head:
             return 0, 0, 0, 0
         body = (u - tail) / max(0.01, head - tail)
-        v = edge ** 1.6 * (0.25 + 0.75 * body) * (1, 1, 0.7, 0.4)[step]
+        v = edge ** 1.1 * (0.35 + 0.65 * body) * (1, 1, 0.7, 0.4)[step]
         return 235, 245, 255, int(235 * v)
     return png(size, size, colour)
 
@@ -200,18 +219,19 @@ def pack():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "wb") as h:
             h.write(data if isinstance(data, bytes) else (json.dumps(data, indent=1) + "\n").encode())
-    for i, pose in enumerate(FRAMES):
-        put("models/item/blade_%d.json" % i, {"parent": "minecraft:item/handheld", "textures": {"layer0": "minecraft:item/iron_sword"}, "display": {"firstperson_righthand": display(*pose)}})
+    tuck = frame(between(REST, TUCK, 0.6))
+    for i, held in enumerate(FRAMES):
+        put("models/item/blade_%d.json" % i, {"parent": "minecraft:item/handheld", "textures": {"layer0": "minecraft:item/iron_sword"}, "display": {"firstperson_righthand": held}})
     model = lambda i: {"type": "minecraft:model", "model": "%s:item/blade_%d" % (NAME, i)}
     rest = {"type": "minecraft:condition", "property": "minecraft:custom_model_data", "index": 0, "on_false": model(0),
-            "on_true": {"type": "minecraft:condition", "property": "minecraft:keybind_down", "keybind": "key.jump", "on_true": model(SETS["tuck"][0]), "on_false": model(0)}}
+            "on_true": {"type": "minecraft:condition", "property": "minecraft:keybind_down", "keybind": "key.jump", "on_true": model(tuck), "on_false": model(0)}}
     put("items/blade.json", {"hand_animation_on_swap": False, "model": {"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": 0, "fallback": rest,
                                                                        "entries": [{"threshold": i, "model": model(i)} for i in range(1, len(FRAMES))]}})
     for side in ("right", "left"):
         for step in range(4):
             name = "arc_%s_%d" % (side, step)
             put("textures/item/%s.png" % name, crescent(step, side))
-            # a flat square in the middle of the cell, lying on the ground's plane, its picture's top ahead
+            # a flat square in the middle of the cell, lying level; the game turns what such a body shows half round, so the picture's top is at the back
             put("models/item/%s.json" % name, {"textures": {"a": "%s:item/%s" % (NAME, name), "particle": "#a"}, "elements": [{"from": [0, 8, 0], "to": [16, 8, 16], "shade": False, "faces": {
-                "up": {"texture": "#a", "uv": [16, 16, 0, 0]}, "down": {"texture": "#a", "uv": [16, 0, 0, 16]}}}]})
+                "up": {"texture": "#a", "uv": [0, 0, 16, 16]}, "down": {"texture": "#a", "uv": [0, 16, 16, 0]}}}]})
             put("items/%s.json" % name, {"model": {"type": "minecraft:model", "model": "%s:item/%s" % (NAME, name)}})

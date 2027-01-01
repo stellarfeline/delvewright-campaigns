@@ -20,10 +20,10 @@ BLOW_COST = {"first": 18, "second": 16}        # stamina
 BLOW_DAMAGE = {"first": 6, "second": 7}
 BLOW_REACH = 3.0           # how far the blade reaches from you
 BLOW_WIDE = 100            # degrees, half to each side of where you look
-BLOW_SLANT = 12            # degrees the cut leans: it begins high and ends low
+BLOW_HIGH = 1.05           # how high over your feet the middle of the cut passes
+BLOW_SLANT = 16            # degrees the cut leans: it begins high and ends low
 BLOW_THICK = 0.35          # how near the blade must pass to touch a body
 BLOW_STOP = 2              # ticks your blade and the one you struck stand still when it lands
-SWING_SHOWN = {"A": {HEAVY: 24, LIGHT: 18}, "B": {HEAVY: 8, LIGHT: 6}, "C": {HEAVY: 16, LIGHT: 12}}   # how long the game draws the arm's swing; its height is a quarter in
 REMEMBERED = 6             # a click or a roll pressed this long before you are free is kept, and happens when you are
 
 # --- your roll, by weight
@@ -34,6 +34,8 @@ ROLLS = {HEAVY: dict(throw=0.52, hop=0.16, whole=12, safe=(1, 6), next=3),
 STEP_BACK = {HEAVY: dict(throw=0.34, hop=0.10, whole=10, safe=(1, 3), next=3),   # the roll with no direction held
              LIGHT: dict(throw=0.44, hop=0.10, whole=8, safe=(1, 4), next=3)}
 BURSTS = {HEAVY: dict(speed=2.6, lasts=5), LIGHT: dict(speed=3.2, lasts=5)}       # the other style: times your own walking speed, for so long
+LEAP_HOP = 0.25            # the third style, with the jump key only: your own game lifts you this fast the moment the key goes down, and the throw follows when the server answers
+LEAPS = {"roll": {HEAVY: (0.32, -0.20), LIGHT: (0.43, -0.20)}, "step_back": {HEAVY: (0.17, -0.20), LIGHT: (0.21, -0.20)}}   # its throw, along and up; less than the first style's, since in the air nothing slows you
 ROLL_COST = 20
 STEP_BACK_COST = 12
 ROLL_DUCK = 0.62           # your body's size in the roll's middle; the view goes down with it. 1 is off

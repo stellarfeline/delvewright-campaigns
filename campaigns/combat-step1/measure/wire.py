@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import delay
 
 UP = {0x1d: "pos", 0x1e: "poslook", 0x1f: "look", 0x20: "still", 0x28: "action", 0x2a: "input", 0x3c: "swing", 0x40: "use", 0x00: "teleported"}
-DOWN = {0x46: "teleport", 0x47: "rotate", 0x63: "velocity", 0x65: "xp", 0x81: "attributes", 0x14: "slot", 0x6e: "subtitle", 0x30: "login", 0x19: "hurt"}
+DOWN = {0x46: "teleport", 0x47: "rotate", 0x63: "velocity", 0x65: "xp", 0x81: "attributes", 0x14: "slot", 0x6e: "subtitle", 0x30: "login", 0x19: "hurt", 0x01: "spawn"}
 log = open(sys.argv[2], "a", buffering=1)
 lock = threading.Lock()
 
@@ -88,6 +88,9 @@ class Talk:
             if who != self.me:
                 return
             say = "%.4f %.4f %.4f" % packed(p, i) if name == "velocity" else ""
+        elif name == "spawn":
+            i = varint(p, 0)[1] + 16
+            say = str(varint(p, i)[0])
         elif name == "teleport":
             i = varint(p, 0)[1]
             say = "%.4f %.4f %.4f" % struct.unpack(">ddd", p[i:i + 24])

@@ -27,8 +27,8 @@ rawMouseInput:false
 O
 cat > cl/go.sh <<'G'
 cd /k/cl/run
-Xvfb :9 -screen 0 854x480x24 >/dev/null 2>&1 &
-export DISPLAY=:9 LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe HOME=/k/cl/run
+Xvfb :7 -screen 0 854x480x24 >/dev/null 2>&1 &
+export DISPLAY=:7 LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe HOME=/k/cl/run
 sleep 1
 exec java -Xmx3g -Djava.library.path=/tmp/n -cp "$(ls /k/cl/lib/*.jar | tr '\n' ':')/k/cl/client.jar" net.minecraft.client.main.Main --username $2 --version 1.21.11 --gameDir /k/cl/run --assetsDir /k/cl/assets --assetIndex 29 --uuid 00000000000000000000000000000001 --accessToken 0 --userType legacy --width 854 --height 480 --quickPlayMultiplayer 127.0.0.1:$1
 G
