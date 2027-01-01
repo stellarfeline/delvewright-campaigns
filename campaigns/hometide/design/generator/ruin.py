@@ -91,6 +91,9 @@ HEAPS = ((232, 172, 79), (250, 183, 76), (244, 172, 75), (247, 193, 73), (243, 2
          (217, 164, 73), (225, 164, 73))
 
 
+RISES = tuple(a + b for a, b in zip(MARKS["street-7"]["fire-street"][0], (1, 0, -1)))  # where whoever fell stands up beside the street's fire
+
+
 def off(x, y, z):
     return any(a[0] <= x <= b[0] and a[1] <= y <= b[1] and a[2] <= z <= b[2] for a, b in HANDS_OFF)
 
@@ -187,7 +190,7 @@ class Ruin:
         if n == "lantern":
             return "soul_lantern" + p
         if n in FLOWERS:
-            if "half=upper" in p:
+            if "half=upper" in p or (x, y, z) == RISES:
                 return AIR
             return self.coral(x, y, z)
         if n == "sugar_cane":
