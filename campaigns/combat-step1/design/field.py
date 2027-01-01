@@ -110,10 +110,10 @@ def dummy():
 # ---------------------------------------------------------------- the camp
 
 GROUPS = {   # score, its heading, and its choices: (on the block, in the line)
-    "blow": ("你的出手  YOUR BLOW", [("A  先举起，再落下\nraise it, then it falls", "出手A 先举后落 raise first"), ("B  一点就落下\nfalls on the click", "出手B 一点就落 on the click"), ("C  短短一举就落下\na short draw, then it falls", "出手C 短举 short draw")]),
+    "blow": ("你的出手  YOUR BLOW", [("A  先举起，再落下\nraise it, then it falls", "A先举 raise"), ("B  一点就落下\nfalls on the click", "B即落 at once"), ("C  短短一举就落下\na short draw, then it falls", "C短举 short")]),
     "weight": ("轻重  WEIGHT", [("重  heavy", "重 heavy"), ("轻  light", "轻 light")]),
-    "key": ("翻滚的按键  KEY FOR THE ROLL", [("跳跃键\njump key", "跳跃键 jump key"), ("潜行键 + 方向\nsneak + a direction", "潜行+方向 sneak+direction"), ("同一方向连点两下\ntap a direction twice", "双击方向 double tap")]),
-    "style": ("翻滚的样子  KIND OF ROLL", [("被甩出去\nyou are thrown", "甩出 thrown"), ("自己猛冲一段\na burst of your own speed", "猛冲 burst"), ("按下就离地，再被甩出去（只配跳跃键）\nyour feet leave at once, then you are thrown (jump key only)", "先离地再甩出 leap")]),
+    "key": ("翻滚的按键  KEY FOR THE ROLL", [("跳跃键\njump key", "跳跃 jump"), ("潜行键 + 方向\nsneak + a direction", "潜行 sneak"), ("同一方向连点两下\ntap a direction twice", "双击 tap twice")]),
+    "style": ("翻滚的样子  KIND OF ROLL", [("被甩出去\nyou are thrown", "甩出 thrown"), ("自己猛冲一段\na burst of your own speed", "猛冲 burst"), ("按下就离地，再被甩出去（只配跳跃键）\nyour feet leave at once, then you are thrown (jump key only)", "离地 leap")]),
     "far": ("网络远时放宽  KINDER WHEN FAR AWAY", [("不放宽  off", "不放宽 strict"), ("放宽：晚一点的翻滚也算\na roll a little late still counts", "放宽 kinder")]),
 }
 ROWS = [("blow", 3.6, 5), ("weight", 3.6, 11), ("key", -3.6, 5), ("style", -3.6, 11), ("far", -3.6, 17.2)]
