@@ -112,11 +112,11 @@ def dummy():
 GROUPS = {   # score, its heading, and its choices: (on the block, in the line)
     "blow": ("你的出手  YOUR BLOW", [("A  先举起，再落下\nraise it, then it falls", "A先举 raise"), ("B  一点就落下\nfalls on the click", "B即落 at once"), ("C  短短一举就落下\na short draw, then it falls", "C短举 short")]),
     "weight": ("轻重  WEIGHT", [("重  heavy", "重 heavy"), ("轻  light", "轻 light")]),
-    "key": ("翻滚的按键  KEY FOR THE ROLL", [("跳跃键\njump key", "跳跃 jump"), ("潜行键 + 方向\nsneak + a direction", "潜行 sneak"), ("同一方向连点两下\ntap a direction twice", "双击 tap twice")]),
+    "key": ("翻滚的按键  KEY FOR THE ROLL", [("跳跃键\njump key", "跳跃 jump"), ("潜行键 + 方向\nsneak + a direction", "潜行 sneak"), ("同一方向连点两下\ntap a direction twice", "双击 tap twice"), ("潜行键 + 方向，或同一方向连点两下\nsneak + a direction, or tap a direction twice", "潜行或双击 sneak or tap")]),
     "style": ("翻滚的样子  KIND OF ROLL", [("被甩出去\nyou are thrown", "甩出 thrown"), ("自己猛冲一段\na burst of your own speed", "猛冲 burst"), ("按下就离地，再被甩出去（只配跳跃键）\nyour feet leave at once, then you are thrown (jump key only)", "离地 leap")]),
     "far": ("网络远时放宽  KINDER WHEN FAR AWAY", [("不放宽  off", "不放宽 strict"), ("放宽：晚一点的翻滚也算\na roll a little late still counts", "放宽 kinder")]),
 }
-ROWS = [("blow", 3.6, 5), ("weight", 3.6, 11), ("key", -3.6, 5), ("style", -3.6, 11), ("far", -3.6, 17.2)]
+ROWS = [("blow", 3.6, 5), ("weight", 3.6, 11), ("key", -3.6, 5), ("style", -3.6, 12.7), ("far", -3.6, 18.9)]
 APART = 1.7
 
 
@@ -139,7 +139,7 @@ def camp():
             presses.append((tag, chosen))
     count = sum(1 + 3 * len(GROUPS[g][1]) for g, _, _ in ROWS)
     fn("camp", "execute store result score #n cs if entity @e[tag=cs_camp]", "execute if score #n cs matches %d run return 0" % count, "kill @e[tag=cs_camp]", lines,
-       ["execute as @e[type=minecraft:block_display,tag=cs_lamp_%s_0] run data modify entity @s block_state.Name set value \"minecraft:verdant_froglight\"" % g for g in GROUPS])
+       ["execute as @e[type=minecraft:block_display,tag=cs_lamp_%s_%d] run data modify entity @s block_state.Name set value \"minecraft:verdant_froglight\"" % (g, N.CHOSEN[g]) for g in GROUPS])
     fn("presses", ["execute as @e[type=minecraft:interaction,tag=%s] if data entity @s %s on %s run %s" % (tag, what, who, chosen) for tag, chosen in presses for what, who in (("interaction", "target"), ("attack", "attacker"))],
        ["execute as @e[type=minecraft:interaction,tag=cs_choice] run data remove entity @s %s" % what for what in ("interaction", "attack")])
     # the sword's click never reaches a body through the game, so a block struck with it is found along the look
@@ -149,7 +149,8 @@ def camp():
     # what a choice changes of the body at once: with the jump key as the roll's, the jump itself is taken away, and a whole block is a step
     jump = "execute if score %s matches 0 run attribute @s minecraft:%s base set %s"
     fn("settled", "attribute @s minecraft:jump_strength base set 0.42", "attribute @s minecraft:step_height base set 0.6", "attribute @s minecraft:sneaking_speed base set 0.3",
-       jump % (S("key"), "jump_strength", "0"), jump % (S("key"), "step_height", "1.05"), "execute if score %s matches 1 run attribute @s minecraft:sneaking_speed base set 1" % S("key"),
+       jump % (S("key"), "jump_strength", "0"), jump % (S("key"), "step_height", "1.05"), "execute if score %s matches 1 run attribute @s minecraft:sneaking_speed base set 1" % S("key"), "execute if score %s matches 3 run attribute @s minecraft:sneaking_speed base set 1" % S("key"),
+       "attribute @s minecraft:movement_speed modifier remove %s:run" % NAME,
        "scoreboard players set %s 0" % S("say"), "scoreboard players set %s -1" % S("mode_shown"), "scoreboard players set %s 0" % S("lift"))
     fn("status", "scoreboard players set %s 30" % S("say"),
        ["execute if score %s matches %d run data modify storage %s:say %s set value %s" % (S(g), i, NAME, g, json.dumps(short, ensure_ascii=False)) for g in GROUPS for i, (_, short) in enumerate(GROUPS[g][1])],
@@ -207,7 +208,7 @@ def frame():
        "execute positioned %s store success score #lawn cs run fill ~-%d ~-1 ~-7 ~%d ~-1 ~%d minecraft:grass_block strict" % (CAMP, half, half, FIELD + 8), "execute if score #lawn cs matches 1 run " + call("make"))
     fn("fresh", ["scoreboard objectives add cs dummy"] + ["scoreboard objectives add cs_%s dummy" % p for p in PLAYER],
        "gamerule minecraft:locator_bar false", "gamerule minecraft:natural_health_regeneration false",
-       ["scoreboard players set #%s cs %d" % (k, v) for k, v in (("3600", 3600), ("1000", 1000), ("10", 10), ("-1", -1), ("step", round(STEP * 1000000)), ("still", 0), ("pk", -1), ("pt", 0), ("dt", 99), ("dstop", 0), ("cut_off", 0), ("landed", 0))],
+       ["scoreboard players set #%s cs %d" % (k, v) for k, v in (("3600", 3600), ("546", 546), ("1000", 1000), ("10", 10), ("-1", -1), ("step", round(STEP * 1000000)), ("still", 0), ("pk", -1), ("pt", 0), ("dt", 99), ("dstop", 0), ("cut_off", 0), ("landed", 0))],
        "schedule function %s:fight/tick 1t" % NAME)
     fn("tick", "schedule function %s:fight/tick 1t" % NAME, "execute unless entity @a run return 0",
        "scoreboard players add #tick cs 1", "scoreboard players operation #second cs = #tick cs", "scoreboard players set #n cs 20", "scoreboard players operation #second cs %= #n cs",

@@ -4,6 +4,7 @@ Times are ticks: 20 ticks are one second. Lengths are blocks; a player walks 4.3
 Damage and health are half hearts: a player has 20. HEAVY and LIGHT are the two settings of the weight block at the camp."""
 
 HEAVY, LIGHT = 0, 1
+CHOSEN = {"blow": 0, "weight": 0, "key": 3, "style": 0, "far": 0}     # which block of each row is on for a player who has pressed none, counted from 0
 
 # --- your blow. For each way of striking (A, B, C) and each weight:
 #   wind  from the click to the blow falling      cut   how long the blade can touch       rest   what you need after it
@@ -39,7 +40,10 @@ LEAPS = {"roll": {HEAVY: (0.37, -0.20), LIGHT: (0.53, -0.20)}, "step_back": {HEA
 ROLL_COST = 20
 STEP_BACK_COST = 12
 ROLL_DUCK = 1              # your body's size in the roll's middle; the view goes down with it. 1 is off: a smaller body near a wall is pulled back when it grows again
-DOUBLE_TAP = 6             # the longest time between two taps of one direction
+DOUBLE_TAP = 8             # the longest time from one press of a direction to the next that makes the two a double tap; the game's own, for its sprint, is 7
+SNEAK_FIRST = 8            # sneak held down first: the direction may follow this much later; after that it is a crouch and walks
+SNEAK_TAPPED = 4           # sneak let go already: the direction may still follow this long after sneak went down
+ASKED_ONCE = 4             # for so long after a roll is asked for, the rest of the same press asks for nothing
 
 # --- stamina
 STAMINA = 100

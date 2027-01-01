@@ -16,7 +16,7 @@ PUSHED = "@e[type=minecraft:marker,tag=cs_push,limit=1,sort=arbitrary]"
 STEP = 0.01   # blocks a tick for each level of a throwing enchantment
 AXES = {"left": (1, 0, 0), "right": (-1, 0, 0), "up": (0, 1, 0), "down": (0, -1, 0), "ahead": (0, 0, 1), "back": (0, 0, -1)}
 CHOICES = ("blow", "key", "style", "weight", "far")
-PLAYER = ["act", "t", "chain", "kind", "open_b", "open_r", "want", "want_t", "want_d", "safe", "hold", "steady", "landed", "wind", "stam", "idle", "dir", "dir_was", "down", "tap_d", "tap_t", "worn", "pend", "pend_k",
+PLAYER = ["act", "t", "chain", "kind", "open_b", "open_r", "want", "want_t", "want_d", "safe", "hold", "steady", "landed", "wind", "stam", "idle", "dir", "down", "worn", "rf", "rb", "rl", "rr", "rf_t", "rb_t", "rl_t", "rr_t", "any_t", "keys_was", "fast", "gap", "quiet", "sneak_t", "sneak_used", "jump_was", "run", "runkey", "braked", "pend", "pend_k",
           "frame", "frame_shown", "mode", "mode_shown", "sips", "sips_t", "blow", "key", "style", "weight", "far", "say", "clicks", "rolls", "dodged", "wounds", "went", "bar", "own", "lift"]
 
 
@@ -152,6 +152,69 @@ def pick(kind, **also):
     return sorted(out, key=lambda line: -line.count("if score"))     # the narrower first
 
 
+def read_keys(keys, held):
+    """What the player asks for with the keys. The server learns the keys once a tick, as they last were: of two changes that arrive within one tick only the
+    later is seen, so a short let-go between two taps, or a whole short tap, can be missing. How fast the player's own game moved them in its last tick comes
+    with it, and shows what is missing: walking only ever gets faster, so a step slower than holding the key gives was a key let go, and a body that gets
+    faster with no key seen down was a tap."""
+    K, V = ("rf", "rb", "rl", "rr"), (1, 2, 4, 8)
+    later = N.DOUBLE_TAP
+    wish = fn("wish", "execute if score %s matches 1.. run return 0" % S("quiet"),
+              "scoreboard players set %s 2" % S("want"), "scoreboard players set %s %d" % (S("want_t"), N.REMEMBERED + 1), "scoreboard players operation %s = %s" % (S("want_d"), S("dir")),
+              "execute if score %s matches 0 run scoreboard players operation %s = #tapped cs" % (S("dir"), S("want_d")),
+              # one asking is one roll: everything seen so far is used up, and what is still on its way of the same press asks for nothing
+              "scoreboard players set %s %d" % (S("quiet"), N.ASKED_ONCE), "scoreboard players set %s 1" % S("sneak_used"), ["scoreboard players set %s 99" % S(k + "_t") for k in K], "scoreboard players set %s 99" % S("any_t"), "scoreboard players set %s 0" % S("gap"))
+    asked = lambda v: ["scoreboard players set #tapped cs %d" % v, wish]
+    # how fast the player's own game moved them in its last tick, in steps of 0.005 blocks
+    for i in range(64):
+        dump(("predicate", "fight", "fast", "%d.json" % i), {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"movement": {"horizontal_speed": {"min": round(i * 0.1 - 0.02, 3)}}}})
+    fast = lambda i: "execute if predicate %s:fight/fast/%d run " % (NAME, i)
+    fn("fast", "scoreboard players set #v cs 0", [fast(8 * i) + "scoreboard players set #v cs %d" % (8 * i) for i in range(1, 8)],
+       ["execute if score #v cs matches %d run return run %s" % (8 * i, fn("fast_%d" % i, [fast(8 * i + k) + "scoreboard players set #v cs %d" % (8 * i + k) for k in range(1, 8)])) for i in range(8)])
+    tap = []
+    for k, v, other in zip(K, V, (1, 0, 3, 2)):
+        tap.append("execute if score #%s cs matches 1 if score %s matches 0 run %s" % (k, S(k), fn("tap_" + k,
+            "scoreboard players set %s 99" % S(K[other] + "_t"),      # the other way between two taps of this one: walking back and forth
+            "scoreboard players operation #since cs = %s" % S(k + "_t"), "execute if score %s < #since cs run scoreboard players operation #since cs = %s" % (S("any_t"), S("any_t")), "scoreboard players set %s 99" % S("any_t"),
+            "execute if score #since cs matches ..%d run return run %s" % (later, fn("tapped_" + k, asked(v))), "scoreboard players set %s 0" % S(k + "_t"))))
+    latest = [x for k, v in zip(K, V) for x in ("execute if score %s < #since cs run scoreboard players set #tapped cs %d" % (S(k + "_t"), v), "execute if score %s < #since cs run scoreboard players operation #since cs = %s" % (S(k + "_t"), S(k + "_t")))]
+    newest = ["scoreboard players set #since cs %d" % (later + 1), "scoreboard players set #tapped cs 0", latest]
+    fn("taps", "execute store result score #ground cs if predicate %s:fight/on_ground" % NAME, call("fast"),
+       tap,
+       # a tap nobody saw: faster, and no key down in this tick or the last
+       "scoreboard players operation #faster cs = #v cs", "scoreboard players operation #faster cs -= %s" % S("fast"),
+       "execute if score %s matches 0 if score %s matches 0 if score #ground cs matches 1 if score #keys cs matches 0 if score %s matches 0 if score #faster cs matches 2.. run %s" % (S("act"), S("worn"), S("keys_was"), fn("unseen",
+           newest, "execute if score #tapped cs matches 1.. run return run " + wish, "execute if score #faster cs matches 5.. run scoreboard players set %s 0" % S("any_t"))),
+       # a let-go nobody saw: slower than one more tick of holding the key gives (0.546 of the last, and 0.098), and in the next tick free again, which a wall would not let you be
+       "scoreboard players operation #hold cs = %s" % S("fast"), "scoreboard players operation #hold cs *= #546 cs", "scoreboard players operation #hold cs /= #1000 cs", "scoreboard players add #hold cs 18",
+       "execute if score %s matches 1 unless score #v cs = %s run %s" % (S("gap"), S("fast"), fn("gap_sure", "scoreboard players set %s 0" % S("gap"),
+           newest, "execute if score #keys cs = %s if score #v cs < #hold cs run return 0" % S("keys_was"), "execute if score #tapped cs matches 1.. run " + wish)),
+       "execute if score %s matches 0 if score %s matches 0 if score #ground cs matches 1 if score #keys cs matches 1.. if score #keys cs = %s unless score #v cs = %s if score #v cs matches 15.. if score #v cs < #hold cs run scoreboard players set %s 1" % (S("act"), S("worn"), S("keys_was"), S("fast"), S("gap")),
+       # forward twice: the player's own game counts that itself and begins to sprint, and no sprint key is down
+       "execute if score #run cs matches 1 if score %s matches 0 if score #runkey cs matches 0 if score %s matches 0 run %s" % (S("run"), S("runkey"), call("tapped_rf")),
+       "scoreboard players operation %s = #v cs" % S("fast"))
+    fn("unasked_run", "execute if score #run cs matches 0 run return run " + fn("run_over", "scoreboard players set %s 0" % S("braked"), "attribute @s %s modifier remove %s:run" % (SPEED, NAME)),
+       "execute if score #runkey cs matches 1 run return run " + call("run_over"),
+       # begun without its key: the legs go at a walk, whatever the player's own game calls it
+       "execute if score %s matches 0 run %s" % (S("run"), fn("brake", "scoreboard players set %s 1" % S("braked"), "attribute @s %s modifier remove %s:run" % (SPEED, NAME), "attribute @s %s modifier add %s:run %s add_multiplied_total" % (SPEED, NAME, f(1 / 1.3 - 1)))))
+    dump(("predicate", "fight", "sprint.json"), {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"type_specific": {"type": "minecraft:player", "input": {"sprint": True}}}})
+    dump(("predicate", "fight", "running.json"), {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"flags": {"is_sprinting": True}}})
+    fn("sneaks", "execute if score #sneak cs matches 1 if score %s matches 0 run %s" % (S("down"), fn("sneak_begins", "scoreboard players set %s 0" % S("sneak_used"), "scoreboard players set %s 0" % S("sneak_t"))),
+       "execute if score %s matches 1 run return 0" % S("sneak_used"), "execute if score %s matches 0 run return 0" % S("dir"),
+       "execute if score #sneak cs matches 1 if score %s matches ..%d run return run %s" % (S("sneak_t"), N.SNEAK_FIRST, wish), "execute if score %s matches ..%d run %s" % (S("sneak_t"), N.SNEAK_TAPPED, wish))
+    fn("keys", "scoreboard players set %s 0" % S("dir"),
+       [x for k, r, v in zip(keys, K, V) for x in ("execute store result score #%s cs if predicate %s:fight/%s" % (r, NAME, k), "execute if score #%s cs matches 1 run scoreboard players add %s %d" % (r, S("dir"), v))],
+       "scoreboard players operation #keys cs = %s" % S("dir"),
+       ["execute if score %s matches %d run scoreboard players set %s %d" % (S("dir"), a, S("dir"), b) for a, b in ((3, 0), (7, 4), (11, 8), (12, 0), (13, 1), (14, 2), (15, 0))],
+       ["scoreboard players add %s 1" % S(k) for k in ("rf_t", "rb_t", "rl_t", "rr_t", "any_t", "sneak_t")], "execute if score %s matches 1.. run scoreboard players remove %s 1" % (S("quiet"), S("quiet")),
+       "execute store result score #jump cs if predicate %s:fight/jump" % NAME, "execute store result score #sneak cs if predicate %s:fight/sneak" % NAME,
+       "execute store result score #run cs if predicate %s:fight/running" % NAME, "execute store result score #runkey cs if predicate %s:fight/sprint" % NAME, "scoreboard players set #tapped cs 0",
+       "execute if score %s matches 0 if score #jump cs matches 1 if score %s matches 0 run %s" % (S("key"), S("jump_was"), wish),
+       "execute if score %s matches 1 run %s" % (S("key"), call("sneaks")), "execute if score %s matches 3 run %s" % (S("key"), call("sneaks")),
+       "execute if score %s matches 2.. run %s" % (S("key"), call("taps")), "execute if score %s matches 2.. run %s" % (S("key"), call("unasked_run")),
+       ["scoreboard players operation %s = #%s cs" % (S(to), what) for to, what in (("rf", "rf"), ("rb", "rb"), ("rl", "rl"), ("rr", "rr"), ("keys_was", "keys"), ("down", "sneak"), ("jump_was", "jump"), ("run", "run"), ("runkey", "runkey"))])
+
+
 def player():
     for a in ACTIONS.values():
         compiled(a)
@@ -183,23 +246,11 @@ def player():
         dump(("predicate", "fight", k + ".json"), {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"type_specific": {"type": "minecraft:player", "input": {k: True}}}})
     dump(("predicate", "fight", "on_ground.json"), {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"flags": {"is_on_ground": True}}})
     held = lambda k: "execute if predicate %s:fight/%s run " % (NAME, k)
-    wish = fn("wish", "scoreboard players set %s 2" % S("want"), "scoreboard players set %s %d" % (S("want_t"), N.REMEMBERED + 1), "scoreboard players operation %s = %s" % (S("want_d"), S("dir")))
-    fn("keys", "scoreboard players operation %s = %s" % (S("dir_was"), S("dir")), "scoreboard players set %s 0" % S("dir"),
-       [held(k) + "scoreboard players add %s %d" % (S("dir"), v) for k, v in zip(keys, (1, 2, 4, 8))],
-       ["execute if score %s matches %d run scoreboard players set %s %d" % (S("dir"), a, S("dir"), b) for a, b in ((3, 0), (7, 4), (11, 8), (12, 0), (13, 1), (14, 2), (15, 0))],
-       "scoreboard players set #down cs 0",
-       "execute if score %s matches 0 %srun scoreboard players set #down cs 1" % (S("key"), held("jump")[len("execute "):-len("run ")]),
-       "execute if score %s matches 1 if score %s matches 1.. %srun scoreboard players set #down cs 1" % (S("key"), S("dir"), held("sneak")[len("execute "):-len("run ")]),
-       "execute if score #down cs matches 1 if score %s matches 0 run %s" % (S("down"), wish), "scoreboard players operation %s = #down cs" % S("down"),
-       "scoreboard players add %s 1" % S("tap_t"),
-       "execute if score %s matches 2 if score %s matches 1.. if score %s matches 0 run %s" % (S("key"), S("dir"), S("dir_was"), fn("tap",
-           "execute if score %s matches ..%d if score %s = %s run %s" % (S("tap_t"), N.DOUBLE_TAP, S("tap_d"), S("dir"), wish),
-           "scoreboard players operation %s = %s" % (S("tap_d"), S("dir")), "scoreboard players set %s 0" % S("tap_t"))))
-
+    read_keys(keys, held)
     # one tick of one player
     fn("turn",
        ["scoreboard players add %s 0" % S(k) for k in PLAYER],
-       "execute unless entity @s[tag=cs_met] run " + fn("met", "tag @s add cs_met", "scoreboard players set %s %d" % (S("stam"), N.STAMINA), ["scoreboard players set %s 0" % S(k) for k in CHOICES], call("settled"), call("free")),
+       "execute unless entity @s[tag=cs_met] run " + fn("met", "tag @s add cs_met", "scoreboard players set %s %d" % (S("stam"), N.STAMINA), ["scoreboard players set %s %d" % (S(k), N.CHOSEN.get(k, 0)) for k in CHOICES], ["scoreboard players set %s 99" % S(k) for k in ("rf_t", "rb_t", "rl_t", "rr_t", "any_t", "sneak_t")], call("settled"), call("free")),
        "execute unless entity @s[tag=cs_live] run return run " + fn("fallen", call("free"), "scoreboard players set %s %d" % (S("stam"), N.STAMINA), "scoreboard players set %s 0" % S("pend"), "scoreboard players set %s 0" % S("steady")),
        "execute unless items entity @s hotbar.0 *[minecraft:custom_data~{cs_sword:1b}] run " + call("outfit"),
        "scoreboard players remove @s[scores={cs_worn=1..}] cs_worn 1", "execute if score %s matches 1 run item replace entity @s saddle with minecraft:air" % S("worn"),

@@ -7,6 +7,7 @@ execute if entity @s[tag=cs_weight_1] as @a[tag=cs_me,limit=1] run return run fu
 execute if entity @s[tag=cs_key_0] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/key_0
 execute if entity @s[tag=cs_key_1] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/key_1
 execute if entity @s[tag=cs_key_2] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/key_2
+execute if entity @s[tag=cs_key_3] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/key_3
 execute if entity @s[tag=cs_style_0] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/style_0
 execute if entity @s[tag=cs_style_1] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/style_1
 execute if entity @s[tag=cs_style_2] as @a[tag=cs_me,limit=1] run return run function combat-step1:fight/choose/style_2

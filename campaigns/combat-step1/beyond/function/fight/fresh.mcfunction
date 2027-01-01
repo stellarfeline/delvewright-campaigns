@@ -16,11 +16,27 @@ scoreboard objectives add cs_wind dummy
 scoreboard objectives add cs_stam dummy
 scoreboard objectives add cs_idle dummy
 scoreboard objectives add cs_dir dummy
-scoreboard objectives add cs_dir_was dummy
 scoreboard objectives add cs_down dummy
-scoreboard objectives add cs_tap_d dummy
-scoreboard objectives add cs_tap_t dummy
 scoreboard objectives add cs_worn dummy
+scoreboard objectives add cs_rf dummy
+scoreboard objectives add cs_rb dummy
+scoreboard objectives add cs_rl dummy
+scoreboard objectives add cs_rr dummy
+scoreboard objectives add cs_rf_t dummy
+scoreboard objectives add cs_rb_t dummy
+scoreboard objectives add cs_rl_t dummy
+scoreboard objectives add cs_rr_t dummy
+scoreboard objectives add cs_any_t dummy
+scoreboard objectives add cs_keys_was dummy
+scoreboard objectives add cs_fast dummy
+scoreboard objectives add cs_gap dummy
+scoreboard objectives add cs_quiet dummy
+scoreboard objectives add cs_sneak_t dummy
+scoreboard objectives add cs_sneak_used dummy
+scoreboard objectives add cs_jump_was dummy
+scoreboard objectives add cs_run dummy
+scoreboard objectives add cs_runkey dummy
+scoreboard objectives add cs_braked dummy
 scoreboard objectives add cs_pend dummy
 scoreboard objectives add cs_pend_k dummy
 scoreboard objectives add cs_frame dummy
@@ -46,6 +62,7 @@ scoreboard objectives add cs_lift dummy
 gamerule minecraft:locator_bar false
 gamerule minecraft:natural_health_regeneration false
 scoreboard players set #3600 cs 3600
+scoreboard players set #546 cs 546
 scoreboard players set #1000 cs 1000
 scoreboard players set #10 cs 10
 scoreboard players set #-1 cs -1

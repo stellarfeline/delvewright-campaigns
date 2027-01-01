@@ -1,4 +1,4 @@
-"""Doors that write down what passes, at the client's end of the delay: python3 wire.py <server port> <log> PORT:MS ...
+"""Doors that write down what passes, at the client's end of the delay: python3 wire.py <server port> <log> PORT:MS[:JITTER] ...
 
 One line a packet that matters: the time (the machine's steady clock), the door, the way, the packet, its content. The time of a packet to the server is when the
 client sent it; that of a packet to the client is when it reached the door from the server, so the client has it the door's delay later."""
@@ -102,20 +102,10 @@ class Talk:
             log.write("%.5f %s %s %s %s\n" % (now, self.name, "up" if way == "to server" else "down", name, say))
 
 
-def door(port, ms, server):
-    # `delay.door` has one listener for a door; here each connection is its own talk, told apart by the thread that carries it
-    talks, real = [], delay.one
-
-    def one(client, to, wait, tell=None):
-        real(client, to, wait, Talk(str(tell)))
-    delay.one = one
-    delay.door(port, ("127.0.0.1", server), ms / 1000, "127.0.0.1", tell=port)
-
-
+# one listener a door, and each connection its own talk
+real = delay.one
+delay.one = lambda client, to, wait, tell=None, jitter=0.0: real(client, to, wait, Talk(str(tell)), jitter)
 for d in sys.argv[3:]:
-    p, ms = d.split(":")
-    if delay.one.__module__ == "delay":
-        door(int(p), float(ms), int(sys.argv[1]))
-    else:
-        delay.door(int(p), ("127.0.0.1", int(sys.argv[1])), float(ms) / 1000, "127.0.0.1", tell=int(p))
+    p, ms, more = (d + ":0").split(":")[:3]
+    delay.door(int(p), ("127.0.0.1", int(sys.argv[1])), float(ms) / 1000, "127.0.0.1", tell=int(p), jitter=float(more) / 1000)
 threading.Event().wait()

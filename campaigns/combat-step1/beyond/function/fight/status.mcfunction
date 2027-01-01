@@ -7,6 +7,7 @@ execute if score @s cs_weight matches 1 run data modify storage combat-step1:say
 execute if score @s cs_key matches 0 run data modify storage combat-step1:say key set value "跳跃 jump"
 execute if score @s cs_key matches 1 run data modify storage combat-step1:say key set value "潜行 sneak"
 execute if score @s cs_key matches 2 run data modify storage combat-step1:say key set value "双击 tap twice"
+execute if score @s cs_key matches 3 run data modify storage combat-step1:say key set value "潜行或双击 sneak or tap"
 execute if score @s cs_style matches 0 run data modify storage combat-step1:say style set value "甩出 thrown"
 execute if score @s cs_style matches 1 run data modify storage combat-step1:say style set value "猛冲 burst"
 execute if score @s cs_style matches 2 run data modify storage combat-step1:say style set value "离地 leap"

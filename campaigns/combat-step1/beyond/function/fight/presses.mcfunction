@@ -14,6 +14,8 @@ execute as @e[type=minecraft:interaction,tag=cs_key_1] if data entity @s interac
 execute as @e[type=minecraft:interaction,tag=cs_key_1] if data entity @s attack on attacker run function combat-step1:fight/choose/key_1
 execute as @e[type=minecraft:interaction,tag=cs_key_2] if data entity @s interaction on target run function combat-step1:fight/choose/key_2
 execute as @e[type=minecraft:interaction,tag=cs_key_2] if data entity @s attack on attacker run function combat-step1:fight/choose/key_2
+execute as @e[type=minecraft:interaction,tag=cs_key_3] if data entity @s interaction on target run function combat-step1:fight/choose/key_3
+execute as @e[type=minecraft:interaction,tag=cs_key_3] if data entity @s attack on attacker run function combat-step1:fight/choose/key_3
 execute as @e[type=minecraft:interaction,tag=cs_style_0] if data entity @s interaction on target run function combat-step1:fight/choose/style_0
 execute as @e[type=minecraft:interaction,tag=cs_style_0] if data entity @s attack on attacker run function combat-step1:fight/choose/style_0
 execute as @e[type=minecraft:interaction,tag=cs_style_1] if data entity @s interaction on target run function combat-step1:fight/choose/style_1
