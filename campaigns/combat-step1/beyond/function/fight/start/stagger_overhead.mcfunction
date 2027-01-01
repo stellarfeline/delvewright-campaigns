@@ -11,7 +11,7 @@ scoreboard players set @s cs_kind 3
 scoreboard players set @s cs_chain 0
 scoreboard players set @s cs_wind 0
 execute at @s run playsound minecraft:entity.player.attack.knockback player @a ~ ~1 ~ 1 0.7
-rotate @s ~ ~5
+execute at @s run rotate @s ~ ~5
 function combat-step1:fight/sip_stopped
 attribute @s minecraft:movement_speed modifier remove combat-step1:act
 attribute @s minecraft:movement_speed modifier add combat-step1:act -0.65 add_multiplied_total

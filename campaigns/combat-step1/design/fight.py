@@ -95,7 +95,7 @@ def compiled(a):
     if "start" in a["sound"]:
         start.append("execute at @s run " + sound(*a["sound"]["start"]))
     if a.get("nod"):
-        start.append("rotate @s ~ ~%s" % f(a["nod"]))
+        start.append("execute at @s run rotate @s ~ ~%s" % f(a["nod"]))     # from your own look: the beam's way is what is around here
     if a["kind"] != "blow":
         start.append(call("sip_stopped"))
     if a["kind"] == "blow":

@@ -13,6 +13,8 @@ execute positioned {{pos:anchor/node-camp}} positioned ~6 ~ ~20 run summon minec
 execute positioned {{pos:anchor/node-camp}} positioned ~6 ~ ~20 run summon minecraft:block_display ~ ~ ~ {Tags:["cs","cs_straw"],block_state:{Name:"minecraft:hay_block",Properties:{axis:"y"}},teleport_duration:1,view_range:3f,transformation:{translation:[-0.4f,0.62f,-0.3f],left_rotation:[0f,0f,0f,1f],scale:[0.8f,0.95f,0.6f],right_rotation:[0f,0f,0f,1f]}}
 execute positioned {{pos:anchor/node-camp}} positioned ~6 ~ ~20 run summon minecraft:block_display ~ ~ ~ {Tags:["cs","cs_straw"],block_state:{Name:"minecraft:stripped_oak_log",Properties:{axis:"x"}},teleport_duration:1,view_range:3f,transformation:{translation:[-0.85f,1.2f,-0.09f],left_rotation:[0f,0f,0f,1f],scale:[1.7f,0.18f,0.18f],right_rotation:[0f,0f,0f,1f]}}
 execute positioned {{pos:anchor/node-camp}} positioned ~6 ~ ~20 run summon minecraft:block_display ~ ~ ~ {Tags:["cs","cs_straw"],block_state:{Name:"minecraft:carved_pumpkin",Properties:{facing:"south"}},teleport_duration:1,view_range:3f,transformation:{translation:[-0.28f,1.57f,-0.28f],left_rotation:[0f,0f,0f,1f],scale:[0.56f,0.56f,0.56f],right_rotation:[0f,0f,0f,1f]}}
+execute as @e[tag=cs_dummy] run rotate @s 180 0
+execute as @e[tag=cs_straw] run rotate @s 180 0
 execute positioned {{pos:anchor/node-camp}} positioned ~6 ~ ~20 run summon minecraft:text_display ~ ~3.1 ~ {Tags:["cs"],billboard:"center",text:"砍它  strike it"}
 execute positioned {{pos:anchor/node-camp}} positioned ~18.5 ~ ~22 run summon minecraft:text_display ~ ~3.1 ~ {Tags:["cs"],billboard:"center",text:"在台阶和边上试翻滚  roll on steps and edges"}
 execute positioned {{pos:anchor/node-camp}} positioned ~-8 ~ ~24 run setblock ~ ~ ~ minecraft:dark_oak_fence

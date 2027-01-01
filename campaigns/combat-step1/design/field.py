@@ -197,7 +197,8 @@ def frame():
     word = lambda place, text: put(place, "summon minecraft:text_display ~ ~3.1 ~ {Tags:[\"cs\"],billboard:\"center\",text:%s}" % json.dumps(text, ensure_ascii=False))
     steps = [put((STEPS[0] + x, STEPS[1] + z), "setblock ~ ~%d ~ minecraft:%s" % (y, what)) for x in range(4) for z, column in enumerate((["stone_brick_stairs[facing=south]"], ["stone_bricks", "stone_brick_stairs[facing=south]"], ["stone_bricks"] * 2 + ["stone_brick_stairs[facing=south]"],
              ["stone_bricks"] * 3, ["stone_bricks"] * 3, ["stone_bricks"] * 3, ["stone_bricks"] * 2, ["stone_bricks"])) for y, what in enumerate(column)]
-    fn("make", "kill @e[tag=cs,type=!minecraft:player]", [put(POST, x) for x in at_post], [put(DUMMY, x) for x in at_dummy], word(DUMMY, "砍它  strike it"), word((STEPS[0] + 1.5, STEPS[1] + 4), "在台阶和边上试翻滚  roll on steps and edges"),
+    fn("make", "kill @e[tag=cs,type=!minecraft:player]", [put(POST, x) for x in at_post], [put(DUMMY, x) for x in at_dummy], "execute as @e[tag=cs_dummy] run rotate @s 180 0", "execute as @e[tag=cs_straw] run rotate @s 180 0",     # it looks at whoever comes from the camp
+       word(DUMMY, "砍它  strike it"), word((STEPS[0] + 1.5, STEPS[1] + 4), "在台阶和边上试翻滚  roll on steps and edges"),
        put(POST, "setblock ~ ~ ~ minecraft:dark_oak_fence"), put(POST, "setblock ~ ~1 ~ minecraft:dark_oak_fence"), put(POST, "setblock ~ ~2 ~ minecraft:lantern"), steps)
     made = len(at_post) + len(at_dummy) + 2
     from documents import FIELD
