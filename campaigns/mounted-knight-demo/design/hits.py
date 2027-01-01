@@ -60,7 +60,7 @@ def write(fn, call, own, f):
        "scoreboard players operation #w1 kd = #up kd",
        [x for name, where in axes for x in (
            "execute at @s run tp %s %s" % (PUSHED, where), *at("a"), *less("a"), *("scoreboard players operation #a%d kd *= #w%d kd" % (i, i) for i in range(3)),
-           "scoreboard players operation #a0 kd += #a1 kd", "scoreboard players operation #a0 kd += #a2 kd", "scoreboard players operation #a0 kd /= #step kd",
+           "scoreboard players operation #a0 kd += #a1 kd", "scoreboard players operation #a0 kd += #a2 kd", "scoreboard players operation #a0 kd /= #unit kd",
            "scoreboard players operation #+%s kd = #a0 kd" % name, "scoreboard players operation #-%s kd = #a0 kd" % name, "scoreboard players operation #-%s kd *= #-1 kd" % name,
            *("execute if score #%s%s kd matches ..0 run scoreboard players set #%s%s kd 0" % (s, name, s, name) for s in "+-"))],
        "item replace entity @s saddle with minecraft:stick[minecraft:equippable={slot:\"saddle\",equip_sound:\"minecraft:intentionally_empty\"},minecraft:enchantments={\"minecraft:vanishing_curse\":1}]",

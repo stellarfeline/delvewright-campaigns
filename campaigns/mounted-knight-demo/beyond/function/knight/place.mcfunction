@@ -3,6 +3,8 @@ execute if score #thrown kd matches 0 at @e[type=minecraft:marker,tag=kd_root,li
 execute if score #thrown kd matches 0 at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[type=minecraft:horse,tag=kd_rearer,limit=1,sort=arbitrary] ~ ~ ~ ~ 0
 execute if score #thrown kd matches 0 run data modify entity @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary] Health set value 1024f
 execute if score #thrown kd matches 0 run data modify entity @e[type=minecraft:horse,tag=kd_rearer,limit=1,sort=arbitrary] Health set value 1024f
+execute unless score #state kd matches 11 run data modify entity @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary] EatingHaystack set value 0b
+execute unless score #state kd matches 11 run data modify entity @e[type=minecraft:horse,tag=kd_rearer,limit=1,sort=arbitrary] EatingHaystack set value 0b
 execute if score #loose kd matches 1.. run function {{own:knight/horse_loose}}
 execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_barrel,type=!minecraft:player,limit=1,sort=arbitrary] ^0 ^0 ^0 ~ 0
 execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[tag=kd_neck,type=!minecraft:player,limit=1,sort=arbitrary] ^0 ^1.3 ^1.55 ~ 0

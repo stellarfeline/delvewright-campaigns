@@ -264,6 +264,7 @@ def ghosts_part():
         return fn(name, ["execute at %s run tp %s ^%s ^ ^%s ~ 0" % (E["root"], g["horse"], f(x * share), f(-z * share)) for g, (x, z) in zip(GHOST, LANES)],
                   ["execute at %s run tp %s ^ ^%s ^ ~ 0" % (g["horse"], g["rider"], f(UP)) for g in GHOST],
                   ["rotate %s ~ 0" % g["weapon"] for g in GHOST] and ["execute rotated as %s run rotate %s ~ 0" % (g["rider"], g["weapon"]) for g in GHOST],
+                  ["data modify entity %s EatingHaystack set value 0b" % g["horse"] for g in GHOST],
                   ["data modify entity %s Pose set from entity %s Pose" % (g["rider"], E["rider"]) for g in GHOST],
                   ["data modify entity %s transformation set from entity %s transformation" % (g["weapon"], E["weapon"]) for g in GHOST])
     put("ghost/home", 0), put("ghost/ride", 1)
@@ -299,7 +300,9 @@ def mounted():
         "scoreboard players add #blows kd 1",
         "execute store result score #r kd run random value 1..100",
         "execute if score #r kd matches ..%d run return run %s" % (N.CHANCE_SWEEP, enter("sweep")),
-        "execute if score #r kd matches ..%d run return run %s" % (N.CHANCE_SWEEP + N.CHANCE_CLEAVE, enter("cleave")), enter("rear")))
+        "execute if score #r kd matches ..%d run return run %s" % (N.CHANCE_SWEEP + N.CHANCE_CLEAVE, enter("cleave")),
+        "execute if score #reared kd matches 1 run return run " + enter("cleave"), enter("rear", "scoreboard players set #reared kd 1", "tag @a remove kd_trodden")))
+    FILES["go/sweep"].append("scoreboard players set #reared kd 0"), FILES["go/cleave"].append("scoreboard players set #reared kd 0")
     state("ride",
           "execute at %s if entity %s run scoreboard players set #far kd 0" % (E["root"], E["prey"][:-1] + ",distance=..8]"),
           "execute at %s unless entity %s run scoreboard players set #far kd 1" % (E["root"], E["prey"][:-1] + ",distance=..8]"),
@@ -416,6 +419,7 @@ def mounted():
         r, t = r + N.RING_SPEED, t + 1
     state("rear", at_t(1, sound("entity.horse.breathe", 2, 0.6)), at_t(1, "damage %s 2 minecraft:generic" % E["rearer"]), at_t(gather, rear_up("rearer"), swap(True), sound("entity.horse.angry", 2, 0.7)), [at_t(k, rear_up("rearer")) for k in range(N.REAR_TIME - 24, gather, -19)], at_t(N.REAR_TIME + N.RING_REST - 2, swap(False)),
           *[at_t(k, centre + call("ring/reach")) for k in range(2, N.REAR_TIME + 1, 3)], poses("rear", keys, 1, N.REAR_TIME + N.RING_REST),
+          strike("rear", N.REAR_TIME, [(x, y, 0.9 + 0.55 * i) for i in range(1 + round((N.HOOVES_REACH - 1.3) / 0.55)) for x in (-0.45, 0.45) for y in (0.4, 1.3)], 0.4, blow("hooves", HEAVY, N.HOOVES_DAMAGE, touched="kd_trodden")),
           at_t(N.REAR_TIME, sound("entity.generic.explode", 0.7, 0.7), sound("entity.horse.land", 2, 0.5)), out, at_t(N.REAR_TIME + N.RING_REST, enter("ride")))
     return carry
 
@@ -576,7 +580,7 @@ def frame():
        [here + "summon minecraft:%s ~ ~ ~ %s" % (kind, body(tag, kind, size)) for tag, kind, size, _, _ in FLESH])
     fn("fresh",
        ["scoreboard objectives add kd%s dummy" % o for o in ("", "_high", "_stag", "_thrown", "_drink", "_tired", "_set")], "scoreboard objectives add kd_block minecraft.custom:minecraft.damage_blocked_by_shield",
-       "scoreboard players set #3600 kd 3600", "scoreboard players set #1000 kd 1000", "scoreboard players set #-1 kd -1", "scoreboard players set #drag kd 546", "scoreboard players set #step kd %d" % round(hits.STEP * 1000000),
+       "scoreboard players set #3600 kd 3600", "scoreboard players set #1000 kd 1000", "scoreboard players set #-1 kd -1", "scoreboard players set #drag kd 546", "scoreboard players set #unit kd %d" % round(hits.STEP * 1000000),
        "scoreboard players add #fresh kd 1", "scoreboard players add #lawn kd 0", call("lawn"), call("camp"),
        "execute store result score #n kd if entity @e[tag=kd,type=!minecraft:player]", "execute unless score #n kd matches %d run %s" % (len(marks) + 5 + 3 * len(LANES) + len(FLESH), call("make")),
        swap(False),
@@ -584,7 +588,7 @@ def frame():
        "execute at %s run tp %s ~%s ~ ~ 0 0" % (E["beat"], E["root"], f(N.BEAT_RADIUS)),
        ["tp %s %s" % ("@e[type=minecraft:marker,tag=kd_seen%d" % i + ONE, E["root"]) for i in range(1, N.SEEN_LATE + 1)],
        "tag @a remove kd_hit", "tag @a remove kd_prey", "tag @a remove kd_live", "tag @a remove kd_ghosted", PARK % "kd_ghost", call("ghost/gone"),
-       ["scoreboard players set #%s kd 0" % s for s in ("state", "t", "blows", "again", "leapt", "lost", "fell", "early", "drink", "gone", "ghosts", "thrown", "loose", "wound", "off", "far")],
+       ["scoreboard players set #%s kd 0" % s for s in ("state", "t", "blows", "again", "leapt", "lost", "fell", "early", "drink", "gone", "ghosts", "reared", "thrown", "loose", "wound", "off", "far")],
        "scoreboard players set #hp kd %d" % (N.HEALTH * 10),
        "bossbar add %s:knight \"The Mounted Knight\"" % NAME, "bossbar set %s:knight max %d" % (NAME, N.HEALTH * 10), "bossbar set %s:knight value %d" % (NAME, N.HEALTH * 10),
        "bossbar set %s:knight color red" % NAME, "bossbar set %s:knight visible false" % NAME,
@@ -646,7 +650,9 @@ def frame():
        "execute if score #state kd matches 1..%d run bossbar set %s:knight visible true" % (NUM["dead"] - 1, NAME),
        "execute if score #thrown kd matches 0 at %s run tp %s ~ ~ ~ ~ 0" % (E["root"], E["horse"]),
        "execute if score #thrown kd matches 0 at %s run tp %s ~ ~ ~ ~ 0" % (E["root"], E["rearer"]),
+       # a horse standing on grass takes to grazing by itself, and its head goes down only when it is about to kick
        ["execute if score #thrown kd matches 0 run data modify entity %s Health set value 1024f" % E[h] for h in ("horse", "rearer")],
+       ["execute unless score #state kd matches %d run data modify entity %s EatingHaystack set value 0b" % (NUM["kick"], E[h]) for h in ("horse", "rearer")],
        "execute if score #loose kd matches 1.. run " + fn("horse_loose",
            "scoreboard players add #loose kd 1",
            "execute if score #loose kd matches 18..30 as %s at @s run tp @s ^ ^ ^0.35 ~11 0" % E["horse"], "execute if score #loose kd matches 31..95 as %s at @s run tp @s ^ ^ ^0.6" % E["horse"],

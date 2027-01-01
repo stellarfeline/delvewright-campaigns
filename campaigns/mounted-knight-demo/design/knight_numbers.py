@@ -27,10 +27,10 @@ BLADE_FROM = 0.7           # the part of the weapon that hurts begins this far b
 BLADE_THICK = 0.3          # how near the drawn weapon must pass to touch a player's body
 
 # --- riding
-RIDE_SPEED = 0.23          # closing on you
-RIDE_TURN = 8              # degrees a tick he can turn while closing
+RIDE_SPEED = 0.27          # closing on you
+RIDE_TURN = 10             # degrees a tick he can turn while closing
 ASIDE = 35                 # he keeps you this many degrees off his horse's nose, on his weapon side
-NEAR = 3.5                 # he begins a near blow when you are this near
+NEAR = 4.3                 # he begins a near blow when you are this near
 TOO_NEAR = 2.1             # he does not ride closer than this
 BLOWS_BEFORE_RIDING_OFF = 3  # near blows he gives before he rides off to charge again
 RIDE_OFF_TIME = 46         # how long he rides off
@@ -88,6 +88,8 @@ RING_START = 1.5           # the ring's first radius
 RING_REACH = 6.5           # its last radius; the circle on the ground shows it from the start
 RING_SPEED = 0.5           # how fast it goes out
 RING_JUMP = 0.35           # a player whose feet are higher than this is over it
+HOOVES_REACH = 3.0         # whoever still stands under the hooves, this far before him, is struck by them and not by the ring
+HOOVES_DAMAGE = 17
 RING_DAMAGE = 12           # a shield does not help
 RING_REST = 24             # what he needs after it
 
@@ -110,9 +112,9 @@ RISE_TIME = 18             # getting up
 # --- on foot
 WALK_SPEED = 0.17          # closing on you
 WALK_TURN = 14             # degrees a tick
-RUN_FROM = 6               # farther than this he runs
+RUN_FROM = 4.6             # farther than this he runs
 RUN_SPEED = 0.27
-FOOT_NEAR = 3.2            # he begins a blow when you are this near
+FOOT_NEAR = 4.0            # he begins a blow when you are this near
 FOOT_WIND = 15             # the opening all his standing blows share; 0.75 s
 FOOT_TURN = 9              # degrees a tick he follows you with while he winds up
 FOOT_LOCK = 3              # this long before a blow falls he stops following you
@@ -146,6 +148,7 @@ PUSH = {
     "sweep": (0.65, 0.0, -100),
     "backsweep": (0.65, 0.0, 100),
     "cleave": (0.05, -0.3, 0),
+    "hooves": (0.25, -0.2, 0),
     "ring": (0.75, 0.5, "out"),
     "kick": (0.6, 0.05, 180),
     "slash": (0.15, 0.0, -45),
@@ -156,7 +159,7 @@ PUSH = {
 PUSH_HELD = 0.4            # the share of it that reaches you through a shield
 
 # --- being hit
-STAGGER = {"ghost": 9, "sweep": 11, "backsweep": 11, "slash": 8, "backslash": 8, "ring": 13, "kick": 14, "cleave": 18, "heavy": 17, "leap": 17, "charge": 18}  # how long you are beside yourself
+STAGGER = {"ghost": 9, "sweep": 11, "backsweep": 11, "slash": 8, "backslash": 8, "hooves": 17, "ring": 13, "kick": 14, "cleave": 18, "heavy": 17, "leap": 17, "charge": 18}  # how long you are beside yourself
 STAGGER_HELD = 8           # the same when a blow breaks through your shield
 STAGGER_FREE = 18          # after it, nothing can stagger you again for this long
 STAGGER_SPEED = 0.35       # the share of your speed you have meanwhile

@@ -10,7 +10,7 @@ scoreboard players set #3600 kd 3600
 scoreboard players set #1000 kd 1000
 scoreboard players set #-1 kd -1
 scoreboard players set #drag kd 546
-scoreboard players set #step kd 20000
+scoreboard players set #unit kd 20000
 scoreboard players add #fresh kd 1
 scoreboard players add #lawn kd 0
 function {{own:knight/lawn}}
@@ -40,6 +40,7 @@ scoreboard players set #early kd 0
 scoreboard players set #drink kd 0
 scoreboard players set #gone kd 0
 scoreboard players set #ghosts kd 0
+scoreboard players set #reared kd 0
 scoreboard players set #thrown kd 0
 scoreboard players set #loose kd 0
 scoreboard players set #wound kd 0
