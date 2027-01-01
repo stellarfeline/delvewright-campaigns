@@ -14,3 +14,6 @@ roll work, at once. It is the first step of the fighting system and is not a rel
   attributes, items or view, and item models of the campaign's own. No check has read those files; `<out>/laid-over.json` lists them. Without the step the field is empty.
 - `measure/` is how it was measured: `wire.py` writes down what passes at the client's end of a door, `client.sh` runs the real client unseen, `drive.py` holds its keys.
 - What is on is each player's own; the lit blocks at the camp show whoever pressed last, and the line over the hotbar shows your own.
+- A tool that runs `delvec build` itself takes `design/delvec-with-the-fight.sh` in its place, which does the second and the third step:
+
+      COMBAT_DELVEC=<delvec> playtest-server.sh up <this directory> --prefabs <dir with a file in it> --delvec design/delvec-with-the-fight.sh --stage-anyway "<reason>"
