@@ -32,16 +32,13 @@ RIDE_TURN = 10             # degrees a tick he can turn while closing
 ASIDE = 35                 # he keeps you this many degrees off his horse's nose, on his weapon side
 NEAR = 4.3                 # he begins a near blow when you are this near
 TOO_NEAR = 2.1             # he does not ride closer than this
-BLOWS_BEFORE_RIDING_OFF = 3  # near blows he gives before he rides off to charge again
+BLOWS_BEFORE_RIDING_OFF = 4  # near attacks (a chain is one) he gives before he rides off to charge again
 RIDE_OFF_TIME = 46         # how long he rides off
 RIDE_OFF_SPEED = 0.4       # how fast
 RIDE_OFF_TURN = 5          # degrees a tick
 COME_ROUND_TIME = 28       # then he comes round to face you, and charges
 COME_ROUND_TURN = 9        # degrees a tick
 CHARGE_AFTER_FROM = 12     # nearer than this when he has come round, he does not charge but closes in
-CHANCE_SWEEP = 40          # of a hundred near blows, how many are the quick sweep
-CHANCE_CLEAVE = 40         # how many are the delayed cleave; the rest are the rearing horse
-CHANCE_CLEAVE_EARLY = 75   # strike him during the wind-up, before he has struck, and of a hundred of his two weapon blows so many become the delayed one
 DRINK_SEEN = 6             # a swallow is remembered this long
 CHARGE_AT_DRINK = 8        # he sees you drink: from this far he charges at once, nearer he closes in
 WHEEL_LEAST = 16           # even for that he first rides out this much of the turn after a charge
@@ -67,8 +64,43 @@ WHEEL_SPEED = 0.17         # the wide turn after it: how fast he walks
 WHEEL_TURN = 3             # the wide turn after it: degrees a tick
 WHEEL_TIME = 44            # the wide turn after it: how long he does nothing else
 
-# --- the two near blows from the saddle: ONE wind-up, two endings
-WIND = 16                  # the wind-up both share; 16 is 0.8 s, and nothing he does comes faster than this from rest
+# --- what he does near you from the saddle. He looks only at where you stand: how near, and on which side of his horse.
+# Each row is a list of weights: of so many in all, how often each.
+HUG = 3.1                  # nearer than this (from the middle of the horse) you are too close for the long blows, and he answers at once, on any side
+SIDE_FROM, BEHIND_FROM = 55, 130   # degrees off the horse's nose where its side begins, and where its back
+MIX_FRONT = {"cut": 62, "rear": 14, "cleave": 12, "sweep": 12}   # touching him, before the horse
+MIX_RIGHT = {"cut": 38, "butt": 27, "shoulder": 27, "cleave": 8}  # on his weapon side
+MIX_LEFT = {"cut": 48, "shoulder": 44, "sweep": 8}                # on the other side
+MIX_BEHIND = {"kick": 62, "cut": 14, "butt": 24}                  # behind him
+MIX_REACH = {"cut": 50, "sweep": 20, "cleave": 16, "rear": 14}    # before him, farther than HUG and no farther than NEAR
+
+# --- light blows: quick, weak, in chains. The saddle first
+CUT_WIND = 7               # the wind-up of every cut; 20 is a second. The lance is snatched short and low, where a heavy blow raises it high
+CUT_TIME = 3               # the cut itself, right round to left; the next one comes back from left to right
+CUT_DAMAGE = 7
+CUT_GRIP = 1.9             # the lance is held this far from its butt for a cut
+CUT_TURN = 9               # degrees a tick the horse turns with you during any light blow's wind-up
+CUT_LOCK = 1               # this long before a light blow falls he stops following you
+CUT_LOW = 2.6              # nearer than this he cuts steeply down beside the horse, farther he cuts flat and long
+BUTT_WIND = 7              # the lance's other end, swung down and back along his right side
+BUTT_TIME = 3
+BUTT_DAMAGE = 6
+SHOULDER_WIND = 8          # the horse steps away from you first: that is the sign
+SHOULDER_TIME = 4          # then it is thrown sideways into you
+SHOULDER_AWAY = 0.07       # blocks a tick it steps away
+SHOULDER_SPEED = 0.36      # blocks a tick it comes back
+SHOULDER_DAMAGE = 7
+CHAIN = {1: 30, 2: 42, 3: 28}   # of a hundred light attacks, how many are one blow, two, three
+CHAIN_ENDS_HEAVY = 22      # of a hundred chains of two or three, how many have a heavy blow for their last
+CHAIN_HOLDS = 22           # of a hundred light blows, how many are held back a moment before they fall
+CHAIN_HOLD = 6             # that moment
+CHAIN_NEAR = 4.6           # the next of a chain comes only if you are still this near
+MIX_LINK = {"cut": 66, "other": 34}   # within a chain: a cut, or what answers the side you stand on (butt, shoulder, kick)
+LIGHT_REST = 11            # what he needs after one light blow
+CHAIN_REST = 20            # what he needs after a chain: your opening
+
+# --- the two long blows from the saddle: ONE wind-up, two endings
+WIND = 16                  # the wind-up both share; 16 is 0.8 s
 WIND_TURN = 8              # degrees a tick he follows you with while he winds up
 WIND_LOCK = 3              # this long before a blow falls he stops following you
 SWEEP_TIME = 5             # the quick sweep, right side round to the left
@@ -94,12 +126,11 @@ RING_DAMAGE = 12           # a shield does not help
 RING_REST = 24             # what he needs after it
 
 # --- the horse kicks at what is behind it
-KICK_NEAR = 3.6            # and this near
-KICK_WIND = 13             # the horse drops its head and stamps
+KICK_WIND = 9              # the horse drops its head and stamps
 KICK_FROM, KICK_TO = 1.5, 3.9  # where behind him the hooves strike
-KICK_HALF = 0.95           # and how far to either side
+KICK_HALF = 1.15           # and how far to either side
 KICK_TIME = 3
-KICK_DAMAGE = 12
+KICK_DAMAGE = 9
 KICK_REST = 14
 
 # --- thrown from the horse
@@ -114,20 +145,38 @@ WALK_TURN = 14             # degrees a tick
 RUN_FROM = 4.6             # farther than this he runs
 RUN_SPEED = 0.27
 FOOT_NEAR = 4.0            # he begins a blow when you are this near
-FOOT_WIND = 15             # the opening all his standing blows share; 0.75 s
+FOOT_HUG = 2.0             # nearer than this he answers at once, on any side
+FOOT_MIX_FRONT = {"cut": 50, "bash": 30, "chain": 10, "heavy": 10}   # touching him, before him
+FOOT_MIX_SIDE = {"cut": 46, "whirl": 54}                             # touching him, beside or behind him
+FOOT_MIX_REACH = {"cut": 52, "whirl": 12, "chain": 20, "heavy": 16}  # farther than FOOT_HUG
+FOOT_MIX_LINK = {"cut": 66, "other": 34}   # within a chain: a cut, or a shoulder before him and the whirl beside and behind him
+FOOT_CUT_WIND = 7          # his quick cuts: wind-up, right to left and back again
+FOOT_CUT_TIME = 3
+FOOT_CUT_DAMAGE = 6
+FOOT_CUT_GRIP = 2.5        # held shorter than for the long blows
+FOOT_CUT_TURN = 13         # degrees a tick he turns with you in a light blow's wind-up
+FOOT_CUT_STEP = 0.16       # how fast he steps into it
+WHIRL_WIND = 8             # he crouches with the blade drawn back,
+WHIRL_TIME = 5             # and spins once round: it reaches every side of him
+WHIRL_DAMAGE = 7
+BASH_WIND = 6              # he draws his shoulder back,
+BASH_TIME = 4              # and throws it at you
+BASH_SPEED = 0.36          # blocks a tick
+BASH_DAMAGE = 6
+FOOT_LIGHT_REST = 10       # what he needs after one light blow
+FOOT_CHAIN_REST = 19       # what he needs after a chain of them: your opening
+FOOT_WIND = 15             # the opening his long standing blows share; 0.75 s
 FOOT_TURN = 9              # degrees a tick he follows you with while he winds up
 FOOT_LOCK = 3              # this long before a blow falls he stops following you
 FOOT_SLASH_TIME = 4        # a quick slash
-FOOT_SLASH_DAMAGE = 9
+FOOT_SLASH_DAMAGE = 8
 FOOT_BETWEEN = 12          # from the first slash to the second
 FOOT_HANG = 16             # how long the heavy blow hangs before it falls
 FOOT_HEAVY_TIME = 3
-FOOT_HEAVY_DAMAGE = 17
+FOOT_HEAVY_DAMAGE = 15
 FOOT_STEP = 0.14           # how fast he steps into a blow
 FOOT_REST = 26             # what he needs after the whole chain
 FOOT_SHORT_REST = 22       # what he needs after the single heavy blow
-CHANCE_CHAIN = 55          # of a hundred, how often it is slash, slash, heavy; the rest is the heavy alone
-CHANCE_CHAIN_EARLY = 30    # the same against a player who struck him during that opening
 LEAP_FROM = 5              # he may leap when you are at least this far
 LEAP_TO = 12               # and at most this far
 LEAP_AGAIN = 120           # at least this long between two leaps
@@ -149,7 +198,16 @@ PUSH = {
     "cleave": (0.05, -0.3, 0),
     "hooves": (0.25, -0.2, 0),
     "ring": (0.75, 0.5, "out"),
-    "kick": (0.6, 0.05, 180),
+    "kick": (0.45, 0.05, 180),
+    "cut": (0.12, 0.0, -60),
+    "backcut": (0.12, 0.0, 60),
+    "butt": (0.15, 0.0, 120),
+    "shoulder_r": (0.4, 0.0, 90),
+    "shoulder_l": (0.4, 0.0, -90),
+    "foot_cut": (0.08, 0.0, -45),
+    "foot_backcut": (0.08, 0.0, 45),
+    "whirl": (0.12, 0.0, "out"),
+    "bash": (0.4, 0.0, 0),
     "slash": (0.15, 0.0, -45),
     "backslash": (0.15, 0.0, 45),
     "heavy": (0.08, -0.25, 0),
@@ -158,7 +216,8 @@ PUSH = {
 PUSH_HELD = 0.4            # the share of it that reaches you through a shield
 
 # --- being hit
-STAGGER = {"ghost": 9, "sweep": 11, "backsweep": 11, "slash": 8, "backslash": 8, "hooves": 17, "ring": 13, "kick": 14, "cleave": 18, "heavy": 17, "leap": 17, "charge": 18}  # how long you are beside yourself
+STAGGER = {"ghost": 9, "sweep": 11, "backsweep": 11, "slash": 8, "backslash": 8, "hooves": 17, "ring": 13, "kick": 9, "cleave": 18, "heavy": 17, "leap": 17, "charge": 18,
+           "cut": 5, "backcut": 5, "butt": 5, "shoulder_r": 7, "shoulder_l": 7, "foot_cut": 5, "foot_backcut": 5, "whirl": 6, "bash": 7}  # how long you are beside yourself
 STAGGER_HELD = 8           # the same when a blow breaks through your shield
 STAGGER_FREE = 18          # after it, nothing can stagger you again for this long
 STAGGER_SPEED = 0.35       # the share of your speed you have meanwhile
@@ -169,7 +228,7 @@ STAGGER_NOD = {"light": 3, "heavy": 7}  # your head drops this many degrees; hea
 SHIELD_RAISE = 0.35        # seconds from raising it to its stopping anything; the game's own is 0.25
 SHIELD_STOPS_HEAVY = 0.6   # the share of a heavy blow it stops before it breaks; a light blow it stops whole, and the ring goes under it
 SHIELD_BROKEN = 5          # seconds it is useless after it breaks; an axe makes it 5
-SHIELD_TIRES = 80          # a second light blow stopped within this long breaks it as well
+SHIELD_TIRES = 80          # a second sweep or slash stopped within this long breaks it as well; the quick light blows never do
 
 # --- the player
 PLAYER_SPEED = 0.1         # the game's own is 0.1

@@ -1,5 +1,4 @@
 execute if score #t kd matches 1 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:item.armor.equip_netherite hostile @a ~ ~1 ~ 1.3 0.9
-execute if score #t kd matches 14 run execute if score #early kd matches 1 run function {{own:knight/early_heavy}}
 execute if score #t kd matches 1..12 run function {{own:knight/turn_9_0}}
 execute if score #t kd matches 20..28 run function {{own:knight/turn_9_0}}
 execute if score #t kd matches 36..48 run function {{own:knight/turn_9_0}}

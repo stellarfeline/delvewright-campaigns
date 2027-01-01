@@ -100,7 +100,7 @@ def write(fn, call, own, f):
        "execute as @a run attribute @s minecraft:entity_interaction_range base set %s" % f(N.PLAYER_REACH))
 
 
-def blow(fn, call, f, name, damage, kind, source, touched="kd_hit", push=None):
+def blow(fn, call, f, name, damage, kind, source, touched="kd_hit", push=None, quick=False):
     """What a player the blow touches gets, once a blow. `source` is the place it comes from: the game measures the shield and its own small push from there."""
     along, up, way = N.PUSH[push or name]
     facing = "execute %s " % source + ("facing entity @s feet " if way == "out" else "rotated ~%s 0 " % f(way) if way else "")
@@ -113,12 +113,12 @@ def blow(fn, call, f, name, damage, kind, source, touched="kd_hit", push=None):
               "scoreboard players set @s kd_block 0", "scoreboard players operation #tired kd = @s kd_tired",
               "%s run tp %s ~ ~-20 ~" % ("execute " + source, FIST),
               "item replace entity %s weapon.mainhand with %s" % (FIST, hand[HEAVY if kind == HEAVY else LIGHT]),
-              "execute if score @s kd_tired matches 1.. run item replace entity %s weapon.mainhand with %s" % (FIST, hand[HEAVY]) if kind == LIGHT else [],
+              "execute if score @s kd_tired matches 1.. run item replace entity %s weapon.mainhand with %s" % (FIST, hand[HEAVY]) if kind == LIGHT and not quick else [],
               "execute store success score #through kd run damage @s %s %s by %s" % (f(damage), KIND[kind], FIST),
               "execute if score @s kd_block matches 1.. run return run " + fn(
                   "blow/%s_held" % name, "scoreboard players add #held_%s kd 1" % name,
-                  "scoreboard players set @s kd_tired %d" % (N.SHIELD_TIRES if kind == LIGHT else 0),
-                  ["execute if score #tired kd matches 1.. run scoreboard players set #through kd 1", "execute if score #tired kd matches 1.. run scoreboard players set @s kd_tired 0"] if kind == LIGHT else [],
+                  [] if quick else "scoreboard players set @s kd_tired %d" % (N.SHIELD_TIRES if kind == LIGHT else 0),
+                  ["execute if score #tired kd matches 1.. run scoreboard players set #through kd 1", "execute if score #tired kd matches 1.. run scoreboard players set @s kd_tired 0"] if kind == LIGHT and not quick else [],
                   "execute at @s rotated ~ 0 run particle minecraft:crit ^ ^1.2 ^0.6 0.2 0.3 0.2 0.3 %d" % (12 if kind == HEAVY else 6),
                   "scoreboard players set #stagger kd %d" % N.STAGGER_HELD, "execute if score #through kd matches 1 unless score @s kd_stag matches ..-1 unless score @s kd_stag matches 1.. run " + call("stagger"),
                   thrown(N.PUSH_HELD)),

@@ -36,7 +36,11 @@ scoreboard players set #again kd 0
 scoreboard players set #leapt kd 0
 scoreboard players set #lost kd 0
 scoreboard players set #fell kd 0
-scoreboard players set #early kd 0
+scoreboard players set #from kd 0
+scoreboard players set #more kd 0
+scoreboard players set #links kd 0
+scoreboard players set #ending kd 0
+scoreboard players set #wait kd 0
 scoreboard players set #drink kd 0
 scoreboard players set #gone kd 0
 scoreboard players set #ghosts kd 0

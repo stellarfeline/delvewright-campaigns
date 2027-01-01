@@ -1,4 +1,4 @@
-execute if score #state kd matches 1..17 run bossbar set mounted-knight-demo:knight visible true
+execute if score #state kd matches 1..25 run bossbar set mounted-knight-demo:knight visible true
 execute if score #thrown kd matches 0 at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary] ~ ~ ~ ~ 0
 execute if score #thrown kd matches 0 at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run tp @e[type=minecraft:horse,tag=kd_rearer,limit=1,sort=arbitrary] ~ ~ ~ ~ 0
 execute if score #thrown kd matches 0 run data modify entity @e[type=minecraft:horse,tag=kd_horse,limit=1,sort=arbitrary] Health set value 1024f
