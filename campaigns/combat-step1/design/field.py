@@ -171,11 +171,12 @@ def flask():
              'minecraft:potion_contents={custom_color:14175532,custom_effects:[{id:"minecraft:instant_health",amplifier:%db,duration:1}]},minecraft:tooltip_display={hide_tooltip:true},minecraft:custom_name={"text":"药瓶  Flask","italic":false}]') % (N.SIPS, f(N.SIP_TIME), amplifier)
 
 
-def sip_swaps():
-    """While something keeps you from drinking, the flask in your hand is a flask to look at and no use."""
+def sip_swaps(bare=False):
+    """While something keeps you from drinking, the flask in your hand is a flask to look at and no use. `bare`: only a flask is swapped, and no empty bottle is left of a sip."""
+    of = "[minecraft:custom_data~{cs_flask:1b}]" if bare else ""
     swap = lambda to, model: "item modify entity @s hotbar.1 [{\"function\":\"minecraft:set_item\",\"item\":\"minecraft:%s\"},{\"function\":\"minecraft:set_components\",\"components\":{%s}}]" % (to, model)
-    fn("sip_stopped", "execute if items entity @s hotbar.1 minecraft:potion run " + swap("glass_bottle", '"minecraft:item_model":"minecraft:potion"'))
-    fn("sip_allowed", "execute if items entity @s hotbar.1 minecraft:glass_bottle run " + swap("potion", '"minecraft:item_model":"minecraft:potion"'))
+    fn("sip_stopped", "execute if items entity @s hotbar.1 minecraft:potion%s run " % of + swap("glass_bottle", '"minecraft:item_model":"minecraft:potion"'))
+    fn("sip_allowed", "execute if items entity @s hotbar.1 minecraft:glass_bottle%s run " % of + swap("potion", '"minecraft:item_model":"minecraft:potion"' + (',"!minecraft:use_remainder":{}' if bare else "")))
 
 
 def outfit():

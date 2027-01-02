@@ -14,6 +14,7 @@ scoreboard players set @s cs_wind 1
 scoreboard players remove @s cs_stam 18
 execute if score @s cs_stam matches ..0 run scoreboard players set @s cs_stam 0
 scoreboard players set @s cs_idle 0
+execute if score @s cs_stam matches 0 run scoreboard players set @s cs_idle -24
 function combat-step2:fight/shield_down
 execute if score @s cs_own matches 0 run scoreboard players set @s cs_frame 1
 execute if score @s cs_own matches 1 run scoreboard players set @s cs_frame 14

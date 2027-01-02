@@ -32,6 +32,7 @@ const K = { forward: false, back: false, left: false, right: false, jump: false,
 const keys = () => { const i = { forward: K.forward, backward: K.back, left: K.left, right: K.right, jump: K.jump, shift: K.sneak, sprint: K.sprint }, s = JSON.stringify(i); if (s !== sent) { sent = s; write('player_input', { inputs: i }) } }
 bot._client.on('entity_velocity', p => { if (p.entityId === bot.entity?.id) setImmediate(() => bot.entity.velocity.set(p.velocity.x, p.velocity.y, p.velocity.z)) })
 bot._client.on('damage_event', p => { if (p.entityId === bot.entity?.id) say('WOUND type', p.sourceTypeId, 'y', bot.entity.position.y.toFixed(1), 'vy', bot.entity.velocity.y.toFixed(2)) })
+bot.on('respawn', () => setTimeout(() => write('player_loaded', {}), 100))                          // without it the server does not hear him for three seconds
 let tick = 0; bot.on('physicsTick', () => { keys(); tick++ })
 const say = (...a) => { if (!/^(HE|HURT|WOUND)/.test(a[0])) lastAct = a[0] + ' ' + (truth?.s ?? '') + (truth?.k ?? ''); if (+O.v) console.log('CHK', (now() / 1000).toFixed(2), ...a) }
 const ticks = async n => { const t = tick + n; while (tick < t) await sleep(5) }

@@ -15,7 +15,7 @@ BLOWS = {"A": {"first": {HEAVY: dict(wind=6, cut=2, rest=9, next=5, away=3)},
                "second": {HEAVY: dict(wind=5, cut=2, rest=10, next=4, away=4)}}}
 BLOW_COST = {"first": 18, "second": 16}        # stamina
 BLOW_DAMAGE = {"first": 7, "second": 8}
-BLOW_TIPS = {"first": 10, "second": 11}        # how much of his balance it takes; he has 100
+BLOW_TIPS = {"first": 13, "second": 14}        # how much of his balance it takes; he has 100
 BLOW_REACH = 3.0           # how far the blade reaches from you
 BLOW_WIDE = 100            # degrees, half to each side of where you look
 BLOW_HIGH = 1.05           # how high over your feet the middle of the cut passes
@@ -25,7 +25,7 @@ BLOW_STOP = 2              # ticks your blade stands still when it lands
 REMEMBERED = 6             # a click or a roll pressed this long before you are free is kept, and happens when you are
 
 # --- your heavy blow: sprint key + attack
-BIG = dict(wind=14, cut=3, rest=16, next=6, away=7, cost=32, damage=16, tips=38,
+BIG = dict(wind=14, cut=3, rest=16, next=6, away=7, cost=32, damage=16, tips=45,
            wide=70, reach=3.4, slant=40, high=1.0, stop=4,
            slow=0.45,              # the share of your speed you have while you raise it
            hard=(6, 16),           # from tick to tick his quick blows wound you and do not stop it; his heavy ones do
@@ -36,7 +36,7 @@ BIG = dict(wind=14, cut=3, rest=16, next=6, away=7, cost=32, damage=16, tips=38,
 #   throw  the speed it gives you, blocks a tick     hop    the speed upward      whole  ticks until you can act again
 #   safe   the ticks in which nothing can touch you  next   this long before the end a blow may begin
 ROLLS = {HEAVY: dict(throw=0.52, hop=0.16, whole=12, safe=(1, 6), next=3)}
-STEP_BACK = {HEAVY: dict(throw=0.34, hop=0.10, whole=10, safe=(1, 3), next=3)}   # the roll with no direction held
+STEP_BACK = {HEAVY: dict(throw=0.34, hop=0.10, whole=10, safe=(1, 3), next=3)}   # sneak tapped with no direction held
 LEAP_HOP = 0.25            # the field's third style of roll, which is off here
 ROLL_COST = 20
 STEP_BACK_COST = 12
@@ -45,12 +45,14 @@ DOUBLE_TAP = 8             # the longest time from one press of a direction to t
 SNEAK_FIRST = 8            # sneak held down first: the direction may follow this much later; after that it is a crouch and walks
 SNEAK_TAPPED = 4           # sneak let go already: the direction may still follow this long after sneak went down
 ASKED_ONCE = 4             # for so long after a roll is asked for, the rest of the same press asks for nothing
+STEP_BACK_TAP = 5          # sneak alone, let go again this soon: a step back; held longer it is a crouch
 KEY_CUE = False
 
 # --- stamina
 STAMINA = 100
 STAMINA_BACK = 3           # a tick
 STAMINA_WAIT = 16          # ticks without spending before it comes back
+STAMINA_EMPTY = 40         # the same when a blow or a roll took the last of it: out of breath
 GUARD_BACK = 1             # a tick, behind a raised shield
 
 # --- poise: how much of his blows (see SHAKES in `knight_numbers.py`) you take before you stagger. It is the armour's
@@ -68,7 +70,7 @@ SHIELD_SPEED = 0.5         # the share of your speed you have behind it; the gam
 
 # --- the flask
 SIPS = 5                   # full again when you rest or fall
-SIP_HEALS = 10
+SIP_HEALS = 8   # 4, 8 or 16: the game's own steps
 SIP_TIME = 1.4             # seconds
 
 # --- the player

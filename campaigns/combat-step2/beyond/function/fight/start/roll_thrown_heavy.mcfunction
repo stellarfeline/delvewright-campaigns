@@ -13,6 +13,7 @@ scoreboard players set @s cs_wind 0
 scoreboard players remove @s cs_stam 20
 execute if score @s cs_stam matches ..0 run scoreboard players set @s cs_stam 0
 scoreboard players set @s cs_idle 0
+execute if score @s cs_stam matches 0 run scoreboard players set @s cs_idle -24
 execute at @s run playsound minecraft:entity.breeze.slide player @a ~ ~1 ~ 0.5 1.5
 function combat-step2:fight/sip_stopped
 function combat-step2:fight/shield_down

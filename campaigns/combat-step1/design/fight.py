@@ -98,6 +98,7 @@ def compiled(a):
         ("wind", 1 if a["kind"] == "blow" and a["startup"] else 0))]]
     if a["cost"]:
         start += ["scoreboard players remove %s %d" % (S("stam"), a["cost"]["stamina"]), "execute if score %s matches ..0 run scoreboard players set %s 0" % (S("stam"), S("stam")), "scoreboard players set %s 0" % S("idle")]
+        start += ["execute if score %s matches 0 run scoreboard players set %s %d" % (S("stam"), S("idle"), N.STAMINA_WAIT - N.STAMINA_EMPTY)] if hasattr(N, "STAMINA_EMPTY") else []     # spent to nothing: out of breath
     if "start" in a["sound"]:
         start.append("execute at @s run " + sound(*a["sound"]["start"]))
     if a.get("nod"):
@@ -213,7 +214,10 @@ def read_keys(keys, held):
     dump(("predicate", "fight", "sprint.json"), {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"type_specific": {"type": "minecraft:player", "input": {"sprint": True}}}})
     dump(("predicate", "fight", "running.json"), {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"flags": {"is_sprinting": True}}})
     fn("sneaks", "execute if score #sneak cs matches 1 if score %s matches 0 run %s" % (S("down"), fn("sneak_begins", "scoreboard players set %s 0" % S("sneak_used"), "scoreboard players set %s 0" % S("sneak_t"))),
-       "execute if score %s matches 1 run return 0" % S("sneak_used"), "execute if score %s matches 0 run return 0" % S("dir"),
+       "execute if score %s matches 1 run return 0" % S("sneak_used"),
+       # let go again at once, with no direction: a step back
+       ["execute if score #sneak cs matches 0 if score %s matches 1 if score %s matches 0 if score %s matches ..%d run return run %s" % (S("down"), S("dir"), S("sneak_t"), N.STEP_BACK_TAP, wish)] if hasattr(N, "STEP_BACK_TAP") else [],
+       "execute if score %s matches 0 run return 0" % S("dir"),
        "execute if score #sneak cs matches 1 if score %s matches ..%d run return run %s" % (S("sneak_t"), N.SNEAK_FIRST, wish), "execute if score %s matches ..%d run %s" % (S("sneak_t"), N.SNEAK_TAPPED, wish))
     fn("keys", "scoreboard players set %s 0" % S("dir"), ["scoreboard players operation #runkey_was cs = %s" % S("runkey")] if hasattr(N, "BIG") else [],
        [x for k, r, v in zip(keys, K, V) for x in ("execute store result score #%s cs if predicate %s:fight/%s" % (r, NAME, k), "execute if score #%s cs matches 1 run scoreboard players add %s %d" % (r, S("dir"), v))],

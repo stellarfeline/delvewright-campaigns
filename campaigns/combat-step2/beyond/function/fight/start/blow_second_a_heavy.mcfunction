@@ -13,5 +13,6 @@ scoreboard players set @s cs_wind 1
 scoreboard players remove @s cs_stam 16
 execute if score @s cs_stam matches ..0 run scoreboard players set @s cs_stam 0
 scoreboard players set @s cs_idle 0
+execute if score @s cs_stam matches 0 run scoreboard players set @s cs_idle -24
 function combat-step2:fight/shield_down
 scoreboard players set @s cs_frame 30

@@ -1,1 +1,1 @@
-execute if items entity @s hotbar.1 minecraft:glass_bottle run item modify entity @s hotbar.1 [{"function":"minecraft:set_item","item":"minecraft:potion"},{"function":"minecraft:set_components","components":{"minecraft:item_model":"minecraft:potion"}}]
+execute if items entity @s hotbar.1 minecraft:glass_bottle[minecraft:custom_data~{cs_flask:1b}] run item modify entity @s hotbar.1 [{"function":"minecraft:set_item","item":"minecraft:potion"},{"function":"minecraft:set_components","components":{"minecraft:item_model":"minecraft:potion","!minecraft:use_remainder":{}}}]

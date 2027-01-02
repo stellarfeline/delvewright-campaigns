@@ -15,7 +15,7 @@ MODES = [("重剑士\nthe weighty fighter", "重剑士  the weighty fighter"), (
 SIGN = [("gold", "重剑士的招式  THE WEIGHTY FIGHTER"),
         ("white", "攻击：轻击，再点一下接第二下\nattack: light blow, again for the second"),
         ("white", "疾跑键 + 攻击：重击；同时按前进会冲出去\nsprint key + attack: heavy blow; with forward, you lunge"),
-        ("white", "潜行键 + 方向，或同一方向连点两下：翻滚\nsneak + a direction, or tap it twice: roll"),
+        ("white", "潜行键 + 方向，或同一方向连点两下：翻滚；只点潜行键：后撤\nsneak + a direction, or tap it twice: roll; tap sneak alone: step back"),
         ("white", "使用：举盾；挡下一击要花体力，空了就被打开\nuse: shield; each blow it stops costs stamina, and empty it opens"),
         ("white", "第二格药瓶：按住喝，挨打会断\nslot 2, flask: hold to drink, a blow cuts it off"),
         ("yellow", "经验条是体力。他的黄条打满，他就失衡\nthe green bar is stamina. Fill his yellow bar and he is off balance")]
@@ -38,7 +38,7 @@ def camp():
         knight.fn("wear/" + key, "scoreboard players set %s %d" % (S("tough"), N.POISE[key]), "scoreboard players set %s %d" % (S("poise"), N.POISE[key]), "scoreboard players set %s %d" % (S("set"), [k for k, _, _ in knight.SETS].index(key)))
     lines = json.dumps([{"text": "", "color": "white"}] + [{"text": text + ("\n" if i + 1 < len(SIGN) else ""), "color": colour} for i, (colour, text) in enumerate(SIGN)], ensure_ascii=False)
     fn("sign", "execute if entity @e[type=minecraft:text_display,tag=cs_sign] run return 0",
-       "execute positioned %s run summon minecraft:text_display ~-3.2 ~0.5 ~5 {Tags:[\"cs_sign\"],billboard:\"vertical\",background:-1442840576,line_width:400,text:%s,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.62f,0.62f,0.62f],right_rotation:[0f,0f,0f,1f]}}" % (field.CAMP, lines))
+       "execute positioned %s run summon minecraft:text_display ~-3.2 ~1 ~5 {Tags:[\"cs_sign\"],billboard:\"vertical\",background:-1442840576,line_width:400,text:%s,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.62f,0.62f,0.62f],right_rotation:[0f,0f,0f,1f]}}" % (field.CAMP, lines))
 
 
 def outfit():
@@ -53,7 +53,7 @@ def outfit():
        call("sips_full"), "scoreboard players set %s -1" % S("mode_shown"), "scoreboard players set %s -1" % S("frame_shown"))
     fn("sips_full", "clear @s *[minecraft:custom_data~{cs_flask:1b}]", "item replace entity @s hotbar.1 with %s %d" % (field.flask(), N.SIPS), "scoreboard players set %s 0" % S("refill"))
     fn("sips", "execute if score %s matches 1.. if score %s matches 0 run %s" % (S("refill"), S("act"), call("sips_full")))
-    field.sip_swaps()
+    field.sip_swaps(bare=True)
     lowered = lambda on: "execute if items entity @s weapon.offhand minecraft:shield run item modify entity @s weapon.offhand {\"function\":\"minecraft:set_components\",\"components\":{%s}}" % ("\"!minecraft:blocks_attacks\":{}" if on else "\"minecraft:blocks_attacks\":" + guard)
     fn("shield_down", lowered(True))
     fn("shield_up", lowered(False))
