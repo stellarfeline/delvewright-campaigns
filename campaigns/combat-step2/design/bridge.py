@@ -64,7 +64,7 @@ def struck(a):
 def join():
     """Before either side is written."""
     hits.WITH = Bridge
-    hits.TAKEN = [t for t in hits.TAKEN if t[0] != "minecraft:shield"]     # the shield is let down by the fight itself, in the same hand, for a blow as for a stagger
+    hits.TAKEN = [t for t in hits.TAKEN if t[0] not in ("minecraft:shield", "minecraft:potion")]     # shield and flask are let down by the fight itself, for a blow as for a stagger
     fight.LAND = struck
     fight.PUSHED = hits.PUSHED
 
@@ -72,5 +72,5 @@ def join():
 def after():
     """Once both are written: what the knight's rule of a stagger does to the fighter's action, and its end."""
     knight.fn("stagger", "execute %s run %s" % (FIGHTER, fn("reeled", "scoreboard players operation #cut cs = %s" % S("wind"), call("start/reel"),
-              "execute if score #cut cs matches 1 run " + fn("cut_off", "scoreboard players add #cut_off cs 1", say("你的招被打断  struck out of your blow", "red")))), call("shield_down"))
-    knight.fn("steady", "execute %s if score %s matches 3 run %s" % (FIGHTER, S("kind"), call("free")), call("shield_up"))
+              "execute if score #cut cs matches 1 run " + fn("cut_off", "scoreboard players add #cut_off cs 1", say("你的招被打断  struck out of your blow", "red")))), "execute %s run %s" % (PLAIN, call("sip_stopped")), call("shield_down"))
+    knight.fn("steady", "execute %s if score %s matches 3 run %s" % (FIGHTER, S("kind"), call("free")), "execute %s run %s" % (PLAIN, call("sip_allowed")), call("shield_up"))
