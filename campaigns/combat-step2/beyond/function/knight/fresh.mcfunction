@@ -56,10 +56,10 @@ scoreboard players set #sure kd 0
 scoreboard players set #bal_t kd 0
 function {{own:knight/balance/found}}
 scoreboard players set #sure kd 0
-scoreboard players set #hp kd 2500
+scoreboard players set #hp kd 2400
 bossbar add combat-step2:knight "马上骑士  The Mounted Knight"
-bossbar set combat-step2:knight max 2500
-bossbar set combat-step2:knight value 2500
+bossbar set combat-step2:knight max 2400
+bossbar set combat-step2:knight value 2400
 bossbar set combat-step2:knight color red
 bossbar set combat-step2:knight visible false
 bossbar add combat-step2:balance "架势  Balance"

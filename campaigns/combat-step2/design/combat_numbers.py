@@ -14,7 +14,7 @@ SWITCHED = True
 BLOWS = {"A": {"first": {HEAVY: dict(wind=6, cut=2, rest=9, next=5, away=3)},
                "second": {HEAVY: dict(wind=5, cut=2, rest=10, next=4, away=4)}}}
 BLOW_COST = {"first": 18, "second": 16}        # stamina
-BLOW_DAMAGE = {"first": 6, "second": 7}
+BLOW_DAMAGE = {"first": 7, "second": 8}
 BLOW_TIPS = {"first": 10, "second": 11}        # how much of his balance it takes; he has 100
 BLOW_REACH = 3.0           # how far the blade reaches from you
 BLOW_WIDE = 100            # degrees, half to each side of where you look
@@ -25,8 +25,8 @@ BLOW_STOP = 2              # ticks your blade stands still when it lands
 REMEMBERED = 6             # a click or a roll pressed this long before you are free is kept, and happens when you are
 
 # --- your heavy blow: sprint key + attack
-BIG = dict(wind=14, cut=3, rest=16, next=6, away=7, cost=32, damage=13, tips=38,
-           wide=60, reach=3.4, slant=52, high=1.25, stop=4,
+BIG = dict(wind=14, cut=3, rest=16, next=6, away=7, cost=32, damage=16, tips=38,
+           wide=70, reach=3.4, slant=40, high=1.0, stop=4,
            slow=0.45,              # the share of your speed you have while you raise it
            hard=(6, 16),           # from tick to tick his quick blows wound you and do not stop it; his heavy ones do
            lunge_at=10, lunge=(0.85, 0.06),   # with forward held: you are thrown after it so fast, along and up, at this tick
@@ -68,7 +68,7 @@ SHIELD_SPEED = 0.5         # the share of your speed you have behind it; the gam
 
 # --- the flask
 SIPS = 5                   # full again when you rest or fall
-SIP_HEALS = 8
+SIP_HEALS = 10
 SIP_TIME = 1.4             # seconds
 
 # --- the player

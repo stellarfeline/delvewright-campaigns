@@ -22,7 +22,7 @@ class Bridge:
     @staticmethod
     def before(name, tires):
         cost = K.GUARD_COST.get(name)
-        return ["execute if score %s matches 1 run return run %s" % (S("safe"), call("dodged")), "scoreboard players set #tired kd 0",
+        return ["execute if score %s matches 1 run return run %s" % (S("safe"), call("dodged")), ["tag @s add kd_ghosted"] if name == "charge" else [], "scoreboard players set #tired kd 0",
                 ["execute %s if score %s matches ..%d run scoreboard players set #tired kd 1" % (FIGHTER, S("stam"), cost)] if cost else [],
                 ["execute %s run scoreboard players operation #tired kd = @s kd_tired" % PLAIN] if tires else []]
 

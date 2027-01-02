@@ -15,5 +15,5 @@ execute if score #wound kd matches 1.. run function {{own:knight/wounded}}
 execute if score #tip kd matches 1.. run function {{own:knight/balance/tipped}}
 scoreboard players remove #sure kd 1
 scoreboard players add #bal_t kd 1
-execute if score #bal kd matches 1.. if score #bal_t kd matches 50.. run scoreboard players remove #bal kd 1
+execute if score #bal kd matches 1.. if score #bal_t kd matches 120.. run scoreboard players remove #bal kd 1
 execute if score #open kd matches 0 store result bossbar combat-step2:balance value run scoreboard players get #bal kd

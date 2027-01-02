@@ -54,6 +54,11 @@ execute if score #t kd matches 32 run execute at @e[type=minecraft:marker,tag=kd
 execute if score #t kd matches 33 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/whirl_33}}
 execute if score #t kd matches 34 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/whirl_34}}
 execute if score #t kd matches 35 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/whirl_35}}
+execute if score #t kd matches 36 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/whirl_36}}
+execute if score #t kd matches 37 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/whirl_37}}
+execute if score #t kd matches 38 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/whirl_38}}
+execute if score #t kd matches 39 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/whirl_39}}
+execute if score #t kd matches 40 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/whirl_40}}
 execute if score #t kd matches 10 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/whirl_10}}
 execute if score #t kd matches 11 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/whirl_11}}
 execute if score #t kd matches 12 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/whirl_12}}
@@ -61,6 +66,6 @@ execute if score #t kd matches 13 run execute at @e[type=minecraft:marker,tag=kd
 execute if score #t kd matches 14 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] as @a[tag=kd_live,tag=!kd_hit,distance=..9] run function {{own:knight/hurt/whirl_14}}
 execute if score #t kd matches 15 run scoreboard players set #from kd 2
 execute if score #t kd matches 15 run execute if score #more kd matches 1.. at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] if entity @a[tag=kd_prey,limit=1,distance=..4.6] run return run function {{own:knight/light/foot_next}}
-execute if score #links kd matches 0 if score #t kd matches 23 run return run function {{own:knight/go/walk}}
-execute if score #t kd matches 35 run function {{own:knight/go/walk}}
+execute if score #links kd matches 0 if score #t kd matches 27 run return run function {{own:knight/go/walk}}
+execute if score #t kd matches 40 run function {{own:knight/go/walk}}
 execute if score #links kd matches 1.. if score #t kd matches 16 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run playsound minecraft:item.armor.equip_netherite hostile @a ~ ~1 ~ 1.3 0.6

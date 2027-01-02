@@ -1,4 +1,4 @@
-tp @e[type=minecraft:armor_stand,tag=kd_rider,limit=1,sort=arbitrary] ^ ^-0.05 ^0 ~ 0
-data modify entity @e[type=minecraft:armor_stand,tag=kd_rider,limit=1,sort=arbitrary] Pose set value {Head:[24f,0f,0f],Body:[0f,0f,0f],RightArm:[-45f,20f,0f],LeftArm:[-60f,-15f,0f],RightLeg:[18f,0f,4f],LeftLeg:[-18f,0f,-4f]}
-rotate @e[type=minecraft:item_display,tag=kd_weapon,limit=1,sort=arbitrary] ~ 0
-data modify entity @e[type=minecraft:item_display,tag=kd_weapon,limit=1,sort=arbitrary] transformation set value {translation:[-0.6784f,1.1262f,1.1639f],left_rotation:[-0.3601f,0.6633f,0.313f,-0.5766f],scale:[3.8184f,3.8184f,3.0547f],right_rotation:[0f,0f,0f,1f]}
+tp @e[type=minecraft:armor_stand,tag=kd_rider,limit=1,sort=arbitrary] ^ ^-0.05 ^0 ~1.0481 0
+data modify entity @e[type=minecraft:armor_stand,tag=kd_rider,limit=1,sort=arbitrary] Pose set value {Head:[23.5808f,0f,0f],Body:[0f,0f,0f],RightArm:[-45.4658f,20.9316f,0f],LeftArm:[-60f,-15f,0f],RightLeg:[18.1863f,0f,4f],LeftLeg:[-18.1863f,0f,-4f]}
+rotate @e[type=minecraft:item_display,tag=kd_weapon,limit=1,sort=arbitrary] ~1.0481 0
+data modify entity @e[type=minecraft:item_display,tag=kd_weapon,limit=1,sort=arbitrary] transformation set value {translation:[-0.7057f,1.1339f,1.1508f],left_rotation:[-0.3641f,0.6719f,0.3073f,-0.567f],scale:[3.8184f,3.8184f,3.0547f],right_rotation:[0f,0f,0f,1f]}

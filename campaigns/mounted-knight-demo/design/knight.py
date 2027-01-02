@@ -721,7 +721,7 @@ def balance():
             ("reel", carry, pose((70, 30), (60, 20), left=(-50, 50), head=(-30, 10), lift=UP + 0.05, ahead=-0.25),
              pose((30, -78), (40, -14), left=(-5, -80), head=(52, 0), lift=UP - 0.06, ahead=0.12), "ride"),
             ("foot_reel", guard, pose((80, 30), (70, 20), left=(-60, 40), head=(-28, 0), lift=0.0, legs=(-20, 8, 24, -8), ahead=-0.25, grip=N.FOOT_GRIP),
-             pose((30, -74), (50, -3), left=(-5, -80), head=(50, 0), legs=(72, 6, 72, -6), lift=-0.72 * N.RIDER_SIZE + 0.2, grip=N.FOOT_GRIP), "walk")):
+             pose((30, -74), (50, 7), left=(-5, -80), head=(50, 0), legs=(72, 6, 72, -6), lift=-0.72 * N.RIDER_SIZE + 0.2, grip=N.FOOT_GRIP), "walk")):
         keys = [(0, rest, "lin"), (4, struck, "out"), (11, sway(hung, 10), "in")] + [(t, sway(hung, 16 * (-1) ** i), "soft") for i, t in enumerate(range(19, T, 9))] + [(T, hung, "soft"), (whole, rest, "soft")]
         state(name, at_t((1, 6), go(-0.06)), poses(name, keys, 1, whole),
               # three sparks go round over his head for as long as he is open

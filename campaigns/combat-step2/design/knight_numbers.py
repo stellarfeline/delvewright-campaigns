@@ -16,8 +16,8 @@ LONG_GONE = 500            # everybody has been out of his reach for this long: 
 FALLEN_TIME = 20           # everybody in the fight has fallen: he is whole again this soon
 
 # --- his body
-HEALTH = 250               # the whole of it; an iron sword's full blow takes 6
-UNHORSED_AT = 125          # he is thrown when he has this much left
+HEALTH = 240               # the whole of it; an iron sword's full blow takes 6
+UNHORSED_AT = 120          # he is thrown when he has this much left
 HORSE_SIZE = 1.3           # against an ordinary horse
 RIDER_SIZE = 1.3           # against an ordinary armour stand, which is a player's height
 WEAPON_LENGTH = 5.4        # butt to point
@@ -28,7 +28,7 @@ BLADE_THICK = 0.3          # how near the drawn weapon must pass to touch a play
 
 # --- his balance: your blows fill a gauge (the yellow bar); full, he is open. How much each of yours fills is in `combat_numbers.py`
 BALANCE = 100              # the whole of it
-BALANCE_WAIT = 50          # so long after the last blow on him it begins to empty
+BALANCE_WAIT = 120         # so long after the last blow on him it begins to empty
 BALANCE_BACK = 1           # a tick
 OPEN_TIME = 54             # how long he is open: hanging in the saddle, or on one knee
 OPEN_RISE = 12             # and then needs to be himself again
@@ -63,7 +63,7 @@ CHARGE_STEER = 0.6         # in the run he still bends toward you by this many d
 CHARGE_FIXED = 16          # until he is this near; from there the line is straight
 CHARGE_SPEED = 0.85        # of the run
 CHARGE_PAST = 8            # how far he runs on past where you stood
-CHARGE_DAMAGE = 20         # his own lance or his horse, once a charge
+CHARGE_DAMAGE = 17         # his own lance or his horse, once a charge
 GHOSTS = 2                 # phantoms on each side of him
 GHOST_APART = 3.0          # from him to the first, and from each to the next
 GHOST_BEHIND = 2.2         # each rides this much farther back than the one inside it
@@ -106,8 +106,8 @@ CHAIN_HOLDS = 22           # of a hundred light blows, how many are held back a 
 CHAIN_HOLD = 6             # that moment
 CHAIN_NEAR = 4.6           # the next of a chain comes only if you are still this near
 MIX_LINK = {"cut": 66, "other": 34}   # within a chain: a cut, or what answers the side you stand on (butt, shoulder, kick)
-LIGHT_REST = 11            # what he needs after one light blow
-CHAIN_REST = 23            # what he needs after a chain: your opening
+LIGHT_REST = 15            # what he needs after one light blow
+CHAIN_REST = 28            # what he needs after a chain: your opening
 
 # --- the two long blows from the saddle: ONE wind-up, two endings
 WIND = 16                  # the wind-up both share; 16 is 0.8 s
@@ -173,8 +173,8 @@ BASH_WIND = 7              # he draws his shoulder back,
 BASH_TIME = 4              # and throws it at you
 BASH_SPEED = 0.36          # blocks a tick
 BASH_DAMAGE = 7
-FOOT_LIGHT_REST = 10       # what he needs after one light blow
-FOOT_CHAIN_REST = 22       # what he needs after a chain of them: your opening
+FOOT_LIGHT_REST = 14       # what he needs after one light blow
+FOOT_CHAIN_REST = 27       # what he needs after a chain of them: your opening
 FOOT_WIND = 15             # the opening his long standing blows share; 0.75 s
 FOOT_TURN = 9              # degrees a tick he follows you with while he winds up
 FOOT_LOCK = 3              # this long before a blow falls he stops following you
