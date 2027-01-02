@@ -1,11 +1,13 @@
 // Each of his attacks, one at a time, against one answer: node drill.mjs PORT RCON none 0 [delay=ms] what=roll|shield|stand|back attacks=cut,... ways=left,right,back,forward at=-4,-2,0 tries=1 dist=3
 // `at`: the tick, before the first tick at which he can touch, in which the key reaches the server. The knight is set down `dist` away, looking at the player, and told to begin.
+import { createRequire } from 'module'
 import fs from 'fs'
-import { bot, R, me, sc, roll, shield, K, key, keys, walk, sleep, face, findRider, stop } from './bot.mjs'
+import { bot, R, me, sc, roll, shield, K, key, keys, walk, sleep, findRider, stop } from './bot.mjs'
 const O = Object.assign({ what: 'roll', attacks: '', ways: 'left,right,back,forward', at: '2', tries: 1, dist: '', delay: 0 }, Object.fromEntries(process.argv.slice(6).map(x => x.split('='))))
 const { states, signs } = JSON.parse(fs.readFileSync(new URL('./signs.json', import.meta.url))), D = +O.delay, NS = 'combat-step2', now = () => performance.now()
-const ROOT = '@e[type=minecraft:marker,tag=kd_root,limit=1]', FOOT = ['foot_cut', 'foot_backcut', 'whirl', 'bash', 'chain', 'heavy', 'leap']
+const SPOT = '237.5 64 170.5', ROOT = '@e[type=minecraft:marker,tag=kd_root,limit=1]', FOOT = ['foot_cut', 'foot_backcut', 'whirl', 'bash', 'chain', 'heavy', 'leap']
 const AWAY = { kick: [2.6, 180], butt: [2.4, 110], shoulder: [2, 95], charge_wind: [20, 0], cut: [3, 35], backcut: [3, 0], sweep: [3.2, 35], cleave: [3.2, 35], back: [3, 35], rear: [3.5, 0], leap: [7, 0] }
+const require = createRequire('/app/'), { Vec3 } = require('vec3'), face = () => bot.lookAt(new Vec3(...SPOT.split(' ').map(Number)).offset(0, 1.5, 0), true)     // he is set down here, and his rider's body is not there yet
 const num = (w, o = 'kd') => R.num(w, o)
 await R.cmd('gamerule minecraft:immediate_respawn true'); await findRider()
 const hits = async () => { let n = 0; for (const k of (await R.cmd('scoreboard players list')).match(/#hit_\w+/g) ?? []) n += await num(k); return n }
@@ -31,7 +33,6 @@ async function one (attack, way, at) {
   const c = [await hits(), await helds(), await sc('dodged') || 0]; stop(); shield(false)
   return c.map((x, i) => x - b[i])
 }
-const SPOT = '237.5 64 170'
 await R.cmd(`tp ${me} 237.5 64 160`); await sleep(1500)
 for (const attack of O.attacks.split(',')) for (const at of O.at.split(',').map(Number)) { const row = []; for (const way of O.what === 'roll' ? O.ways.split(',') : ['-']) { const s = [0, 0, 0, 0]; for (let i = 0; i < +O.tries; i++) { const [h, s2, dd] = await one(attack, way, at); if (h) s[0]++; else if (s2) s[1]++; else if (dd) s[2]++; else s[3]++ } row.push(`${way}: hit ${s[0]} held ${s[1]} dodged ${s[2]} missed ${s[3]}`) } console.log('CHK', attack, 'at', at, row.join(' | ')) }
 process.exit(0)
