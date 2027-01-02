@@ -5,7 +5,7 @@
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 "${KNIGHT_DELVEC:-delvec}" "$@"
-[ "${1:-}" = build ] || exit 0
+case " $* " in *" build "*) ;; *) exit 0;; esac
 out=
 while [ $# -gt 0 ]; do
   case "$1" in
