@@ -1,0 +1,12 @@
+execute positioned ^-1.0048 ^2.4504 ^-1.1451 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-1.1277 ^2.3675 ^-1.1232 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-1.2718 ^2.5756 ^-1.6002 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-1.3076 ^2.2381 ^-1.0558 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-1.5535 ^2.3954 ^-1.51 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-1.7995 ^2.5528 ^-1.9642 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-1.5171 ^2.0624 ^-0.908 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-1.8848 ^2.151 ^-1.2934 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-2.2525 ^2.2396 ^-1.6788 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-2.6202 ^2.3283 ^-2.0642 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-2.9879 ^2.4169 ^-2.4496 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}
+execute positioned ^-3.3556 ^2.5055 ^-2.835 positioned ~-0.3 ~-0.3 ~-0.3 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/slash}}

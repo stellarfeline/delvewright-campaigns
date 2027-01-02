@@ -1,0 +1,5 @@
+scoreboard players operation @s cs_mode_shown = #mode cs
+execute if score #mode cs matches 0 run item modify entity @s hotbar.0 {"function":"minecraft:set_components","components":{"minecraft:swing_animation":{"type":"whack","duration":24},"minecraft:piercing_weapon":{"deals_knockback":false,"sound":"minecraft:entity.player.attack.nodamage"}}}
+execute if score #mode cs matches 1 run item modify entity @s hotbar.0 {"function":"minecraft:set_components","components":{"minecraft:swing_animation":{"type":"none","duration":6},"minecraft:piercing_weapon":{"deals_knockback":false,"sound":"minecraft:block.dispenser.fail"}}}
+execute if score #mode cs matches 2 run item modify entity @s hotbar.0 {"function":"minecraft:set_components","components":{"minecraft:swing_animation":{"type":"none","duration":6},"minecraft:piercing_weapon":{"deals_knockback":false}}}
+execute if score #mode cs matches 3 run item modify entity @s hotbar.0 {"function":"minecraft:set_components","components":{"minecraft:swing_animation":{"type":"whack","duration":1},"minecraft:piercing_weapon":{"deals_knockback":false}}}

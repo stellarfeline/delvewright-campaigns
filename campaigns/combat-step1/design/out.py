@@ -3,8 +3,8 @@ import json
 import os
 import shutil
 
-NAME = "combat-step1"
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from place import NAME, ROOT
+
 FILES = {}
 ONE = ",limit=1,sort=arbitrary]"
 

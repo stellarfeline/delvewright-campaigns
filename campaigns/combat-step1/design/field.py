@@ -6,12 +6,12 @@ import combat_numbers as N
 import look
 from fight import PLAYER, STEP, S
 
-from out import NAME, at_t, call, dump, f, flat, fn, say, sound, touch
+from out import FILES, NAME, at_t, call, dump, f, flat, fn, say, sound, touch
 
 CAMP = "{{pos:anchor/node-camp}}"
 POST, DUMMY, STEPS = (-8, 24), (6, 20), (17, 18)   # from the middle of the camp: to the left as one looks onto the field, and ahead
 E = {"post": "@e[type=minecraft:marker,tag=cs_post,limit=1]", "aim": "@e[type=minecraft:marker,tag=cs_aim,limit=1]", "dummy": "@e[type=minecraft:marker,tag=cs_dummy,limit=1]"}
-NEAR = "@a[tag=cs_live,distance=..%s,limit=1,sort=nearest]" % f(N.POST_SEES)
+NEAR = "@a[tag=cs_live,distance=..%s,limit=1,sort=nearest]" % f(getattr(N, "POST_SEES", 0))
 
 
 def ease(u):
@@ -147,35 +147,48 @@ def camp():
        ["execute if score #pressed cs matches 0 anchored eyes positioned ^ ^ ^%s as @e[type=minecraft:interaction,tag=cs_choice,distance=..2.2] positioned ~-0.5 ~-0.5 ~-0.5 if entity @s[dx=0,dy=0,dz=0] run %s" % (f(0.4 * k), call("pointed")) for k in range(1, 11)], "tag @s remove cs_me")
     fn("pointed", "scoreboard players set #pressed cs 1", ["execute if entity @s[tag=%s] as @a[tag=cs_me,limit=1] run return run %s" % (tag, chosen) for tag, chosen in presses])
     # what a choice changes of the body at once: with the jump key as the roll's, the jump itself is taken away, and a whole block is a step
+    if "settled" in FILES:
+        return
     jump = "execute if score %s matches 0 run attribute @s minecraft:%s base set %s"
     fn("settled", "attribute @s minecraft:jump_strength base set 0.42", "attribute @s minecraft:step_height base set 0.6", "attribute @s minecraft:sneaking_speed base set 0.3",
        jump % (S("key"), "jump_strength", "0"), jump % (S("key"), "step_height", "1.05"), "execute if score %s matches 1 run attribute @s minecraft:sneaking_speed base set 1" % S("key"), "execute if score %s matches 3 run attribute @s minecraft:sneaking_speed base set 1" % S("key"),
        "attribute @s minecraft:movement_speed modifier remove %s:run" % NAME,
        "scoreboard players set %s 0" % S("say"), "scoreboard players set %s -1" % S("mode_shown"), "scoreboard players set %s 0" % S("lift"))
-    fn("status", "scoreboard players set %s 30" % S("say"),
+    "status" in FILES or fn("status", "scoreboard players set %s 30" % S("say"),
        ["execute if score %s matches %d run data modify storage %s:say %s set value %s" % (S(g), i, NAME, g, json.dumps(short, ensure_ascii=False)) for g in GROUPS for i, (_, short) in enumerate(GROUPS[g][1])],
-       "title @s actionbar [%s]" % ",{\"text\":\"  |  \",\"color\":\"dark_gray\"},".join('{"storage":"%s:say","nbt":"%s","color":"white"}' % (NAME, g) for g in ("blow", "weight", "key", "style", "far")))
+       "title @s actionbar [%s]" % ",{\"text\":\"  |  \",\"color\":\"dark_gray\"},".join('{"storage":"%s:say","nbt":"%s","color":"white"}' % (NAME, g) for g in GROUPS))
+
+
+def sword():
+    return ('minecraft:iron_sword[minecraft:custom_data={cs_sword:1b},minecraft:item_model="%s:blade",minecraft:custom_model_data={floats:[0f],flags:[%s]},minecraft:attack_range={max_reach:0f},minecraft:attribute_modifiers=[],minecraft:unbreakable={},'
+             'minecraft:enchantments={"%s:fight/click":1},minecraft:enchantment_glint_override=false,minecraft:tooltip_display={hide_tooltip:true},minecraft:custom_name={"text":"剑  Sword","italic":false},%s]') % (
+                 NAME, "true" if N.KEY_CUE else "false", NAME, "minecraft:swing_animation={type:\"whack\",duration:24},minecraft:piercing_weapon={deals_knockback:false}")
+
+
+def flask():
+    amplifier = round(math.log2(N.SIP_HEALS / 4))
+    return ('minecraft:potion[minecraft:custom_data={cs_flask:1b},minecraft:max_stack_size=%d,!minecraft:use_remainder,minecraft:consumable={consume_seconds:%sf,animation:"drink",has_consume_particles:false},minecraft:use_effects={speed_multiplier:0.35f},'
+             'minecraft:potion_contents={custom_color:14175532,custom_effects:[{id:"minecraft:instant_health",amplifier:%db,duration:1}]},minecraft:tooltip_display={hide_tooltip:true},minecraft:custom_name={"text":"药瓶  Flask","italic":false}]') % (N.SIPS, f(N.SIP_TIME), amplifier)
+
+
+def sip_swaps():
+    """While something keeps you from drinking, the flask in your hand is a flask to look at and no use."""
+    swap = lambda to, model: "item modify entity @s hotbar.1 [{\"function\":\"minecraft:set_item\",\"item\":\"minecraft:%s\"},{\"function\":\"minecraft:set_components\",\"components\":{%s}}]" % (to, model)
+    fn("sip_stopped", "execute if items entity @s hotbar.1 minecraft:potion run " + swap("glass_bottle", '"minecraft:item_model":"minecraft:potion"'))
+    fn("sip_allowed", "execute if items entity @s hotbar.1 minecraft:glass_bottle run " + swap("potion", '"minecraft:item_model":"minecraft:potion"'))
 
 
 def outfit():
     """The sword and the flask, and the flask's filling."""
-    sword = ('minecraft:iron_sword[minecraft:custom_data={cs_sword:1b},minecraft:item_model="%s:blade",minecraft:custom_model_data={floats:[0f],flags:[%s]},minecraft:attack_range={max_reach:0f},minecraft:attribute_modifiers=[],minecraft:unbreakable={},'
-             'minecraft:enchantments={"%s:fight/click":1},minecraft:enchantment_glint_override=false,minecraft:tooltip_display={hide_tooltip:true},minecraft:custom_name={"text":"剑  Sword","italic":false},%s]') % (
-                 NAME, "true" if N.KEY_CUE else "false", NAME, "minecraft:swing_animation={type:\"whack\",duration:24},minecraft:piercing_weapon={deals_knockback:false}")
-    amplifier = round(math.log2(N.SIP_HEALS / 4))
-    flask = ('minecraft:potion[minecraft:custom_data={cs_flask:1b},minecraft:max_stack_size=%d,!minecraft:use_remainder,minecraft:consumable={consume_seconds:%sf,animation:"drink",has_consume_particles:false},minecraft:use_effects={speed_multiplier:0.35f},'
-             'minecraft:potion_contents={custom_color:14175532,custom_effects:[{id:"minecraft:instant_health",amplifier:%db,duration:1}]},minecraft:tooltip_display={hide_tooltip:true},minecraft:custom_name={"text":"药瓶  Flask","italic":false}]') % (N.SIPS, f(N.SIP_TIME), amplifier)
-    fill = fn("sips_full", "item replace entity @s hotbar.1 with %s %d" % (flask, N.SIPS), "scoreboard players set %s %d" % (S("sips"), N.SIPS), "scoreboard players set %s 0" % S("sips_t"))
-    fn("outfit", "clear @s", "item replace entity @s hotbar.0 with " + sword, fill, "scoreboard players set %s -1" % S("mode_shown"), "scoreboard players set %s -1" % S("frame_shown"))
+    fill = fn("sips_full", "item replace entity @s hotbar.1 with %s %d" % (flask(), N.SIPS), "scoreboard players set %s %d" % (S("sips"), N.SIPS), "scoreboard players set %s 0" % S("sips_t"))
+    fn("outfit", "clear @s", "item replace entity @s hotbar.0 with " + sword(), fill, "scoreboard players set %s -1" % S("mode_shown"), "scoreboard players set %s -1" % S("frame_shown"))
     fn("sips", "execute store result score #n cs if items entity @s hotbar.1 *[minecraft:custom_data~{cs_flask:1b}]",
        "execute unless score #n cs = %s run scoreboard players set %s 0" % (S("sips"), S("sips_t")), "scoreboard players operation %s = #n cs" % S("sips"),
        "execute if score %s matches ..%d run scoreboard players add %s 1" % (S("sips"), N.SIPS - 1, S("sips_t")),
        "execute if score %s matches %d.. if score %s matches 0 run %s" % (S("sips_t"), N.SIPS_BACK, S("act"), fill),
        "execute if score #second cs matches 0 positioned %s if entity @s[distance=..9] run %s" % (CAMP, fn("at_camp", "execute if score %s matches ..%d if score %s matches 0 run %s" % (S("sips"), N.SIPS - 1, S("act"), fill), "effect give @s minecraft:instant_health 1 1 true")),
        "execute if score #second cs matches 1 run clear @s minecraft:iron_sword[!minecraft:custom_data~{cs_sword:1b}]")
-    swap = lambda to, model: "item modify entity @s hotbar.1 [{\"function\":\"minecraft:set_item\",\"item\":\"minecraft:%s\"},{\"function\":\"minecraft:set_components\",\"components\":{%s}}]" % (to, model)
-    fn("sip_stopped", "execute if items entity @s hotbar.1 minecraft:potion run " + swap("glass_bottle", '"minecraft:item_model":"minecraft:potion"'))
-    fn("sip_allowed", "execute if items entity @s hotbar.1 minecraft:glass_bottle run " + swap("potion", '"minecraft:item_model":"minecraft:potion"'))
+    sip_swaps()
 
 
 # ---------------------------------------------------------------- the frame

@@ -1,0 +1,160 @@
+{
+  "campaign_id": "combat-step2",
+  "content": {
+    "boxes": [
+      {
+        "ceiling": {
+          "open": 12
+        },
+        "extent": [
+          220,
+          220
+        ],
+        "floor": {
+          "datum": "datum/grass"
+        },
+        "min": [
+          128,
+          128
+        ],
+        "node": "node/field"
+      },
+      {
+        "ceiling": {
+          "open": 12
+        },
+        "extent": [
+          9,
+          9
+        ],
+        "floor": {
+          "datum": "datum/grass"
+        },
+        "node": "node/camp"
+      },
+      {
+        "ceiling": {
+          "open": 12
+        },
+        "extent": [
+          5,
+          5
+        ],
+        "floor": {
+          "datum": "datum/grass"
+        },
+        "node": "node/fire"
+      },
+      {
+        "ceiling": {
+          "open": 12
+        },
+        "extent": [
+          5,
+          5
+        ],
+        "floor": {
+          "datum": "datum/grass"
+        },
+        "node": "node/bell"
+      }
+    ],
+    "datums": [
+      {
+        "id": "datum/grass",
+        "note": "What everybody stands on.",
+        "y": 64
+      }
+    ],
+    "fill": {
+      "below": "minecraft:dirt",
+      "kind": "open",
+      "strata": [
+        {
+          "below": "minecraft:dirt",
+          "surface": "minecraft:coarse_dirt",
+          "when": {
+            "patch": {
+              "min": 700,
+              "salt": 3,
+              "scale": 6
+            }
+          }
+        },
+        {
+          "below": "minecraft:dirt",
+          "surface": "minecraft:moss_block",
+          "when": {
+            "patch": {
+              "min": 690,
+              "salt": 8,
+              "scale": 9
+            }
+          }
+        }
+      ],
+      "surface": "minecraft:grass_block",
+      "terrain": {
+        "datum": "datum/grass",
+        "kind": "flat"
+      }
+    },
+    "identities": [
+      {
+        "cmp": "eq",
+        "fact": "fact/across",
+        "measure": {
+          "axis": "x",
+          "of": "region-extent"
+        }
+      }
+    ],
+    "lighting": {
+      "fixture": "torch",
+      "min_light": 1
+    },
+    "region": {
+      "extent": [
+        476,
+        40,
+        486
+      ],
+      "min": [
+        0,
+        60,
+        0
+      ]
+    },
+    "seams": [
+      {
+        "at": 0,
+        "contact": {},
+        "edge": "edge/onto-the-field",
+        "face": "south",
+        "form": "open grass",
+        "meets": 105
+      },
+      {
+        "at": 2,
+        "contact": {},
+        "edge": "edge/to-the-fire",
+        "face": "west",
+        "form": "open grass",
+        "meets": 0
+      },
+      {
+        "at": 2,
+        "contact": {},
+        "edge": "edge/to-the-bell",
+        "face": "east",
+        "form": "open grass",
+        "meets": 0
+      }
+    ],
+    "sightlines": [],
+    "views": [],
+    "volumes": []
+  },
+  "dsl_version": "0.96.0",
+  "stage": "site-plan"
+}

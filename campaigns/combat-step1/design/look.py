@@ -10,7 +10,7 @@ import struct
 import zlib
 
 import combat_numbers as N
-from moves import ACTIONS, last
+from moves import ACTIONS, WEIGHTS, last
 from out import NAME, ROOT, call, f, fn
 
 ARM = (0.56, -0.52, -0.72)
@@ -52,6 +52,10 @@ POSES = {
                "falling": ((-0.14, -0.32, -0.88), (-0.62, 0.20, -0.80), (0.3, 0.95, 0.1)),
                "across": ((0.22, -0.40, -0.92), (0.30, 0.02, -0.95), (0.15, 1, 0)),
                "done": ((0.62, -0.48, -0.80), (0.97, -0.08, -0.40), (0.1, 1, 0))},            # out to the right
+    "big": {"raised": ((0.34, -0.06, -0.72), (0.22, 0.80, 0.55), (-1, 0.1, 0.2)),           # high over the head, the point behind it
+            "falling": ((0.28, -0.14, -0.86), (0.10, 0.62, -0.78), (-1, 0.1, 0)),
+            "across": ((0.10, -0.36, -0.98), (-0.08, -0.12, -1.0), (-1, 0.1, 0)),
+            "done": ((-0.04, -0.66, -0.86), (-0.28, -0.62, -0.72), (-1, 0.2, 0.2))},        # down in the ground before you
 }
 TUCK = ((0.42, -0.62, -0.60), (-0.85, 0.45, -0.1), (0, 0.3, 1))
 REEL = ((0.66, -0.72, -0.70), (0.55, 0.45, -0.60), (-1, 0, 0.3))
@@ -73,6 +77,11 @@ def frame(pose):
 def swing_length(a):
     """How long the client draws the arm's swing for: twice the time to where the next blow may begin, since a click starts the swing anew only past its middle."""
     return 2 * next(c["from"] for c in a["cancels"] if c["into"] == "blow")
+
+
+def swung(a):
+    """How long the arm's swing that the client began is: it is the light blow's, whatever the blow turns out to be, since the client swings before anybody is asked."""
+    return swing_length(a if a["chain"] != "big" else next(x for x in ACTIONS.values() if x.get("chain") == "first"))
 
 
 def turned(axis, degrees, v):
@@ -109,7 +118,7 @@ def track(a, own=False):
             p, S, over = POSES[a["chain"]], a["startup"], a["startup"] + 3
             if t < S:
                 u = (t + 1) / S
-                start = REST if a["chain"] == "first" else between(REST, POSES["first"]["done"], 0.6)
+                start = REST if a["chain"] != "second" else between(REST, POSES["first"]["done"], 0.6)
                 pose = between(start, p["raised"], min(1, 1.5 * u))
             elif t < over:
                 pose = (p["falling"], p["across"], p["done"])[t - S]
@@ -118,9 +127,9 @@ def track(a, own=False):
             else:
                 pose = None
             if own and pose:
-                pose = under_swing(pose, (t + SEEN) / swing_length(a))
+                pose = under_swing(pose, (t + SEEN) / swung(a))
             if pose is None:
-                held = under_swing(p["done"], (over + 2 + SEEN) / swing_length(a)) if own else p["done"]
+                held = under_swing(p["done"], (over + 2 + SEEN) / swung(a)) if own else p["done"]
                 u = (t - over - 2) / max(1, end - over - 2)
                 pose = between(held, REST, u * u * (3 - 2 * u))
         k = frame(pose)
@@ -139,7 +148,7 @@ def arc(a):
     turn = [0, 0, math.sin(lean / 2), math.cos(lean / 2)]
     size = 2 * s["reach"]
     return fn("arc/" + a["name"], "execute positioned ~ ~%s ~ run summon minecraft:item_display ~ ~ ~ {Tags:[\"cs_arc\",\"cs_new\"],item:{id:\"minecraft:paper\",count:1,components:{\"minecraft:item_model\":\"%s:arc_%s_0\"}},item_display:\"none\",brightness:{sky:15,block:15},"
-              "transformation:{translation:[0f,0f,0f],left_rotation:[%s],scale:[%sf,%sf,%sf],right_rotation:[0f,0f,0f,1f]}}" % (f(s["high"]), NAME, s["from"], ",".join(f(c) + "f" for c in turn), f(size), f(size), f(size)),
+              "transformation:{translation:[0f,0f,0f],left_rotation:[%s],scale:[%sf,%sf,%sf],right_rotation:[0f,0f,0f,1f]}}" % (f(s["high"]), NAME, s.get("picture", s["from"]), ",".join(f(c) + "f" for c in turn), f(size), f(size), f(size)),
               "rotate @e[type=minecraft:item_display,tag=cs_new,limit=1] ~ ~", "scoreboard players set @e[type=minecraft:item_display,tag=cs_new] cs 0", "tag @e[tag=cs_new] remove cs_new")
 
 
@@ -148,24 +157,26 @@ def arcs():
     me = "@e[type=minecraft:item_display,tag=cs_arc%s]"
     return fn("arcs", "scoreboard players add %s cs 1" % (me % ""),
               ["execute as %s if items entity @s contents *[minecraft:item_model=\"%s:arc_%s_%d\"] run data modify entity @s item.components.\"minecraft:item_model\" set value \"%s:arc_%s_%d\"" % (
-                  me % ",scores={cs=%d}" % (i + 1), NAME, side, i, NAME, side, i + 1) for side in ("right", "left") for i in range(3)], "kill " + me % ",scores={cs=5..}")
+                  me % ",scores={cs=%d}" % (i + 1), NAME, side, i, NAME, side, i + 1) for side in ARCS for i in range(3)], "kill " + me % ",scores={cs=5..}")
 
 
 MODES = []
+ARCS = ("right", "left") + (("big",) if hasattr(N, "BIG") else ())
 
 
 def hand(S):
     """The stack in the first slot is given the number of its picture, and what the client does by itself on a click: the swing's length and its first sound."""
-    for way in "abc":
-        for weight in ("heavy", "light"):
+    for way in map(str.lower, N.BLOWS):
+        for weight in WEIGHTS:
             MODES.append({"swing": swing_length(ACTIONS["blow_first_%s_%s" % (way, weight)]), "type": "whack", "sound": "minecraft:entity.player.attack.nodamage" if way != "b" else None})
+    n = len(MODES)
     MODES.append({"swing": 6, "type": "none", "sound": "minecraft:block.dispenser.fail"})     # nothing left to strike with
     MODES.append({"swing": 6, "type": "none", "sound": None})                                 # beside yourself
     MODES.append({"swing": 1, "type": "whack", "sound": None})                                # a blow the client did not begin with a swing of its own: the pictures alone carry it
     return fn("hand",
               "scoreboard players operation #mode cs = %s" % S("blow"), "scoreboard players operation #mode cs += #mode cs", "scoreboard players operation #mode cs += %s" % S("weight"),
-              "execute if score %s matches 0 if score %s matches ..0 run scoreboard players set #mode cs 6" % (S("act"), S("stam")), "execute if score %s matches 3 run scoreboard players set #mode cs 7" % S("kind"),
-              "execute if score %s matches 1 if score %s matches 0 run scoreboard players set #mode cs 8" % (S("kind"), S("own")),
+              "execute if score %s matches 0 if score %s matches ..0 run scoreboard players set #mode cs %d" % (S("act"), S("stam"), n), "execute if score %s matches 3 run scoreboard players set #mode cs %d" % (S("kind"), n + 1),
+              "execute if score %s matches 1 if score %s matches 0 run scoreboard players set #mode cs %d" % (S("kind"), S("own"), n + 2),
               "execute unless score #mode cs = %s run %s" % (S("mode_shown"), fn("hand_mode", "scoreboard players operation %s = #mode cs" % S("mode_shown"),
                   ["execute if score #mode cs matches %d run item modify entity @s hotbar.0 {\"function\":\"minecraft:set_components\",\"components\":{%s}}" % (i, components(m)) for i, m in enumerate(MODES)])),
               "execute unless score %s = %s run %s" % (S("frame"), S("frame_shown"), fn("hand_frame", "scoreboard players operation %s = %s" % (S("frame_shown"), S("frame")),
@@ -188,12 +199,12 @@ def png(wide, high, colour):
 
 def crescent(step, side, size=64):
     """Seen from above, ahead is up. The cut runs from its first side to the other: in the first picture it is half way, then whole, then it fades from its beginning."""
-    half = N.BLOW_WIDE / 2
+    half = (N.BIG["wide"] if side == "big" else N.BLOW_WIDE) / 2
 
     def colour(px, py):
         x, y = (px + 0.5) / size * 2 - 1, 1 - (py + 0.5) / size * 2
         r, a = math.hypot(x, y), math.degrees(math.atan2(x, y))
-        u = ((half - a) if side == "right" else (half + a)) / (2 * half)   # 0 where the cut begins, 1 where it ends
+        u = ((half + a) if side == "left" else (half - a)) / (2 * half)   # 0 where the cut begins, 1 where it ends
         if not 0 <= u <= 1:
             return 0, 0, 0, 0
         inner = 1 - 0.55 * math.sin(math.pi * u) - 0.08
@@ -206,7 +217,7 @@ def crescent(step, side, size=64):
             return 0, 0, 0, 0
         body = (u - tail) / max(0.01, head - tail)
         v = edge ** 1.1 * (0.35 + 0.65 * body) * (1, 1, 0.7, 0.4)[step]
-        return 235, 245, 255, int(235 * v)
+        return (255, 226, 150, int(250 * min(1, 1.25 * v))) if side == "big" else (235, 245, 255, int(235 * v))
     return png(size, size, colour)
 
 
@@ -227,7 +238,7 @@ def pack():
             "on_true": {"type": "minecraft:condition", "property": "minecraft:keybind_down", "keybind": "key.jump", "on_true": model(tuck), "on_false": model(0)}}
     put("items/blade.json", {"hand_animation_on_swap": False, "model": {"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": 0, "fallback": rest,
                                                                        "entries": [{"threshold": i, "model": model(i)} for i in range(1, len(FRAMES))]}})
-    for side in ("right", "left"):
+    for side in ARCS:
         for step in range(4):
             name = "arc_%s_%d" % (side, step)
             put("textures/item/%s.png" % name, crescent(step, side))

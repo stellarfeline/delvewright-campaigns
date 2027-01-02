@@ -1,0 +1,12 @@
+execute positioned ^-0.45 ^0.5 ^0.4 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^-0.45 ^1.3 ^0.4 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^0 ^0.5 ^0.4 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^0 ^1.3 ^0.4 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^0.45 ^0.5 ^0.4 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^0.45 ^1.3 ^0.4 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^-0.45 ^0.5 ^0.95 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^-0.45 ^1.3 ^0.95 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^0 ^0.5 ^0.95 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^0 ^1.3 ^0.95 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^0.45 ^0.5 ^0.95 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}
+execute positioned ^0.45 ^1.3 ^0.95 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/bash}}

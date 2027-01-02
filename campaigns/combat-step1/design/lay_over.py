@@ -11,8 +11,10 @@ import re
 import sys
 import zipfile
 
-from documents import CAMPED
+import documents
 from out import NAME, ROOT
+
+PLACES = getattr(documents, "PLACES", (("fight", (documents.CAMPED,)),))     # which of the two small functions tells where which anchors came to lie
 
 
 def walk(top):
@@ -24,13 +26,17 @@ def walk(top):
 
 def main(out):
     data = os.path.join(out, "datapack", "data")
-    with open(os.path.join(data, NAME, "function", "fight", "places.mcfunction")) as h:
-        found = re.findall(r"positioned (-?\S+ -?\S+ -?\S+) run", h.read())
-    assert len(found) == 1, found
+    places = {}
+    for folder, anchors in PLACES:
+        with open(os.path.join(data, NAME, "function", folder, "places.mcfunction")) as h:
+            found = re.findall(r"positioned (-?\S+ -?\S+ -?\S+) run", h.read())
+        assert len(found) == len(anchors), found
+        places.update(zip(anchors, found))
     laid = {}
     for path, name in walk(os.path.join(ROOT, "beyond")):
         with open(path) as h:
-            text = h.read().replace("{{pos:%s}}" % CAMPED, found[0])
+            text = re.sub(r"\{\{pos:([^}]+)\}\}", lambda m: places[m[1]], h.read())
+        text = re.sub(r"\{\{own:([^}]+)\}\}", lambda m: NAME + ":" + m[1], text)
         assert "{{" not in text, path
         to = os.path.join(data, name[2:] if name.startswith("@" + os.sep) else os.path.join(NAME, name))   # `@` holds what goes into the game's own namespace
         os.makedirs(os.path.dirname(to), exist_ok=True)
@@ -38,7 +44,7 @@ def main(out):
             h.write(text)
         laid[os.path.relpath(to, out)] = hashlib.sha256(text.encode()).hexdigest()
 
-    zipped, held = os.path.join(out, "resourcepack.zip"), {"pack.mcmeta": b'{"pack":{"description":"One Blow, One Roll","min_format":75,"max_format":75}}\n'}
+    zipped, held = os.path.join(out, "resourcepack.zip"), {"pack.mcmeta": b'{"pack":{"description":"%s","min_format":75,"max_format":75}}\n' % getattr(documents, "TITLE", "One Blow, One Roll").encode()}
     if os.path.exists(zipped):
         with zipfile.ZipFile(zipped) as z:
             held = {n: z.read(n) for n in z.namelist()}

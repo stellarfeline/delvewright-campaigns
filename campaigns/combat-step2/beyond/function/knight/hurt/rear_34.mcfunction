@@ -1,0 +1,16 @@
+execute positioned ^-0.45 ^0.4 ^0.9 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^-0.45 ^1.3 ^0.9 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^0.45 ^0.4 ^0.9 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^0.45 ^1.3 ^0.9 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^-0.45 ^0.4 ^1.45 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^-0.45 ^1.3 ^1.45 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^0.45 ^0.4 ^1.45 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^0.45 ^1.3 ^1.45 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^-0.45 ^0.4 ^2 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^-0.45 ^1.3 ^2 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^0.45 ^0.4 ^2 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^0.45 ^1.3 ^2 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^-0.45 ^0.4 ^2.55 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^-0.45 ^1.3 ^2.55 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^0.45 ^0.4 ^2.55 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}
+execute positioned ^0.45 ^1.3 ^2.55 positioned ~-0.4 ~-0.4 ~-0.4 if entity @s[dx=0,dy=0,dz=0] positioned ~-0.2 ~-0.2 ~-0.2 if entity @s[dx=0,dy=0,dz=0] run return run function {{own:knight/blow/hooves}}

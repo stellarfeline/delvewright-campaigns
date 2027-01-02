@@ -22,6 +22,7 @@ SHIELD = {"block_delay_seconds": N.SHIELD_RAISE, "block_sound": "minecraft:item.
 TAKEN = [("minecraft:potion", "minecraft:glass_bottle", "minecraft:potion"), ("minecraft:bow", "minecraft:stick", "minecraft:bow"), ("minecraft:shield", "minecraft:bone", "minecraft:shield")]
 SLOTS = ["hotbar.%d" % i for i in range(9)] + ["weapon.offhand"]
 SLOWED = [("speed", "minecraft:movement_speed", N.STAGGER_SPEED - 1), ("swing", "minecraft:attack_speed", N.STAGGER_SWING - 1), ("harm", "minecraft:attack_damage", -1)]
+WITH = None   # what else a player is who fights him: a level with a fighter of its own puts the answers here (see `bridge.py` in combat-step2)
 
 
 def dump(path, value):
@@ -52,7 +53,8 @@ def write(fn, call, own, f):
     fn("throw",
        "execute store result score #give kd run attribute @s minecraft:knockback_resistance get 1000",
        "scoreboard players operation #give kd *= #-1 kd", "scoreboard players add #give kd 1000",
-       ["scoreboard players operation #%s kd *= #give kd" % k for k in ("along", "up")], ["scoreboard players operation #%s kd /= #1000 kd" % k for k in ("along", "up")],
+       ["scoreboard players operation #%s kd *= #give kd" % k for k in ("along", "up")], ["scoreboard players operation #%s kd /= #1000 kd" % k for k in ("along", "up")])
+    fn("throw", WITH.throw if WITH else [
        "execute at @s run tp %s ~ ~ ~" % PUSHED, at("o"),
        "execute positioned as @s rotated ~ 0 run tp %s ^ ^ ^1" % PUSHED, at("w"), less("w"),
        [x for i in (0, 2) for x in ("scoreboard players operation #w%d kd *= #along kd" % i, "scoreboard players operation #w%d kd /= #1000 kd" % i)],
@@ -68,7 +70,7 @@ def write(fn, call, own, f):
        "item modify entity @s saddle {\"function\":\"minecraft:set_enchantments\",\"enchantments\":{%s}}" % ",".join(
            "\"{{own:knight/%s}}\":{\"type\":\"minecraft:score\",\"target\":{\"type\":\"minecraft:fixed\",\"name\":\"#%s\"},\"score\":\"kd\"}" % (way, who)
            for way, who in (("left", "+x"), ("right", "-x"), ("up", "+y"), ("down", "-y"), ("ahead", "+z"), ("back", "-z"))),
-       "scoreboard players set @s kd_thrown 2")
+       "scoreboard players set @s kd_thrown 2"])
 
     # staggered: #stagger ticks
     fn("stagger",
@@ -94,9 +96,10 @@ def write(fn, call, own, f):
        "scoreboard players remove @a[scores={kd_drink=1..}] kd_drink 1", "scoreboard players remove @a[scores={kd_tired=1..}] kd_tired 1",
        "execute as @a[tag=!kd_met,gamemode=adventure] if items entity @s container.* minecraft:iron_sword run " + fn(
            "met", "tag @s add kd_met", "function {{own:knight/wear/%s}}" % N.WORN,
+           WITH.met if WITH else
            ["execute if items entity @s %s minecraft:shield run item modify entity @s %s {\"function\":\"minecraft:set_components\",\"components\":{\"minecraft:blocks_attacks\":%s}}" % (s, s, json.dumps(SHIELD)) for s in SLOTS],
-           "execute unless items entity @s weapon.offhand * if items entity @s hotbar.2 minecraft:shield run item replace entity @s weapon.offhand from entity @s hotbar.2",
-           "execute if items entity @s weapon.offhand minecraft:shield if items entity @s hotbar.2 minecraft:shield run item replace entity @s hotbar.2 with minecraft:air"),
+           [] if WITH else "execute unless items entity @s weapon.offhand * if items entity @s hotbar.2 minecraft:shield run item replace entity @s weapon.offhand from entity @s hotbar.2",
+           [] if WITH else "execute if items entity @s weapon.offhand minecraft:shield if items entity @s hotbar.2 minecraft:shield run item replace entity @s hotbar.2 with minecraft:air"),
        "execute as @a run attribute @s minecraft:movement_speed base set %s" % f(N.PLAYER_SPEED),
        "execute as @a run attribute @s minecraft:entity_interaction_range base set %s" % f(N.PLAYER_REACH))
 
@@ -109,24 +112,27 @@ def blow(fn, call, f, name, damage, kind, source, touched="kd_hit", push=None, q
     thrown = lambda share: ["scoreboard players set #along kd %d" % round(along * 1000 * share), "scoreboard players set #up kd %d" % round(up * 1000 * share),
                             facing + "run " + call("throw")]
     stag = N.STAGGER[push or name]
+    tires = kind == LIGHT and not quick
+    free = "execute unless score @s kd_stag matches ..-1 unless score @s kd_stag matches 1.. run "
     return fn("blow/" + name,
               "tag @s add " + touched,
-              "scoreboard players set @s kd_block 0", "scoreboard players operation #tired kd = @s kd_tired",
+              WITH.before(name, tires) if WITH else [],
+              "scoreboard players set @s kd_block 0", [] if WITH else "scoreboard players operation #tired kd = @s kd_tired",
               "%s run tp %s ~ ~-20 ~" % ("execute " + source, FIST),
               "item replace entity %s weapon.mainhand with %s" % (FIST, hand[HEAVY if kind == HEAVY else LIGHT]),
-              "execute if score @s kd_tired matches 1.. run item replace entity %s weapon.mainhand with %s" % (FIST, hand[HEAVY]) if kind == LIGHT and not quick else [],
+              "execute if score %s matches 1.. run item replace entity %s weapon.mainhand with %s" % ("#tired kd" if WITH else "@s kd_tired", FIST, hand[HEAVY]) if tires or WITH and kind == LIGHT else [],
               "execute store success score #through kd run damage @s %s %s by %s" % (f(damage), KIND[kind], FIST),
               "execute if score @s kd_block matches 1.. run return run " + fn(
                   "blow/%s_held" % name, "scoreboard players add #held_%s kd 1" % name,
                   [] if quick else "scoreboard players set @s kd_tired %d" % (N.SHIELD_TIRES if kind == LIGHT else 0),
-                  ["execute if score #tired kd matches 1.. run scoreboard players set #through kd 1", "execute if score #tired kd matches 1.. run scoreboard players set @s kd_tired 0"] if kind == LIGHT and not quick else [],
+                  ["execute if score #tired kd matches 1.. run scoreboard players set #through kd 1", "execute if score #tired kd matches 1.. run scoreboard players set @s kd_tired 0"] if tires or WITH and kind == LIGHT else [],
                   "execute at @s rotated ~ 0 run particle minecraft:crit ^ ^1.2 ^0.6 0.2 0.3 0.2 0.3 %d" % (12 if kind == HEAVY else 6),
-                  "scoreboard players set #stagger kd %d" % N.STAGGER_HELD, "execute if score #through kd matches 1 unless score @s kd_stag matches ..-1 unless score @s kd_stag matches 1.. run " + call("stagger"),
+                  "scoreboard players set #stagger kd %d" % N.STAGGER_HELD, WITH.held(name) if WITH else [], "execute if score #through kd matches 1 unless score @s kd_stag matches ..-1 unless score @s kd_stag matches 1.. run " + call("stagger"),
                   thrown(N.PUSH_HELD)),
               "execute if score #through kd matches 0 run return 0",
               "scoreboard players add #hit_%s kd 1" % name,
               "execute at @s run playsound minecraft:entity.player.attack.%s hostile @a ~ ~1 ~ 1 0.8" % ("crit" if stag >= 13 else "strong"),
               "execute at @s run particle minecraft:crit ~ ~0.8 ~ 0.3 0.3 0.3 0.4 %d" % damage,
               "execute if entity @s[nbt={Health:0f}] run return 0",
-              "scoreboard players set #stagger kd %d" % stag, "execute unless score @s kd_stag matches ..-1 unless score @s kd_stag matches 1.. run " + call("stagger"),
+              "scoreboard players set #stagger kd %d" % stag, free + (WITH.shaken(name, kind) if WITH else call("stagger")),
               thrown(1))

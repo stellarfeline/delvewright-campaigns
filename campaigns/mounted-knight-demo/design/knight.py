@@ -14,6 +14,8 @@ import knight_numbers as N
 from hits import FIST, HEAVY, LIGHT, UNDER
 from documents import ARENA, CAMP, CAMPED, FIELD, NAME, NOOK, ROOT
 
+WORDS = {"name": "The Mounted Knight", "down": "The knight is down. Rest at the fire and he rides again."}   # what a player reads of him
+
 OUT = os.path.join(ROOT, "beyond", "function", "knight")
 FILES = {}
 ONE = ",limit=1,sort=arbitrary]"
@@ -195,8 +197,9 @@ REACH = "minecraft:dust{color:[1.0,0.35,0.1],scale:1.6}"
 
 # ---------------------------------------------------------------- states
 
+BALANCE = getattr(N, "BALANCE", 0)     # without this number nothing of his balance is written
 STATES = ["patrol", "notice", "ride", "charge_wind", "charge_run", "charge_past", "wheel", "sweep", "cleave", "rear", "ride_off", "kick", "back",
-          "cut", "backcut", "butt", "shoulder", "thrown", "walk", "chain", "heavy", "leap", "foot_cut", "foot_backcut", "whirl", "bash", "dead"]
+          "cut", "backcut", "butt", "shoulder", "thrown", "walk", "chain", "heavy", "leap", "foot_cut", "foot_backcut", "whirl", "bash", *(["reel", "foot_reel"] if BALANCE else []), "dead"]
 NUM = {s: i for i, s in enumerate(STATES)}
 
 
@@ -707,6 +710,49 @@ def footed():
     return guard
 
 
+# ---------------------------------------------------------------- his balance
+
+def balance():
+    """Blows fill a gauge, and it empties by itself when he is left alone. Full, he is open for a while, mounted or on foot; after it nothing moves him for a time."""
+    carry, guard = pose((25, -40), (10, 78)), pose((30, -40), (-12, 28), legs=(14, 4, -14, -4), lift=0.0, grip=N.FOOT_GRIP, left=(-15, -30))
+    T, whole = N.OPEN_TIME, N.OPEN_TIME + N.OPEN_RISE
+    sway = lambda p, x: dict(p, head=(p["head"][0], x), twist=x * 0.25)
+    for name, rest, struck, hung, back in (
+            ("reel", carry, pose((70, 30), (60, 20), left=(-50, 50), head=(-30, 10), lift=UP + 0.05, ahead=-0.25),
+             pose((30, -78), (40, -14), left=(-5, -80), head=(52, 0), lift=UP - 0.06, ahead=0.12), "ride"),
+            ("foot_reel", guard, pose((80, 30), (70, 20), left=(-60, 40), head=(-28, 0), lift=0.0, legs=(-20, 8, 24, -8), ahead=-0.25, grip=N.FOOT_GRIP),
+             pose((30, -74), (50, -3), left=(-5, -80), head=(50, 0), legs=(72, 6, 72, -6), lift=-0.72 * N.RIDER_SIZE + 0.2, grip=N.FOOT_GRIP), "walk")):
+        keys = [(0, rest, "lin"), (4, struck, "out"), (11, sway(hung, 10), "in")] + [(t, sway(hung, 16 * (-1) ** i), "soft") for i, t in enumerate(range(19, T, 9))] + [(T, hung, "soft"), (whole, rest, "soft")]
+        state(name, at_t((1, 6), go(-0.06)), poses(name, keys, 1, whole),
+              # three sparks go round over his head for as long as he is open
+              ["execute if score #t kd matches ..%d at %s positioned ~ ~%s ~ rotated as %s run %s" % (T, E["rider"], f(2.35 * N.RIDER_SIZE), E["rider"], fn("balance/sparks", "scoreboard players operation #c kd = #t kd", "scoreboard players set #n kd 12", "scoreboard players operation #c kd %= #n kd",
+                  ["execute if score #c kd matches %d rotated ~%d 0 run particle minecraft:%s ^ ^ ^0.75 0 0 0 0 1 force" % (i, i * 30 + k * 120, what) for i in range(12) for k in range(3) for what in ("wax_on", "electric_spark")]) if "balance/sparks" not in FILES else call("balance/sparks"))],
+              [at_t(t, sound("item.armor.equip_chain", 1.2, 0.6)) for t in (14, 32)], ["data modify entity %s EatingHaystack set value 1b" % E["horse"]] if name == "reel" else [],
+              at_t(T, sound("item.armor.equip_netherite", 1.8, 0.7), call("balance/found")), at_t(whole, enter(back)))
+    lit = lambda on: ["data modify entity %s Glowing set value %db" % (E[x], on) for x in ("rider", "horse", "weapon")]
+    fn("balance/found", "scoreboard players set #open kd 0", "scoreboard players set #bal kd 0", "scoreboard players set #sure kd %d" % N.OPEN_AGAIN, lit(0),
+       "bossbar set %s:knight color red" % NAME, "bossbar set %s:knight name \"%s\"" % (NAME, WORDS["name"]), "bossbar set %s:balance value 0" % NAME)
+    fn("balance/lost", "scoreboard players set #bal kd 0", "scoreboard players set #open kd 1", "scoreboard players add #breaks kd 1", swap(False),
+       ["data modify entity %s EatingHaystack set value 0b" % E["horse"]],
+       "execute if score #state kd matches %d..%d run %s" % (NUM["charge_wind"], NUM["charge_past"], call("ghost/gone")),
+       ["team add kd_open", "team modify kd_open color gold"], ["team join kd_open %s" % E[x] for x in ("rider", "horse", "weapon")], lit(1),
+       "bossbar set %s:knight color yellow" % NAME, "bossbar set %s:knight name \"%s\"" % (NAME, WORDS["open"]), "bossbar set %s:balance value %d" % (NAME, BALANCE),
+       sound("item.shield.break", 2, 0.5), sound("block.bell.use", 2, 0.6), sound("block.anvil.land", 1, 0.7), sound("entity.iron_golem.damage", 2, 0.6),
+       "execute at %s positioned ~ ~%s ~ run particle minecraft:explosion ~ ~ ~ 0 0 0 0 1 force" % (E["rider"], f(1.3 * N.RIDER_SIZE)),
+       "execute at %s positioned ~ ~%s ~ run particle minecraft:wax_on ~ ~ ~ 0.5 0.6 0.5 8 50 force" % (E["rider"], f(1.3 * N.RIDER_SIZE)),
+       ["title @a[tag=kd_live] times 0 12 8", "title @a[tag=kd_live] subtitle {\"text\":\"%s\",\"color\":\"gold\",\"bold\":true}" % WORDS["open"], "title @a[tag=kd_live] title \"\""],
+       "execute if score #thrown kd matches 1 run return run " + enter("foot_reel"), enter("reel"))
+    fn("balance/tipped", "scoreboard players operation #by kd = #tip kd", "scoreboard players set #tip kd 0",
+       "execute if score #open kd matches 1 run return 0", "execute if score #sure kd matches 1.. run return 0",
+       ["execute if score #state kd matches %d run return 0" % NUM[s] for s in ("patrol", "thrown", "dead")],
+       "scoreboard players operation #bal kd += #by kd", "scoreboard players set #bal_t kd 0",
+       "execute if score #bal kd matches %d.. run return run %s" % (BALANCE, call("balance/lost")))
+    return ["execute if score #tip kd matches 1.. run " + call("balance/tipped"),
+            "scoreboard players remove #sure kd 1", "scoreboard players add #bal_t kd 1",
+            "execute if score #bal kd matches 1.. if score #bal_t kd matches %d.. run scoreboard players remove #bal kd %d" % (N.BALANCE_WAIT, N.BALANCE_BACK),
+            "execute if score #open kd matches 0 store result bossbar %s:balance value run scoreboard players get #bal kd" % NAME]
+
+
 # ---------------------------------------------------------------- the frame round it all
 
 FLESH = [  # the bodies your blows land on: name, kind, its own width and height, size, and where on him, for the horse and for the man
@@ -763,10 +809,12 @@ def frame():
        "execute at %s run tp %s ~%s ~ ~ 0 0" % (E["beat"], E["root"], f(N.BEAT_RADIUS)),
        ["tp %s %s" % ("@e[type=minecraft:marker,tag=kd_seen%d" % i + ONE, E["root"]) for i in range(1, N.SEEN_LATE + 1)],
        "tag @a remove kd_hit", "tag @a remove kd_prey", "tag @a remove kd_live", "tag @a remove kd_ghosted", PARK % "kd_ghost", call("ghost/gone"),
-       ["scoreboard players set #%s kd 0" % s for s in ("state", "t", "blows", "again", "leapt", "lost", "fell", "from", "more", "links", "ending", "wait", "drink", "gone", "ghosts", "reared", "thrown", "loose", "wound", "off", "far")],
+       ["scoreboard players set #%s kd 0" % s for s in ("state", "t", "blows", "again", "leapt", "lost", "fell", "from", "more", "links", "ending", "wait", "drink", "gone", "ghosts", "reared", "thrown", "loose", "wound", "off", "far", *(("bal", "tip", "sure", "bal_t") if BALANCE else ()))],
+       [call("balance/found"), "scoreboard players set #sure kd 0"] if BALANCE else [],
        "scoreboard players set #hp kd %d" % (N.HEALTH * 10),
-       "bossbar add %s:knight \"The Mounted Knight\"" % NAME, "bossbar set %s:knight max %d" % (NAME, N.HEALTH * 10), "bossbar set %s:knight value %d" % (NAME, N.HEALTH * 10),
+       "bossbar add %s:knight \"%s\"" % (NAME, WORDS["name"]), "bossbar set %s:knight max %d" % (NAME, N.HEALTH * 10), "bossbar set %s:knight value %d" % (NAME, N.HEALTH * 10),
        "bossbar set %s:knight color red" % NAME, "bossbar set %s:knight visible false" % NAME,
+       ["bossbar add %s:balance \"%s\"" % (NAME, WORDS["balance"]), "bossbar set %s:balance max %d" % (NAME, BALANCE), "bossbar set %s:balance color yellow" % NAME, "bossbar set %s:balance style notched_10" % NAME, "bossbar set %s:balance visible false" % NAME] if BALANCE else [],
        call("place"),
        "schedule function %s 1t" % own("tick"))
 
@@ -798,13 +846,19 @@ def frame():
        "scoreboard players remove #again kd 1", "scoreboard players remove #leapt kd 1", "scoreboard players add #t kd 1",
        call("act"),
        call("place"),
-       "bossbar set %s:knight players @a[tag=kd_live]" % NAME)
+       "bossbar set %s:knight players @a[tag=kd_live]" % NAME,
+       ["bossbar set %s:balance players @a[tag=kd_live]" % NAME, "execute if score #state kd matches 1..%d run bossbar set %s:balance visible true" % (NUM["dead"] - 1, NAME), "execute unless score #state kd matches 1..%d run bossbar set %s:balance visible false" % (NUM["dead"] - 1, NAME)] if BALANCE and N.BALANCE_SHOWN else [])
 
     # what your blows did: the worst any one of his bodies took this tick
     fn("wounds",
        "execute as %s store result score @s kd run data get entity @s Health 10" % E["flesh"],
        "scoreboard players set #least kd 10240", "scoreboard players operation #least kd < %s kd" % E["flesh"],
        "scoreboard players set #wound kd 10240", "scoreboard players operation #wound kd -= #least kd",
+       ["scoreboard players operation #tipped kd = #wound kd", "scoreboard players set #c kd %d" % N.WOUND_TIPS, "scoreboard players operation #tipped kd *= #c kd", "scoreboard players operation #tipped kd /= #1000 kd",
+        "scoreboard players operation #tip kd += #tipped kd"] if BALANCE else [],
+       # a fighter of the level's own says what its blow did, and no body has to be hurt for it
+       ["scoreboard players operation #wound kd += #struck kd", "scoreboard players set #struck kd 0"] if hits.WITH else [],
+       ["execute if score #open kd matches 1 run " + fn("open_wound", "scoreboard players set #c kd %d" % round(N.OPEN_HURTS * 100), "scoreboard players operation #wound kd *= #c kd", "scoreboard players set #c kd 100", "scoreboard players operation #wound kd /= #c kd")] if BALANCE else [],
        "execute if score #wound kd matches 1.. run " + fn("wounded",
            "execute as %s run data modify entity @s Health set value 1024f" % E["flesh"],
            "execute if score #state kd matches 0 unless entity @a[tag=kd_live] run return 0",
@@ -817,7 +871,8 @@ def frame():
                "scoreboard players set #thrown kd 1", "scoreboard players add #thrown_ever kd 1", "scoreboard players set #loose kd 1",
                *swap(False), call("ghost/gone"), PARK % "kd_rearer", *[PARK % ("kd_" + tag) for tag, _, _, _, horse in FLESH if horse], enter("thrown"))),
            "execute if score #hp kd matches ..0 run " + enter("dead", "bossbar set %s:knight value 0" % NAME,
-               "tellraw @a {\"text\":\"The knight is down. Rest at the fire and he rides again.\",\"color\":\"gold\"}")))
+               "tellraw @a {\"text\":\"%s\",\"color\":\"gold\"}" % WORDS["down"])),
+       balance() if BALANCE else [])
 
     fn("act", ["execute if score #state kd matches %d run return run %s" % (NUM[s], call("do/" + s)) for s in STATES])
 
@@ -827,7 +882,8 @@ def frame():
        "execute if score #thrown kd matches 0 at %s run tp %s ~ ~ ~ ~ 0" % (E["root"], E["rearer"]),
        # a horse standing on grass takes to grazing by itself, and its head goes down only when it is about to kick
        ["execute if score #thrown kd matches 0 run data modify entity %s Health set value 1024f" % E[h] for h in ("horse", "rearer")],
-       ["execute unless score #state kd matches %d run data modify entity %s EatingHaystack set value 0b" % (NUM["kick"], E[h]) for h in ("horse", "rearer")],
+       ["execute unless score #state kd matches %d %srun data modify entity %s EatingHaystack set value 0b" % (NUM["kick"], "unless score #state kd matches %d " % NUM["reel"] if BALANCE else "", E[h]) for h in ("horse", "rearer")],
+       ["execute if score #open kd matches 1 unless score #state kd matches %d..%d run %s" % (NUM["reel"], NUM["foot_reel"], call("balance/found"))] if BALANCE else [],
        "execute if score #loose kd matches 1.. run " + fn("horse_loose",
            "scoreboard players add #loose kd 1",
            "execute if score #loose kd matches 18..30 as %s at @s run tp @s ^ ^ ^0.35 ~11 0" % E["horse"], "execute if score #loose kd matches 31..95 as %s at @s run tp @s ^ ^ ^0.6" % E["horse"],
@@ -870,6 +926,11 @@ def write(ground):
     frame()
     camp()
     hits.write(fn, call, own, f)
+    return put(ground)
+
+
+def put(ground):
+    """The files as they now stand; a level that has added to them since calls it again."""
     for name, lines in FILES.items():
         path = os.path.join(OUT, name + ".mcfunction")
         os.makedirs(os.path.dirname(path), exist_ok=True)

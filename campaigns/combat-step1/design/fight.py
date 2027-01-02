@@ -15,9 +15,12 @@ SPEED, DUCK = "minecraft:movement_speed", "minecraft:scale"
 PUSHED = "@e[type=minecraft:marker,tag=cs_push,limit=1,sort=arbitrary]"
 STEP = 0.01   # blocks a tick for each level of a throwing enchantment
 AXES = {"left": (1, 0, 0), "right": (-1, 0, 0), "up": (0, 1, 0), "down": (0, -1, 0), "ahead": (0, 0, 1), "back": (0, 0, -1)}
-CHOICES = ("blow", "key", "style", "weight", "far")
+CHOICES = ("blow", "key", "style", "weight", "far") + (("mode",) if hasattr(N, "SWITCHED") else ())
 PLAYER = ["act", "t", "chain", "kind", "open_b", "open_r", "want", "want_t", "want_d", "safe", "hold", "steady", "landed", "wind", "stam", "idle", "dir", "down", "worn", "rf", "rb", "rl", "rr", "rf_t", "rb_t", "rl_t", "rr_t", "any_t", "keys_was", "fast", "gap", "turned", "quiet", "sneak_t", "sneak_used", "jump_was", "run", "runkey", "braked", "pend", "pend_k",
           "frame", "frame_shown", "mode", "mode_shown", "sips", "sips_t", "blow", "key", "style", "weight", "far", "say", "clicks", "rolls", "dodged", "wounds", "went", "bar", "own", "lift"]
+GUARDS = hasattr(N, "GUARD_BACK")      # the fighter has a shield
+PLAYER += (["guard"] if GUARDS else []) + (["hard", "ran"] if hasattr(N, "BIG") else [])
+LAND = None      # what a blow does to the body it touches: a level that has somebody to strike puts its own here, a function of the action that gives the lines
 
 
 def throw():
@@ -74,6 +77,9 @@ def land(a):
     """What the one it touches gets: run as them. The striker is the one with the tag cs_me."""
     h = a["hit"]
     me = "@a[tag=cs_me]"
+    if LAND:
+        fn("land/" + a["name"], "execute if score @a[tag=cs_me,limit=1] cs_landed matches 1 run return 0", "scoreboard players set %s cs_landed 1" % me, "scoreboard players set %s cs_hold %d" % (me, h["stop"]), LAND(a))
+        return
     fn("land/" + a["name"], "scoreboard players set %s cs_landed 1" % me, "scoreboard players set %s cs_hold %d" % (me, h["stop"]),
        "execute if entity @s[tag=cs_post_body] run return run " + call("clang"),
        "scoreboard players set #stop cs %d" % h["stop"], "scoreboard players set #from_right cs %d" % (1 if a["shape"]["from"] == "right" else 0),
@@ -87,8 +93,8 @@ def compiled(a):
     name, end, lines = a["name"], last(a), []
     at = lambda t, *c: lines.extend(at_t("@s cs_t", t, *c))
     # `own`: the client began this blow with a swing of its own, which it does only for a click that found the arm at rest
-    start = [call("drop"), "scoreboard players set %s 0" % S("own"), "execute if score #direct cs matches 1 if score %s matches 0 run scoreboard players set %s 1" % (S("chain"), S("own")) if a.get("chain") == "first" else [], "scoreboard players set %s %d" % (S("act"), a["id"]), ["scoreboard players set %s %d" % (S(k), v) for k, v in (
-        ("t", 0), ("hold", 0), ("open_b", 0), ("open_r", 0), ("landed", 0), ("want", 0), ("kind", {"blow": 1, "roll": 2, "reaction": 3}[a["kind"]]), ("chain", {"first": 1, "second": 2}.get(a.get("chain"), 0)),
+    start = [call("drop"), "scoreboard players set %s 0" % S("own"), "execute if score #direct cs matches 1 if score %s matches 0 run scoreboard players set %s 1" % (S("chain"), S("own")) if a.get("chain") in ("first", "big") else [], "scoreboard players set %s %d" % (S("act"), a["id"]), ["scoreboard players set %s %d" % (S(k), v) for k, v in (
+        ("t", 0), ("hold", 0), ("open_b", 0), ("open_r", 0), ("landed", 0), ("want", 0), ("kind", {"blow": 1, "roll": 2, "reaction": 3}[a["kind"]]), ("chain", {"first": 1, "second": 2, "big": 3}.get(a.get("chain"), 0)),
         ("wind", 1 if a["kind"] == "blow" and a["startup"] else 0))]]
     if a["cost"]:
         start += ["scoreboard players remove %s %d" % (S("stam"), a["cost"]["stamina"]), "execute if score %s matches ..0 run scoreboard players set %s 0" % (S("stam"), S("stam")), "scoreboard players set %s 0" % S("idle")]
@@ -98,6 +104,10 @@ def compiled(a):
         start.append("execute at @s run rotate @s ~ ~%s" % f(a["nod"]))     # from your own look: the beam's way is what is around here
     if a["kind"] != "blow":
         start.append(call("sip_stopped"))
+    if GUARDS and a["kind"] != "reaction":
+        start.append(call("shield_down"))
+    if "hard" in a:
+        at(a["hard"][0], "scoreboard players set %s 1" % S("hard")), at(a["hard"][1] + 1, "scoreboard players set %s 0" % S("hard"))
     if a["kind"] == "blow":
         land(a)
         hit = strike(a)
@@ -106,7 +116,9 @@ def compiled(a):
             cmds = first if t == a["startup"] else [hit]
             start.extend(cmds) if t == 0 else at(t, *cmds)
     for m in a.get("motion", []):
-        if "impulse" in m:
+        if m.get("along") == "look":
+            at(m["at"], "execute if score %s matches 1 at @s rotated ~ 0 run %s" % (S(m["if"]), fn("go/" + name, impulse(m["impulse"]), call("throw"))))
+        elif "impulse" in m:
             go = fn("go/" + name, impulse(m["impulse"]), ["execute if score %s matches %d at @s rotated ~%s 0 run return run %s" % (S("went"), k, f(w), call("throw")) for k, w in WAYS.items()],
                     "execute at @s rotated ~180 0 run " + call("throw"))
             at(m["at"], go)
@@ -126,12 +138,12 @@ def compiled(a):
         size, on, off = a["duck"]
         at(on, *modifier(DUCK, size))
         at(off, "attribute @s %s modifier remove %s:act" % (DUCK, NAME))
-    for own in (0, 1) if a.get("chain") == "first" else (None,):
+    for own in (0, 1) if a.get("chain") in ("first", "big") else (None,):
         for t, frame in look.track(a, bool(own)):
             put = "%sscoreboard players set %s %d" % ("" if own is None else "execute if score %s matches %d run " % (S("own"), own), S("frame"), frame)
             start.append(put) if t == 0 else at(t, put)
     for c in a["cancels"]:
-        at(c["from"], "scoreboard players set %s 1" % S({"blow": "open_b", "roll": "open_r"}[c["into"]]))
+        at(c["from"], "scoreboard players set %s 1" % S({"blow": "open_b", "roll": "open_r"}[c["into"]]), *([call("shield_up")] if GUARDS and c["into"] == "roll" else []))
     at((end + 1, None), *(["scoreboard players set %s %d" % (S("steady"), a["steady"])] if "steady" in a else []), call("free"))
     fn("start/" + name, start)
     fn("act/" + name, lines)
@@ -203,7 +215,7 @@ def read_keys(keys, held):
     fn("sneaks", "execute if score #sneak cs matches 1 if score %s matches 0 run %s" % (S("down"), fn("sneak_begins", "scoreboard players set %s 0" % S("sneak_used"), "scoreboard players set %s 0" % S("sneak_t"))),
        "execute if score %s matches 1 run return 0" % S("sneak_used"), "execute if score %s matches 0 run return 0" % S("dir"),
        "execute if score #sneak cs matches 1 if score %s matches ..%d run return run %s" % (S("sneak_t"), N.SNEAK_FIRST, wish), "execute if score %s matches ..%d run %s" % (S("sneak_t"), N.SNEAK_TAPPED, wish))
-    fn("keys", "scoreboard players set %s 0" % S("dir"),
+    fn("keys", "scoreboard players set %s 0" % S("dir"), ["scoreboard players operation #runkey_was cs = %s" % S("runkey")] if hasattr(N, "BIG") else [],
        [x for k, r, v in zip(keys, K, V) for x in ("execute store result score #%s cs if predicate %s:fight/%s" % (r, NAME, k), "execute if score #%s cs matches 1 run scoreboard players add %s %d" % (r, S("dir"), v))],
        "scoreboard players operation #keys cs = %s" % S("dir"),
        ["execute if score %s matches %d run scoreboard players set %s %d" % (S("dir"), a, S("dir"), b) for a, b in ((3, 0), (7, 4), (11, 8), (12, 0), (13, 1), (14, 2), (15, 0))],
@@ -221,8 +233,8 @@ def player():
         compiled(a)
     fn("advance", "execute if score %s matches 1.. run return run scoreboard players remove %s 1" % (S("hold"), S("hold")), "scoreboard players add %s 1" % S("t"),
        ["execute if score %s matches %d run return run %s" % (S("act"), a["id"], call("act/" + a["name"])) for a in ACTIONS.values()])
-    fn("drop", "attribute @s %s modifier remove %s:act" % (SPEED, NAME), "attribute @s %s modifier remove %s:act" % (DUCK, NAME), "scoreboard players set %s 0" % S("safe"))
-    fn("free", call("drop"), ["scoreboard players set %s %d" % (S(k), v) for k, v in (("act", 0), ("t", 0), ("kind", 0), ("chain", 0), ("open_b", 1), ("open_r", 1), ("frame", 0), ("wind", 0))], call("sip_allowed"))
+    fn("drop", "attribute @s %s modifier remove %s:act" % (SPEED, NAME), "attribute @s %s modifier remove %s:act" % (DUCK, NAME), "scoreboard players set %s 0" % S("safe"), ["scoreboard players set %s 0" % S("hard")] if hasattr(N, "BIG") else [])
+    fn("free", call("drop"), ["scoreboard players set %s %d" % (S(k), v) for k, v in (("act", 0), ("t", 0), ("kind", 0), ("chain", 0), ("open_b", 1), ("open_r", 1), ("frame", 0), ("wind", 0))], call("sip_allowed"), [call("shield_up")] if GUARDS else [])
 
     # a click: the game runs this the moment the click reaches the server, between two ticks
     dump(("enchantment", "fight", "click.json"), {
@@ -231,7 +243,7 @@ def player():
         "effects": {"minecraft:post_piercing_attack": [{"effect": {"type": "minecraft:run_function", "function": NAME + ":fight/click"}}]}})
     fn("click", "execute if entity @s[gamemode=!adventure] run return 0", "scoreboard players add %s 1" % S("clicks"), "scoreboard players set #pressed cs 0", "execute at @s run " + call("point_at"),
        "execute if score #pressed cs matches 1 run return 0",
-       "scoreboard players set %s 1" % S("want"), "scoreboard players set %s %d" % (S("want_t"), N.REMEMBERED + 1), "scoreboard players set #direct cs 1", call("intent"), "scoreboard players set #direct cs 0")
+       "scoreboard players set %s 1" % S("want"), ["execute if predicate %s:fight/sprint run scoreboard players set %s 3" % (NAME, S("want"))] if hasattr(N, "BIG") else [], "scoreboard players set %s %d" % (S("want_t"), N.REMEMBERED + 1), "scoreboard players set #direct cs 1", call("intent"), "scoreboard players set #direct cs 0")
     spent = lambda more: fn("spent_" + more[0], "scoreboard players set %s 0" % S("want"), more[1], say("没力气了  out of breath", "gray"))
     fn("intent", "execute if score %s matches 1 if score %s matches 1 run return run %s" % (S("want"), S("open_b"), fn("begin_blow",
            "execute if score %s matches ..0 run return run %s" % (S("stam"), spent(("blow", []))),
@@ -240,6 +252,11 @@ def player():
            "execute if score %s matches ..0 run return run %s" % (S("stam"), spent(("roll", ["execute at @s run " + sound("block.dispenser.fail", 0.6, 0.8, "@s")]))),
            "scoreboard players operation %s = %s" % (S("went"), S("dir")), "execute if score %s matches 0 run scoreboard players operation %s = %s" % (S("went"), S("went"), S("want_d")),
            "scoreboard players add %s 1" % S("rolls"), "execute if score %s matches 0 run return run %s" % (S("went"), fn("begin_step_back", pick("roll", form="step_back"))), pick("roll", form="roll"))))
+    if hasattr(N, "BIG"):
+        fn("intent", "execute if score %s matches 3 if score %s matches 1 run return run %s" % (S("want"), S("open_b"), fn("begin_big", "execute if score %s matches ..0 run return run %s" % (S("stam"), call("spent_blow")),
+            # forward held with it: the same blow, and the body goes with it
+            "scoreboard players set %s 0" % S("ran"), ["execute if score %s matches %d run scoreboard players set %s 1" % (S("dir"), d, S("ran")) for d in (1, 5, 9)], call("start/big"))))
+        fn("late_big", "scoreboard players operation #own cs = %s" % S("own"), "scoreboard players add %s %d" % (S("stam"), N.BLOW_COST["first"]), call("begin_big"), "scoreboard players operation %s = #own cs" % S("own"))
 
     # the keys
     keys = ("forward", "backward", "left", "right", "jump", "sneak")
@@ -253,10 +270,13 @@ def player():
        ["scoreboard players add %s 0" % S(k) for k in PLAYER],
        "execute unless entity @s[tag=cs_met] run " + fn("met", "tag @s add cs_met", "scoreboard players set %s %d" % (S("stam"), N.STAMINA), ["scoreboard players set %s %d" % (S(k), N.CHOSEN.get(k, 0)) for k in CHOICES], ["scoreboard players set %s 99" % S(k) for k in ("rf_t", "rb_t", "rl_t", "rr_t", "any_t", "sneak_t")], call("settled"), call("free")),
        "execute unless entity @s[tag=cs_live] run return run " + fn("fallen", call("free"), "scoreboard players set %s %d" % (S("stam"), N.STAMINA), "scoreboard players set %s 0" % S("pend"), "scoreboard players set %s 0" % S("steady")),
+       ["execute if score %s matches 1 run return run %s" % (S("mode"), call("plain"))] if "mode" in CHOICES else [],
        "execute unless items entity @s hotbar.0 *[minecraft:custom_data~{cs_sword:1b}] run " + call("outfit"),
        "scoreboard players remove @s[scores={cs_worn=1..}] cs_worn 1", "execute if score %s matches 1 run item replace entity @s saddle with minecraft:air" % S("worn"),
        "execute if score %s matches 1.. run scoreboard players remove %s 1" % (S("steady"), S("steady")),
        call("keys"),
+       # both keys in one moment: the click is sent before the word that the other key went down, so a light blow that has hardly begun becomes the heavy one
+       ["execute if score %s matches 1..2 if score %s matches ..%d if score #runkey cs matches 1 if score #runkey_was cs matches 0 run %s" % (S("chain"), S("t"), N.BIG["late"], call("late_big"))] if hasattr(N, "BIG") else [],
        "execute if score %s matches 1.. run %s" % (S("pend"), fn("pending", "execute if score %s matches 1 run return run %s" % (S("safe"), call("dodged")), "scoreboard players remove %s 1" % S("pend"),
            ["execute if score %s matches 0 if score %s matches %d run return run %s" % (S("pend"), S("pend_k"), i, call("wound/" + h)) for i, h in enumerate(HITS)])),
        "execute if score %s matches 1.. run %s" % (S("act"), call("advance")),
@@ -265,6 +285,9 @@ def player():
        "execute if score %s matches 1.. if score %s matches 0 if score %s matches 0 run %s" % (S("act"), S("t"), S("hold"), call("advance")),
        "scoreboard players remove %s 1" % S("want_t"), "execute if score %s matches ..0 run scoreboard players set %s 0" % (S("want_t"), S("want")),
        "scoreboard players add %s 1" % S("idle"), "execute if score %s matches %d.. if score %s matches ..%d run scoreboard players add %s %d" % (S("idle"), N.STAMINA_WAIT, S("stam"), N.STAMINA - 1, S("stam"), N.STAMINA_BACK),
+       # behind the shield it comes back slower
+       ["execute if score %s matches 1.. if score %s matches %d.. if score %s matches ..%d run scoreboard players remove %s %d" % (S("guard"), S("idle"), N.STAMINA_WAIT, S("stam"), N.STAMINA - 1, S("stam"), N.STAMINA_BACK - N.GUARD_BACK),
+        "execute if score %s matches 1.. run scoreboard players remove %s 1" % (S("guard"), S("guard"))] if GUARDS else [],
        "execute if score %s matches %d.. run scoreboard players set %s %d" % (S("stam"), N.STAMINA, S("stam"), N.STAMINA),
        call("bar"), look.hand(S), call("sips"),
        # the third style of roll: the jump key lifts the body by itself, but only while a roll would follow

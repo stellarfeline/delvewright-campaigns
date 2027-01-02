@@ -1,0 +1,109 @@
+{
+  "campaign_id": "combat-step2",
+  "content": {
+    "conditions": [
+      {
+        "id": "condition/somebody-is-here",
+        "subject": "party",
+        "test": [
+          "if entity @a[gamemode=adventure]"
+        ]
+      }
+    ],
+    "quests": [
+      {
+        "cast": {},
+        "happening": {
+          "text": "Somebody sits down by the fire at the edge of the field.",
+          "verb": "arrives"
+        },
+        "id": "quest/the-field",
+        "objectives": [
+          {
+            "anchor": "anchor/node-bell",
+            "answers": {
+              "done": "It has been rung.",
+              "not_yet": "Not yet."
+            },
+            "happening": {
+              "subject": "anchor/node-bell",
+              "text": "Somebody rings the bell and leaves the field.",
+              "verb": "opens"
+            },
+            "hint": "He rides the field. The fire makes you, and him, whole again. The bell ends the visit.",
+            "id": "obj/enough",
+            "prop": {
+              "block": "minecraft:bell[attachment=floor,facing=east,powered=false]"
+            },
+            "title": "The Weighty Fighter",
+            "type": "interact"
+          }
+        ],
+        "on_complete": [
+          {
+            "happening": {
+              "text": "Somebody leaves the field to its knight.",
+              "verb": "departs"
+            },
+            "type": "campaign-complete"
+          }
+        ],
+        "trigger": {
+          "type": "campaign-start"
+        }
+      }
+    ],
+    "triggers": [
+      {
+        "effects": [
+          {
+            "anchor": "anchor/node-fire",
+            "answers": {
+              "not_yet": "The fire is still catching."
+            },
+            "on_rest": [
+              {
+                "function": "knight/fresh",
+                "type": "run"
+              }
+            ],
+            "prompt": "Rest",
+            "prop": {
+              "block": "minecraft:campfire[facing=north,lit=true,signal_fire=false,waterlogged=false]"
+            },
+            "rest_label": "Rest",
+            "rest_tooltip": "You are whole again, your flask is full, and he is back at his beat.",
+            "save_label": "Leave it",
+            "save_tooltip": "Nothing changes.",
+            "type": "bonfire"
+          },
+          {
+            "function": "knight/fresh",
+            "type": "run"
+          }
+        ],
+        "id": "trigger/somebody-is-here",
+        "on": {
+          "condition": "condition/somebody-is-here",
+          "on": "when"
+        },
+        "once": true
+      },
+      {
+        "effects": [
+          {
+            "function": "knight/fresh",
+            "type": "run"
+          }
+        ],
+        "id": "trigger/everybody-fell",
+        "on": {
+          "on": "wipe"
+        },
+        "once": false
+      }
+    ]
+  },
+  "dsl_version": "0.96.0",
+  "stage": "quests"
+}

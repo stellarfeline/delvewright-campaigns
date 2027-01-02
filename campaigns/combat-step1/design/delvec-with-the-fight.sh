@@ -3,7 +3,7 @@
 #   playtest-server.sh up <this campaign> --stage-anyway <reason> --delvec <this file> ...
 # The real one is $COMBAT_DELVEC, or else the delvec on PATH; every argument goes to it as it stands.
 set -euo pipefail
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+here="${COMBAT_DESIGN:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 "${COMBAT_DELVEC:-delvec}" "$@"
 [ "${1:-}" = build ] || exit 0
 out=

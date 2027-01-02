@@ -7,12 +7,12 @@ import subprocess
 import time
 
 HOME = os.environ.get("HOME_DIR", os.path.expanduser("~/dw/combat-step1"))
-NS, WHO = "combat-step1", "Cam"
+NS, WHO = os.environ.get("NS", "combat-step1"), "Cam"
 now = time.perf_counter
 
 
 class Console:
-    def __init__(s, port=25752):
+    def __init__(s, port=int(os.environ.get("RCON", 25752))):
         s.k = socket.create_connection(("127.0.0.1", port))
         s.k.setsockopt(6, 1, 1)
         s.i = 0
