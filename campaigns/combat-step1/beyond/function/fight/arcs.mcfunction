@@ -1,0 +1,8 @@
+scoreboard players add @e[type=minecraft:item_display,tag=cs_arc] cs 1
+execute as @e[type=minecraft:item_display,tag=cs_arc,scores={cs=1}] if items entity @s contents *[minecraft:item_model="combat-step1:arc_right_0"] run data modify entity @s item.components."minecraft:item_model" set value "combat-step1:arc_right_1"
+execute as @e[type=minecraft:item_display,tag=cs_arc,scores={cs=2}] if items entity @s contents *[minecraft:item_model="combat-step1:arc_right_1"] run data modify entity @s item.components."minecraft:item_model" set value "combat-step1:arc_right_2"
+execute as @e[type=minecraft:item_display,tag=cs_arc,scores={cs=3}] if items entity @s contents *[minecraft:item_model="combat-step1:arc_right_2"] run data modify entity @s item.components."minecraft:item_model" set value "combat-step1:arc_right_3"
+execute as @e[type=minecraft:item_display,tag=cs_arc,scores={cs=1}] if items entity @s contents *[minecraft:item_model="combat-step1:arc_left_0"] run data modify entity @s item.components."minecraft:item_model" set value "combat-step1:arc_left_1"
+execute as @e[type=minecraft:item_display,tag=cs_arc,scores={cs=2}] if items entity @s contents *[minecraft:item_model="combat-step1:arc_left_1"] run data modify entity @s item.components."minecraft:item_model" set value "combat-step1:arc_left_2"
+execute as @e[type=minecraft:item_display,tag=cs_arc,scores={cs=3}] if items entity @s contents *[minecraft:item_model="combat-step1:arc_left_2"] run data modify entity @s item.components."minecraft:item_model" set value "combat-step1:arc_left_3"
+kill @e[type=minecraft:item_display,tag=cs_arc,scores={cs=5..}]

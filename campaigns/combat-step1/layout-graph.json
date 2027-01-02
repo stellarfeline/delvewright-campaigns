@@ -1,0 +1,62 @@
+{
+  "campaign_id": "combat-step1",
+  "content": {
+    "beats": [
+      {
+        "node": "node/bell",
+        "objective": "obj/enough",
+        "quest": "quest/the-field"
+      }
+    ],
+    "critical_path": [
+      "node/camp",
+      "node/bell"
+    ],
+    "edges": [
+      {
+        "a": "node/camp",
+        "b": "node/field",
+        "class": "walk",
+        "id": "edge/onto-the-field"
+      },
+      {
+        "a": "node/camp",
+        "b": "node/fire",
+        "class": "walk",
+        "id": "edge/to-the-fire"
+      },
+      {
+        "a": "node/camp",
+        "b": "node/bell",
+        "class": "walk",
+        "id": "edge/to-the-bell"
+      }
+    ],
+    "entry": "node/camp",
+    "goal": "node/bell",
+    "nodes": [
+      {
+        "id": "node/camp",
+        "intent": "rest",
+        "note": "Trodden grass between a fire and a bell."
+      },
+      {
+        "id": "node/fire",
+        "intent": "rest",
+        "note": "The fire."
+      },
+      {
+        "id": "node/bell",
+        "intent": "leave",
+        "note": "The bell that ends the visit."
+      },
+      {
+        "id": "node/field",
+        "intent": "arena",
+        "note": "Flat, empty grass with a post and a straw man."
+      }
+    ]
+  },
+  "dsl_version": "0.96.0",
+  "stage": "layout-graph"
+}

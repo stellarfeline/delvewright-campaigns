@@ -1,8 +1,9 @@
 # Delvewright Campaigns
 
 **Delves** are self-contained Minecraft adventure maps: story-driven RPG
-dungeons with quests and NPCs, a set of classes with the gear already in your
-hands, and two or three hours of co-op for one to four players. No mining, no
+dungeons with quests and NPCs, the gear already in your hands. The short ones
+take twenty minutes and the longest up to three hours, and most are co-op for
+up to four players. No mining, no
 grinding, no building a base — you arrive equipped and you leave when the story
 is done.
 
@@ -13,9 +14,19 @@ join.
 
 Want to write one instead of play one? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[![Vesperhold, the whole hold on its crag from high in the south-west](https://raw.githubusercontent.com/stellarfeline/delvewright/main/docs/media/vesperhold/01-hero-whole-map-southwest.jpg)](campaigns/vesperhold/README.md)
+[![Hometide: Kelderby from the water, its castle on the mountain and its lighthouse on the point](https://github.com/stellarfeline/delvewright-campaigns/raw/release/hometide/v1.0.0/campaigns/hometide/media/banner.jpg)](https://github.com/stellarfeline/delvewright-campaigns/blob/release/hometide/v1.0.0/campaigns/hometide/README.md)
 
-**[Vesperhold](campaigns/vesperhold/README.md)** is the flagship: a souls-like castle for one to four hired blades, about an hour long, from a fire at the foot of the causeway to the throne. **[Every campaign, with pictures](https://github.com/stellarfeline/delvewright/blob/main/docs/media/README.md)** — Vesperhold, The Treehouse Camp and Doune Castle, a picture and a few lines each.
+**[Hometide](https://github.com/stellarfeline/delvewright-campaigns/blob/release/hometide/v1.0.0/campaigns/hometide/README.md)** is the flagship: two to three hours for one to four guests in a harbour town on the day of its festival. The town is short of hands. Hang the lamps, haul the wine, and when you're done, come up to the long table. The main course comes last. **[See the town](https://github.com/stellarfeline/delvewright-campaigns/blob/release/hometide/v1.0.0/campaigns/hometide/GALLERY.md)**; what would spoil it is folded away at the end.
+
+The other campaigns:
+
+- **[Vesperhold](campaigns/vesperhold/README.md)** — a souls-like castle for one to four hired blades, about an hour, from a fire at the foot of the causeway to the throne.
+- **[The Hush Garden](campaigns/the-hush-garden/README.md)** — a hedge maze after closing time for one or two players, about 25 minutes: one runs the lanes, one calls the way from the watchtower.
+- **[The Treehouse Camp](campaigns/the-treehouse-camp/README.md)** — a gentle climb through a forest clan's treehouses for one to four guests, about 20 minutes, no combat.
+- **[Doune Castle: A Guided Tour](campaigns/doune-castle-tour/README.md)** — a real fourteenth-century Scottish castle with a guide who knows it, for one to four visitors, about 35 minutes, no combat.
+- **[Nobody's Isle](campaigns/nobodys-cave-island/README.md)** — an island and a cave after Book 9 of the *Odyssey*, for one player, about 20 minutes.
+
+**[Walk through some of them in pictures](https://github.com/stellarfeline/delvewright/blob/main/docs/media/README.md)**.
 
 ## Reference levels
 
