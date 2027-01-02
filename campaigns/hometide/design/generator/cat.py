@@ -243,7 +243,7 @@ def way_home():
                             "execute %s at %s unless entity @a[distance=..%d] run return run function %s" % (ahead, she, SEEN, sc.own("kelda/unseen")), step]
              + ["execute %s run %s" % (ahead, step)] * (HASTE - 1)
              + ["execute %s run schedule function %s 1t" % (score("road", "..%d" % (home - 1)), sc.own("kelda/road"))])
-    sc.write("kelda/unseen", ["# She is at home, and her prints lie all the way."] + laid + [count("road", home)])
+    sc.write("kelda/unseen", ["# She is at home, and her prints lie all the way.", count("road", 0, "add")] + laid + [count("road", home)])
     sc.write("kelda/goes_home", ["# In the place of her who sat by the blanket, in the same tick."] + [
         sc.placed("summon minecraft:cat ~ ~ ~ {variant:\"minecraft:british_shorthair\",NoAI:1b,Silent:1b,Invulnerable:1b,NoGravity:1b,PersistenceRequired:1b,Sitting:0b,Tags:[\"%s\",\"%s_leader\"]}" % (sc.BODY, sc.S), WAY[0][0]),
         sc.placed("tp %s %s %.0f 0" % (she, off(0, WAY[0][1]), heading(0)), WAY[0][0]),

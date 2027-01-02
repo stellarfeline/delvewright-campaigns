@@ -1,4 +1,5 @@
 # She is at home, and her prints lie all the way.
+scoreboard players add kelda-road ht_day 0
 execute if score kelda-road ht_day matches ..47 run function {{own:day/kelda/prints_0_0}}
 execute if score kelda-road ht_day matches ..58 run function {{own:day/kelda/prints_0_1}}
 execute if score kelda-road ht_day matches ..103 run function {{own:day/kelda/prints_1_0}}
