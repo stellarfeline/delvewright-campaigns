@@ -49,6 +49,9 @@ execute if score #t kd matches 29 run execute at @e[type=minecraft:marker,tag=kd
 execute if score #t kd matches 30 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/shoulder_l_30}}
 execute if score #t kd matches 31 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/shoulder_l_31}}
 execute if score #t kd matches 32 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/shoulder_l_32}}
+execute if score #t kd matches 33 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/shoulder_l_33}}
+execute if score #t kd matches 34 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/shoulder_l_34}}
+execute if score #t kd matches 35 run execute at @e[type=minecraft:marker,tag=kd_root,limit=1,sort=arbitrary] run function {{own:knight/pose/shoulder_l_35}}
 execute if score #t kd matches 2 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] run particle minecraft:block{block_state:"minecraft:dirt"} ^-0.7 ^0.1 ^ 0.15 0.05 0.9 0 16
 execute if score #t kd matches 5 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] run particle minecraft:block{block_state:"minecraft:dirt"} ^-0.7 ^0.1 ^ 0.15 0.05 0.9 0 16
 execute if score #t kd matches 9 run execute at @e[type=minecraft:marker,tag=kd_seen2,limit=1,sort=arbitrary] run particle minecraft:block{block_state:"minecraft:dirt"} ^-0.7 ^0.1 ^ 0.15 0.05 0.9 0 16

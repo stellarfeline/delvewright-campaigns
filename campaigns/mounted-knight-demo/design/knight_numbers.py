@@ -97,7 +97,7 @@ CHAIN_HOLD = 6             # that moment
 CHAIN_NEAR = 4.6           # the next of a chain comes only if you are still this near
 MIX_LINK = {"cut": 66, "other": 34}   # within a chain: a cut, or what answers the side you stand on (butt, shoulder, kick)
 LIGHT_REST = 11            # what he needs after one light blow
-CHAIN_REST = 20            # what he needs after a chain: your opening
+CHAIN_REST = 23            # what he needs after a chain: your opening
 
 # --- the two long blows from the saddle: ONE wind-up, two endings
 WIND = 16                  # the wind-up both share; 16 is 0.8 s
@@ -164,7 +164,7 @@ BASH_TIME = 4              # and throws it at you
 BASH_SPEED = 0.36          # blocks a tick
 BASH_DAMAGE = 7
 FOOT_LIGHT_REST = 10       # what he needs after one light blow
-FOOT_CHAIN_REST = 19       # what he needs after a chain of them: your opening
+FOOT_CHAIN_REST = 22       # what he needs after a chain of them: your opening
 FOOT_WIND = 15             # the opening his long standing blows share; 0.75 s
 FOOT_TURN = 9              # degrees a tick he follows you with while he winds up
 FOOT_LOCK = 3              # this long before a blow falls he stops following you
